@@ -1,0 +1,75 @@
+name: Sync Umamusume Roster from GameTora
+
+on:
+  schedule:
+    # Run monthly on the 1st at 06:00 UTC
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-roster:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow for WebP media optimization
+        run: pip install Pillow
+
+      - name: Sync trainee roster and local WebP portraits from GameTora
+        run: python3 scripts/sync_roster.py
+
+      - name: Check for roster or portrait changes
+        id: git_diff
+        run: |
+          if [ -z "$(git status --porcelain src/data/trainees.json public/trainees)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js & verify tests
+        if: steps.git_diff.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & run test suite
+        if: steps.git_diff.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm test
+
+      - name: Create Pull Request
+        if: steps.git_diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(data): sync Umamusume roster & local WebP portraits from GameTora'
+          branch: chore/sync-roster
+          delete-branch: true
+          add-paths: |
+            src/data/trainees.json
+            public/trainees/
+          title: 'chore(data): Monthly Umamusume Roster & WebP Portrait Sync (GameTora)'
+          body: |
+            Automated monthly roster & local media sync powered by `scripts/sync_roster.py`.
+
+            ### What changed
+            - Resolved latest dataset hashes from `https://gametora.com/data/manifests/umamusume.json`
+            - Updated playable JP Umas, Global release dates, upcoming Umas, and story NPCs in `src/data/trainees.json` (including `bio.weightNote` and `release.jpDate` / `release.globalDate`)
+            - Downloaded and optimized any missing Race Outfit and Casual Street Clothes (私服) portraits to 512×512 `.webp` under `public/trainees/race/` and `public/trainees/casual/`
+            - Preserved all committed emojis and assigned deterministic category fallbacks (`🐴` / `🌟` / `🎭`) for brand-new additions
+            - Verified Vitest test suite passes
+          labels: |
+            automated
+            data-sync

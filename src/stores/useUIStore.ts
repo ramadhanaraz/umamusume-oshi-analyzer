@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { TabType } from '../components/Header';
+import { Trainee } from '../types/trainee';
 
 interface UIState {
   activeTab: TabType;
@@ -11,6 +12,9 @@ interface UIState {
   setActiveSlotRank: (rank: number | null) => void;
   setActionMenuRank: (rank: number | null) => void;
   setOpenedFromActionMenu: (val: boolean) => void;
+
+  bioModalTrainee: Trainee | null;
+  setBioModalTrainee: (trainee: Trainee | null) => void;
 
   isClearModalOpen: boolean;
   isImportConfirmOpen: boolean;
@@ -33,6 +37,9 @@ export const useUIStore = create<UIState>((set) => ({
   setActionMenuRank: (actionMenuRank) => set({ actionMenuRank }),
   setOpenedFromActionMenu: (openedFromActionMenu) => set({ openedFromActionMenu }),
 
+  bioModalTrainee: null,
+  setBioModalTrainee: (bioModalTrainee) => set({ bioModalTrainee }),
+
   isClearModalOpen: false,
   isImportConfirmOpen: false,
   isExportOpen: false,
@@ -45,6 +52,7 @@ export const useUIStore = create<UIState>((set) => ({
       activeSlotRank: null,
       actionMenuRank: null,
       openedFromActionMenu: false,
+      bioModalTrainee: null,
       isClearModalOpen: false,
       isImportConfirmOpen: false,
       isExportOpen: false,

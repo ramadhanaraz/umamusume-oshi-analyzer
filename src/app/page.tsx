@@ -38,8 +38,21 @@ function HomeContent() {
     exportCSV,
   } = useRosterStore();
 
-  const { weightMode, setWeightMode, filterMode, setFilterMode, mode, setMode, loadSavedSettings } =
-    useSettingsStore();
+  const {
+    weightMode,
+    setWeightMode,
+    filterMode,
+    setFilterMode,
+    mode,
+    setMode,
+    portraitLook,
+    setPortraitLook,
+    analysisScope,
+    setAnalysisScope,
+    distributionBasis,
+    setDistributionBasis,
+    loadSavedSettings,
+  } = useSettingsStore();
 
   const {
     activeTab,
@@ -47,12 +60,14 @@ function HomeContent() {
     activeSlotRank,
     actionMenuRank,
     openedFromActionMenu,
+    bioModalTrainee,
     isClearModalOpen,
     isImportConfirmOpen,
     isExportOpen,
     setActiveSlotRank,
     setActionMenuRank,
     setOpenedFromActionMenu,
+    setBioModalTrainee,
     setIsClearModalOpen,
     setIsImportConfirmOpen,
     setIsExportOpen,
@@ -62,21 +77,41 @@ function HomeContent() {
 
   useEffect(() => {
     loadSavedSettings();
-    const sharedParam = searchParams.get('roster') || searchParams.get('r');
+    const sharedParam =
+      searchParams.get('roster') || searchParams.get('share') || searchParams.get('r');
     if (sharedParam) {
       const decodedSettings = loadRosterFromUrlParam(sharedParam);
       if (decodedSettings) {
         if (decodedSettings.weightMode) setWeightMode(decodedSettings.weightMode);
         if (decodedSettings.filterMode) setFilterMode(decodedSettings.filterMode);
+        if (decodedSettings.analysisScope) setAnalysisScope(decodedSettings.analysisScope);
+        if (decodedSettings.distributionBasis) setDistributionBasis(decodedSettings.distributionBasis);
       }
     } else {
       loadRosterFromStorage();
     }
-  }, [searchParams, loadSavedSettings, loadRosterFromUrlParam, loadRosterFromStorage, setWeightMode, setFilterMode]);
+  }, [
+    searchParams,
+    loadSavedSettings,
+    loadRosterFromUrlParam,
+    loadRosterFromStorage,
+    setWeightMode,
+    setFilterMode,
+    setAnalysisScope,
+    setDistributionBasis,
+  ]);
 
   const activeTrainees = slots.filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null);
   const activeCount = activeTrainees.length;
-  const analysis = calculateAnalysis(slots, mode, weightMode, filterMode);
+  const analysis = calculateAnalysis(
+    slots,
+    mode,
+    weightMode,
+    filterMode,
+    analysisScope,
+    distributionBasis,
+    allTrainees
+  );
 
   const activeTraineeRanks = activeTrainees.reduce<Record<string, number>>((acc, curr) => {
     acc[curr.trainee.id] = curr.rank;
@@ -133,6 +168,12 @@ function HomeContent() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         mode={mode}
+        portraitLook={portraitLook}
+        setPortraitLook={setPortraitLook}
+        analysisScope={analysisScope}
+        setAnalysisScope={setAnalysisScope}
+        distributionBasis={distributionBasis}
+        setDistributionBasis={setDistributionBasis}
         isSharedPreview={isSharedPreview}
         weightMode={weightMode}
         setWeightMode={setWeightMode}
@@ -152,6 +193,7 @@ function HomeContent() {
           setOpenedFromActionMenu(false);
           setActiveSlotRank(r);
         }}
+        onOpenBio={setBioModalTrainee}
         onRemove={removeByRank}
         onReorderList={reorderList}
         onLoadPreset={loadPreset}
@@ -159,7 +201,7 @@ function HomeContent() {
         onClear={() => activeCount > 0 && setIsClearModalOpen(true)}
         onAddTrainee={addFirstEmpty}
         onOpenExportCard={() => setIsExportOpen(true)}
-        onShare={() => handleShare(weightMode, filterMode)}
+        onShare={() => handleShare(weightMode, filterMode, analysisScope, distributionBasis)}
         onExportCSV={exportCSV}
         copied={copied}
       />
@@ -173,10 +215,17 @@ function HomeContent() {
         activeTraineeRanks={activeTraineeRanks}
         analysis={analysis}
         mode={mode}
+        portraitLook={portraitLook}
+        onChangePortraitLook={setPortraitLook}
         weightMode={weightMode}
         filterMode={filterMode}
+        analysisScope={analysisScope}
+        distributionBasis={distributionBasis}
         isExportOpen={isExportOpen}
         onCloseExport={() => setIsExportOpen(false)}
+        bioModalTrainee={bioModalTrainee}
+        onCloseBioModal={() => setBioModalTrainee(null)}
+        onOpenBioModal={setBioModalTrainee}
         activeSlotRank={activeSlotRank}
         openedFromActionMenu={openedFromActionMenu}
         onSelectTrainee={(t) => {

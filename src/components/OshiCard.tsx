@@ -3,19 +3,23 @@
 import React, { useState, useEffect } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Trash2, MoreVertical } from 'lucide-react';
-import { Trainee, TerminologyMode } from '../types/trainee';
+import { Trash2, MoreVertical, Info } from 'lucide-react';
+import { Trainee, TerminologyMode, PortraitLookMode } from '../types/trainee';
 import { getGradeBadgeStyle, getRankPillStyle } from '../utils/gradeStyles';
+import { getTraineeCategory } from '../utils/traineeHelpers';
+import { TraineePortrait } from './common/TraineePortrait';
 
 interface OshiCardProps {
   rank: number;
   trainee: Trainee;
   mode: TerminologyMode;
+  portraitLook?: PortraitLookMode;
   totalCount: number;
   isCompact?: boolean;
   isOverlay?: boolean;
   isReadOnly?: boolean;
   onOpenActionMenu?: (rank: number) => void;
+  onOpenBio?: (trainee: Trainee) => void;
   onRemove?: (rank: number) => void;
   onMoveToRank?: (sourceRank: number, targetRank: number) => void;
 }
@@ -24,11 +28,13 @@ export const OshiCard: React.FC<OshiCardProps> = ({
   rank,
   trainee,
   mode,
+  portraitLook = 'race',
   totalCount,
   isCompact = false,
   isOverlay = false,
   isReadOnly = false,
   onOpenActionMenu,
+  onOpenBio,
   onRemove,
   onMoveToRank,
 }) => {
@@ -79,6 +85,8 @@ export const OshiCard: React.FC<OshiCardProps> = ({
 
   const displayName = mode === 'jp' ? trainee.nameJp || trainee.nameEn : trainee.nameEn;
   const subName = mode === 'jp' ? trainee.nameEn : trainee.nameJp;
+  const category = getTraineeCategory(trainee);
+  const isNonPlayable = category !== 'playable';
 
   // ----------------------------------------------------
   // A. COMPACT VIEW: Ultra-Slim, Fast Reordering Row
@@ -119,41 +127,69 @@ export const OshiCard: React.FC<OshiCardProps> = ({
                 ({subName})
               </span>
             )}
+            {isNonPlayable && (
+              <span
+                className={`px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 border ${
+                  category === 'npc'
+                    ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
+                    : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
+                }`}
+              >
+                {category === 'npc' ? 'NPC' : 'UPCOMING'}
+              </span>
+            )}
           </div>
         </div>
 
-        {/* Right: Actions (Hidden when read-only) */}
-        {!isReadOnly && (
-          <div
-            className="flex items-center gap-1 shrink-0"
-            onPointerDown={(e) => e.stopPropagation()}
-          >
+        {/* Right: Bio + Actions */}
+        <div
+          className="flex items-center gap-1 shrink-0"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          {onOpenBio && (
             <button
               type="button"
               disabled={isOverlay}
               onClick={(e) => {
                 e.stopPropagation();
-                onOpenActionMenu?.(rank);
+                onOpenBio(trainee);
               }}
-              aria-label="Card Actions"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors disabled:opacity-60"
+              aria-label={`View ${displayName} bio and secrets`}
+              title="Bio & Secrets"
+              className="p-1.5 rounded-lg text-amber-400/80 hover:text-amber-300 hover:bg-amber-500/10 transition-colors disabled:opacity-60"
             >
-              <MoreVertical className="w-3.5 h-3.5" />
+              <Info className="w-3.5 h-3.5" />
             </button>
-            <button
-              type="button"
-              disabled={isOverlay}
-              onClick={(e) => {
-                e.stopPropagation();
-                onRemove?.(rank);
-              }}
-              aria-label="Remove Trainee"
-              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors disabled:opacity-60"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
+          )}
+          {!isReadOnly && (
+            <>
+              <button
+                type="button"
+                disabled={isOverlay}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenActionMenu?.(rank);
+                }}
+                aria-label="Card Actions"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors disabled:opacity-60"
+              >
+                <MoreVertical className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                disabled={isOverlay}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRemove?.(rank);
+                }}
+                aria-label="Remove Trainee"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors disabled:opacity-60"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </>
+          )}
+        </div>
       </div>
     );
   }
@@ -229,27 +265,26 @@ export const OshiCard: React.FC<OshiCardProps> = ({
         )}
 
         {/* Square Portrait Avatar */}
-        <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shrink-0 shadow-md">
-          {trainee.image ? (
-            <>
-              <img
-                src={trainee.image}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-sm opacity-60 scale-125"
-              />
-              <img
-                src={trainee.image}
-                alt={displayName}
-                className="relative z-10 w-full h-full object-cover object-top"
-              />
-            </>
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-2xl">
-              {trainee.emoji || '🐴'}
-            </div>
-          )}
-        </div>
+        <button
+          type="button"
+          disabled={isOverlay || !onOpenBio}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenBio?.(trainee);
+          }}
+          title={onOpenBio ? `Inspect ${displayName} bio & secrets` : undefined}
+          className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shrink-0 shadow-md ${
+            onOpenBio ? 'cursor-pointer hover:ring-2 hover:ring-amber-400/60 transition-all' : ''
+          }`}
+        >
+          <TraineePortrait
+            trainee={trainee}
+            lookMode={portraitLook}
+            alt={displayName}
+            emojiClassName="text-2xl"
+          />
+        </button>
 
         {/* Character Info & Track Surface Capsules */}
         <div className="flex flex-col min-w-0 space-y-1">
@@ -264,105 +299,147 @@ export const OshiCard: React.FC<OshiCardProps> = ({
             )}
           </div>
 
-          {/* Surface Aptitude Pills */}
-          <div className="flex items-center gap-2 font-mono text-[10px]">
-            <div className="flex items-center gap-1 text-slate-400">
-              <span>Turf:</span>
+          {isNonPlayable ? (
+            <div className="flex items-center gap-1.5 text-[10px]">
               <span
-                className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
-                  trainee.surface?.turf
-                )}`}
+                className={`px-2 py-0.5 rounded-md font-bold border ${
+                  category === 'npc'
+                    ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
+                    : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
+                }`}
               >
-                {trainee.surface?.turf || 'G'}
+                {category === 'npc' ? 'Story NPC' : 'Upcoming Uma'}
               </span>
+              {trainee.bio?.measurements && (
+                <span className="font-mono text-pink-200/90 hidden sm:inline">
+                  {trainee.bio.measurements}
+                </span>
+              )}
             </div>
-            <div className="flex items-center gap-1 text-slate-400">
-              <span>Dirt:</span>
-              <span
-                className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
-                  trainee.surface?.dirt
-                )}`}
-              >
-                {trainee.surface?.dirt || 'G'}
-              </span>
+          ) : (
+            /* Surface Aptitude Pills */
+            <div className="flex items-center gap-2 font-mono text-[10px]">
+              <div className="flex items-center gap-1 text-slate-400">
+                <span>Turf:</span>
+                <span
+                  className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
+                    trainee.surface?.turf
+                  )}`}
+                >
+                  {trainee.surface?.turf || 'G'}
+                </span>
+              </div>
+              <div className="flex items-center gap-1 text-slate-400">
+                <span>Dirt:</span>
+                <span
+                  className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
+                    trainee.surface?.dirt
+                  )}`}
+                >
+                  {trainee.surface?.dirt || 'G'}
+                </span>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
-      {/* Right: 2x4 Aptitude Grid & Action Buttons */}
+      {/* Right: 2x4 Aptitude Grid (or NPC note) & Action Buttons */}
       <div className="flex items-center gap-3 self-end sm:self-auto w-full sm:w-auto justify-between sm:justify-end">
-        {/* 2x4 Aptitude Matrix */}
-        <div className="space-y-1 font-mono text-center">
-          {/* Row 1: Running Styles */}
-          <div className="grid grid-cols-4 gap-1">
-            {(['front', 'pace', 'late', 'end'] as const).map((key) => {
-              const grade = trainee.style?.[key] || 'G';
-              return (
-                <div
-                  key={key}
-                  className={`px-2 py-0.5 rounded border text-[9px] font-bold flex items-center gap-1 ${getGradeBadgeStyle(
-                    grade
-                  )}`}
-                >
-                  <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                  <span>{grade}</span>
-                </div>
-              );
-            })}
+        {isNonPlayable ? (
+          <div className="px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800/80 text-[10px] text-slate-400 italic">
+            Excluded from aptitude math until playable debut
           </div>
+        ) : (
+          /* 2x4 Aptitude Matrix */
+          <div className="space-y-1 font-mono text-center">
+            {/* Row 1: Running Styles */}
+            <div className="grid grid-cols-4 gap-1">
+              {(['front', 'pace', 'late', 'end'] as const).map((key) => {
+                const grade = trainee.style?.[key] || 'G';
+                return (
+                  <div
+                    key={key}
+                    className={`px-2 py-0.5 rounded border text-[9px] font-bold flex items-center gap-1 ${getGradeBadgeStyle(
+                      grade
+                    )}`}
+                  >
+                    <span className="opacity-70 text-[8px]">{labels[key]}:</span>
+                    <span>{grade}</span>
+                  </div>
+                );
+              })}
+            </div>
 
-          {/* Row 2: Distances */}
-          <div className="grid grid-cols-4 gap-1">
-            {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
-              const grade = trainee.distance?.[key] || 'G';
-              return (
-                <div
-                  key={key}
-                  className={`px-2 py-0.5 rounded border text-[9px] font-bold flex items-center gap-1 ${getGradeBadgeStyle(
-                    grade
-                  )}`}
-                >
-                  <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                  <span>{grade}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Action Buttons (Hidden when read-only) */}
-        {!isReadOnly && (
-          <div
-            className="flex items-center gap-1 pl-2 border-l border-slate-800"
-            onPointerDown={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              disabled={isOverlay}
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpenActionMenu?.(rank);
-              }}
-              aria-label="Card Actions"
-              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors disabled:opacity-60"
-            >
-              <MoreVertical className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              disabled={isOverlay}
-              onClick={(e) => {
-                e.stopPropagation();
-                onRemove?.(rank);
-              }}
-              aria-label="Remove Trainee"
-              className="p-1.5 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors disabled:opacity-60"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
+            {/* Row 2: Distances */}
+            <div className="grid grid-cols-4 gap-1">
+              {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
+                const grade = trainee.distance?.[key] || 'G';
+                return (
+                  <div
+                    key={key}
+                    className={`px-2 py-0.5 rounded border text-[9px] font-bold flex items-center gap-1 ${getGradeBadgeStyle(
+                      grade
+                    )}`}
+                  >
+                    <span className="opacity-70 text-[8px]">{labels[key]}:</span>
+                    <span>{grade}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
+
+        {/* Action Buttons */}
+        <div
+          className="flex items-center gap-1 pl-2 border-l border-slate-800"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          {onOpenBio && (
+            <button
+              type="button"
+              disabled={isOverlay}
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenBio(trainee);
+              }}
+              aria-label={`View ${displayName} bio and secrets`}
+              title="Bio & Secrets"
+              className="p-1.5 rounded-xl text-amber-400/80 hover:text-amber-300 hover:bg-amber-500/10 transition-colors disabled:opacity-60"
+            >
+              <Info className="w-4 h-4" />
+            </button>
+          )}
+          {!isReadOnly && (
+            <>
+              <button
+                type="button"
+                disabled={isOverlay}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenActionMenu?.(rank);
+                }}
+                aria-label="Card Actions"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors disabled:opacity-60"
+              >
+                <MoreVertical className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                disabled={isOverlay}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRemove?.(rank);
+                }}
+                aria-label="Remove Trainee"
+                className="p-1.5 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors disabled:opacity-60"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

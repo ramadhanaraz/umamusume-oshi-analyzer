@@ -2,7 +2,15 @@
 'use client';
 
 import React from 'react';
-import { Trainee, TerminologyMode, WeightingMode, AptitudeFilterMode } from '../types/trainee';
+import {
+  Trainee,
+  TerminologyMode,
+  WeightingMode,
+  AptitudeFilterMode,
+  PortraitLookMode,
+  AnalysisScope,
+  DistributionBasis,
+} from '../types/trainee';
 import { OshiSlot, AnalysisResult } from '../utils/calculator';
 import { TabType } from './Header';
 import { HeroArchetype } from './HeroArchetype';
@@ -11,7 +19,6 @@ import { AnalyticsDashboard } from './AnalyticsDashboard';
 import { TopFiveOshis } from './TopFiveOshis';
 import { RosterView } from './views/RosterView';
 import { DatabaseView } from './views/DatabaseView';
-import { ArchetypeView } from './views/ArchetypeView';
 import { PresetsView } from './views/PresetsView';
 import { SorterView } from './views/SorterView';
 
@@ -20,6 +27,12 @@ interface ViewContainerProps {
   activeTab: TabType;
   setActiveTab: (tab: TabType) => void;
   mode: TerminologyMode;
+  portraitLook: PortraitLookMode;
+  setPortraitLook: (look: PortraitLookMode) => void;
+  analysisScope: AnalysisScope;
+  setAnalysisScope: (scope: AnalysisScope) => void;
+  distributionBasis: DistributionBasis;
+  setDistributionBasis: (basis: DistributionBasis) => void;
 
   // Settings & Analysis
   weightMode: WeightingMode;
@@ -38,6 +51,7 @@ interface ViewContainerProps {
   onSelectSlot: (rank: number) => void;
   onOpenActionMenu: (rank: number) => void;
   onOpenModal: (rank: number) => void;
+  onOpenBio: (trainee: Trainee) => void;
   onRemove: (rank: number) => void;
   onReorderList: (trainees: Trainee[]) => void;
   onLoadPreset: (presetId: 'spica' | 'newEra' | 'new-era' | 'random') => void;
@@ -55,6 +69,12 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   activeTab,
   setActiveTab,
   mode,
+  portraitLook,
+  setPortraitLook,
+  analysisScope,
+  setAnalysisScope,
+  distributionBasis,
+  setDistributionBasis,
   weightMode,
   setWeightMode,
   filterMode,
@@ -67,6 +87,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   onSelectSlot,
   onOpenActionMenu,
   onOpenModal,
+  onOpenBio,
   onRemove,
   onReorderList,
   onLoadPreset,
@@ -86,16 +107,23 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
         <div className="space-y-6 animate-fadeIn">
           <HeroArchetype
             archetype={analysis.archetype}
-            activeCount={activeCount}
+            activeCount={analysis.activeCount}
+            totalRosterCount={activeCount}
+            analysisScope={analysisScope}
+            distributionBasis={distributionBasis}
+            excludedNpcCount={analysis.excludedNpcCount}
             isReadOnly={isSharedPreview}
             onFillMore={() => setActiveTab('roster')}
           />
           <TopFiveOshis
             slots={slots}
             mode={mode}
+            portraitLook={portraitLook}
+            onChangePortraitLook={setPortraitLook}
             isReadOnly={isSharedPreview}
             onSelectSlot={onSelectSlot}
             onOpenActionMenu={onOpenActionMenu}
+            onOpenBio={onOpenBio}
             onManageTop50={() => setActiveTab('roster')}
           />
           <SettingsBar
@@ -103,6 +131,10 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             setWeightMode={setWeightMode}
             filterMode={filterMode}
             setFilterMode={setFilterMode}
+            analysisScope={analysisScope}
+            setAnalysisScope={setAnalysisScope}
+            distributionBasis={distributionBasis}
+            setDistributionBasis={setDistributionBasis}
           />
           <AnalyticsDashboard mode={mode} analysis={analysis} />
         </div>
@@ -114,9 +146,12 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
           activeTrainees={activeTrainees}
           activeCount={activeCount}
           mode={mode}
+          portraitLook={portraitLook}
+          onChangePortraitLook={setPortraitLook}
           isReadOnly={isSharedPreview}
           onOpenActionMenu={onOpenActionMenu}
           onOpenModal={onOpenModal}
+          onOpenBio={onOpenBio}
           onRemove={onRemove}
           onReorderList={onReorderList}
           onLoadPreset={onLoadPreset}
@@ -138,26 +173,21 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
           }, {})}
           onAddTrainee={onAddTrainee}
           onRemoveTrainee={onRemove}
+          onOpenBio={onOpenBio}
           mode={mode}
+          portraitLook={portraitLook}
+          onChangePortraitLook={setPortraitLook}
           isReadOnly={isSharedPreview}
           maxSlots={50}
         />
       )}
 
-      {/* 4. Archetype Details View */}
-      {activeTab === 'archetype' && (
-        <ArchetypeView
-          archetype={analysis.archetype}
-          mode={mode}
-          styleRaw={analysis.styleRaw}
-        />
-      )}
-
-      {/* 5. Oshi Sorter Matchmaker View */}
+      {/* 4. Oshi Sorter Matchmaker View */}
       {activeTab === 'sorter' && (
         <SorterView
           trainees={trainees}
           mode={mode}
+          portraitLook={portraitLook}
           activeCount={activeCount}
           onApplyRoster={(sorted50) => {
             onReorderList(sorted50);
@@ -166,7 +196,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
         />
       )}
 
-      {/* 6. Presets & Backup View */}
+      {/* 5. Presets & Backup View */}
       {activeTab === 'presets' && (
         <PresetsView
           onLoadPreset={onLoadPreset}

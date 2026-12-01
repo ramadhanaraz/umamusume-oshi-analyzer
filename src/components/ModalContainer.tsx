@@ -2,12 +2,21 @@
 'use client';
 
 import React from 'react';
-import { Trainee, TerminologyMode, WeightingMode, AptitudeFilterMode } from '../types/trainee';
+import {
+  Trainee,
+  TerminologyMode,
+  WeightingMode,
+  AptitudeFilterMode,
+  PortraitLookMode,
+  AnalysisScope,
+  DistributionBasis,
+} from '../types/trainee';
 import { OshiSlot, AnalysisResult } from '../utils/calculator';
 import { ExportCardModal } from './modals/ExportCardModal';
 import { TraineeModal } from './modals/TraineeModal';
 import { CardActionModal } from './modals/CardActionModal';
 import { ConfirmModal } from './modals/ConfirmModal';
+import { OshiBioModal } from './modals/OshiBioModal';
 
 interface ModalContainerProps {
   trainees: Trainee[];
@@ -16,11 +25,19 @@ interface ModalContainerProps {
   activeTraineeRanks: Record<string, number>;
   analysis: AnalysisResult;
   mode: TerminologyMode;
+  portraitLook?: PortraitLookMode;
+  onChangePortraitLook?: (look: PortraitLookMode) => void;
   weightMode?: WeightingMode;
   filterMode?: AptitudeFilterMode;
+  analysisScope?: AnalysisScope;
+  distributionBasis?: DistributionBasis;
 
   isExportOpen: boolean;
   onCloseExport: () => void;
+
+  bioModalTrainee: Trainee | null;
+  onCloseBioModal: () => void;
+  onOpenBioModal: (trainee: Trainee) => void;
 
   activeSlotRank: number | null;
   openedFromActionMenu: boolean;
@@ -51,10 +68,17 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   activeTraineeRanks,
   analysis,
   mode,
+  portraitLook = 'race',
+  onChangePortraitLook,
   weightMode = 'tiered',
   filterMode = 'aOnly',
+  analysisScope = 50,
+  distributionBasis = 'equalized',
   isExportOpen,
   onCloseExport,
+  bioModalTrainee,
+  onCloseBioModal,
+  onOpenBioModal,
   activeSlotRank,
   openedFromActionMenu,
   onSelectTrainee,
@@ -80,13 +104,23 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
         onClose={onCloseExport}
         slots={slots}
         mode={mode}
+        portraitLook={portraitLook}
+        onChangePortraitLook={onChangePortraitLook}
         weightMode={weightMode}
         filterMode={filterMode}
+        analysisScope={analysisScope}
+        distributionBasis={distributionBasis}
         archetype={analysis?.archetype}
-        stylePct={analysis?.stylePct}
-        distPct={analysis?.distPct}
+        stylePct={analysis?.displayStylePct || analysis?.stylePct}
+        distPct={analysis?.displayDistPct || analysis?.distPct}
         strategyScores={analysis?.styleRaw}
         distanceScores={analysis?.distanceRaw}
+      />
+
+      <OshiBioModal
+        trainee={bioModalTrainee}
+        initialLook={portraitLook}
+        onClose={onCloseBioModal}
       />
 
       {activeSlotRank !== null && (
@@ -94,6 +128,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
           rank={activeSlotRank}
           trainees={trainees}
           activeTraineeRanks={activeTraineeRanks}
+          portraitLook={portraitLook}
           onSelect={onSelectTrainee}
           onClose={onCloseTraineeModal}
           onBack={openedFromActionMenu ? onBackToActionMenu : undefined}
@@ -106,6 +141,10 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
           trainee={activeMenuTrainee}
           totalCount={activeCount}
           onClose={onCloseActionMenu}
+          onOpenBio={() => {
+            onCloseActionMenu();
+            onOpenBioModal(activeMenuTrainee);
+          }}
           onChangeTrainee={onChangeTraineeFromAction}
           onMoveToRank={onMoveToRank}
           onRemove={onRemoveTrainee}

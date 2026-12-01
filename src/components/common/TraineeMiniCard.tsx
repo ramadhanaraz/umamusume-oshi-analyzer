@@ -1,12 +1,12 @@
 import React from 'react';
-import Image from 'next/image';
 import { Plus, Check } from 'lucide-react';
-import { Trainee, TerminologyMode } from '../../types/trainee';
-import { traineeRepository } from '../../repositories/traineeRepository';
+import { Trainee, TerminologyMode, PortraitLookMode } from '../../types/trainee';
+import { TraineePortrait } from './TraineePortrait';
 
 interface TraineeMiniCardProps {
   trainee: Trainee;
   mode?: TerminologyMode;
+  portraitLook?: PortraitLookMode;
   isSelected?: boolean;
   assignedRank?: number;
   onSelect?: (trainee: Trainee) => void;
@@ -15,11 +15,11 @@ interface TraineeMiniCardProps {
 export const TraineeMiniCard: React.FC<TraineeMiniCardProps> = ({
   trainee,
   mode = 'global',
+  portraitLook = 'race',
   isSelected = false,
   assignedRank,
   onSelect,
 }) => {
-  const portraitUrl = traineeRepository.getPortraitUrl(trainee.image || trainee.id);
   const displayName = mode === 'global' ? trainee.nameEn : trainee.nameJp;
 
   return (
@@ -32,15 +32,16 @@ export const TraineeMiniCard: React.FC<TraineeMiniCardProps> = ({
       }`}
     >
       <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-slate-700/60 bg-slate-950">
-        <Image
-          src={portraitUrl}
+        <TraineePortrait
+          trainee={trainee}
+          lookMode={portraitLook}
           alt={trainee.nameEn}
-          fill
-          sizes="44px"
-          className="object-cover group-hover:scale-105 transition-transform"
+          showAura={false}
+          imgClassName="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+          emojiClassName="text-lg"
         />
         {assignedRank && (
-          <span className="absolute top-0 left-0 bg-amber-500 text-slate-950 text-[9px] font-black px-1 py-0.5 rounded-br-md">
+          <span className="absolute top-0 left-0 z-20 bg-amber-500 text-slate-950 text-[9px] font-black px-1 py-0.5 rounded-br-md">
             #{assignedRank}
           </span>
         )}

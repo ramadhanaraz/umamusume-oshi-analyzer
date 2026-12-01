@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Trainee, TerminologyMode, TERMINOLOGY } from '../../types/trainee';
+import { Trainee, TerminologyMode, PortraitLookMode, TERMINOLOGY } from '../../types/trainee';
 import { OshiCard } from '../OshiCard';
+import { PortraitLookToggle } from '../common/PortraitLookToggle';
 import {
   DndContext,
   closestCenter,
@@ -42,9 +43,12 @@ interface RosterViewProps {
   activeTrainees: { rank: number; trainee: Trainee }[];
   activeCount: number;
   mode: TerminologyMode;
+  portraitLook?: PortraitLookMode;
+  onChangePortraitLook?: (look: PortraitLookMode) => void;
   isReadOnly?: boolean;
   onOpenActionMenu: (rank: number) => void;
   onOpenModal: (rank: number) => void;
+  onOpenBio?: (trainee: Trainee) => void;
   onRemove: (rank: number) => void;
   onReorderList: (reorderedTrainees: Trainee[]) => void;
   onLoadPreset: (type: 'random') => void;
@@ -134,9 +138,12 @@ export const RosterView: React.FC<RosterViewProps> = ({
   activeTrainees,
   activeCount,
   mode,
+  portraitLook = 'race',
+  onChangePortraitLook,
   isReadOnly = false,
   onOpenActionMenu,
   onOpenModal,
+  onOpenBio,
   onRemove,
   onReorderList,
   onLoadPreset,
@@ -412,6 +419,11 @@ export const RosterView: React.FC<RosterViewProps> = ({
             </div>
           )}
 
+          {/* Global Portrait Look Toggle: Race Outfit | Casual Look */}
+          {onChangePortraitLook && (
+            <PortraitLookToggle lookMode={portraitLook} onChange={onChangePortraitLook} />
+          )}
+
           {/* View Mode Toggle */}
           <div className="flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs">
             <button
@@ -662,6 +674,8 @@ export const RosterView: React.FC<RosterViewProps> = ({
             <img
               src="/chibis/AgnesDigitalChibi1.png"
               alt="Agnes Digital - Waiting for Oshis"
+              loading="lazy"
+              decoding="async"
               className="chibi-avatar w-32 sm:w-44 h-auto drop-shadow-[0_8px_20px_rgba(236,72,153,0.25)] relative z-10 transition-transform duration-300 group-hover:scale-105 select-none"
             />
           </div>
@@ -781,10 +795,12 @@ export const RosterView: React.FC<RosterViewProps> = ({
                             rank={rank}
                             trainee={trainee}
                             mode={mode}
+                            portraitLook={portraitLook}
                             totalCount={activeCount}
                             isCompact={isCompact}
                             isReadOnly={isReadOnly}
                             onOpenActionMenu={isReadOnly ? undefined : onOpenActionMenu}
+                            onOpenBio={onOpenBio}
                             onRemove={isReadOnly ? undefined : onRemove}
                             onMoveToRank={isReadOnly ? undefined : handleMoveToRank}
                           />
@@ -813,10 +829,12 @@ export const RosterView: React.FC<RosterViewProps> = ({
                     rank={rank}
                     trainee={trainee}
                     mode={mode}
+                    portraitLook={portraitLook}
                     totalCount={activeCount}
                     isCompact={isCompact}
                     isReadOnly={isReadOnly}
                     onOpenActionMenu={isReadOnly ? undefined : onOpenActionMenu}
+                    onOpenBio={onOpenBio}
                     onRemove={isReadOnly ? undefined : onRemove}
                     onMoveToRank={isReadOnly ? undefined : handleMoveToRank}
                   />
@@ -854,10 +872,12 @@ export const RosterView: React.FC<RosterViewProps> = ({
                   rank={activeOverlayData.rank}
                   trainee={activeOverlayData.trainee}
                   mode={mode}
+                  portraitLook={portraitLook}
                   totalCount={activeCount}
                   isCompact={isCompact}
                   isOverlay
                   onOpenActionMenu={onOpenActionMenu}
+                  onOpenBio={onOpenBio}
                   onRemove={onRemove}
                   onMoveToRank={handleMoveToRank}
                 />

@@ -1,9 +1,16 @@
 import { create } from 'zustand';
-import { Trainee, WeightingMode, AptitudeFilterMode } from '../types/trainee';
+import {
+  Trainee,
+  WeightingMode,
+  AptitudeFilterMode,
+  AnalysisScope,
+  DistributionBasis,
+} from '../types/trainee';
 import { OshiSlot } from '../utils/calculator';
 import { encodeRosterToUrl, decodeRosterFromUrl } from '../utils/urlSerializer';
 import { traineeRepository } from '../repositories/traineeRepository';
 import { useSettingsStore } from './useSettingsStore';
+import { normalizeTraineeId } from '../utils/traineeHelpers';
 
 const TOTAL_SLOTS = 50;
 const ROSTER_STORAGE_KEY = 'umamusume-top50-roster';
@@ -31,10 +38,20 @@ interface RosterState {
   loadPreset: (type: 'spica' | 'newEra' | 'new-era' | 'random') => void;
 
   loadRosterFromStorage: () => void;
-  loadRosterFromUrlParam: (param: string) => { weightMode?: WeightingMode; filterMode?: AptitudeFilterMode } | null;
+  loadRosterFromUrlParam: (param: string) => {
+    weightMode?: WeightingMode;
+    filterMode?: AptitudeFilterMode;
+    analysisScope?: AnalysisScope;
+    distributionBasis?: DistributionBasis;
+  } | null;
   exitSharedPreview: () => void;
   confirmImportShared: () => void;
-  handleShare: (weightMode: WeightingMode, filterMode: AptitudeFilterMode) => Promise<void>;
+  handleShare: (
+    weightMode: WeightingMode,
+    filterMode: AptitudeFilterMode,
+    analysisScope?: AnalysisScope,
+    distributionBasis?: DistributionBasis
+  ) => Promise<void>;
   exportCSV: () => void;
 }
 
@@ -180,11 +197,31 @@ export const useRosterStore = create<RosterState>((set, get) => ({
       const map = new Map(allTrainees.map((t) => [t.id, t]));
 
       if (savedRoster) {
-        const parsedIds: string[] = JSON.parse(savedRoster);
-        const loadedSlots = Array.from({ length: TOTAL_SLOTS }, (_, i) => ({
-          rank: i + 1,
-          trainee: parsedIds[i] ? map.get(parsedIds[i]) || null : null,
-        }));
+        const parsedRaw: unknown = JSON.parse(savedRoster);
+        const parsedIds = Array.isArray(parsedRaw) ? parsedRaw : [];
+        let didMigrate = false;
+        const normalizedIds = parsedIds.map((rawId) => {
+          if (typeof rawId !== 'string' || !rawId.trim()) return '';
+          const normalized = normalizeTraineeId(rawId);
+          if (normalized !== rawId) didMigrate = true;
+          return normalized;
+        });
+
+        const loadedSlots = Array.from({ length: TOTAL_SLOTS }, (_, i) => {
+          const id = normalizedIds[i];
+          return {
+            rank: i + 1,
+            trainee: id ? map.get(id) || null : null,
+          };
+        });
+
+        if (didMigrate) {
+          localStorage.setItem(
+            ROSTER_STORAGE_KEY,
+            JSON.stringify(loadedSlots.map((s) => s.trainee?.id || ''))
+          );
+        }
+
         set({ slots: loadedSlots, isSharedPreview: false, isLoaded: true });
       } else {
         set({ slots: createEmptySlots(), isSharedPreview: false, isLoaded: true });
@@ -206,7 +243,12 @@ export const useRosterStore = create<RosterState>((set, get) => ({
       }));
 
       set({ slots: incomingSlots, isSharedPreview: true, isLoaded: true });
-      return { weightMode: decoded.weightMode, filterMode: decoded.filterMode };
+      return {
+        weightMode: decoded.weightMode,
+        filterMode: decoded.filterMode,
+        analysisScope: decoded.analysisScope,
+        distributionBasis: decoded.distributionBasis,
+      };
     }
     return null;
   },
@@ -224,10 +266,16 @@ export const useRosterStore = create<RosterState>((set, get) => ({
     useSettingsStore.getState().saveCurrentSettings();
   },
 
-  handleShare: async (weightMode, filterMode) => {
+  handleShare: async (weightMode, filterMode, analysisScope = 50, distributionBasis = 'equalized') => {
     if (typeof window === 'undefined') return;
     const { slots } = get();
-    const compressed = encodeRosterToUrl(slots, weightMode, filterMode);
+    const compressed = encodeRosterToUrl(
+      slots,
+      weightMode,
+      filterMode,
+      analysisScope,
+      distributionBasis
+    );
     const url = `${window.location.origin}${window.location.pathname}?roster=${compressed}`;
 
     try {
