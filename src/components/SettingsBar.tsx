@@ -254,10 +254,128 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
           </span>
         </button>
 
-        {/* Collapsible Dropdown Body */}
+        {/* Collapsible Dropdown Body (Left: Matrix, Right: Curve — matches trigger pills) */}
         {isScoringOpen && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-4 animate-fadeIn">
-            {/* 1. Oshi Weighting Curve Selector (Disabled unless Top 50 is selected) */}
+            {/* 1. Aptitude Grade Inclusion Selector */}
+            <div className="space-y-2.5">
+              <div className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+                <span className="flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-indigo-400" /> Aptitude Scoring Matrix
+                </span>
+                <span className="text-[10px] text-indigo-400 font-mono font-normal">
+                  {filterMode === 'aOnly' && 'Only Native A Grades'}
+                  {filterMode === 'acViable' && 'A (10), B (5), C (2) pts'}
+                  {filterMode === 'allGrades' && 'A (10) down to F (0.5) pts'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {/* A Rank Only */}
+                <button
+                  type="button"
+                  onClick={() => setFilterMode('aOnly')}
+                  className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-3 relative cursor-pointer ${
+                    filterMode === 'aOnly'
+                      ? 'bg-gradient-to-b from-indigo-950/40 to-[#0e1424] border-indigo-500/60 shadow-lg shadow-indigo-500/10'
+                      : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/40'
+                  }`}
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h4 className={`text-xs font-black ${filterMode === 'aOnly' ? 'text-indigo-300' : 'text-slate-200'}`}>
+                        A-Rank Only
+                      </h4>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Strict native specialties</p>
+                    </div>
+                    {filterMode === 'aOnly' && <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />}
+                  </div>
+
+                  <div className="h-8 w-full flex items-center gap-1.5 bg-slate-950/80 rounded-lg p-1 border border-slate-800/60">
+                    <span className="flex-1 text-center py-0.5 rounded bg-orange-950/80 border border-orange-500/70 text-orange-300 text-[10px] font-mono font-bold">
+                      A: 10p
+                    </span>
+                    <span className="flex-1 text-center py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-600 text-[10px] font-mono line-through">
+                      B–G: 0p
+                    </span>
+                  </div>
+                </button>
+
+                {/* A–C Viable */}
+                <button
+                  type="button"
+                  onClick={() => setFilterMode('acViable')}
+                  className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-3 relative cursor-pointer ${
+                    filterMode === 'acViable'
+                      ? 'bg-gradient-to-b from-indigo-950/40 to-[#0e1424] border-indigo-500/60 shadow-lg shadow-indigo-500/10'
+                      : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/40'
+                  }`}
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h4 className={`text-xs font-black ${filterMode === 'acViable' ? 'text-indigo-300' : 'text-slate-200'}`}>
+                        A–C Viable
+                      </h4>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Moddable secondary roles</p>
+                    </div>
+                    {filterMode === 'acViable' && <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />}
+                  </div>
+
+                  <div className="h-8 w-full flex items-center gap-1 bg-slate-950/80 rounded-lg p-1 border border-slate-800/60">
+                    <span className="flex-1 text-center py-0.5 rounded bg-orange-950/80 border border-orange-500/60 text-orange-300 text-[10px] font-mono font-bold">
+                      A: 10
+                    </span>
+                    <span className="flex-1 text-center py-0.5 rounded bg-rose-950/80 border border-rose-500/60 text-rose-300 text-[10px] font-mono font-bold">
+                      B: 5
+                    </span>
+                    <span className="flex-1 text-center py-0.5 rounded bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 text-[10px] font-mono font-bold">
+                      C: 2
+                    </span>
+                  </div>
+                </button>
+
+                {/* All Grades Weighted */}
+                <button
+                  type="button"
+                  onClick={() => setFilterMode('allGrades')}
+                  className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-3 relative cursor-pointer ${
+                    filterMode === 'allGrades'
+                      ? 'bg-gradient-to-b from-indigo-950/40 to-[#0e1424] border-indigo-500/60 shadow-lg shadow-indigo-500/10'
+                      : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/40'
+                  }`}
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h4 className={`text-xs font-black ${filterMode === 'allGrades' ? 'text-indigo-300' : 'text-slate-200'}`}>
+                        Full Spectrum
+                      </h4>
+                      <p className="text-[10px] text-slate-400 mt-0.5">All grades A–F weighted</p>
+                    </div>
+                    {filterMode === 'allGrades' && <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />}
+                  </div>
+
+                  <div className="h-8 w-full flex items-center gap-1 bg-slate-950/80 rounded-lg p-1 border border-slate-800/60 text-[10px] font-mono font-bold">
+                    <span className="flex-1 text-center py-0.5 rounded bg-orange-950/80 border border-orange-500/60 text-orange-300">
+                      A
+                    </span>
+                    <span className="flex-1 text-center py-0.5 rounded bg-rose-950/80 border border-rose-500/60 text-rose-300">
+                      B
+                    </span>
+                    <span className="flex-1 text-center py-0.5 rounded bg-emerald-950/80 border border-emerald-500/60 text-emerald-300">
+                      C
+                    </span>
+                    <span className="flex-1 text-center py-0.5 rounded bg-sky-950/80 border border-sky-500/60 text-sky-300">
+                      D
+                    </span>
+                    <span className="flex-1 text-center py-0.5 rounded bg-purple-950/80 border border-purple-500/60 text-purple-300">
+                      E
+                    </span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            {/* 2. Oshi Weighting Curve Selector (Disabled unless Top 50 is selected) */}
             <div className={`space-y-2.5 ${isCurveDisabled ? 'opacity-50' : ''}`}>
               <div className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5">
@@ -377,124 +495,6 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
                         className="flex-1 bg-gradient-to-t from-cyan-600 to-cyan-400 rounded-sm"
                       />
                     ))}
-                  </div>
-                </button>
-              </div>
-            </div>
-
-            {/* 2. Aptitude Grade Inclusion Selector */}
-            <div className="space-y-2.5">
-              <div className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
-                <span className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-indigo-400" /> Aptitude Scoring Matrix
-                </span>
-                <span className="text-[10px] text-indigo-400 font-mono font-normal">
-                  {filterMode === 'aOnly' && 'Only Native A Grades'}
-                  {filterMode === 'acViable' && 'A (10), B (5), C (2) pts'}
-                  {filterMode === 'allGrades' && 'A (10) down to F (0.5) pts'}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {/* A Rank Only */}
-                <button
-                  type="button"
-                  onClick={() => setFilterMode('aOnly')}
-                  className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-3 relative cursor-pointer ${
-                    filterMode === 'aOnly'
-                      ? 'bg-gradient-to-b from-indigo-950/40 to-[#0e1424] border-indigo-500/60 shadow-lg shadow-indigo-500/10'
-                      : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/40'
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h4 className={`text-xs font-black ${filterMode === 'aOnly' ? 'text-indigo-300' : 'text-slate-200'}`}>
-                        A-Rank Only
-                      </h4>
-                      <p className="text-[10px] text-slate-400 mt-0.5">Strict native specialties</p>
-                    </div>
-                    {filterMode === 'aOnly' && <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />}
-                  </div>
-
-                  <div className="h-8 w-full flex items-center gap-1.5 bg-slate-950/80 rounded-lg p-1 border border-slate-800/60">
-                    <span className="flex-1 text-center py-0.5 rounded bg-orange-950/80 border border-orange-500/70 text-orange-300 text-[10px] font-mono font-bold">
-                      A: 10p
-                    </span>
-                    <span className="flex-1 text-center py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-600 text-[10px] font-mono line-through">
-                      B–G: 0p
-                    </span>
-                  </div>
-                </button>
-
-                {/* A–C Viable */}
-                <button
-                  type="button"
-                  onClick={() => setFilterMode('acViable')}
-                  className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-3 relative cursor-pointer ${
-                    filterMode === 'acViable'
-                      ? 'bg-gradient-to-b from-indigo-950/40 to-[#0e1424] border-indigo-500/60 shadow-lg shadow-indigo-500/10'
-                      : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/40'
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h4 className={`text-xs font-black ${filterMode === 'acViable' ? 'text-indigo-300' : 'text-slate-200'}`}>
-                        A–C Viable
-                      </h4>
-                      <p className="text-[10px] text-slate-400 mt-0.5">Moddable secondary roles</p>
-                    </div>
-                    {filterMode === 'acViable' && <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />}
-                  </div>
-
-                  <div className="h-8 w-full flex items-center gap-1 bg-slate-950/80 rounded-lg p-1 border border-slate-800/60">
-                    <span className="flex-1 text-center py-0.5 rounded bg-orange-950/80 border border-orange-500/60 text-orange-300 text-[10px] font-mono font-bold">
-                      A: 10
-                    </span>
-                    <span className="flex-1 text-center py-0.5 rounded bg-rose-950/80 border border-rose-500/60 text-rose-300 text-[10px] font-mono font-bold">
-                      B: 5
-                    </span>
-                    <span className="flex-1 text-center py-0.5 rounded bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 text-[10px] font-mono font-bold">
-                      C: 2
-                    </span>
-                  </div>
-                </button>
-
-                {/* All Grades Weighted */}
-                <button
-                  type="button"
-                  onClick={() => setFilterMode('allGrades')}
-                  className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-3 relative cursor-pointer ${
-                    filterMode === 'allGrades'
-                      ? 'bg-gradient-to-b from-indigo-950/40 to-[#0e1424] border-indigo-500/60 shadow-lg shadow-indigo-500/10'
-                      : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/40'
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h4 className={`text-xs font-black ${filterMode === 'allGrades' ? 'text-indigo-300' : 'text-slate-200'}`}>
-                        Full Spectrum
-                      </h4>
-                      <p className="text-[10px] text-slate-400 mt-0.5">All grades A–F weighted</p>
-                    </div>
-                    {filterMode === 'allGrades' && <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />}
-                  </div>
-
-                  <div className="h-8 w-full flex items-center gap-1 bg-slate-950/80 rounded-lg p-1 border border-slate-800/60 text-[10px] font-mono font-bold">
-                    <span className="flex-1 text-center py-0.5 rounded bg-orange-950/80 border border-orange-500/60 text-orange-300">
-                      A
-                    </span>
-                    <span className="flex-1 text-center py-0.5 rounded bg-rose-950/80 border border-rose-500/60 text-rose-300">
-                      B
-                    </span>
-                    <span className="flex-1 text-center py-0.5 rounded bg-emerald-950/80 border border-emerald-500/60 text-emerald-300">
-                      C
-                    </span>
-                    <span className="flex-1 text-center py-0.5 rounded bg-sky-950/80 border border-sky-500/60 text-sky-300">
-                      D
-                    </span>
-                    <span className="flex-1 text-center py-0.5 rounded bg-purple-950/80 border border-purple-500/60 text-purple-300">
-                      E
-                    </span>
                   </div>
                 </button>
               </div>

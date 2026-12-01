@@ -232,18 +232,18 @@ export const ScratchSecretCard: React.FC<ScratchSecretCardProps> = ({
   return (
     <li
       ref={containerRef}
-      className="relative rounded-2xl bg-gradient-to-r from-amber-500/10 via-slate-900/90 to-slate-950/90 border border-amber-500/25 overflow-hidden select-none min-h-[54px]"
+      className="relative flex items-center rounded-2xl bg-white/[0.04] backdrop-blur-md border border-amber-400/25 overflow-hidden select-none min-h-[56px]"
     >
-      {/* Revealed Secret Layer */}
+      {/* Revealed Secret Layer (Y-axis centered) */}
       <div
-        className={`p-3 text-xs text-slate-100 leading-relaxed flex items-start gap-2.5 transition-opacity duration-300 ${
+        className={`w-full px-3.5 py-3 text-xs text-slate-100 leading-relaxed flex items-center gap-3 transition-opacity duration-300 ${
           isRevealed ? 'opacity-100' : 'opacity-90'
         }`}
       >
-        <span className="w-5 h-5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+        <span className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0">
           {index + 1}
         </span>
-        <span className={isRevealed ? '' : 'select-none'}>{secret}</span>
+        <span className={`leading-snug ${isRevealed ? '' : 'select-none'}`}>{secret}</span>
       </div>
 
       {/* Metallic Scratch-Off Foil Overlay */}

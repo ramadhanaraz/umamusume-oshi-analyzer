@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { Trainee, PortraitLookMode } from '../../types/trainee';
 import { getTraineeCategory, parseRaceRecord } from '../../utils/traineeHelpers';
-import { getUmaBioBannerStyle, hexToRgba } from '../../utils/colorHelpers';
+import { getUmaBioGlassStyle, hexToRgba } from '../../utils/colorHelpers';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { ScratchSecretCard } from '../common/ScratchSecretCard';
 
@@ -55,12 +55,14 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
   const [modalLook, setModalLook] = useState<PortraitLookMode>(initialLook);
   const [copiedHex, setCopiedHex] = useState<'primary' | 'secondary' | null>(null);
   const [revealedSecrets, setRevealedSecrets] = useState<Record<number, boolean>>({});
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     if (!trainee) return;
     setModalLook(trainee.casualImage ? initialLook : 'race');
     setRevealedSecrets({});
     setCopiedHex(null);
+    setIsScrolled(false);
   }, [trainee, initialLook]);
 
   useEffect(() => {
@@ -113,7 +115,6 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
         setCopiedHex((prev) => (prev === slot ? null : prev));
       }, 1800);
     } catch {
-      // Fallback: still provide visual feedback if clipboard API is restricted
       setCopiedHex(slot);
       setTimeout(() => {
         setCopiedHex((prev) => (prev === slot ? null : prev));
@@ -133,50 +134,53 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
     }
   };
 
+  const scrollMaskStyle: React.CSSProperties = isScrolled
+    ? {
+        maskImage: 'linear-gradient(to bottom, transparent 0%, black 34px, black 100%)',
+        WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 34px, black 100%)',
+      }
+    : {};
+
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
+      className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="oshi-bio-modal-title"
     >
+      {/* Full-Fledged Two-Color Frosted Glassmorphic Bio Modal */}
       <div
-        className="w-full max-w-2xl max-h-[90vh] bg-[#0c1222]/85 backdrop-blur-2xl border border-white/10 rounded-3xl shadow-[0_24px_80px_rgba(0,0,0,0.75)] overflow-hidden flex flex-col animate-scaleIn"
+        className="w-full max-w-2xl max-h-[90vh] backdrop-blur-2xl border border-white/20 rounded-3xl shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_28px_90px_rgba(0,0,0,0.75)] overflow-hidden flex flex-col animate-scaleIn relative"
+        style={getUmaBioGlassStyle(primary, secondary)}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Toned-Down Two-Color Glassmorphic Header */}
-        <div
-          className="relative h-24 sm:h-28 shrink-0 px-4 sm:px-6 pt-3.5 flex items-start justify-between border-b border-white/[0.06]"
-          style={getUmaBioBannerStyle(primary, secondary)}
-        >
-          {/* Subtle glass sheen & bottom dissolve into frosted modal body */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/[0.06] via-transparent to-[#0c1222]/90 pointer-events-none" />
-
+        {/* Seamless Floating Top Bar (No Hard Split Banner) */}
+        <div className="relative z-20 shrink-0 px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-2">
           {/* Left: Status Badges */}
-          <div className="relative z-10 flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {category === 'playable' ? (
               <>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/15 text-[10px] font-black text-amber-300 shadow-md">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/20 text-[10px] font-black text-amber-300 shadow-sm">
                   <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
                   <span>{trainee.baseRarity}★</span>
                 </span>
                 <span
-                  className={`px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border text-[10px] font-black shadow-md ${
+                  className={`px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border text-[10px] font-black shadow-sm ${
                     trainee.isReleasedGlobal
-                      ? 'border-emerald-400/40 text-emerald-300'
-                      : 'border-cyan-400/40 text-cyan-300'
+                      ? 'border-emerald-400/45 text-emerald-300'
+                      : 'border-cyan-400/45 text-cyan-300'
                   }`}
                 >
                   {trainee.isReleasedGlobal ? 'Global & JP' : 'JP Playable'}
                 </span>
               </>
             ) : category === 'upcoming' ? (
-              <span className="px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-fuchsia-400/40 text-[10px] font-black text-fuchsia-300 shadow-md">
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-fuchsia-400/45 text-[10px] font-black text-fuchsia-300 shadow-sm">
                 Upcoming Uma
               </span>
             ) : (
-              <span className="px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-violet-400/40 text-[10px] font-black text-violet-300 shadow-md">
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-violet-400/45 text-[10px] font-black text-violet-300 shadow-sm">
                 Story NPC Rival
               </span>
             )}
@@ -187,21 +191,25 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close bio modal"
-            className="relative z-10 p-2 rounded-xl bg-slate-950/70 hover:bg-slate-900/90 text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-lg cursor-pointer"
+            className="p-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-md cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="overflow-y-auto custom-scrollbar px-4 sm:px-6 pb-6 -mt-12 relative z-10 space-y-5">
+        {/* Scrollable Content with Gradual Top Fade Mask when Scrolled */}
+        <div
+          onScroll={(e) => setIsScrolled(e.currentTarget.scrollTop > 6)}
+          style={scrollMaskStyle}
+          className="overflow-y-auto custom-scrollbar px-4 sm:px-6 pt-2 pb-6 relative z-10 space-y-5"
+        >
           {/* Portrait + Identity Hero Row */}
           <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 sm:gap-5">
             {/* Portrait Column with In-Modal Switcher */}
             <div className="flex flex-col items-center gap-2 shrink-0">
               <div
                 className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden shadow-2xl border-2"
-                style={{ borderColor: hexToRgba(primary, 0.55) }}
+                style={{ borderColor: hexToRgba(primary, 0.7) }}
               >
                 <TraineePortrait
                   trainee={trainee}
@@ -209,8 +217,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                   themeIntensity="rich"
                   alt={trainee.nameEn}
                   className="w-full h-full rounded-[inherit]"
-                  imgClassName="w-full h-full object-cover object-top"
-                  auraClassName="absolute inset-0 w-full h-full object-cover blur-md opacity-40 scale-110 pointer-events-none"
+                  imgClassName="w-full h-full object-cover object-top drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
                   emojiClassName="text-5xl"
                 />
               </div>
@@ -218,7 +225,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               {/* In-Modal Race Outfit | Casual Switcher */}
               {hasCasual ? (
                 <div
-                  className="inline-flex items-center bg-slate-950/90 p-0.5 rounded-xl border border-slate-800 shadow-inner"
+                  className="inline-flex items-center bg-slate-950/60 backdrop-blur-md p-0.5 rounded-xl border border-white/15 shadow-inner"
                   role="group"
                   aria-label="Switch portrait look"
                 >
@@ -228,7 +235,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                     className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                       activeLook === 'race'
                         ? 'bg-pink-600 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-slate-200'
+                        : 'text-slate-300 hover:text-white'
                     }`}
                   >
                     <Flag className="w-3 h-3" />
@@ -240,7 +247,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                     className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                       activeLook === 'casual'
                         ? 'bg-cyan-600 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-slate-200'
+                        : 'text-slate-300 hover:text-white'
                     }`}
                   >
                     <Shirt className="w-3 h-3" />
@@ -248,7 +255,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                   </button>
                 </div>
               ) : (
-                <span className="text-[10px] font-mono text-slate-500 px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-800">
+                <span className="text-[10px] font-mono text-slate-300/80 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/15">
                   Race Portrait
                 </span>
               )}
@@ -260,14 +267,14 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 <span className="text-2xl select-none">{trainee.emoji}</span>
                 <h2
                   id="oshi-bio-modal-title"
-                  className="text-xl sm:text-2xl font-black text-white tracking-tight truncate"
+                  className="text-xl sm:text-2xl font-black text-white tracking-tight truncate drop-shadow-sm"
                 >
                   {trainee.nameEn}
                 </h2>
               </div>
 
               {trainee.nameJp && (
-                <p className="text-xs font-semibold text-slate-400">{trainee.nameJp}</p>
+                <p className="text-xs font-semibold text-slate-300/80">{trainee.nameJp}</p>
               )}
 
               {bio?.tagline && (
@@ -279,10 +286,10 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-[11px] text-slate-300">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-[11px] text-slate-200">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/[0.06] backdrop-blur-md border border-white/15">
                   <Mic className="w-3.5 h-3.5 text-pink-400 shrink-0" />
-                  <span className="text-slate-400">CV:</span>
+                  <span className="text-slate-300">CV:</span>
                   <strong className="text-white font-semibold">{vaDisplay}</strong>
                 </span>
               </div>
@@ -291,8 +298,8 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
           {/* 1. Vitals & Server Release Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
                 <Calendar className="w-3 h-3 text-rose-400" />
                 <span>Birthday</span>
               </div>
@@ -301,8 +308,8 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               </p>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
                 <Ruler className="w-3 h-3 text-cyan-400" />
                 <span>Height</span>
               </div>
@@ -311,8 +318,8 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               </p>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
                 <Scale className="w-3 h-3 text-amber-400" />
                 <span>Weight</span>
               </div>
@@ -324,8 +331,8 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               </p>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
                 <Heart className="w-3 h-3 text-pink-400" />
                 <span>3-Sizes</span>
               </div>
@@ -334,8 +341,8 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               </p>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
                 <Home className="w-3 h-3 text-emerald-400" />
                 <span>Dormitory &amp; Division</span>
               </div>
@@ -343,30 +350,30 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 {bio?.dormitory || 'Tracen Academy'}
               </p>
               {bio?.schoolDivision && (
-                <p className="text-[10px] text-slate-400 flex items-center gap-1 truncate">
+                <p className="text-[10px] text-slate-300/80 flex items-center gap-1 truncate">
                   <GraduationCap className="w-2.5 h-2.5 shrink-0" />
                   <span>{bio.schoolDivision}</span>
                 </p>
               )}
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
                 <Globe className="w-3 h-3 text-indigo-400" />
                 <span>Server Release</span>
               </div>
               <div className="space-y-0.5 text-[11px]">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-slate-400 font-semibold">JP:</span>
+                  <span className="text-slate-300/80 font-semibold">JP:</span>
                   <span className="font-mono font-bold text-cyan-200 truncate">{jpReleaseLabel}</span>
                 </div>
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-slate-400 font-semibold">Global:</span>
+                  <span className="text-slate-300/80 font-semibold">Global:</span>
                   <span
                     className={`font-mono font-bold truncate ${
                       trainee.isReleasedGlobal || globalDateFormatted
                         ? 'text-emerald-300'
-                        : 'text-slate-500'
+                        : 'text-slate-400'
                     }`}
                   >
                     {globalReleaseLabel}
@@ -376,14 +383,14 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
             </div>
           </div>
 
-          {/* 2. Upgraded Signature Theme Colors Card */}
-          <div className="p-4 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-3">
+          {/* 2. Signature Theme Colors Card */}
+          <div className="p-4 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-200">
                 <Palette className="w-3.5 h-3.5 text-pink-400" />
                 <span>Signature Theme Colors</span>
               </div>
-              <span className="text-[10px] text-slate-500">Click swatch to copy hex</span>
+              <span className="text-[10px] text-slate-300/70">Click swatch to copy hex</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -391,16 +398,16 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyHex(primary, 'primary')}
-                className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-700 transition-all text-left group cursor-pointer"
+                className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.10] border border-white/12 hover:border-white/25 transition-all text-left group cursor-pointer"
                 aria-label={`Copy primary color ${primary}`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className="w-10 h-10 rounded-xl border border-white/25 shadow-md shrink-0"
+                    className="w-10 h-10 rounded-xl border border-white/30 shadow-md shrink-0"
                     style={{ backgroundColor: primary }}
                   />
                   <div className="min-w-0">
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-slate-300/80 block">
                       Primary
                     </span>
                     <span className="text-xs font-mono font-black text-white">
@@ -408,7 +415,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                     </span>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] font-bold text-slate-300 group-hover:text-white shrink-0">
+                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/60 border border-white/12 text-[10px] font-bold text-slate-200 group-hover:text-white shrink-0">
                   {copiedHex === 'primary' ? (
                     <>
                       <Check className="w-3 h-3 text-emerald-400" />
@@ -416,7 +423,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3 h-3 text-slate-400" />
+                      <Copy className="w-3 h-3 text-slate-300" />
                       <span>Copy</span>
                     </>
                   )}
@@ -427,16 +434,16 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyHex(secondary, 'secondary')}
-                className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-700 transition-all text-left group cursor-pointer"
+                className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.10] border border-white/12 hover:border-white/25 transition-all text-left group cursor-pointer"
                 aria-label={`Copy secondary color ${secondary}`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className="w-10 h-10 rounded-xl border border-white/25 shadow-md shrink-0"
+                    className="w-10 h-10 rounded-xl border border-white/30 shadow-md shrink-0"
                     style={{ backgroundColor: secondary }}
                   />
                   <div className="min-w-0">
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-slate-300/80 block">
                       Secondary
                     </span>
                     <span className="text-xs font-mono font-black text-white">
@@ -444,7 +451,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                     </span>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] font-bold text-slate-300 group-hover:text-white shrink-0">
+                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/60 border border-white/12 text-[10px] font-bold text-slate-200 group-hover:text-white shrink-0">
                   {copiedHex === 'secondary' ? (
                     <>
                       <Check className="w-3 h-3 text-emerald-400" />
@@ -452,7 +459,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3 h-3 text-slate-400" />
+                      <Copy className="w-3 h-3 text-slate-300" />
                       <span>Copy</span>
                     </>
                   )}
@@ -462,16 +469,16 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
             {/* Smooth Two-Tone Gradient Bar */}
             <div
-              className="h-2.5 w-full rounded-full border border-white/15 shadow-inner"
+              className="h-2.5 w-full rounded-full border border-white/20 shadow-inner"
               style={{
                 background: `linear-gradient(90deg, ${primary} 0%, ${secondary} 100%)`,
               }}
             />
           </div>
 
-          {/* 3. Upgraded Real-Life Thoroughbred Heritage Panel */}
+          {/* 3. Real-Life Thoroughbred Heritage Panel */}
           {hasRealHorse && (
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/[0.07] via-slate-950/85 to-slate-950/90 border border-amber-500/25 space-y-3">
+            <div className="p-4 rounded-2xl bg-amber-500/[0.06] backdrop-blur-md border border-amber-400/25 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-amber-300">
                   <Trophy className="w-3.5 h-3.5 text-amber-400" />
@@ -479,12 +486,12 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 </div>
                 <div className="flex items-center gap-2 text-[11px]">
                   {bio?.realHorse?.active && (
-                    <span className="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-slate-800 font-mono font-bold text-slate-200">
+                    <span className="px-2 py-0.5 rounded-lg bg-slate-950/50 border border-white/12 font-mono font-bold text-slate-100">
                       Active: <span className="text-amber-200">{bio.realHorse.active}</span>
                     </span>
                   )}
                   {parsedRecord && (
-                    <span className="px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/30 font-mono font-bold text-amber-200">
+                    <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/35 font-mono font-bold text-amber-200">
                       {parsedRecord.totalStarts} Starts
                     </span>
                   )}
@@ -493,7 +500,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
               {parsedRecord ? (
                 <div className="grid grid-cols-4 gap-2 text-center">
-                  <div className="p-2 rounded-xl bg-amber-400/10 border border-amber-400/30">
+                  <div className="p-2 rounded-xl bg-amber-400/15 border border-amber-400/35">
                     <span className="text-[9px] font-bold uppercase tracking-wider text-amber-300 block">
                       1st Place
                     </span>
@@ -501,27 +508,27 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                       {parsedRecord.first}
                     </span>
                   </div>
-                  <div className="p-2 rounded-xl bg-slate-300/10 border border-slate-400/30">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-300 block">
+                  <div className="p-2 rounded-xl bg-white/[0.08] border border-white/20">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-200 block">
                       2nd Place
                     </span>
-                    <span className="text-base font-mono font-black text-slate-100">
+                    <span className="text-base font-mono font-black text-white">
                       {parsedRecord.second}
                     </span>
                   </div>
-                  <div className="p-2 rounded-xl bg-amber-700/15 border border-amber-600/35">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-amber-400/90 block">
+                  <div className="p-2 rounded-xl bg-amber-700/20 border border-amber-500/35">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-amber-300 block">
                       3rd Place
                     </span>
-                    <span className="text-base font-mono font-black text-amber-300">
+                    <span className="text-base font-mono font-black text-amber-200">
                       {parsedRecord.third}
                     </span>
                   </div>
-                  <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <div className="p-2 rounded-xl bg-white/[0.04] border border-white/10">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-300/80 block">
                       Unplaced
                     </span>
-                    <span className="text-base font-mono font-black text-slate-300">
+                    <span className="text-base font-mono font-black text-slate-200">
                       {parsedRecord.unplaced}
                     </span>
                   </div>
@@ -537,14 +544,14 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
           {/* Intro Quote */}
           {bio?.introQuote && (
             <div
-              className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 relative overflow-hidden"
+              className="p-4 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 relative overflow-hidden"
               style={{ borderLeftWidth: '4px', borderLeftColor: primary }}
             >
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80 mb-1.5">
                 <Quote className="w-3 h-3 text-amber-400" />
                 <span>Self-Introduction</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
+              <p className="text-xs sm:text-sm text-slate-100 leading-relaxed italic">
                 &ldquo;{bio.introQuote}&rdquo;
               </p>
             </div>
@@ -554,22 +561,22 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
           {(bio?.earsFact || bio?.tailFact) && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {bio.earsFact && (
-                <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800/80 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
                   <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
                     <Ear className="w-3.5 h-3.5" />
                     <span>Ears Quirk</span>
                   </div>
-                  <p className="text-xs text-slate-200 leading-relaxed">{bio.earsFact}</p>
+                  <p className="text-xs text-slate-100 leading-relaxed">{bio.earsFact}</p>
                 </div>
               )}
 
               {bio.tailFact && (
-                <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800/80 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
                   <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-pink-300">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Tail Quirk</span>
                   </div>
-                  <p className="text-xs text-slate-200 leading-relaxed">{bio.tailFact}</p>
+                  <p className="text-xs text-slate-100 leading-relaxed">{bio.tailFact}</p>
                 </div>
               )}
             </div>
@@ -587,7 +594,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 <button
                   type="button"
                   onClick={handleToggleRevealAll}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-[10px] font-bold text-amber-300 hover:text-amber-200 transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.15] border border-amber-400/35 text-[10px] font-bold text-amber-200 hover:text-amber-100 transition-colors cursor-pointer shrink-0"
                 >
                   {allSecretsRevealed ? (
                     <>

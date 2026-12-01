@@ -451,10 +451,10 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
 
               {/* Looped Interactive Animated Canvas */}
               <div className="h-28 rounded-2xl bg-[#080d1a] border border-slate-800/80 p-3 flex items-center justify-center gap-3 overflow-hidden relative shadow-inner">
-                {/* 1v1 Contender A (Winner) */}
-                <div className="anim-p3-winner w-18 h-22 rounded-xl bg-pink-950/30 border border-pink-500/40 flex flex-col justify-between p-2 relative">
-                  <div className="anim-p3-crown absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[8px] font-black flex items-center gap-0.5 shadow-lg">
-                    <Crown className="w-2.5 h-2.5 fill-slate-950" /> #1 Oshi
+                {/* 1v1 Contender A (Winner) — elevated z-index so #1 Oshi badge never hides behind VS */}
+                <div className="anim-p3-winner w-18 h-22 rounded-xl bg-pink-950/30 border border-pink-500/40 flex flex-col justify-between p-2 relative z-20">
+                  <div className="anim-p3-crown absolute -top-2.5 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[8px] font-black flex items-center gap-0.5 shadow-lg">
+                    <Crown className="w-2.5 h-2.5 fill-slate-950 shrink-0" /> #1 Oshi
                   </div>
                   <div className="w-6 h-6 rounded-full bg-pink-400/50 mx-auto mt-1 flex items-center justify-center">
                     <Heart className="w-3.5 h-3.5 fill-pink-300 text-pink-300" />
@@ -463,12 +463,12 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                 </div>
 
                 {/* VS Badge */}
-                <div className="anim-p3-vs px-2 py-1 rounded-lg bg-black/70 border border-slate-700 text-[10px] font-black text-rose-400 shadow-md">
+                <div className="anim-p3-vs relative z-10 px-2 py-1 rounded-lg bg-black/70 border border-slate-700 text-[10px] font-black text-rose-400 shadow-md">
                   VS
                 </div>
 
                 {/* 1v1 Contender B */}
-                <div className="anim-p3-loser w-18 h-22 rounded-xl bg-cyan-950/20 border border-cyan-500/30 flex flex-col justify-between p-2 relative">
+                <div className="anim-p3-loser w-18 h-22 rounded-xl bg-cyan-950/20 border border-cyan-500/30 flex flex-col justify-between p-2 relative z-0">
                   <div className="w-6 h-6 rounded-full bg-cyan-400/30 mx-auto mt-1 flex items-center justify-center">
                     <Heart className="w-3.5 h-3.5 text-cyan-300" />
                   </div>

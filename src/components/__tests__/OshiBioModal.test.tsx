@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { OshiBioModal } from '../modals/OshiBioModal';
+import { TraineeModal } from '../modals/TraineeModal';
 import { Header } from '../Header';
 import { SettingsBar } from '../SettingsBar';
 import { DatabaseView } from '../views/DatabaseView';
@@ -222,5 +223,40 @@ describe('OshiBioModal, DatabaseView, Lazy Loading & Navigation Polish', () => {
     expect(screen.getByText('Special Week')).toBeInTheDocument();
     expect(screen.getByText('Silence Suzuka')).toBeInTheDocument();
     expect(screen.queryByText('Oguri Cap')).toBeNull();
+  });
+
+  it('supports classification pills, custom sort, and aptitude filters inside TraineeModal', () => {
+    const sample = [
+      TRAINEES.find((t) => t.id === 'special-week')!,
+      TRAINEES.find((t) => t.id === 'haru-urara')!,
+      TRAINEES.find((t) => t.id === 'forever-young')!,
+      TRAINEES.find((t) => t.id === 'happy-meek')!,
+    ];
+    const onSelect = vi.fn();
+
+    render(
+      <TraineeModal
+        rank={1}
+        trainees={sample}
+        activeTraineeRanks={{}}
+        onSelect={onSelect}
+        onClose={vi.fn()}
+      />
+    );
+
+    // Pool classification pills
+    fireEvent.click(screen.getByRole('button', { name: /Story NPC/i }));
+    expect(screen.getByText('Happy Meek')).toBeInTheDocument();
+    expect(screen.queryByText('Special Week')).toBeNull();
+
+    // Switch back to All and filter by Dirt aptitude
+    fireEvent.click(screen.getByRole('button', { name: /^All/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Dirt/i }));
+    expect(screen.getByText('Haru Urara')).toBeInTheDocument();
+    expect(screen.queryByText('Special Week')).toBeNull();
+
+    // Select Haru Urara
+    fireEvent.click(screen.getByText('Haru Urara'));
+    expect(onSelect).toHaveBeenCalledWith(sample[1]);
   });
 });

@@ -28,8 +28,8 @@ export const TraineePortrait: React.FC<TraineePortraitProps> = ({
   alt,
   className = 'w-full h-full',
   imgClassName = 'w-full h-full object-cover object-top',
-  showAura = true,
-  auraClassName = 'absolute inset-0 w-full h-full object-cover blur-md opacity-35 scale-110 pointer-events-none',
+  showAura = false,
+  auraClassName = 'absolute inset-0 w-full h-full object-cover blur-md opacity-20 scale-105 pointer-events-none',
   emojiClassName = 'text-2xl',
   priority = false,
   themeIntensity = 'subtle',
@@ -54,17 +54,16 @@ export const TraineePortrait: React.FC<TraineePortraitProps> = ({
         role="img"
         aria-label={alt || trainee.nameEn}
       >
-        {/* Soft glassmorphic inner highlight */}
         <div
           className="absolute inset-0 pointer-events-none rounded-[inherit]"
           style={{
             background:
-              'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 45%, rgba(0,0,0,0.12) 100%)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)',
+              'linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 48%, rgba(2,6,23,0.12) 100%)',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.24)',
           }}
         />
         <span
-          className={`relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] ${emojiClassName}`}
+          className={`relative z-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] ${emojiClassName}`}
         >
           {trainee.emoji || '🐴'}
         </span>
@@ -85,13 +84,13 @@ export const TraineePortrait: React.FC<TraineePortraitProps> = ({
         WebkitMaskImage: '-webkit-radial-gradient(white, black)',
       }}
     >
-      {/* Subtle frosted glass highlight layer incorporating Uma two-color theme */}
+      {/* Crisp frosted glass sheen allowing the Uma's two signature hex colors to shine clearly */}
       <div
         className="absolute inset-0 pointer-events-none rounded-[inherit] z-0"
         style={{
           background:
-            'linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.02) 48%, rgba(2,6,23,0.22) 100%)',
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16)',
+            'linear-gradient(135deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.03) 48%, rgba(2,6,23,0.10) 100%)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.22)',
         }}
       />
 

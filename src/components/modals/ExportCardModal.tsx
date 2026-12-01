@@ -179,16 +179,16 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/75 backdrop-blur-md animate-fadeIn overflow-y-auto select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/65 backdrop-blur-md animate-fadeIn overflow-y-auto select-none"
       onClick={onClose}
     >
       <div
         ref={containerRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl bg-[#0c1222]/85 backdrop-blur-2xl border border-white/10 rounded-3xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)] flex flex-col max-h-[96vh] my-auto"
+        className="relative w-full max-w-5xl bg-slate-950/55 backdrop-blur-2xl border border-white/20 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] flex flex-col max-h-[96vh] my-auto"
       >
         {/* Modal Window Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/70 shrink-0">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">
           <div className="flex items-center gap-2.5">
             <Share2 className="w-4 h-4 text-pink-400" />
             <h2 className="text-sm font-bold text-white tracking-tight">
@@ -198,7 +198,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -208,9 +208,9 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
         <div className="p-3 sm:p-5 overflow-y-auto space-y-4 flex flex-col items-center">
 
           {/* Quick Actions Bar */}
-          <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-slate-950/40 p-3 rounded-2xl border border-slate-800/80 shrink-0">
+          <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-white/[0.04] p-3 rounded-2xl border border-white/10 shrink-0">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-slate-300">
                 Assigned Slots: <strong className="text-white font-mono font-bold">{filledCount}/50</strong>
               </div>
               {onChangePortraitLook && (
@@ -221,9 +221,9 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-slate-100 text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
               >
-                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-300" />}
                 <span>{copiedLink ? 'Link Copied!' : 'Copy Shareable Link'}</span>
               </button>
               <button
@@ -334,11 +334,10 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                               themeIntensity="rich"
                               alt={mode === 'jp' ? slot1.trainee.nameJp : slot1.trainee.nameEn}
                               className="absolute inset-0 w-full h-full rounded-2xl"
-                              auraClassName="absolute inset-0 w-full h-full object-cover blur-lg opacity-45 scale-110 brightness-110 saturate-150 pointer-events-none"
-                              imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
+                              imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.32)]"
                               emojiClassName="text-4xl"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/20 to-transparent z-0 pointer-events-none rounded-2xl" />
+                            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent z-0 pointer-events-none rounded-b-2xl" />
                           </>
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-4xl bg-slate-900 text-slate-500">
@@ -354,7 +353,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                           <span>★ 1</span>
                         </div>
 
-                        <div className="absolute -inset-x-px -bottom-px pt-16 pb-2.5 px-3 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-10">
+                        <div className="absolute -inset-x-px -bottom-px pt-16 pb-2.5 px-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10">
                           <p className="text-sm font-black text-white leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] tracking-tight">
                             {slot1?.trainee
                               ? mode === 'jp'
@@ -392,11 +391,10 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                                     themeIntensity="rich"
                                     alt={mode === 'jp' ? t.nameJp : t.nameEn}
                                     className="absolute inset-0 w-full h-full rounded-xl"
-                                    auraClassName="absolute inset-0 w-full h-full object-cover blur-lg opacity-45 scale-110 brightness-110 saturate-150 pointer-events-none"
-                                    imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+                                    imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_2px_5px_rgba(0,0,0,0.28)]"
                                     emojiClassName="text-2xl"
                                   />
-                                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/20 to-transparent z-0 pointer-events-none rounded-xl" />
+                                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent z-0 pointer-events-none rounded-b-xl" />
                                 </>
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center text-2xl bg-slate-900 text-slate-500">
@@ -412,7 +410,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                                 <span>{rankNum}</span>
                               </div>
 
-                              <div className="absolute -inset-x-px -bottom-px pt-8 pb-1.5 px-2 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10">
+                              <div className="absolute -inset-x-px -bottom-px pt-8 pb-1.5 px-2 bg-gradient-to-t from-black/85 via-black/45 to-transparent z-10">
                                 <p className="text-[11px] font-black text-white truncate leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                                   {t
                                     ? mode === 'jp'

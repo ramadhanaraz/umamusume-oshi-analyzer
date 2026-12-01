@@ -129,11 +129,10 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                     themeIntensity="rich"
                     alt={mode === 'jp' ? t.nameJp : t.nameEn}
                     className="absolute inset-0 w-full h-full rounded-2xl"
-                    imgClassName="w-full h-full object-cover object-top drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
-                    auraClassName="absolute inset-0 w-full h-full object-cover blur-lg opacity-45 scale-110 brightness-110 saturate-150 pointer-events-none group-hover:opacity-60 transition-opacity"
+                    imgClassName="w-full h-full object-cover object-top drop-shadow-[0_2px_6px_rgba(0,0,0,0.32)]"
                     emojiClassName="text-5xl"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent pointer-events-none z-[1] rounded-2xl" />
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent pointer-events-none z-[1] rounded-b-2xl" />
                 </>
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-slate-950/80 text-slate-500 group-hover:text-slate-300 transition-colors p-3 text-center">
