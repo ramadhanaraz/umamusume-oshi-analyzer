@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Trainee, PortraitLookMode } from '../../types/trainee';
 import { getTraineePortrait } from '../../utils/traineeHelpers';
+import { getUmaPortraitBackdropStyle } from '../../utils/colorHelpers';
 
 interface TraineePortraitProps {
   trainee: Trainee;
@@ -16,6 +17,8 @@ interface TraineePortraitProps {
   emojiClassName?: string;
   /** Set true only for above-the-fold Top 5 spotlight & ExportCardModal capture */
   priority?: boolean;
+  /** Controls intensity of the two-color hex glassmorphic backdrop */
+  themeIntensity?: 'subtle' | 'rich';
 }
 
 export const TraineePortrait: React.FC<TraineePortraitProps> = ({
@@ -26,9 +29,10 @@ export const TraineePortrait: React.FC<TraineePortraitProps> = ({
   className = 'w-full h-full',
   imgClassName = 'w-full h-full object-cover object-top',
   showAura = true,
-  auraClassName = 'absolute inset-0 w-full h-full object-cover blur-sm opacity-60 scale-125 pointer-events-none',
+  auraClassName = 'absolute inset-0 w-full h-full object-cover blur-md opacity-35 scale-110 pointer-events-none',
   emojiClassName = 'text-2xl',
   priority = false,
+  themeIntensity = 'subtle',
 }) => {
   const resolvedSrc =
     overrideSrc !== undefined ? overrideSrc || '' : getTraineePortrait(trainee, lookMode);
@@ -40,18 +44,25 @@ export const TraineePortrait: React.FC<TraineePortraitProps> = ({
 
   const primary = trainee.colors?.primary || '#EC4899';
   const secondary = trainee.colors?.secondary || '#6366F1';
+  const backdropStyle = getUmaPortraitBackdropStyle(primary, secondary, themeIntensity);
 
   if (!resolvedSrc || hasError) {
     return (
       <div
-        className={`relative flex items-center justify-center overflow-hidden select-none ${className}`}
-        style={{
-          background: `linear-gradient(135deg, ${primary} 0%, ${secondary} 100%)`,
-        }}
+        className={`relative rounded-[inherit] flex items-center justify-center overflow-hidden select-none ${className}`}
+        style={backdropStyle}
         role="img"
         aria-label={alt || trainee.nameEn}
       >
-        <div className="absolute inset-0 bg-slate-950/20 pointer-events-none" />
+        {/* Soft glassmorphic inner highlight */}
+        <div
+          className="absolute inset-0 pointer-events-none rounded-[inherit]"
+          style={{
+            background:
+              'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 45%, rgba(0,0,0,0.12) 100%)',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)',
+          }}
+        />
         <span
           className={`relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] ${emojiClassName}`}
         >
@@ -67,7 +78,23 @@ export const TraineePortrait: React.FC<TraineePortraitProps> = ({
     : {};
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div
+      className={`relative rounded-[inherit] overflow-hidden ${className}`}
+      style={{
+        ...backdropStyle,
+        WebkitMaskImage: '-webkit-radial-gradient(white, black)',
+      }}
+    >
+      {/* Subtle frosted glass highlight layer incorporating Uma two-color theme */}
+      <div
+        className="absolute inset-0 pointer-events-none rounded-[inherit] z-0"
+        style={{
+          background:
+            'linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.02) 48%, rgba(2,6,23,0.22) 100%)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16)',
+        }}
+      />
+
       {showAura && (
         <img
           src={resolvedSrc}
@@ -80,6 +107,7 @@ export const TraineePortrait: React.FC<TraineePortraitProps> = ({
           className={auraClassName}
         />
       )}
+
       <img
         src={resolvedSrc}
         alt={alt || trainee.nameEn}

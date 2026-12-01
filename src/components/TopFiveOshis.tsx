@@ -43,11 +43,11 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
     }));
   };
 
-  const getCardBorder = (rank: number): string => {
-    if (rank === 1) return 'border border-amber-400/90 shadow-lg shadow-amber-500/15';
-    if (rank === 2) return 'border border-slate-300/80 shadow-md shadow-slate-300/10';
-    if (rank === 3) return 'border border-amber-600/80 shadow-md shadow-amber-800/15';
-    return 'border border-slate-700/80 shadow-sm shadow-slate-950/40';
+  const getCardRing = (rank: number): string => {
+    if (rank === 1) return 'ring-1 ring-inset ring-amber-400/90 shadow-lg shadow-amber-500/15';
+    if (rank === 2) return 'ring-1 ring-inset ring-slate-300/80 shadow-md shadow-slate-300/10';
+    if (rank === 3) return 'ring-1 ring-inset ring-amber-600/80 shadow-md shadow-amber-800/15';
+    return 'ring-1 ring-inset ring-white/15 shadow-sm shadow-slate-950/40';
   };
 
   const labels = {
@@ -89,7 +89,7 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
             <button
               type="button"
               onClick={onManageTop50}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5 active:scale-95 shadow-sm whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5 active:scale-95 shadow-sm whitespace-nowrap cursor-pointer"
             >
               <span>Manage Top 50</span>
               <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
@@ -115,9 +115,10 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                   toggleOverlay(slot.rank, e);
                 }
               }}
-              className={`group relative h-64 sm:h-72 rounded-2xl overflow-hidden isolate [transform:translateZ(0)] bg-[#0d1426] select-none transition-all duration-300 ${
+              style={{ WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
+              className={`group relative h-64 sm:h-72 rounded-2xl overflow-hidden isolate bg-[#0d1426] select-none transition-transform duration-300 ${
                 !t && isReadOnly ? 'cursor-default' : 'cursor-pointer hover:scale-[1.02] active:scale-98'
-              } ${getCardBorder(slot.rank)}`}
+              }`}
             >
               {t ? (
                 <>
@@ -125,13 +126,14 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                     trainee={t}
                     lookMode={portraitLook}
                     priority
+                    themeIntensity="rich"
                     alt={mode === 'jp' ? t.nameJp : t.nameEn}
-                    className="w-full h-full"
+                    className="absolute inset-0 w-full h-full rounded-2xl"
                     imgClassName="w-full h-full object-cover object-top drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
-                    auraClassName="absolute inset-0 w-full h-full object-cover blur-xl opacity-80 scale-135 brightness-125 saturate-[2.2] pointer-events-none group-hover:opacity-95 transition-opacity"
+                    auraClassName="absolute inset-0 w-full h-full object-cover blur-lg opacity-45 scale-110 brightness-110 saturate-150 pointer-events-none group-hover:opacity-60 transition-opacity"
                     emojiClassName="text-5xl"
                   />
-                  <div className="absolute -inset-x-px -bottom-px top-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none z-[1]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent pointer-events-none z-[1] rounded-2xl" />
                 </>
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-slate-950/80 text-slate-500 group-hover:text-slate-300 transition-colors p-3 text-center">
@@ -304,6 +306,13 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                   )}
                 </div>
               )}
+
+              {/* Crisp inset border ring above portrait to guarantee zero sub-pixel corner bleed */}
+              <div
+                className={`pointer-events-none absolute inset-0 rounded-2xl z-30 ${getCardRing(
+                  slot.rank
+                )}`}
+              />
             </div>
           );
         })}

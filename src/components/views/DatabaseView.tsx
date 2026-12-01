@@ -12,9 +12,6 @@ import {
   Info,
   Sparkles,
   Globe,
-  ArrowUpDown,
-  ArrowUp,
-  ArrowDown,
   SlidersHorizontal,
   ChevronDown,
   ChevronUp,
@@ -37,6 +34,12 @@ import {
 } from '../../utils/traineeHelpers';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { PortraitLookToggle } from '../common/PortraitLookToggle';
+import { CustomSortDropdown } from '../common/CustomSortDropdown';
+import {
+  BirthdayRangeCalendar,
+  BirthdayRange,
+  isBirthdayInRange,
+} from '../common/BirthdayRangeCalendar';
 
 export type AptitudeFilterTag =
   | 'turf'
@@ -77,21 +80,6 @@ interface DatabaseViewProps {
   maxSlots?: number;
   isReadOnly?: boolean;
 }
-
-const MONTHS = [
-  { value: 1, label: 'Jan' },
-  { value: 2, label: 'Feb' },
-  { value: 3, label: 'Mar' },
-  { value: 4, label: 'Apr' },
-  { value: 5, label: 'May' },
-  { value: 6, label: 'Jun' },
-  { value: 7, label: 'Jul' },
-  { value: 8, label: 'Aug' },
-  { value: 9, label: 'Sep' },
-  { value: 10, label: 'Oct' },
-  { value: 11, label: 'Nov' },
-  { value: 12, label: 'Dec' },
-] as const;
 
 const DECADE_OPTIONS: { id: ActiveDecadeBucket; label: string }[] = [
   { id: '1970s-80s', label: '1970s–80s' },
@@ -223,10 +211,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
 
   // Collapsible Advanced Filters
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
-  const [bdayFromMonth, setBdayFromMonth] = useState<number>(0); // 0 = Any
-  const [bdayFromDay, setBdayFromDay] = useState<number>(1);
-  const [bdayToMonth, setBdayToMonth] = useState<number>(0); // 0 = Same as From Month (single-month filter)
-  const [bdayToDay, setBdayToDay] = useState<number>(31);
+  const [birthdayRange, setBirthdayRange] = useState<BirthdayRange>({ start: null, end: null });
   const [selectedDecades, setSelectedDecades] = useState<ActiveDecadeBucket[]>([]);
   const [dormFilter, setDormFilter] = useState<'all' | 'ritto' | 'miho'>('all');
   const [divisionFilter, setDivisionFilter] = useState<'all' | 'junior' | 'senior'>('all');
@@ -234,13 +219,13 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
 
   const advancedFilterCount = useMemo(() => {
     let count = 0;
-    if (bdayFromMonth > 0) count += 1;
+    if (birthdayRange.start) count += 1;
     if (selectedDecades.length > 0) count += 1;
     if (dormFilter !== 'all') count += 1;
     if (divisionFilter !== 'all') count += 1;
     if (selectedRarities.length > 0) count += 1;
     return count;
-  }, [bdayFromMonth, selectedDecades, dormFilter, divisionFilter, selectedRarities]);
+  }, [birthdayRange, selectedDecades, dormFilter, divisionFilter, selectedRarities]);
 
   const isFiltering =
     searchQuery.trim() !== '' ||
@@ -310,10 +295,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
   };
 
   const handleClearAdvancedFilters = () => {
-    setBdayFromMonth(0);
-    setBdayFromDay(1);
-    setBdayToMonth(0);
-    setBdayToDay(31);
+    setBirthdayRange({ start: null, end: null });
     setSelectedDecades([]);
     setDormFilter('all');
     setDivisionFilter('all');
@@ -356,25 +338,10 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
         }
       }
 
-      // Advanced Filter 1: Birthday Month / Calendar Date Range
-      if (bdayFromMonth > 0) {
+      // Advanced Filter 1: Birthday Calendar Date Range
+      if (birthdayRange.start) {
         const bday = parseBirthday(trainee.bio?.birthday);
-        if (!bday) return false;
-
-        if (bdayToMonth === 0) {
-          // Single-month filter (with optional day lower/upper bounds)
-          if (bday.month !== bdayFromMonth) return false;
-          if (bday.day < bdayFromDay || bday.day > bdayToDay) return false;
-        } else {
-          const startKey = bdayFromMonth * 100 + Math.max(1, Math.min(31, bdayFromDay));
-          const endKey = bdayToMonth * 100 + Math.max(1, Math.min(31, bdayToDay));
-          if (startKey <= endKey) {
-            if (bday.sortKey < startKey || bday.sortKey > endKey) return false;
-          } else {
-            // Wrap-around calendar range (e.g., Dec 15 -> Jan 15)
-            if (bday.sortKey < startKey && bday.sortKey > endKey) return false;
-          }
-        }
+        if (!isBirthdayInRange(bday, birthdayRange)) return false;
       }
 
       // Advanced Filter 2: IRL Active Decade
@@ -433,10 +400,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
     poolFilter,
     searchQuery,
     selectedFilters,
-    bdayFromMonth,
-    bdayFromDay,
-    bdayToMonth,
-    bdayToDay,
+    birthdayRange,
     selectedDecades,
     dormFilter,
     divisionFilter,
@@ -594,39 +558,15 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
               )}
             </div>
 
-            {/* Sort By + Direction + Advanced Filters Toggle */}
+            {/* Custom Sort Dropdown + Direction + Advanced Filters Toggle */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
-              <div className="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-xl px-2 py-1">
-                <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <label htmlFor="database-sort-select" className="sr-only">
-                  Sort trainees by
-                </label>
-                <select
-                  id="database-sort-select"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as DatabaseSortKey)}
-                  className="bg-transparent text-xs font-bold text-slate-200 focus:outline-none cursor-pointer pr-1"
-                >
-                  {SORT_OPTIONS.map((opt) => (
-                    <option key={opt.id} value={opt.id} className="bg-slate-950 text-slate-100">
-                      Sort: {opt.label}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  onClick={() => setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))}
-                  aria-label={`Sort direction: ${sortDir === 'asc' ? 'Ascending' : 'Descending'}`}
-                  title={sortDir === 'asc' ? 'Ascending (click to reverse)' : 'Descending (click to reverse)'}
-                  className="p-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-cyan-300 transition-colors cursor-pointer"
-                >
-                  {sortDir === 'asc' ? (
-                    <ArrowUp className="w-3.5 h-3.5" />
-                  ) : (
-                    <ArrowDown className="w-3.5 h-3.5" />
-                  )}
-                </button>
-              </div>
+              <CustomSortDropdown<DatabaseSortKey>
+                value={sortBy}
+                options={SORT_OPTIONS}
+                onChange={(next) => setSortBy(next)}
+                sortDir={sortDir}
+                onToggleDir={() => setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))}
+              />
 
               <button
                 type="button"
@@ -673,81 +613,15 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-                {/* Birthday Month / Calendar Date Range */}
+                {/* Interactive Birthday Calendar Range Picker */}
                 <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5 lg:col-span-2">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-rose-300 block">
-                    Birthday Month / Calendar Date Range
+                    Birthday Calendar Date Range
                   </span>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="flex items-center gap-1">
-                      <span className="text-[10px] text-slate-400">From:</span>
-                      <select
-                        aria-label="Birthday from month"
-                        value={bdayFromMonth}
-                        onChange={(e) => {
-                          const m = Number(e.target.value);
-                          setBdayFromMonth(m);
-                          if (m === 0) {
-                            setBdayFromDay(1);
-                            setBdayToMonth(0);
-                            setBdayToDay(31);
-                          }
-                        }}
-                        className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] font-bold text-white focus:outline-none focus:border-pink-500"
-                      >
-                        <option value={0}>Any Month</option>
-                        {MONTHS.map((m) => (
-                          <option key={m.value} value={m.value}>
-                            {m.label}
-                          </option>
-                        ))}
-                      </select>
-                      <input
-                        type="number"
-                        aria-label="Birthday from day"
-                        min={1}
-                        max={31}
-                        disabled={bdayFromMonth === 0}
-                        value={bdayFromDay}
-                        onChange={(e) =>
-                          setBdayFromDay(Math.max(1, Math.min(31, Number(e.target.value) || 1)))
-                        }
-                        className="w-12 bg-slate-950 border border-slate-800 rounded-lg px-1.5 py-1 text-[11px] font-mono text-center text-white disabled:opacity-40 focus:outline-none focus:border-pink-500"
-                      />
-                    </div>
-
-                    <span className="text-slate-500 text-xs">→</span>
-
-                    <div className="flex items-center gap-1">
-                      <span className="text-[10px] text-slate-400">To:</span>
-                      <select
-                        aria-label="Birthday to month"
-                        disabled={bdayFromMonth === 0}
-                        value={bdayToMonth}
-                        onChange={(e) => setBdayToMonth(Number(e.target.value))}
-                        className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-[11px] font-bold text-white disabled:opacity-40 focus:outline-none focus:border-pink-500"
-                      >
-                        <option value={0}>Same Month</option>
-                        {MONTHS.map((m) => (
-                          <option key={m.value} value={m.value}>
-                            {m.label}
-                          </option>
-                        ))}
-                      </select>
-                      <input
-                        type="number"
-                        aria-label="Birthday to day"
-                        min={1}
-                        max={31}
-                        disabled={bdayFromMonth === 0}
-                        value={bdayToDay}
-                        onChange={(e) =>
-                          setBdayToDay(Math.max(1, Math.min(31, Number(e.target.value) || 31)))
-                        }
-                        className="w-12 bg-slate-950 border border-slate-800 rounded-lg px-1.5 py-1 text-[11px] font-mono text-center text-white disabled:opacity-40 focus:outline-none focus:border-pink-500"
-                      />
-                    </div>
-                  </div>
+                  <BirthdayRangeCalendar
+                    value={birthdayRange}
+                    onChange={setBirthdayRange}
+                  />
                 </div>
 
                 {/* Base Rarity */}

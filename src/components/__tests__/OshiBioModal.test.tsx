@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { OshiBioModal } from '../modals/OshiBioModal';
 import { Header } from '../Header';
+import { SettingsBar } from '../SettingsBar';
 import { DatabaseView } from '../views/DatabaseView';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { TRAINEES } from '../../data/trainees';
@@ -140,5 +141,86 @@ describe('OshiBioModal, DatabaseView, Lazy Loading & Navigation Polish', () => {
     expect(screen.queryByText(/Strategy Center/i)).toBeNull();
     expect(screen.getByText(/Umawife Analyzer/i)).toBeInTheDocument();
     expect(screen.getByText(/Oshi Matchmaker & Fandom Profile/i)).toBeInTheDocument();
+  });
+
+  it('collapses Curve & Matrix into a dropdown in SettingsBar and disables Rank Multiplier Curve unless Top 50 is selected', () => {
+    const setWeightMode = vi.fn();
+    const { rerender } = render(
+      <SettingsBar
+        weightMode="tiered"
+        setWeightMode={setWeightMode}
+        filterMode="aOnly"
+        setFilterMode={vi.fn()}
+        analysisScope={5}
+        setAnalysisScope={vi.fn()}
+        distributionBasis="equalized"
+        setDistributionBasis={vi.fn()}
+      />
+    );
+
+    // Dropdown starts collapsed
+    expect(screen.queryByText('Rank Multiplier Curve')).toBeNull();
+
+    // Open dropdown
+    fireEvent.click(screen.getByRole('button', { name: /Scoring Engine & Curve/i }));
+    expect(screen.getByText('Rank Multiplier Curve')).toBeInTheDocument();
+    expect(screen.getByText(/Select Top 50 to enable/i)).toBeInTheDocument();
+
+    // Curve buttons are disabled on Top 5
+    const equalBtn = screen.getByRole('button', { name: /Equal Weight/i });
+    expect(equalBtn).toBeDisabled();
+
+    // Switch scope to Top 50 -> Curve unlocks
+    rerender(
+      <SettingsBar
+        weightMode="tiered"
+        setWeightMode={setWeightMode}
+        filterMode="aOnly"
+        setFilterMode={vi.fn()}
+        analysisScope={50}
+        setAnalysisScope={vi.fn()}
+        distributionBasis="equalized"
+        setDistributionBasis={vi.fn()}
+      />
+    );
+    expect(screen.getByRole('button', { name: /Equal Weight/i })).not.toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: /Equal Weight/i }));
+    expect(setWeightMode).toHaveBeenCalledWith('equal');
+  });
+
+  it('renders custom Sort dropdown and interactive Birthday Calendar range picker in DatabaseView', () => {
+    const sample = [
+      TRAINEES.find((t) => t.id === 'special-week')!,   // May 2
+      TRAINEES.find((t) => t.id === 'silence-suzuka')!, // May 1
+      TRAINEES.find((t) => t.id === 'oguri-cap')!,      // March 27
+    ];
+
+    render(
+      <DatabaseView
+        trainees={sample}
+        activeTraineeIds={[]}
+        onAddTrainee={vi.fn()}
+        onOpenBio={vi.fn()}
+      />
+    );
+
+    // Open custom sort dropdown (no native select)
+    const sortTrigger = screen.getByRole('button', { name: /Sort trainees by/i });
+    fireEvent.click(sortTrigger);
+    expect(screen.getByRole('listbox', { name: /Sort options/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Height (cm)' }));
+    expect(sortTrigger).toHaveTextContent('Height (cm)');
+
+    // Open Advanced Filters -> Birthday Calendar Picker
+    fireEvent.click(screen.getByRole('button', { name: /Advanced Filters/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Open birthday calendar range picker/i }));
+
+    // Jump to May and select Whole Month -> should keep Special Week & Silence Suzuka and hide Oguri Cap (Mar 27)
+    fireEvent.click(screen.getByRole('button', { name: 'May' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Whole Month' }));
+
+    expect(screen.getByText('Special Week')).toBeInTheDocument();
+    expect(screen.getByText('Silence Suzuka')).toBeInTheDocument();
+    expect(screen.queryByText('Oguri Cap')).toBeNull();
   });
 });

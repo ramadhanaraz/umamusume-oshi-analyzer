@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { Trainee, PortraitLookMode } from '../../types/trainee';
 import { getTraineeCategory, parseRaceRecord } from '../../utils/traineeHelpers';
+import { getUmaBioBannerStyle, hexToRgba } from '../../utils/colorHelpers';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { ScratchSecretCard } from '../common/ScratchSecretCard';
 
@@ -134,36 +135,34 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
+      className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="oshi-bio-modal-title"
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] bg-[#0b101e] border border-slate-800/90 rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-scaleIn"
+        className="w-full max-w-2xl max-h-[90vh] bg-[#0c1222]/85 backdrop-blur-2xl border border-white/10 rounded-3xl shadow-[0_24px_80px_rgba(0,0,0,0.75)] overflow-hidden flex flex-col animate-scaleIn"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Two-Color Signature Gradient Header */}
+        {/* Toned-Down Two-Color Glassmorphic Header */}
         <div
-          className="relative h-24 sm:h-28 shrink-0 px-4 sm:px-6 pt-3.5 flex items-start justify-between"
-          style={{
-            background: `linear-gradient(90deg, ${primary} 50%, ${secondary} 50%)`,
-          }}
+          className="relative h-24 sm:h-28 shrink-0 px-4 sm:px-6 pt-3.5 flex items-start justify-between border-b border-white/[0.06]"
+          style={getUmaBioBannerStyle(primary, secondary)}
         >
-          {/* Subtle bottom fade into modal body */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#0b101e]/95 pointer-events-none" />
+          {/* Subtle glass sheen & bottom dissolve into frosted modal body */}
+          <div className="absolute inset-0 bg-gradient-to-b from-white/[0.06] via-transparent to-[#0c1222]/90 pointer-events-none" />
 
           {/* Left: Status Badges */}
           <div className="relative z-10 flex flex-wrap items-center gap-1.5">
             {category === 'playable' ? (
               <>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-black text-amber-300 shadow-md">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/15 text-[10px] font-black text-amber-300 shadow-md">
                   <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
                   <span>{trainee.baseRarity}★</span>
                 </span>
                 <span
-                  className={`px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border text-[10px] font-black shadow-md ${
+                  className={`px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border text-[10px] font-black shadow-md ${
                     trainee.isReleasedGlobal
                       ? 'border-emerald-400/40 text-emerald-300'
                       : 'border-cyan-400/40 text-cyan-300'
@@ -173,11 +172,11 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 </span>
               </>
             ) : category === 'upcoming' ? (
-              <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-fuchsia-400/40 text-[10px] font-black text-fuchsia-300 shadow-md">
+              <span className="px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-fuchsia-400/40 text-[10px] font-black text-fuchsia-300 shadow-md">
                 Upcoming Uma
               </span>
             ) : (
-              <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-violet-400/40 text-[10px] font-black text-violet-300 shadow-md">
+              <span className="px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-violet-400/40 text-[10px] font-black text-violet-300 shadow-md">
                 Story NPC Rival
               </span>
             )}
@@ -188,7 +187,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close bio modal"
-            className="relative z-10 p-2 rounded-xl bg-slate-950/80 hover:bg-slate-900 text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-lg cursor-pointer"
+            className="relative z-10 p-2 rounded-xl bg-slate-950/70 hover:bg-slate-900/90 text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-lg cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -201,16 +200,17 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
             {/* Portrait Column with In-Modal Switcher */}
             <div className="flex flex-col items-center gap-2 shrink-0">
               <div
-                className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden bg-slate-900 border-2 shadow-2xl"
-                style={{ borderColor: primary }}
+                className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden shadow-2xl border-2"
+                style={{ borderColor: hexToRgba(primary, 0.55) }}
               >
                 <TraineePortrait
                   trainee={trainee}
                   lookMode={activeLook}
+                  themeIntensity="rich"
                   alt={trainee.nameEn}
-                  className="w-full h-full"
+                  className="w-full h-full rounded-[inherit]"
                   imgClassName="w-full h-full object-cover object-top"
-                  auraClassName="absolute inset-0 w-full h-full object-cover blur-md opacity-55 scale-125 pointer-events-none"
+                  auraClassName="absolute inset-0 w-full h-full object-cover blur-md opacity-40 scale-110 pointer-events-none"
                   emojiClassName="text-5xl"
                 />
               </div>

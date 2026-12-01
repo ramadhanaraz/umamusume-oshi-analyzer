@@ -8,6 +8,8 @@ import {
   WeightingMode,
   AptitudeFilterMode,
   PortraitLookMode,
+  AnalysisScope,
+  DistributionBasis,
 } from '../types/trainee';
 import { OshiSlot, AnalysisResult } from '../utils/calculator';
 import { ExportCardModal } from './modals/ExportCardModal';
@@ -27,6 +29,8 @@ interface ModalContainerProps {
   onChangePortraitLook?: (look: PortraitLookMode) => void;
   weightMode?: WeightingMode;
   filterMode?: AptitudeFilterMode;
+  analysisScope?: AnalysisScope;
+  distributionBasis?: DistributionBasis;
 
   isExportOpen: boolean;
   onCloseExport: () => void;
@@ -68,6 +72,8 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   onChangePortraitLook,
   weightMode = 'tiered',
   filterMode = 'aOnly',
+  analysisScope = 50,
+  distributionBasis = 'equalized',
   isExportOpen,
   onCloseExport,
   bioModalTrainee,
@@ -102,6 +108,8 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
         onChangePortraitLook={onChangePortraitLook}
         weightMode={weightMode}
         filterMode={filterMode}
+        analysisScope={analysisScope}
+        distributionBasis={distributionBasis}
         archetype={analysis?.archetype}
         stylePct={analysis?.displayStylePct || analysis?.stylePct}
         distPct={analysis?.displayDistPct || analysis?.distPct}

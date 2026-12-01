@@ -10,7 +10,7 @@ describe('URL Serializer', () => {
       trainee: i < 3 ? TRAINEES[i] : null,
     }));
 
-    const encoded = encodeRosterToUrl(slots, 'tiered', 'aOnly');
+    const encoded = encodeRosterToUrl(slots, 'tiered', 'aOnly', 15, 'raw');
     expect(typeof encoded).toBe('string');
     expect(encoded.length).toBeGreaterThan(0);
 
@@ -18,6 +18,8 @@ describe('URL Serializer', () => {
     expect(decoded).not.toBeNull();
     expect(decoded.weightMode).toBe('tiered');
     expect(decoded.filterMode).toBe('aOnly');
+    expect(decoded.analysisScope).toBe(15);
+    expect(decoded.distributionBasis).toBe('raw');
     expect(decoded.trainees.length).toBe(50);
     expect(decoded.trainees[0]?.id).toBe(TRAINEES[0].id);
     expect(decoded.trainees[1]?.id).toBe(TRAINEES[1].id);
@@ -25,7 +27,7 @@ describe('URL Serializer', () => {
     expect(decoded.trainees[3]).toBeNull();
   });
 
-  it('aliases legacy V1 Matikane slugs in JSON URL payloads', () => {
+  it('aliases legacy V1 Matikane slugs in JSON URL payloads and defaults scope/basis cleanly', () => {
     const legacyPayload = JSON.stringify({
       ids: ['matikane-tannhauser', 'matikane-fukukitaru', 'special-week'],
       w: 'linear',
@@ -39,6 +41,8 @@ describe('URL Serializer', () => {
     expect(decoded.trainees[2]?.id).toBe('special-week');
     expect(decoded.weightMode).toBe('linear');
     expect(decoded.filterMode).toBe('acViable');
+    expect(decoded.analysisScope).toBe(50);
+    expect(decoded.distributionBasis).toBe('equalized');
   });
 
   it('aliases legacy V1 Matikane slugs in legacy CSV URL payloads', () => {

@@ -179,13 +179,15 @@ export function calculateAnalysis(
   weightMode: WeightingMode = 'tiered',
   filterMode: AptitudeFilterMode = 'aOnly',
   scope: AnalysisScope = 50,
-  distributionBasis: DistributionBasis = 'raw',
+  distributionBasis: DistributionBasis = 'equalized',
   baselinePool: Trainee[] = TRAINEES
 ) {
   const safeScope: AnalysisScope =
     scope === 5 || scope === 15 || scope === 30 || scope === 50 ? scope : 50;
   const safeBasis: DistributionBasis =
-    distributionBasis === 'equalized' ? 'equalized' : 'raw';
+    distributionBasis === 'raw' ? 'raw' : 'equalized';
+  // Rank multiplier curve only applies to the full Top 50 scope; narrower scopes weight equally
+  const effectiveWeightMode: WeightingMode = safeScope === 50 ? weightMode : 'equal';
 
   const scopedSlots = slots.filter((s) => s.rank <= safeScope);
   const active = scopedSlots.filter(
@@ -211,7 +213,7 @@ export function calculateAnalysis(
   let dirtCount = 0;
 
   playableActive.forEach(({ rank, trainee }) => {
-    const weight = getRankWeight(rank, weightMode);
+    const weight = getRankWeight(rank, effectiveWeightMode);
 
     styleRaw.front += (gradeMatrix[trainee.style.front] || 0) * weight;
     styleRaw.pace += (gradeMatrix[trainee.style.pace] || 0) * weight;

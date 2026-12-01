@@ -49,9 +49,12 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   const { border, iconBg, btnBg, Icon } = getVariantStyles();
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div
+      className="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fadeIn"
+      onClick={onClose}
+    >
       <div
-        className={`bg-[#0e1424] border ${border} rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-5 animate-scaleIn relative`}
+        className={`bg-[#0c1222]/85 backdrop-blur-2xl border ${border} rounded-3xl w-full max-w-md p-6 shadow-[0_24px_80px_rgba(0,0,0,0.75)] space-y-5 animate-scaleIn relative`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}

@@ -4,7 +4,15 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { toPng } from 'html-to-image';
 import { Download, Share2, Copy, Check, X, Sparkles, Crown } from 'lucide-react';
-import { TerminologyMode, TERMINOLOGY, WeightingMode, AptitudeFilterMode, PortraitLookMode } from '../../types/trainee';
+import {
+  TerminologyMode,
+  TERMINOLOGY,
+  WeightingMode,
+  AptitudeFilterMode,
+  PortraitLookMode,
+  AnalysisScope,
+  DistributionBasis,
+} from '../../types/trainee';
 import { ArchetypeDetails, OshiSlot } from '../../utils/calculator';
 import { getRankPillStyle } from '../../utils/gradeStyles';
 import { encodeRosterToUrl } from '../../utils/urlSerializer';
@@ -19,6 +27,8 @@ interface ExportCardModalProps {
   mode?: TerminologyMode;
   weightMode?: WeightingMode;
   filterMode?: AptitudeFilterMode;
+  analysisScope?: AnalysisScope;
+  distributionBasis?: DistributionBasis;
   portraitLook?: PortraitLookMode;
   onChangePortraitLook?: (look: PortraitLookMode) => void;
   archetype?: ArchetypeDetails;
@@ -35,6 +45,8 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
   mode = 'global',
   weightMode = 'tiered',
   filterMode = 'aOnly',
+  analysisScope = 50,
+  distributionBasis = 'equalized',
   portraitLook = 'race',
   onChangePortraitLook,
   archetype = {
@@ -136,7 +148,13 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
 
   const handleCopyLink = async () => {
     if (typeof window === 'undefined') return;
-    const compressed = encodeRosterToUrl(slots, weightMode, filterMode);
+    const compressed = encodeRosterToUrl(
+      slots,
+      weightMode,
+      filterMode,
+      analysisScope,
+      distributionBasis
+    );
     const url = new URL(window.location.origin + window.location.pathname);
     url.searchParams.set('roster', compressed);
 
@@ -149,21 +167,25 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
     }
   };
 
-  const getCardBorder = (rank: number): string => {
-    if (rank === 1) return 'border border-amber-400/90 shadow-lg shadow-amber-500/15';
-    if (rank === 2) return 'border border-slate-300/80 shadow-md shadow-slate-300/10';
-    if (rank === 3) return 'border border-amber-600/80 shadow-md shadow-amber-800/15';
-    return 'border border-slate-700/80 shadow-sm shadow-slate-950/40';
+  const getCardRing = (rank: number): string => {
+    if (rank === 1) return 'ring-1 ring-inset ring-amber-400/90 shadow-lg shadow-amber-500/15';
+    if (rank === 2) return 'ring-1 ring-inset ring-slate-300/80 shadow-md shadow-slate-300/10';
+    if (rank === 3) return 'ring-1 ring-inset ring-amber-600/80 shadow-md shadow-amber-800/15';
+    return 'ring-1 ring-inset ring-white/15 shadow-sm shadow-slate-950/40';
   };
 
   const styleKeys = ['front', 'pace', 'late', 'end'] as const;
   const distanceKeys = ['short', 'mile', 'medium', 'long'] as const;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-black/85 backdrop-blur-md animate-fadeIn overflow-y-auto select-none">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/75 backdrop-blur-md animate-fadeIn overflow-y-auto select-none"
+      onClick={onClose}
+    >
       <div
         ref={containerRef}
-        className="relative w-full max-w-5xl bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[96vh] my-auto"
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-5xl bg-[#0c1222]/85 backdrop-blur-2xl border border-white/10 rounded-3xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)] flex flex-col max-h-[96vh] my-auto"
       >
         {/* Modal Window Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/70 shrink-0">
@@ -300,9 +322,8 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                     <div className="grid grid-cols-12 gap-2.5 flex-1 min-h-[320px]">
                       {/* Rank #1 Spotlight Card */}
                       <div
-                        className={`col-span-6 h-full relative rounded-2xl overflow-hidden isolate [transform:translateZ(0)] bg-[#0d1426] ${getCardBorder(
-                          1
-                        )}`}
+                        style={{ WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
+                        className="col-span-6 h-full relative rounded-2xl overflow-hidden isolate bg-[#0d1426]"
                       >
                         {slot1?.trainee ? (
                           <>
@@ -310,13 +331,14 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                               trainee={slot1.trainee}
                               lookMode={portraitLook}
                               priority
+                              themeIntensity="rich"
                               alt={mode === 'jp' ? slot1.trainee.nameJp : slot1.trainee.nameEn}
-                              className="absolute inset-0 w-full h-full"
-                              auraClassName="absolute inset-0 w-full h-full object-cover blur-xl opacity-75 scale-135 brightness-125 saturate-[2.2] pointer-events-none"
+                              className="absolute inset-0 w-full h-full rounded-2xl"
+                              auraClassName="absolute inset-0 w-full h-full object-cover blur-lg opacity-45 scale-110 brightness-110 saturate-150 pointer-events-none"
                               imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
                               emojiClassName="text-4xl"
                             />
-                            <div className="absolute -inset-x-px -bottom-px top-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent z-0 pointer-events-none" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/20 to-transparent z-0 pointer-events-none rounded-2xl" />
                           </>
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-4xl bg-slate-900 text-slate-500">
@@ -341,6 +363,12 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                               : 'Unassigned'}
                           </p>
                         </div>
+
+                        <div
+                          className={`pointer-events-none absolute inset-0 rounded-2xl z-20 ${getCardRing(
+                            1
+                          )}`}
+                        />
                       </div>
 
                       {/* Ranks #2 to #5 */}
@@ -352,9 +380,8 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                           return (
                             <div
                               key={rankNum}
-                              className={`relative rounded-xl overflow-hidden isolate [transform:translateZ(0)] bg-[#0d1426] ${getCardBorder(
-                                rankNum
-                              )}`}
+                              style={{ WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
+                              className="relative rounded-xl overflow-hidden isolate bg-[#0d1426]"
                             >
                               {t ? (
                                 <>
@@ -362,13 +389,14 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                                     trainee={t}
                                     lookMode={portraitLook}
                                     priority
+                                    themeIntensity="rich"
                                     alt={mode === 'jp' ? t.nameJp : t.nameEn}
-                                    className="absolute inset-0 w-full h-full"
-                                    auraClassName="absolute inset-0 w-full h-full object-cover blur-xl opacity-75 scale-135 brightness-125 saturate-[2.2] pointer-events-none"
+                                    className="absolute inset-0 w-full h-full rounded-xl"
+                                    auraClassName="absolute inset-0 w-full h-full object-cover blur-lg opacity-45 scale-110 brightness-110 saturate-150 pointer-events-none"
                                     imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
                                     emojiClassName="text-2xl"
                                   />
-                                  <div className="absolute -inset-x-px -bottom-px top-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent z-0 pointer-events-none" />
+                                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/20 to-transparent z-0 pointer-events-none rounded-xl" />
                                 </>
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center text-2xl bg-slate-900 text-slate-500">
@@ -393,6 +421,12 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                                     : '—'}
                                 </p>
                               </div>
+
+                              <div
+                                className={`pointer-events-none absolute inset-0 rounded-xl z-20 ${getCardRing(
+                                  rankNum
+                                )}`}
+                              />
                             </div>
                           );
                         })}

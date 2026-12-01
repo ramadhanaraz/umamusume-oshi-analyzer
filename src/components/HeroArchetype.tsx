@@ -21,7 +21,7 @@ export const HeroArchetype: React.FC<HeroArchetypeProps> = ({
   activeCount,
   totalRosterCount,
   analysisScope = 50,
-  distributionBasis = 'raw',
+  distributionBasis = 'equalized',
   excludedNpcCount = 0,
   onFillMore,
   isReadOnly = false,

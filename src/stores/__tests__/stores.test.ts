@@ -60,23 +60,31 @@ describe('Zustand Stores', () => {
     expect(useSorterStore.getState().hasActiveSession).toBe(true);
   });
 
-  it('restores personal calculation settings when exiting shared preview', () => {
+  it('restores personal calculation settings including scope and basis when exiting shared preview', () => {
     // 1. Setup local storage with personal calculation settings
     localStorage.setItem(
       'umamusume-top50-calc-settings',
       JSON.stringify({ weightMode: 'linear', filterMode: 'allGrades' })
     );
+    localStorage.setItem('umamusume-top50-analysis-scope', '30');
+    localStorage.setItem('umamusume-top50-distribution-basis', 'equalized');
     useSettingsStore.getState().loadSavedSettings();
     expect(useSettingsStore.getState().weightMode).toBe('linear');
     expect(useSettingsStore.getState().filterMode).toBe('allGrades');
+    expect(useSettingsStore.getState().analysisScope).toBe(30);
+    expect(useSettingsStore.getState().distributionBasis).toBe('equalized');
 
     // 2. Simulate opening a shared link which loads preview roster and preview calculation settings
     useRosterStore.setState({ isSharedPreview: true });
     useSettingsStore.getState().setWeightMode('equal');
     useSettingsStore.getState().setFilterMode('acViable');
+    useSettingsStore.getState().setAnalysisScope(5);
+    useSettingsStore.getState().setDistributionBasis('raw');
 
     expect(useSettingsStore.getState().weightMode).toBe('equal');
     expect(useSettingsStore.getState().filterMode).toBe('acViable');
+    expect(useSettingsStore.getState().analysisScope).toBe(5);
+    expect(useSettingsStore.getState().distributionBasis).toBe('raw');
 
     // 3. User clicks "Restore My List"
     useRosterStore.getState().exitSharedPreview();
@@ -85,6 +93,8 @@ describe('Zustand Stores', () => {
     expect(useRosterStore.getState().isSharedPreview).toBe(false);
     expect(useSettingsStore.getState().weightMode).toBe('linear');
     expect(useSettingsStore.getState().filterMode).toBe('allGrades');
+    expect(useSettingsStore.getState().analysisScope).toBe(30);
+    expect(useSettingsStore.getState().distributionBasis).toBe('equalized');
   });
 
   it('migrates legacy V1 Matikane slugs during Zustand LocalStorage hydration', () => {

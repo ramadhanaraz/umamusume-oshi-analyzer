@@ -1,5 +1,11 @@
 import { create } from 'zustand';
-import { Trainee, WeightingMode, AptitudeFilterMode } from '../types/trainee';
+import {
+  Trainee,
+  WeightingMode,
+  AptitudeFilterMode,
+  AnalysisScope,
+  DistributionBasis,
+} from '../types/trainee';
 import { OshiSlot } from '../utils/calculator';
 import { encodeRosterToUrl, decodeRosterFromUrl } from '../utils/urlSerializer';
 import { traineeRepository } from '../repositories/traineeRepository';
@@ -32,10 +38,20 @@ interface RosterState {
   loadPreset: (type: 'spica' | 'newEra' | 'new-era' | 'random') => void;
 
   loadRosterFromStorage: () => void;
-  loadRosterFromUrlParam: (param: string) => { weightMode?: WeightingMode; filterMode?: AptitudeFilterMode } | null;
+  loadRosterFromUrlParam: (param: string) => {
+    weightMode?: WeightingMode;
+    filterMode?: AptitudeFilterMode;
+    analysisScope?: AnalysisScope;
+    distributionBasis?: DistributionBasis;
+  } | null;
   exitSharedPreview: () => void;
   confirmImportShared: () => void;
-  handleShare: (weightMode: WeightingMode, filterMode: AptitudeFilterMode) => Promise<void>;
+  handleShare: (
+    weightMode: WeightingMode,
+    filterMode: AptitudeFilterMode,
+    analysisScope?: AnalysisScope,
+    distributionBasis?: DistributionBasis
+  ) => Promise<void>;
   exportCSV: () => void;
 }
 
@@ -227,7 +243,12 @@ export const useRosterStore = create<RosterState>((set, get) => ({
       }));
 
       set({ slots: incomingSlots, isSharedPreview: true, isLoaded: true });
-      return { weightMode: decoded.weightMode, filterMode: decoded.filterMode };
+      return {
+        weightMode: decoded.weightMode,
+        filterMode: decoded.filterMode,
+        analysisScope: decoded.analysisScope,
+        distributionBasis: decoded.distributionBasis,
+      };
     }
     return null;
   },
@@ -245,10 +266,16 @@ export const useRosterStore = create<RosterState>((set, get) => ({
     useSettingsStore.getState().saveCurrentSettings();
   },
 
-  handleShare: async (weightMode, filterMode) => {
+  handleShare: async (weightMode, filterMode, analysisScope = 50, distributionBasis = 'equalized') => {
     if (typeof window === 'undefined') return;
     const { slots } = get();
-    const compressed = encodeRosterToUrl(slots, weightMode, filterMode);
+    const compressed = encodeRosterToUrl(
+      slots,
+      weightMode,
+      filterMode,
+      analysisScope,
+      distributionBasis
+    );
     const url = `${window.location.origin}${window.location.pathname}?roster=${compressed}`;
 
     try {

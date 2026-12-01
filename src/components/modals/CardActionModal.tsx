@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Trainee } from '../../types/trainee';
+import { getUmaBioBannerStyle } from '../../utils/colorHelpers';
 import { X, RefreshCw, ArrowRightLeft, Trash2, BookOpen } from 'lucide-react';
 
 interface CardActionModalProps {
@@ -39,10 +40,19 @@ export const CardActionModal: React.FC<CardActionModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-[#0e1424] border border-slate-800 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-scaleIn">
-        {/* Header */}
-        <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/50">
+    <div
+      className="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fadeIn"
+      onClick={onClose}
+    >
+      <div
+        className="bg-[#0c1222]/85 backdrop-blur-2xl border border-white/10 rounded-3xl w-full max-w-md shadow-[0_24px_80px_rgba(0,0,0,0.75)] overflow-hidden animate-scaleIn"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header with Subtle Uma Two-Color Glass Tint */}
+        <div
+          className="p-4 border-b border-white/10 flex justify-between items-center"
+          style={getUmaBioBannerStyle(trainee.colors?.primary, trainee.colors?.secondary)}
+        >
           <div className="flex items-center gap-3">
             <span className="text-2xl select-none">{trainee.emoji}</span>
             <div>

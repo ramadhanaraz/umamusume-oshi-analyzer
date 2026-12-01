@@ -84,11 +84,22 @@ function HomeContent() {
       if (decodedSettings) {
         if (decodedSettings.weightMode) setWeightMode(decodedSettings.weightMode);
         if (decodedSettings.filterMode) setFilterMode(decodedSettings.filterMode);
+        if (decodedSettings.analysisScope) setAnalysisScope(decodedSettings.analysisScope);
+        if (decodedSettings.distributionBasis) setDistributionBasis(decodedSettings.distributionBasis);
       }
     } else {
       loadRosterFromStorage();
     }
-  }, [searchParams, loadSavedSettings, loadRosterFromUrlParam, loadRosterFromStorage, setWeightMode, setFilterMode]);
+  }, [
+    searchParams,
+    loadSavedSettings,
+    loadRosterFromUrlParam,
+    loadRosterFromStorage,
+    setWeightMode,
+    setFilterMode,
+    setAnalysisScope,
+    setDistributionBasis,
+  ]);
 
   const activeTrainees = slots.filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null);
   const activeCount = activeTrainees.length;
@@ -190,7 +201,7 @@ function HomeContent() {
         onClear={() => activeCount > 0 && setIsClearModalOpen(true)}
         onAddTrainee={addFirstEmpty}
         onOpenExportCard={() => setIsExportOpen(true)}
-        onShare={() => handleShare(weightMode, filterMode)}
+        onShare={() => handleShare(weightMode, filterMode, analysisScope, distributionBasis)}
         onExportCSV={exportCSV}
         copied={copied}
       />
@@ -208,6 +219,8 @@ function HomeContent() {
         onChangePortraitLook={setPortraitLook}
         weightMode={weightMode}
         filterMode={filterMode}
+        analysisScope={analysisScope}
+        distributionBasis={distributionBasis}
         isExportOpen={isExportOpen}
         onCloseExport={() => setIsExportOpen(false)}
         bioModalTrainee={bioModalTrainee}
