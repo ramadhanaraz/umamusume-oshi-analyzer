@@ -22,6 +22,7 @@ import {
   Sparkles,
   Drama,
   Star,
+  UserCheck,
 } from 'lucide-react';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { CustomSortDropdown } from '../common/CustomSortDropdown';
@@ -190,13 +191,14 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
 
   const poolCounts = useMemo(
     () => ({
-      all: trainees.length,
+      all: trainees.filter((t) => getTraineeCategory(t) !== 'human').length,
       jpPlayable: trainees.filter((t) => getTraineeCategory(t) === 'playable').length,
       globalOnly: trainees.filter(
         (t) => getTraineeCategory(t) === 'playable' && t.isReleasedGlobal
       ).length,
       upcoming: trainees.filter((t) => getTraineeCategory(t) === 'upcoming').length,
       npc: trainees.filter((t) => getTraineeCategory(t) === 'npc').length,
+      human: trainees.filter((t) => getTraineeCategory(t) === 'human').length,
     }),
     [trainees]
   );
@@ -336,6 +338,12 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
                     count: poolCounts.npc,
                     activeClass: 'bg-violet-600 text-white shadow-sm',
                   },
+                  {
+                    id: 'human',
+                    label: 'Staff / Human',
+                    count: poolCounts.human,
+                    activeClass: 'bg-sky-600 text-white shadow-sm',
+                  },
                 ] as const
               ).map((pill) => {
                 const isSelected = poolFilter === pill.id;
@@ -353,6 +361,7 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
                     {pill.id === 'globalOnly' && <Globe className="w-3 h-3 shrink-0" />}
                     {pill.id === 'upcoming' && <Sparkles className="w-3 h-3 shrink-0" />}
                     {pill.id === 'npc' && <Drama className="w-3 h-3 shrink-0" />}
+                    {pill.id === 'human' && <UserCheck className="w-3 h-3 shrink-0" />}
                     <span>{pill.label}</span>
                     <span
                       className={`px-1 rounded text-[10px] font-mono ${
@@ -512,12 +521,14 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
                         ) : (
                           <span
                             className={`text-[9px] px-1.5 py-0.2 rounded font-bold shrink-0 border ${
-                              category === 'npc'
+                              category === 'human'
+                                ? 'bg-sky-500/20 border-sky-400/40 text-sky-200'
+                                : category === 'npc'
                                 ? 'bg-violet-500/20 border-violet-400/40 text-violet-200'
                                 : 'bg-fuchsia-500/20 border-fuchsia-400/40 text-fuchsia-200'
                             }`}
                           >
-                            {category === 'npc' ? 'NPC' : 'UPCOMING'}
+                            {category === 'human' ? 'STAFF' : category === 'npc' ? 'NPC' : 'UPCOMING'}
                           </span>
                         )}
                         {category === 'playable' && trainee.isReleasedGlobal && (

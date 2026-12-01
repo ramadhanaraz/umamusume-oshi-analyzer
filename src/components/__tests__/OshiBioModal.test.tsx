@@ -6,6 +6,7 @@ import { TraineeModal } from '../modals/TraineeModal';
 import { Header } from '../Header';
 import { SettingsBar } from '../SettingsBar';
 import { DatabaseView } from '../views/DatabaseView';
+import { SorterView } from '../views/SorterView';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { TRAINEES } from '../../data/trainees';
 
@@ -258,5 +259,92 @@ describe('OshiBioModal, DatabaseView, Lazy Loading & Navigation Polish', () => {
     // Select Haru Urara
     fireEvent.click(screen.getByText('Haru Urara'));
     expect(onSelect).toHaveBeenCalledWith(sample[1]);
+  });
+
+  it('hides Uma-specific bio fields for Staff / Human characters and displays estimated Global release dates', () => {
+    const tazuna = TRAINEES.find((t) => t.id === 'tazuna-hayakawa')!;
+    expect(tazuna).toBeDefined();
+    expect(tazuna.category).toBe('human');
+
+    const { rerender } = render(<OshiBioModal trainee={tazuna} onClose={vi.fn()} />);
+    expect(screen.getByText('Tazuna Hayakawa')).toBeInTheDocument();
+    expect(screen.getAllByText('Staff / Human').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText('3-Sizes')).toBeNull();
+    expect(screen.queryByText('Ears Quirk')).toBeNull();
+    expect(screen.queryByText('Tail Quirk')).toBeNull();
+    expect(screen.queryByText('Real-Life Thoroughbred Heritage')).toBeNull();
+
+    const jpOnlyWithEst = TRAINEES.find(
+      (t) => t.category === 'playable' && !t.release?.globalDate && t.release?.globalEstimatedDate
+    )!;
+    expect(jpOnlyWithEst).toBeDefined();
+
+    rerender(<OshiBioModal trainee={jpOnlyWithEst} onClose={vi.fn()} />);
+    expect(screen.getByText(/Est\.\s+[A-Z][a-z]{2}\s+\d{1,2},\s+\d{4}/)).toBeInTheDocument();
+    expect(screen.queryByText('Released (JP)')).toBeNull();
+    expect(screen.queryByText('Released (Global)')).toBeNull();
+  });
+
+  it('scopes All Umas away from Staff / Human and supports Staff / Human & Off-Campus / Other filtering in DatabaseView', () => {
+    const specialWeek = TRAINEES.find((t) => t.id === 'special-week')!;
+    const maruzensky = TRAINEES.find((t) => t.id === 'maruzensky')!;
+    const tazuna = TRAINEES.find((t) => t.id === 'tazuna-hayakawa')!;
+    expect(maruzensky.bio.dormitory).toBe('Lives Alone (Off-Campus)');
+
+    render(
+      <DatabaseView
+        trainees={[specialWeek, maruzensky, tazuna]}
+        activeTraineeIds={[]}
+        onAddTrainee={vi.fn()}
+        onOpenBio={vi.fn()}
+      />
+    );
+
+    // Default 'All Umas' shows Umas only, excluding Staff / Human
+    expect(screen.getByText('Special Week')).toBeInTheDocument();
+    expect(screen.getByText('Maruzensky')).toBeInTheDocument();
+    expect(screen.queryByText('Tazuna Hayakawa')).toBeNull();
+
+    // Filter by Off-Campus / Other in Advanced Filters -> isolates Maruzensky
+    fireEvent.click(screen.getByRole('button', { name: /Advanced Filters/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Off-Campus \/ Other/i }));
+    expect(screen.getByText('Maruzensky')).toBeInTheDocument();
+    expect(screen.queryByText('Special Week')).toBeNull();
+
+    // Switch to Staff / Human pill -> shows Tazuna Hayakawa
+    fireEvent.click(screen.getByRole('button', { name: /Clear Advanced Filters/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Staff \/ Human/i }));
+    expect(screen.getByText('Tazuna Hayakawa')).toBeInTheDocument();
+    expect(screen.queryByText('Special Week')).toBeNull();
+  });
+
+  it('updates Umander Matchmaker copy and supports Story NPC & Staff / Humans toggle chips', () => {
+    const sample = [
+      TRAINEES.find((t) => t.id === 'special-week')!,
+      TRAINEES.find((t) => t.id === 'forever-young')!,
+      TRAINEES.find((t) => t.id === 'casino-drive')!,
+      TRAINEES.find((t) => t.id === 'tazuna-hayakawa')!,
+    ];
+
+    render(<SorterView trainees={sample} mode="global" onApplyRoster={vi.fn()} />);
+
+    expect(screen.getByText('Oshi Matchmaker Pool')).toBeInTheDocument();
+    expect(screen.getByText(/interactive Oshi matchmaker/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Tournament Roster Pool/i)).toBeNull();
+
+    // Initial All Umas = playable + upcoming + npc = 3 (human excluded)
+    expect(screen.getByText(/among/i).textContent).toContain('3');
+
+    // Toggle Story NPCs OFF -> 2 (playable + upcoming)
+    fireEvent.click(screen.getByRole('button', { name: /Story NPCs/i }));
+    expect(screen.getByText(/among/i).textContent).toContain('2');
+
+    // Toggle + Include Staff / Humans ON -> 3 (playable + upcoming + human)
+    fireEvent.click(screen.getByRole('button', { name: /Include Staff \/ Humans/i }));
+    expect(screen.getByText(/among/i).textContent).toContain('3');
+
+    // Re-enable Story NPCs -> all 4
+    fireEvent.click(screen.getByRole('button', { name: /Include Story NPCs/i }));
+    expect(screen.getByText(/among/i).textContent).toContain('4');
   });
 });

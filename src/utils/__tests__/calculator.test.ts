@@ -37,12 +37,14 @@ describe('Calculator Utilities', () => {
     expect(result.turfCount).toBeGreaterThan(0);
   });
 
-  it('excludes both upcoming and story NPC Umas from aptitude math without skewing percentages', () => {
+  it('excludes upcoming, story NPC, and human staff characters from aptitude math without skewing percentages', () => {
     const playable = TRAINEES.find((t) => t.id === 'special-week')!;
     const upcoming = TRAINEES.find((t) => t.category === 'upcoming')!;
     const npc = TRAINEES.find((t) => t.category === 'npc')!;
+    const human = TRAINEES.find((t) => t.category === 'human')!;
     expect(upcoming).toBeDefined();
     expect(npc).toBeDefined();
+    expect(human).toBeDefined();
 
     const slotsPlayableOnly = Array.from({ length: 50 }, (_, i) => ({
       rank: i + 1,
@@ -50,15 +52,15 @@ describe('Calculator Utilities', () => {
     }));
     const slotsWithNonPlayable = Array.from({ length: 50 }, (_, i) => ({
       rank: i + 1,
-      trainee: i === 0 ? playable : i === 1 ? upcoming : i === 2 ? npc : null,
+      trainee: i === 0 ? playable : i === 1 ? upcoming : i === 2 ? npc : i === 3 ? human : null,
     }));
 
     const baseRes = calculateAnalysis(slotsPlayableOnly, 'global', 'tiered', 'allGrades');
     const mixedRes = calculateAnalysis(slotsWithNonPlayable, 'global', 'tiered', 'allGrades');
 
-    expect(mixedRes.activeCount).toBe(3);
+    expect(mixedRes.activeCount).toBe(4);
     expect(mixedRes.playableCount).toBe(1);
-    expect(mixedRes.excludedNpcCount).toBe(2);
+    expect(mixedRes.excludedNpcCount).toBe(3);
     expect(mixedRes.styleRaw).toEqual(baseRes.styleRaw);
     expect(mixedRes.distanceRaw).toEqual(baseRes.distanceRaw);
     expect(mixedRes.surfaceRaw).toEqual(baseRes.surfaceRaw);

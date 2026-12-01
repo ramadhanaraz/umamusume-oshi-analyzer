@@ -85,6 +85,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
   const taglineColor = getReadableAccentTextColor(secondary, primary);
   const bio = trainee.bio;
   const category = getTraineeCategory(trainee);
+  const isHuman = category === 'human';
   const hasCasual = Boolean(trainee.casualImage);
   const activeLook: PortraitLookMode = hasCasual ? modalLook : 'race';
 
@@ -95,15 +96,33 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
   const jpDateFormatted = formatReleaseDate(trainee.release?.jpDate);
   const globalDateFormatted = formatReleaseDate(trainee.release?.globalDate);
+  const globalEstimatedFormatted = formatReleaseDate(trainee.release?.globalEstimatedDate);
+
   const jpReleaseLabel =
     jpDateFormatted ||
-    (category === 'playable' ? 'Released (JP)' : category === 'upcoming' ? 'TBA / Upcoming' : 'Story NPC');
+    (category === 'upcoming'
+      ? 'TBA / Upcoming'
+      : category === 'npc'
+      ? 'Story NPC'
+      : category === 'human'
+      ? 'Staff / Human'
+      : 'TBA');
+
   const globalReleaseLabel =
     globalDateFormatted ||
-    (trainee.isReleasedGlobal ? 'Released (Global)' : 'TBA / Upcoming');
+    (globalEstimatedFormatted
+      ? `Est. ${globalEstimatedFormatted}`
+      : category === 'playable'
+      ? 'JP Exclusive'
+      : category === 'upcoming'
+      ? 'TBA / Upcoming'
+      : category === 'npc'
+      ? 'Story NPC'
+      : 'Staff / Human');
 
   const parsedRecord = parseRaceRecord(bio?.realHorse?.record);
-  const hasRealHorse = Boolean(bio?.realHorse && (bio.realHorse.active || bio.realHorse.record));
+  const hasRealHorse =
+    !isHuman && Boolean(bio?.realHorse && (bio.realHorse.active || bio.realHorse.record));
 
   const secretsCount = bio?.secrets?.length || 0;
   const allSecretsRevealed =
@@ -184,6 +203,10 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               <span className="px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-md border border-fuchsia-400/45 text-[10px] font-black text-fuchsia-300 shadow-sm">
                 Upcoming Uma
               </span>
+            ) : category === 'human' ? (
+              <span className="px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-md border border-sky-400/45 text-[10px] font-black text-sky-300 shadow-sm">
+                Staff / Human
+              </span>
             ) : (
               <span className="px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-md border border-violet-400/45 text-[10px] font-black text-violet-300 shadow-sm">
                 Story NPC Rival
@@ -261,7 +284,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 </div>
               ) : (
                 <span className="text-[10px] font-mono text-slate-300/80 px-2.5 py-0.5 rounded-full bg-slate-950/40 border border-white/15">
-                  Race Portrait
+                  {isHuman ? 'Staff Portrait' : category === 'playable' ? 'Race Portrait' : 'Profile Portrait'}
                 </span>
               )}
             </div>
@@ -336,20 +359,22 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               </p>
             </div>
 
-            <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
-                <Heart className="w-3 h-3 text-pink-400" />
-                <span>3-Sizes</span>
+            {!isHuman && bio?.measurements && (
+              <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
+                <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
+                  <Heart className="w-3 h-3 text-pink-400" />
+                  <span>3-Sizes</span>
+                </div>
+                <p className="text-xs font-black text-pink-200 font-mono">
+                  {bio.measurements}
+                </p>
               </div>
-              <p className="text-xs font-black text-pink-200 font-mono">
-                {bio?.measurements || 'Secret'}
-              </p>
-            </div>
+            )}
 
             <div className="p-3 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">
               <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300/80">
                 <Home className="w-3 h-3 text-emerald-400" />
-                <span>Dormitory &amp; Division</span>
+                <span>{isHuman ? 'Affiliation' : 'Dormitory & Division'}</span>
               </div>
               <p className="text-xs font-black text-white truncate" title={bio?.dormitory || 'Tracen Academy'}>
                 {bio?.dormitory || 'Tracen Academy'}
@@ -376,8 +401,10 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                   <span className="text-slate-300/80 font-semibold">Global:</span>
                   <span
                     className={`font-mono font-bold truncate ${
-                      trainee.isReleasedGlobal || globalDateFormatted
+                      globalDateFormatted
                         ? 'text-emerald-300'
+                        : globalEstimatedFormatted
+                        ? 'text-amber-300'
                         : 'text-slate-400'
                     }`}
                   >
@@ -563,7 +590,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
           )}
 
           {/* Ears & Tail Quirks */}
-          {(bio?.earsFact || bio?.tailFact) && (
+          {!isHuman && (bio?.earsFact || bio?.tailFact) && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {bio.earsFact && (
                 <div className="p-3.5 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/12 space-y-1">

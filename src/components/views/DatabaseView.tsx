@@ -16,6 +16,7 @@ import {
   ChevronDown,
   ChevronUp,
   Drama,
+  UserCheck,
 } from 'lucide-react';
 import {
   Trainee,
@@ -126,7 +127,16 @@ const getRarityTheme = (rarity: 1 | 2 | 3 = 3) => {
 
 function parseIsoTimestamp(dateStr?: string | null): number | null {
   if (!dateStr || !dateStr.trim()) return null;
-  const ts = Date.parse(dateStr.trim());
+  const trimmed = dateStr.trim();
+  const isoMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoMatch) {
+    return Date.UTC(
+      parseInt(isoMatch[1], 10),
+      parseInt(isoMatch[2], 10) - 1,
+      parseInt(isoMatch[3], 10)
+    );
+  }
+  const ts = Date.parse(trimmed);
   return isNaN(ts) ? null : ts;
 }
 
@@ -157,7 +167,9 @@ function getSortMetric(trainee: Trainee, sortBy: DatabaseSortKey, mode: Terminol
     case 'jpRelease':
       return parseIsoTimestamp(trainee.release?.jpDate);
     case 'globalRelease':
-      return parseIsoTimestamp(trainee.release?.globalDate);
+      return parseIsoTimestamp(
+        trainee.release?.globalDate || trainee.release?.globalEstimatedDate
+      );
     case 'irlEra':
       return parseActiveStartYear(trainee.bio?.realHorse?.active);
     default:
@@ -180,7 +192,9 @@ function getSortBadgeText(trainee: Trainee, sortBy: DatabaseSortKey): string | n
     case 'jpRelease':
       return trainee.release?.jpDate ? `JP ${trainee.release.jpDate}` : null;
     case 'globalRelease':
-      return trainee.release?.globalDate ? `GL ${trainee.release.globalDate}` : null;
+      if (trainee.release?.globalDate) return `GL ${trainee.release.globalDate}`;
+      if (trainee.release?.globalEstimatedDate) return `Est. ${trainee.release.globalEstimatedDate}`;
+      return null;
     case 'irlEra':
       return trainee.bio?.realHorse?.active || null;
     default:
@@ -213,7 +227,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [birthdayRange, setBirthdayRange] = useState<BirthdayRange>({ start: null, end: null });
   const [selectedDecades, setSelectedDecades] = useState<ActiveDecadeBucket[]>([]);
-  const [dormFilter, setDormFilter] = useState<'all' | 'ritto' | 'miho'>('all');
+  const [dormFilter, setDormFilter] = useState<'all' | 'ritto' | 'miho' | 'offcampus'>('all');
   const [divisionFilter, setDivisionFilter] = useState<'all' | 'junior' | 'senior'>('all');
   const [selectedRarities, setSelectedRarities] = useState<(1 | 2 | 3)[]>([]);
 
@@ -237,13 +251,14 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
 
   const poolCounts = useMemo(
     () => ({
-      all: trainees.length,
+      all: trainees.filter((t) => getTraineeCategory(t) !== 'human').length,
       jpPlayable: trainees.filter((t) => getTraineeCategory(t) === 'playable').length,
       globalOnly: trainees.filter(
         (t) => getTraineeCategory(t) === 'playable' && t.isReleasedGlobal
       ).length,
       upcoming: trainees.filter((t) => getTraineeCategory(t) === 'upcoming').length,
       npc: trainees.filter((t) => getTraineeCategory(t) === 'npc').length,
+      human: trainees.filter((t) => getTraineeCategory(t) === 'human').length,
     }),
     [trainees]
   );
@@ -353,7 +368,11 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
       // Advanced Filter 3: Dormitory
       if (dormFilter !== 'all') {
         const dorm = (trainee.bio?.dormitory || '').toLowerCase();
-        if (!dorm.includes(dormFilter)) return false;
+        if (dormFilter === 'offcampus') {
+          if (dorm.includes('ritto') || dorm.includes('miho')) return false;
+        } else if (!dorm.includes(dormFilter)) {
+          return false;
+        }
       }
 
       // Advanced Filter 4: Division
@@ -434,7 +453,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
               Umamusume Character Database
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Browse {poolCounts.jpPlayable} playable JP trainees, {poolCounts.upcoming} upcoming &amp; {poolCounts.npc} story NPCs — click any card for bios &amp; secrets
+              Browse {poolCounts.jpPlayable} playable JP trainees, {poolCounts.upcoming} upcoming, {poolCounts.npc} story NPCs &amp; {poolCounts.human} staff — click any card for bios &amp; secrets
             </p>
           </div>
         </div>
@@ -496,6 +515,12 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     count: poolCounts.npc,
                     activeClass: 'bg-violet-600 text-white shadow-md shadow-violet-600/25',
                   },
+                  {
+                    id: 'human',
+                    label: 'Staff / Human',
+                    count: poolCounts.human,
+                    activeClass: 'bg-sky-600 text-white shadow-md shadow-sky-600/25',
+                  },
                 ] as const
               ).map((pill) => {
                 const isSelected = poolFilter === pill.id;
@@ -513,6 +538,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     {pill.id === 'globalOnly' && <Globe className="w-3 h-3 shrink-0" />}
                     {pill.id === 'upcoming' && <Sparkles className="w-3 h-3 shrink-0" />}
                     {pill.id === 'npc' && <Drama className="w-3 h-3 shrink-0" />}
+                    {pill.id === 'human' && <UserCheck className="w-3 h-3 shrink-0" />}
                     <span>{pill.label}</span>
                     <span
                       className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
@@ -681,19 +707,20 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">
                     Dormitory
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {(
                       [
                         { id: 'all', label: 'Any' },
                         { id: 'ritto', label: 'Ritto' },
                         { id: 'miho', label: 'Miho' },
+                        { id: 'offcampus', label: 'Off-Campus / Other' },
                       ] as const
                     ).map((opt) => (
                       <button
                         key={opt.id}
                         type="button"
                         onClick={() => setDormFilter(opt.id)}
-                        className={`flex-1 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                           dormFilter === opt.id
                             ? 'bg-emerald-600/25 border-emerald-400 text-emerald-200'
                             : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
@@ -951,6 +978,10 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                       <span className="px-2 py-0.5 rounded-lg border border-violet-500/40 bg-violet-500/15 text-violet-300 text-[10px] font-black">
                         NPC
                       </span>
+                    ) : category === 'human' ? (
+                      <span className="px-2 py-0.5 rounded-lg border border-sky-500/40 bg-sky-500/15 text-sky-300 text-[10px] font-black">
+                        STAFF
+                      </span>
                     ) : (
                       <div className="flex items-center gap-1">
                         {trainee.isReleasedGlobal && (
@@ -987,23 +1018,35 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                   </div>
                 </div>
 
-                {/* Card Middle: Aptitude Matrix (Playable) OR Lore Preview (Upcoming / NPC) */}
+                {/* Card Middle: Aptitude Matrix (Playable) OR Lore Preview (Upcoming / NPC / Human) */}
                 {isNonPlayable ? (
                   <div
                     className={`flex-1 flex flex-col justify-between space-y-2 bg-slate-950/60 p-3 rounded-2xl border ${
-                      category === 'npc' ? 'border-violet-500/25' : 'border-fuchsia-500/25'
+                      category === 'human'
+                        ? 'border-sky-500/25'
+                        : category === 'npc'
+                        ? 'border-violet-500/25'
+                        : 'border-fuchsia-500/25'
                     }`}
                   >
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[10px]">
                         <span
                           className={`font-bold uppercase tracking-wider ${
-                            category === 'npc' ? 'text-violet-300' : 'text-fuchsia-300'
+                            category === 'human'
+                              ? 'text-sky-300'
+                              : category === 'npc'
+                              ? 'text-violet-300'
+                              : 'text-fuchsia-300'
                           }`}
                         >
-                          {category === 'npc' ? 'Story NPC Rival' : 'Upcoming Playable Uma'}
+                          {category === 'human'
+                            ? 'Tracen Staff / Human'
+                            : category === 'npc'
+                            ? 'Story NPC Rival'
+                            : 'Upcoming Playable Uma'}
                         </span>
-                        {trainee.bio?.measurements && (
+                        {category !== 'human' && trainee.bio?.measurements && (
                           <span className="font-mono text-pink-200 font-bold">
                             {trainee.bio.measurements}
                           </span>
@@ -1012,6 +1055,8 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                       <p className="text-[11px] text-slate-300 italic line-clamp-2 leading-relaxed">
                         {trainee.bio?.tagline
                           ? `"${trainee.bio.tagline}"`
+                          : category === 'human'
+                          ? 'Tracen Academy staff & support — rankable in your Top 50!'
                           : category === 'npc'
                           ? 'Tracen story rival — rankable in your Top 50!'
                           : 'Announced Tracen Academy Uma — rankable in your Top 50!'}

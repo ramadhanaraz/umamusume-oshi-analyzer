@@ -6,6 +6,8 @@ import {
   execute7LayerCascade,
   initPhase3MergeState,
   processMergeChoice,
+  getDynamicP1Threshold,
+  estimatePhase3Comparisons,
 } from '../sorterEngine';
 import { TRAINEES } from '../../data/trainees';
 
@@ -17,11 +19,23 @@ describe('Sorter Engine Logic', () => {
     expect(shuffled).toContain(original[0]);
   });
 
-  it('partitions candidates in balanced groups', () => {
+  it('partitions candidates in balanced groups and handles empty pools cleanly', () => {
     const sample = Array.from({ length: 15 }, (_, i) => i);
     const groups = partitionBalanced(sample, 5, 4);
     expect(groups.length).toBe(3);
     expect(groups.flat().length).toBe(15);
+    expect(partitionBalanced([], 5, 4)).toEqual([]);
+  });
+
+  it('scales Phase 1 threshold and Phase 3 comparison estimates dynamically', () => {
+    expect(getDynamicP1Threshold(0)).toBe(0);
+    expect(getDynamicP1Threshold(25)).toBe(25);
+    expect(getDynamicP1Threshold(175)).toBe(60);
+
+    expect(estimatePhase3Comparisons(1)).toBe(0);
+    expect(estimatePhase3Comparisons(2)).toBe(1);
+    expect(estimatePhase3Comparisons(15)).toBeGreaterThanOrEqual(35);
+    expect(estimatePhase3Comparisons(8)).toBeLessThan(estimatePhase3Comparisons(15));
   });
 
   it('creates initial ledger', () => {

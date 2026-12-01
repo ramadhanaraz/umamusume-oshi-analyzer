@@ -2,27 +2,26 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { Trainee, TerminologyMode, PortraitLookMode, PoolFilterMode } from '../../types/trainee';
-import { SorterState, Phase3MergeState } from '../../types/sorter';
-import { matchesPoolFilter } from '../../utils/traineeHelpers';
+import { Trainee, TerminologyMode, PortraitLookMode } from '../../types/trainee';
+import { SorterState, Phase3MergeState, TraineeLedgerEntry } from '../../types/sorter';
+import { getTraineeCategory } from '../../utils/traineeHelpers';
 import {
   shuffleArray,
   partitionBalanced,
   createInitialLedger,
   execute7LayerCascade,
   initPhase3MergeState,
-  P1_QUALIFIER_THRESHOLD,
+  getDynamicP1Threshold,
+  estimatePhase3Comparisons,
 } from '../../utils/sorterEngine';
 import { ConfirmModal } from '../modals/ConfirmModal';
-import { SorterIntro } from './sorter/SorterIntro';
+import { SorterIntro, SorterPoolOption } from './sorter/SorterIntro';
 import { Phase1Triage } from './sorter/Phase1Triage';
 import { Phase2Swiss } from './sorter/Phase2Swiss';
 import { Phase3Arena } from './sorter/Phase3Arena';
 import { SorterResults } from './sorter/SorterResults';
 
 const SORTER_STORAGE_KEY = 'umamusume-top50-sorter-session';
-
-type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming' | 'npc'>;
 
 interface SorterViewProps {
   trainees: Trainee[];
@@ -60,7 +59,7 @@ const createDefaultState = (trainees: Trainee[]): SorterState => {
       rightIdx: 0,
       mergedAccumulator: [],
       comparisonsDone: 0,
-      totalComparisonsEstimate: 42,
+      totalComparisonsEstimate: estimatePhase3Comparisons(Math.min(15, trainees.length)),
     },
     tier1: [],
     tier2: [],
@@ -77,22 +76,53 @@ export const SorterView: React.FC<SorterViewProps> = ({
   onApplyRoster,
 }) => {
   const [poolFilter, setPoolFilter] = useState<SorterPoolOption>('all');
+  const [includeNpcs, setIncludeNpcs] = useState<boolean>(true);
+  const [includeHumans, setIncludeHumans] = useState<boolean>(false);
 
-  const poolCounts = useMemo(
-    () => ({
-      all: trainees.length,
-      jpPlayable: trainees.filter((t) => t.isPlayable).length,
-      globalOnly: trainees.filter((t) => t.isPlayable && t.isReleasedGlobal).length,
-    }),
-    [trainees]
-  );
+  const handleChangePoolFilter = (nextPool: SorterPoolOption) => {
+    setPoolFilter(nextPool);
+    setIncludeNpcs(nextPool === 'all');
+  };
+
+  const poolCounts = useMemo(() => {
+    const playableCount = trainees.filter((t) => getTraineeCategory(t) === 'playable').length;
+    const globalCount = trainees.filter(
+      (t) => getTraineeCategory(t) === 'playable' && t.isReleasedGlobal
+    ).length;
+    const upcomingCount = trainees.filter((t) => getTraineeCategory(t) === 'upcoming').length;
+    const npcCount = trainees.filter((t) => getTraineeCategory(t) === 'npc').length;
+    const humanCount = trainees.filter((t) => getTraineeCategory(t) === 'human').length;
+
+    return {
+      all: playableCount + upcomingCount + (poolFilter === 'all' ? (includeNpcs ? npcCount : 0) : npcCount),
+      jpPlayable: playableCount,
+      globalOnly: globalCount,
+      npc: npcCount,
+      human: humanCount,
+    };
+  }, [trainees, poolFilter, includeNpcs]);
 
   const poolTrainees = useMemo(
-    () => trainees.filter((t) => matchesPoolFilter(t, poolFilter)),
-    [trainees, poolFilter]
+    () =>
+      trainees.filter((t) => {
+        const cat = getTraineeCategory(t);
+        if (cat === 'human') return includeHumans;
+        if (cat === 'npc') return includeNpcs;
+        if (poolFilter === 'all') {
+          return cat === 'playable' || cat === 'upcoming';
+        }
+        if (poolFilter === 'jpPlayable') {
+          return cat === 'playable';
+        }
+        if (poolFilter === 'globalOnly') {
+          return cat === 'playable' && t.isReleasedGlobal === true;
+        }
+        return false;
+      }),
+    [trainees, poolFilter, includeNpcs, includeHumans]
   );
 
-  const [state, setState] = useState<SorterState>(() => createDefaultState(trainees));
+  const [state, setState] = useState<SorterState>(() => createDefaultState(poolTrainees));
   const [p3History, setP3History] = useState<Phase3MergeState[]>([]);
   const [isViewingIntro, setIsViewingIntro] = useState(true);
   const [hasSavedSession, setHasSavedSession] = useState(false);
@@ -217,8 +247,8 @@ export const SorterView: React.FC<SorterViewProps> = ({
     setState((prev) => {
       const current = [...prev.p1_current_picks];
       const idx = current.indexOf(id);
-      const group = prev.p1_groups[prev.p1_idx];
-      const maxPicks = group.length === 5 ? 3 : 2;
+      const group = prev.p1_groups[prev.p1_idx] || [];
+      const maxPicks = group.length >= 5 ? 3 : Math.max(1, Math.min(2, group.length));
 
       if (idx > -1) {
         current.splice(idx, 1);
@@ -234,6 +264,8 @@ export const SorterView: React.FC<SorterViewProps> = ({
     setState((prev) => {
       const updatedLedger = { ...prev.ledger };
       const newQualifiers = [...prev.p1_qualifiers];
+      const poolSize = Object.keys(updatedLedger).length;
+      const qualifierTarget = getDynamicP1Threshold(poolSize);
 
       prev.p1_current_picks.forEach((id, tapIdx) => {
         if (updatedLedger[id]) {
@@ -257,13 +289,13 @@ export const SorterView: React.FC<SorterViewProps> = ({
         };
       }
 
-      if (newQualifiers.length >= P1_QUALIFIER_THRESHOLD) {
-        return startPhase2(newQualifiers, updatedLedger);
-      }
-
       const unpicked = Object.values(updatedLedger)
         .filter((entry) => !entry.p1_qualified)
         .map((entry) => entry.trainee);
+
+      if (newQualifiers.length >= qualifierTarget || unpicked.length === 0) {
+        return startPhase2(prev, newQualifiers, updatedLedger);
+      }
 
       if (prev.p1_cycle === 1) {
         const nextPool = shuffleArray(unpicked);
@@ -293,7 +325,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
         };
       }
 
-      const deficit = P1_QUALIFIER_THRESHOLD - newQualifiers.length;
+      const deficit = Math.max(0, qualifierTarget - newQualifiers.length);
       const autoFills = shuffleArray(unpicked).slice(0, deficit);
       autoFills.forEach((t) => {
         updatedLedger[t.id].p1_qualified = true;
@@ -302,19 +334,35 @@ export const SorterView: React.FC<SorterViewProps> = ({
         newQualifiers.push(t);
       });
 
-      return startPhase2(newQualifiers, updatedLedger);
+      return startPhase2(prev, newQualifiers, updatedLedger);
     });
   };
 
   // ----------------------------------------------------------------
   // PHASE 2 HANDLERS
   // ----------------------------------------------------------------
-  function startPhase2(qualifiers: Trainee[], ledger: Record<string, any>): SorterState {
+  function startPhase2(
+    prevState: SorterState,
+    qualifiers: Trainee[],
+    ledger: Record<string, TraineeLedgerEntry>
+  ): SorterState {
+    if (qualifiers.length <= 1) {
+      return {
+        ...prevState,
+        phase: 'results',
+        ledger,
+        tier1: qualifiers.slice(0, 5),
+        tier2: [],
+        tier3: [],
+        tier4: [],
+      };
+    }
+
     const shuffled = shuffleArray(qualifiers);
     const groups = partitionBalanced(shuffled, 3, 4);
 
     return {
-      ...state,
+      ...prevState,
       phase: 2,
       ledger,
       p2_qualifiers: qualifiers,
@@ -341,7 +389,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
       const updatedLedger = { ...prev.ledger };
       const { first, second } = prev.p2_current_picks;
       const r = prev.p2_round;
-      const currentGroup = prev.p2_groups[prev.p2_idx];
+      const currentGroup = prev.p2_groups[prev.p2_idx] || [];
 
       currentGroup.forEach((t) => {
         const opps = currentGroup.filter((o) => o.id !== t.id).map((o) => o.id);
@@ -392,6 +440,19 @@ export const SorterView: React.FC<SorterViewProps> = ({
       const top15 = ranked.slice(0, 15);
       const tier3 = ranked.slice(15, 30);
       const tier4 = ranked.slice(30, 50);
+
+      if (top15.length <= 1) {
+        return {
+          ...prev,
+          phase: 'results',
+          ledger: updatedLedger,
+          tier1: top15,
+          tier2: [],
+          tier3,
+          tier4,
+        };
+      }
+
       const phase3State = initPhase3MergeState(top15);
 
       return {
@@ -504,7 +565,11 @@ export const SorterView: React.FC<SorterViewProps> = ({
         <SorterIntro
           totalTrainees={poolTrainees.length}
           poolFilter={poolFilter}
-          onChangePoolFilter={setPoolFilter}
+          onChangePoolFilter={handleChangePoolFilter}
+          includeNpcs={includeNpcs}
+          onToggleIncludeNpcs={() => setIncludeNpcs((prev) => !prev)}
+          includeHumans={includeHumans}
+          onToggleIncludeHumans={() => setIncludeHumans((prev) => !prev)}
           poolCounts={poolCounts}
           hasActiveSession={hasSavedSession}
           activeSessionSummary={getSessionSummaryText()}
@@ -549,6 +614,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
               groupIdx={state.p1_idx}
               totalGroups={state.p1_groups.length}
               totalQualified={state.p1_qualifiers.length}
+              targetThreshold={getDynamicP1Threshold(Object.keys(state.ledger).length)}
               mode={mode}
               portraitLook={portraitLook}
               onTogglePick={handleP1Toggle}

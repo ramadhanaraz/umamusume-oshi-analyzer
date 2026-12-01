@@ -19,16 +19,29 @@ import {
   Heart,
   Globe,
   Sparkles,
+  Drama,
+  UserCheck,
+  Plus,
 } from 'lucide-react';
 import { PoolFilterMode } from '../../../types/trainee';
 
-type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming' | 'npc'>;
+export type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming' | 'npc' | 'human'>;
 
 interface SorterIntroProps {
   totalTrainees: number;
   poolFilter?: SorterPoolOption;
   onChangePoolFilter?: (pool: SorterPoolOption) => void;
-  poolCounts?: { all: number; jpPlayable: number; globalOnly: number };
+  includeNpcs?: boolean;
+  onToggleIncludeNpcs?: () => void;
+  includeHumans?: boolean;
+  onToggleIncludeHumans?: () => void;
+  poolCounts?: {
+    all: number;
+    jpPlayable: number;
+    globalOnly: number;
+    npc: number;
+    human: number;
+  };
   hasActiveSession?: boolean;
   activeSessionSummary?: string;
   onStart: () => void;
@@ -40,6 +53,10 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
   totalTrainees,
   poolFilter = 'all',
   onChangePoolFilter,
+  includeNpcs = true,
+  onToggleIncludeNpcs,
+  includeHumans = false,
+  onToggleIncludeHumans,
   poolCounts,
   hasActiveSession = false,
   activeSessionSummary = '',
@@ -168,14 +185,14 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-            Stuck with an empty list or torn between endless faves among <strong className="text-white font-bold">{totalTrainees}</strong> trainees? Let Agnes Digital guide you through this fun matchmaker tournament to seamlessly sort and rank your ultimate Oshi roster!
+            Stuck with an empty list or torn between endless faves among <strong className="text-white font-bold">{totalTrainees}</strong> trainees? Let Agnes Digital guide you through this interactive Oshi matchmaker to seamlessly sort and rank your ultimate Oshi roster!
           </p>
 
-          {/* Server & Pool Filter Pills */}
+          {/* Server & Pool Filter Pills + Story NPC & Staff / Human Toggles */}
           {onChangePoolFilter && (
             <div className="space-y-1.5 pt-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                Tournament Roster Pool
+                Oshi Matchmaker Pool
               </span>
               <div
                 className="flex flex-wrap items-center justify-center md:justify-start gap-1.5"
@@ -186,7 +203,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                   [
                     {
                       id: 'all',
-                      label: 'All Umas (JP + Upcoming)',
+                      label: 'All Umas',
                       count: poolCounts?.all,
                       activeClass: 'bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-md shadow-pink-600/25',
                     },
@@ -198,7 +215,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                     },
                     {
                       id: 'globalOnly',
-                      label: 'Global Server Only',
+                      label: 'Global Server',
                       count: poolCounts?.globalOnly,
                       activeClass: 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25',
                     },
@@ -210,7 +227,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                       key={pill.id}
                       type="button"
                       onClick={() => onChangePoolFilter(pill.id)}
-                      className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                      className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                         isSelected
                           ? pill.activeClass
                           : 'bg-slate-950/80 text-slate-300 border border-slate-800 hover:text-white hover:border-slate-700'
@@ -231,6 +248,70 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                     </button>
                   );
                 })}
+
+                {(onToggleIncludeNpcs || onToggleIncludeHumans) && (
+                  <div className="hidden sm:block h-5 w-px bg-slate-800 mx-0.5" aria-hidden="true" />
+                )}
+
+                {onToggleIncludeNpcs && (
+                  <button
+                    type="button"
+                    onClick={onToggleIncludeNpcs}
+                    aria-pressed={includeNpcs}
+                    className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 border cursor-pointer ${
+                      includeNpcs
+                        ? 'bg-violet-600/25 border-violet-400/70 text-violet-200 shadow-sm shadow-violet-600/20'
+                        : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+                    }`}
+                  >
+                    {includeNpcs ? (
+                      <Check className="w-3 h-3 shrink-0 text-violet-300" />
+                    ) : (
+                      <Plus className="w-3 h-3 shrink-0" />
+                    )}
+                    <Drama className="w-3 h-3 shrink-0" />
+                    <span>{includeNpcs ? 'Story NPCs' : 'Include Story NPCs'}</span>
+                    {poolCounts?.npc !== undefined && (
+                      <span
+                        className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
+                          includeNpcs ? 'bg-violet-950/70 text-violet-200' : 'bg-slate-900 text-slate-500'
+                        }`}
+                      >
+                        {poolCounts.npc}
+                      </span>
+                    )}
+                  </button>
+                )}
+
+                {onToggleIncludeHumans && (
+                  <button
+                    type="button"
+                    onClick={onToggleIncludeHumans}
+                    aria-pressed={includeHumans}
+                    className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 border cursor-pointer ${
+                      includeHumans
+                        ? 'bg-sky-600/25 border-sky-400/70 text-sky-200 shadow-sm shadow-sky-600/20'
+                        : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+                    }`}
+                  >
+                    {includeHumans ? (
+                      <Check className="w-3 h-3 shrink-0 text-sky-300" />
+                    ) : (
+                      <Plus className="w-3 h-3 shrink-0" />
+                    )}
+                    <UserCheck className="w-3 h-3 shrink-0" />
+                    <span>{includeHumans ? 'Staff / Humans' : 'Include Staff / Humans'}</span>
+                    {poolCounts?.human !== undefined && (
+                      <span
+                        className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
+                          includeHumans ? 'bg-sky-950/70 text-sky-200' : 'bg-slate-900 text-slate-500'
+                        }`}
+                      >
+                        {poolCounts.human}
+                      </span>
+                    )}
+                  </button>
+                )}
               </div>
             </div>
           )}

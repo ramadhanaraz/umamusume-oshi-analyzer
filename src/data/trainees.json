@@ -10,7 +10,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/special-week.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/special-week.webp",
     "costumes": [
       "Original",
       "Commander",
@@ -18,7 +18,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#EE6DCB",
@@ -81,14 +82,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/silence-suzuka.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/silence-suzuka.webp",
     "costumes": [
       "Original",
       "Summer"
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#29BD70",
@@ -151,7 +153,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/tokai-teio.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/tokai-teio.webp",
     "costumes": [
       "Original",
       "Festival",
@@ -159,7 +161,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3376D2",
@@ -222,7 +225,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/maruzensky.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/maruzensky.webp",
     "costumes": [
       "Original",
       "New Year",
@@ -230,7 +233,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#EA504A",
@@ -262,7 +266,7 @@
       "birthday": "May 19",
       "heightCm": 164,
       "weightNote": "Optimal form",
-      "dormitory": "Lives alone",
+      "dormitory": "Lives Alone (Off-Campus)",
       "schoolDivision": "Senior Division",
       "secrets": [
         "Did you know? She gets carsick when she's in the passenger seat.",
@@ -293,7 +297,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/fuji-kiseki.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/fuji-kiseki.webp",
     "costumes": [
       "Original",
       "Cheerleader",
@@ -301,7 +305,8 @@
     ],
     "release": {
       "jpDate": "2021-07-12",
-      "globalDate": "2025-10-02"
+      "globalDate": "2025-10-02",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#444745",
@@ -364,7 +369,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/oguri-cap.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/oguri-cap.webp",
     "costumes": [
       "Original",
       "Anime Collab",
@@ -372,7 +377,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3A7AD2",
@@ -435,7 +441,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/gold-ship.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/gold-ship.webp",
     "costumes": [
       "Original",
       "Project L'Arc",
@@ -443,7 +449,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#DA3C57",
@@ -506,14 +513,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/vodka.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/vodka.webp",
     "costumes": [
       "Original",
       "Christmas"
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#D4C200",
@@ -576,7 +584,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/daiwa-scarlet.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/daiwa-scarlet.webp",
     "costumes": [
       "Original",
       "Christmas",
@@ -584,7 +592,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#4F64D8",
@@ -647,7 +656,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/taiki-shuttle.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/taiki-shuttle.webp",
     "costumes": [
       "Original",
       "Valentine",
@@ -655,7 +664,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#73C032",
@@ -718,7 +728,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/grass-wonder.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/grass-wonder.webp",
     "costumes": [
       "Original",
       "New Year",
@@ -726,7 +736,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3A34AC",
@@ -789,14 +800,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/hishi-amazon.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/hishi-amazon.webp",
     "costumes": [
       "Original",
       "Wedding"
     ],
     "release": {
       "jpDate": "2021-06-21",
-      "globalDate": "2025-09-17"
+      "globalDate": "2025-09-17",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#2185D0",
@@ -859,7 +871,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mejiro-mcqueen.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mejiro-mcqueen.webp",
     "costumes": [
       "Original",
       "Anime Collab",
@@ -867,7 +879,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#00B5BE",
@@ -930,14 +943,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/el-condor-pasa.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/el-condor-pasa.webp",
     "costumes": [
       "Original",
       "Fantasy/Monk"
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#DD4E31",
@@ -1000,14 +1014,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/tm-opera-o.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/tm-opera-o.webp",
     "costumes": [
       "Original",
       "New Year"
     ],
     "release": {
       "jpDate": "2021-03-02",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#F271C4",
@@ -1070,14 +1085,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/narita-brian.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/narita-brian.webp",
     "costumes": [
       "Original",
       "BLAZE"
     ],
     "release": {
       "jpDate": "2021-05-17",
-      "globalDate": "2025-08-20"
+      "globalDate": "2025-08-20",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#75358C",
@@ -1140,7 +1156,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/symboli-rudolf.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/symboli-rudolf.webp",
     "costumes": [
       "Original",
       "Festival",
@@ -1148,7 +1164,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#1C7763",
@@ -1211,7 +1228,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/air-groove.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/air-groove.webp",
     "costumes": [
       "Original",
       "Wedding",
@@ -1219,7 +1236,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#0092CB",
@@ -1282,14 +1300,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/agnes-digital.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/agnes-digital.webp",
     "costumes": [
       "Original",
       "Halloween"
     ],
     "release": {
       "jpDate": "2021-09-20",
-      "globalDate": "2025-11-19"
+      "globalDate": "2025-11-19",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#F37F96",
@@ -1352,7 +1371,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/seiun-sky.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/seiun-sky.webp",
     "costumes": [
       "Original",
       "Summer",
@@ -1360,7 +1379,8 @@
     ],
     "release": {
       "jpDate": "2021-06-10",
-      "globalDate": "2025-09-07"
+      "globalDate": "2025-09-07",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#65D283",
@@ -1423,14 +1443,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/tamamo-cross.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/tamamo-cross.webp",
     "costumes": [
       "Original",
       "Festival"
     ],
     "release": {
       "jpDate": "2021-12-22",
-      "globalDate": "2026-01-22"
+      "globalDate": "2026-01-22",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3290D6",
@@ -1493,7 +1514,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/fine-motion.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/fine-motion.webp",
     "costumes": [
       "Original",
       "Tracen-ken",
@@ -1501,7 +1522,8 @@
     ],
     "release": {
       "jpDate": "2021-12-14",
-      "globalDate": "2026-01-15"
+      "globalDate": "2026-01-15",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#20A95C",
@@ -1564,7 +1586,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/biwa-hayahide.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/biwa-hayahide.webp",
     "costumes": [
       "Original",
       "Mecha",
@@ -1572,7 +1594,8 @@
     ],
     "release": {
       "jpDate": "2021-03-18",
-      "globalDate": "2025-07-10"
+      "globalDate": "2025-07-10",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#B03D81",
@@ -1635,7 +1658,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mayano-top-gun.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mayano-top-gun.webp",
     "costumes": [
       "Original",
       "Halloween",
@@ -1643,7 +1666,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#F57D38",
@@ -1706,7 +1730,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/manhattan-cafe.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/manhattan-cafe.webp",
     "costumes": [
       "Original",
       "Wedding",
@@ -1714,7 +1738,8 @@
     ],
     "release": {
       "jpDate": "2021-10-20",
-      "globalDate": "2025-12-08"
+      "globalDate": "2025-12-08",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#494541",
@@ -1777,14 +1802,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mihono-bourbon.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mihono-bourbon.webp",
     "costumes": [
       "Original",
       "Valentine"
     ],
     "release": {
       "jpDate": "2021-03-09",
-      "globalDate": "2025-07-02"
+      "globalDate": "2025-07-02",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#EE60A1",
@@ -1847,14 +1873,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mejiro-ryan.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mejiro-ryan.webp",
     "costumes": [
       "Original",
       "Valentine"
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#14BAAE",
@@ -1917,14 +1944,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/hishi-akebono.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/hishi-akebono.webp",
     "costumes": [
       "Original",
       "Halloween"
     ],
     "release": {
       "jpDate": "2021-09-10",
-      "globalDate": "2025-11-11"
+      "globalDate": "2025-11-11",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#208BCD",
@@ -1987,7 +2015,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/yukino-bijin.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/yukino-bijin.webp",
     "costumes": [
       "Original",
       "Valentine",
@@ -1995,7 +2023,8 @@
     ],
     "release": {
       "jpDate": "2022-09-12",
-      "globalDate": "2026-08-05"
+      "globalDate": "2026-08-05",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#AF7E51",
@@ -2058,7 +2087,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/rice-shower.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/rice-shower.webp",
     "costumes": [
       "Original",
       "Food Festival",
@@ -2066,7 +2095,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#384A86",
@@ -2129,7 +2159,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/ines-fujin.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/ines-fujin.webp",
     "costumes": [
       "Original",
       "Deserted Island",
@@ -2137,7 +2167,8 @@
     ],
     "release": {
       "jpDate": "2022-05-10",
-      "globalDate": "2026-04-30"
+      "globalDate": "2026-04-30",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#F078C5",
@@ -2200,7 +2231,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/agnes-tachyon.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/agnes-tachyon.webp",
     "costumes": [
       "Original",
       "Alt Version",
@@ -2208,7 +2239,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#35B2B6",
@@ -2271,14 +2303,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/admire-vega.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/admire-vega.webp",
     "costumes": [
       "Original",
       "Christmas"
     ],
     "release": {
       "jpDate": "2022-02-16",
-      "globalDate": "2026-03-05"
+      "globalDate": "2026-03-05",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3865A1",
@@ -2341,14 +2374,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/inari-one.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/inari-one.webp",
     "costumes": [
       "Original",
       "Festival"
     ],
     "release": {
       "jpDate": "2022-06-10",
-      "globalDate": "2026-05-28"
+      "globalDate": "2026-05-28",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#AE419E",
@@ -2411,7 +2445,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/winning-ticket.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/winning-ticket.webp",
     "costumes": [
       "Original",
       "U.A.F.",
@@ -2419,7 +2453,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#DD3D5B",
@@ -2482,14 +2517,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/air-shakur.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/air-shakur.webp",
     "costumes": [
       "Original",
       "Halloween"
     ],
     "release": {
       "jpDate": "2022-07-11",
-      "globalDate": "2026-06-18"
+      "globalDate": "2026-06-18",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#2459B4",
@@ -2552,7 +2588,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/eishin-flash.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/eishin-flash.webp",
     "costumes": [
       "Original",
       "Summer Trip",
@@ -2560,7 +2596,8 @@
     ],
     "release": {
       "jpDate": "2021-08-20",
-      "globalDate": "2025-10-30"
+      "globalDate": "2025-10-30",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3D3B3A",
@@ -2623,14 +2660,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/curren-chan.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/curren-chan.webp",
     "costumes": [
       "Original",
       "Wedding"
     ],
     "release": {
       "jpDate": "2021-04-15",
-      "globalDate": "2025-07-27"
+      "globalDate": "2025-07-27",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#F86669",
@@ -2693,14 +2731,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/kawakami-princess.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/kawakami-princess.webp",
     "costumes": [
       "Original",
       "Festival"
     ],
     "release": {
       "jpDate": "2021-10-11",
-      "globalDate": "2025-12-01"
+      "globalDate": "2025-12-01",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#E146A7",
@@ -2763,7 +2802,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/gold-city.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/gold-city.webp",
     "costumes": [
       "Original",
       "Deserted Island",
@@ -2771,7 +2810,8 @@
     ],
     "release": {
       "jpDate": "2021-07-20",
-      "globalDate": "2025-10-07"
+      "globalDate": "2025-10-07",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#245099",
@@ -2834,7 +2874,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/sakura-bakushin-o.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/sakura-bakushin-o.webp",
     "costumes": [
       "Original",
       "Ballroom",
@@ -2842,7 +2882,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#EE6FAB",
@@ -2905,14 +2946,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/seeking-the-pearl.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/seeking-the-pearl.webp",
     "costumes": [
       "Original",
       "Halloween"
     ],
     "release": {
       "jpDate": "2022-09-20",
-      "globalDate": "2026-08-12"
+      "globalDate": "2026-08-12",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#B02D40",
@@ -2975,14 +3017,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/shinko-windy.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/shinko-windy.webp",
     "costumes": [
       "Original",
       "Chomp-Chomp ☆ Scamp"
     ],
     "release": {
       "jpDate": "2023-02-13",
-      "globalDate": "2026-11-21"
+      "globalDate": "2026-11-21",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#63666A",
@@ -3045,14 +3088,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/sweep-tosho.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/sweep-tosho.webp",
     "costumes": [
       "Original",
       "Wedding"
     ],
     "release": {
       "jpDate": "2022-06-20",
-      "globalDate": "2026-06-04"
+      "globalDate": "2026-06-04",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#926DDA",
@@ -3115,7 +3159,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/super-creek.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/super-creek.webp",
     "costumes": [
       "Original",
       "Warfare",
@@ -3123,7 +3167,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#5693DA",
@@ -3186,7 +3231,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/smart-falcon.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/smart-falcon.webp",
     "costumes": [
       "Original",
       "Parade",
@@ -3194,7 +3239,8 @@
     ],
     "release": {
       "jpDate": "2021-05-06",
-      "globalDate": "2025-08-11"
+      "globalDate": "2025-08-11",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#F8587B",
@@ -3257,14 +3303,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/zenno-rob-roy.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/zenno-rob-roy.webp",
     "costumes": [
       "Original",
       "Autumn"
     ],
     "release": {
       "jpDate": "2022-12-12",
-      "globalDate": "2026-10-07"
+      "globalDate": "2026-10-07",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#5F9B26",
@@ -3327,7 +3374,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/tosen-jordan.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/tosen-jordan.webp",
     "costumes": [
       "Original",
       "Halloween",
@@ -3335,7 +3382,8 @@
     ],
     "release": {
       "jpDate": "2021-11-08",
-      "globalDate": "2025-12-18"
+      "globalDate": "2025-12-18",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#25B8AE",
@@ -3398,14 +3446,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/nakayama-festa.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/nakayama-festa.webp",
     "costumes": [
       "Original",
       "Christmas"
     ],
     "release": {
       "jpDate": "2022-11-09",
-      "globalDate": "2026-09-15"
+      "globalDate": "2026-09-15",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#C0453F",
@@ -3468,7 +3517,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/narita-taishin.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/narita-taishin.webp",
     "costumes": [
       "Original",
       "Mecha",
@@ -3476,7 +3525,8 @@
     ],
     "release": {
       "jpDate": "2021-04-26",
-      "globalDate": "2025-08-03"
+      "globalDate": "2025-08-03",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#E575CE",
@@ -3539,14 +3589,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/nishino-flower.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/nishino-flower.webp",
     "costumes": [
       "Original",
       "Wedding"
     ],
     "release": {
       "jpDate": "2022-04-11",
-      "globalDate": "2026-04-12"
+      "globalDate": "2026-04-12",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#E26ECB",
@@ -3609,14 +3660,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/haru-urara.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/haru-urara.webp",
     "costumes": [
       "Original",
       "New Year"
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#FA7395",
@@ -3679,14 +3731,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/bamboo-memory.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/bamboo-memory.webp",
     "costumes": [
       "Original",
       "Summer Trip"
     ],
     "release": {
       "jpDate": "2022-08-10",
-      "globalDate": "2026-07-07"
+      "globalDate": "2026-07-07",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#366965",
@@ -3749,13 +3802,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/biko-pegasus.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/biko-pegasus.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2024-02-14",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-08-03"
     },
     "colors": {
       "primary": "#E7396F",
@@ -3818,14 +3872,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/marvelous-sunday.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/marvelous-sunday.webp",
     "costumes": [
       "Original",
       "Halloween"
     ],
     "release": {
       "jpDate": "2023-06-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-02-21"
     },
     "colors": {
       "primary": "#CA46B0",
@@ -3888,14 +3943,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/matikanefukukitaru.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/matikanefukukitaru.webp",
     "costumes": [
       "Original",
       "Full Armor"
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3D89E9",
@@ -3958,14 +4014,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/mr-cb.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mr-cb.webp",
     "costumes": [
       "Original",
       "New Year"
     ],
     "release": {
       "jpDate": "2023-02-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2026-12-01"
     },
     "colors": {
       "primary": "#6FC346",
@@ -3997,7 +4054,7 @@
       "birthday": "April 7",
       "heightCm": 166,
       "weightNote": "No change",
-      "dormitory": "Lives alone",
+      "dormitory": "Lives Alone (Off-Campus)",
       "schoolDivision": "Senior Division",
       "secrets": [
         "Did you know? She's not great with elevators.",
@@ -4028,14 +4085,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/meisho-doto.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/meisho-doto.webp",
     "costumes": [
       "Original",
       "Halloween"
     ],
     "release": {
       "jpDate": "2021-08-11",
-      "globalDate": "2025-10-21"
+      "globalDate": "2025-10-21",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#46449B",
@@ -4098,14 +4156,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mejiro-dober.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mejiro-dober.webp",
     "costumes": [
       "Original",
       "Camping"
     ],
     "release": {
       "jpDate": "2021-11-19",
-      "globalDate": "2025-12-28"
+      "globalDate": "2025-12-28",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#19B49E",
@@ -4168,7 +4227,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/nice-nature.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/nice-nature.webp",
     "costumes": [
       "Original",
       "New Year",
@@ -4176,7 +4235,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#28A959",
@@ -4239,7 +4299,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/king-halo.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/king-halo.webp",
     "costumes": [
       "Original",
       "Wedding",
@@ -4247,7 +4307,8 @@
     ],
     "release": {
       "jpDate": "2021-02-24",
-      "globalDate": "2025-06-26"
+      "globalDate": "2025-06-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#0E9451",
@@ -4310,14 +4371,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/matikanetannhauser.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/matikanetannhauser.webp",
     "costumes": [
       "Original",
       "Sports Festival"
     ],
     "release": {
       "jpDate": "2022-02-24",
-      "globalDate": "2026-03-12"
+      "globalDate": "2026-03-12",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#0F8DCE",
@@ -4380,14 +4442,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/ikuno-dictus.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/ikuno-dictus.webp",
     "costumes": [
       "Original",
       "New Year"
     ],
     "release": {
       "jpDate": "2024-02-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-08-10"
     },
     "colors": {
       "primary": "#49B73F",
@@ -4450,14 +4513,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mejiro-palmer.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mejiro-palmer.webp",
     "costumes": [
       "Original",
       "Christmas"
     ],
     "release": {
       "jpDate": "2022-05-20",
-      "globalDate": "2026-05-10"
+      "globalDate": "2026-05-10",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#27C79C",
@@ -4520,14 +4584,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/daitaku-helios.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/daitaku-helios.webp",
     "costumes": [
       "Original",
       "Ballroom"
     ],
     "release": {
       "jpDate": "2023-01-20",
-      "globalDate": "2026-11-05"
+      "globalDate": "2026-11-05",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#5B64D5",
@@ -4590,13 +4655,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/twin-turbo.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/twin-turbo.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2023-02-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2026-12-01"
     },
     "colors": {
       "primary": "#1985D2",
@@ -4659,7 +4725,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/satono-diamond.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/satono-diamond.webp",
     "costumes": [
       "Original",
       "Project L'Arc",
@@ -4667,7 +4733,8 @@
     ],
     "release": {
       "jpDate": "2022-03-07",
-      "globalDate": "2026-03-22"
+      "globalDate": "2026-03-22",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#94BF01",
@@ -4730,7 +4797,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/kitasan-black.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/kitasan-black.webp",
     "costumes": [
       "Original",
       "Anime Collab",
@@ -4738,7 +4805,8 @@
     ],
     "release": {
       "jpDate": "2022-02-24",
-      "globalDate": "2026-03-12"
+      "globalDate": "2026-03-12",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#5A6065",
@@ -4801,14 +4869,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/sakura-chiyono-o.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/sakura-chiyono-o.webp",
     "costumes": [
       "Original",
       "Ballroom"
     ],
     "release": {
       "jpDate": "2022-01-20",
-      "globalDate": "2026-02-11"
+      "globalDate": "2026-02-11",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#F9879D",
@@ -4871,14 +4940,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/sirius-symboli.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/sirius-symboli.webp",
     "costumes": [
       "Original",
       "Twinkle Legends"
     ],
     "release": {
       "jpDate": "2023-07-21",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-03-15"
     },
     "colors": {
       "primary": "#248379",
@@ -4941,14 +5011,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mejiro-ardan.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mejiro-ardan.webp",
     "costumes": [
       "Original",
       "Ballroom"
     ],
     "release": {
       "jpDate": "2022-02-08",
-      "globalDate": "2026-02-25"
+      "globalDate": "2026-02-25",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#28BAA5",
@@ -5011,14 +5082,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/yaeno-muteki.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/yaeno-muteki.webp",
     "costumes": [
       "Original",
       "Warfare"
     ],
     "release": {
       "jpDate": "2022-04-19",
-      "globalDate": "2026-04-20"
+      "globalDate": "2026-04-20",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#DA483A",
@@ -5081,13 +5153,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/tsurumaru-tsuyoshi.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/tsurumaru-tsuyoshi.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-02-14",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-04-07"
     },
     "colors": {
       "primary": "#8F4DAC",
@@ -5149,7 +5222,7 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mejiro-bright.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mejiro-bright.webp",
     "costumes": [
       "Original",
       "Summer",
@@ -5157,7 +5230,8 @@
     ],
     "release": {
       "jpDate": "2022-03-18",
-      "globalDate": "2026-03-26"
+      "globalDate": "2026-03-26",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#45C5C1",
@@ -5220,13 +5294,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/daring-tact.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/daring-tact.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-11-16",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-06-14"
     },
     "colors": {
       "primary": "#79C6DB",
@@ -5289,14 +5364,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/sakura-laurel.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/sakura-laurel.webp",
     "costumes": [
       "Original",
       "New Year"
     ],
     "release": {
       "jpDate": "2023-04-10",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-01-05"
     },
     "colors": {
       "primary": "#F0638A",
@@ -5358,7 +5434,7 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/narita-top-road.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/narita-top-road.webp",
     "costumes": [
       "Original",
       "Tracen-ken",
@@ -5366,7 +5442,8 @@
     ],
     "release": {
       "jpDate": "2023-08-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-04-07"
     },
     "colors": {
       "primary": "#EA5BC0",
@@ -5429,14 +5506,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/yamanin-zephyr.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/yamanin-zephyr.webp",
     "costumes": [
       "Original",
       "Valentine"
     ],
     "release": {
       "jpDate": "2022-10-19",
-      "globalDate": "2026-09-01"
+      "globalDate": "2026-09-01",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#5192C1",
@@ -5498,13 +5576,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/furioso.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/furioso.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-01-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-03-21"
     },
     "colors": {
       "primary": "#3F54BF",
@@ -5536,7 +5615,7 @@
       "birthday": "May 1",
       "heightCm": 161,
       "weightNote": "Right on target",
-      "dormitory": "Lives alone",
+      "dormitory": "Lives Alone (Off-Campus)",
       "schoolDivision": "Senior Division",
       "secrets": [
         "Did you know? She can tell from a single bite whether a carrot was grown in Funabashi.",
@@ -5567,14 +5646,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/transcend.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/transcend.webp",
     "costumes": [
       "Original",
       "Onsen"
     ],
     "release": {
       "jpDate": "2024-03-12",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-08-21"
     },
     "colors": {
       "primary": "#13A9B0",
@@ -5637,13 +5717,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/espoir-city.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/espoir-city.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-09-09",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-08-25"
     },
     "colors": {
       "primary": "#D93842",
@@ -5706,14 +5787,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/north-flight.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/north-flight.webp",
     "costumes": [
       "Original",
       "Ballroom"
     ],
     "release": {
       "jpDate": "2024-05-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-10-07"
     },
     "colors": {
       "primary": "#CA3B61",
@@ -5776,14 +5858,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/symboli-kris-s.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/symboli-kris-s.webp",
     "costumes": [
       "Original",
       "Halloween"
     ],
     "release": {
       "jpDate": "2023-03-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2026-12-20"
     },
     "colors": {
       "primary": "#12762F",
@@ -5845,14 +5928,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/tanino-gimlet.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/tanino-gimlet.webp",
     "costumes": [
       "Original",
       "Ballroom"
     ],
     "release": {
       "jpDate": "2023-05-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-01-31"
     },
     "colors": {
       "primary": "#DAB610",
@@ -5914,14 +5998,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/daiichi-ruby.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/daiichi-ruby.webp",
     "costumes": [
       "Original",
       "Ballroom"
     ],
     "release": {
       "jpDate": "2023-03-10",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2026-12-14"
     },
     "colors": {
       "primary": "#D2445D",
@@ -5983,14 +6068,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/mejiro-ramonu.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/mejiro-ramonu.webp",
     "costumes": [
       "Original",
       "Wedding"
     ],
     "release": {
       "jpDate": "2023-10-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-05-15"
     },
     "colors": {
       "primary": "#4BB6AF",
@@ -6052,14 +6138,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/aston-machan.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/aston-machan.webp",
     "costumes": [
       "Original",
       "Valentine"
     ],
     "release": {
       "jpDate": "2022-10-11",
-      "globalDate": "2026-08-25"
+      "globalDate": "2026-08-25",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#CF4436",
@@ -6121,14 +6208,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/satono-crown.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/satono-crown.webp",
     "costumes": [
       "Original",
       "Summer"
     ],
     "release": {
       "jpDate": "2023-12-11",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-06-20"
     },
     "colors": {
       "primary": "#21713A",
@@ -6190,14 +6278,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/cheval-grand.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/cheval-grand.webp",
     "costumes": [
       "Original",
       "Summer"
     ],
     "release": {
       "jpDate": "2023-12-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-06-26"
     },
     "colors": {
       "primary": "#64C3C1",
@@ -6259,13 +6348,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/verxina.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/verxina.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-05-12",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-06-05"
     },
     "colors": {
       "primary": "#4747CC",
@@ -6328,14 +6418,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/vivlos.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/vivlos.webp",
     "costumes": [
       "Original",
       "Summer"
     ],
     "release": {
       "jpDate": "2024-01-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-07-16"
     },
     "colors": {
       "primary": "#404FB1",
@@ -6398,13 +6489,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/dantsu-flame.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/dantsu-flame.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-10-18",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-09-20"
     },
     "colors": {
       "primary": "#E97D97",
@@ -6467,14 +6559,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/ksmiracle.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/ksmiracle.webp",
     "costumes": [
       "Original",
       "Alt Version"
     ],
     "release": {
       "jpDate": "2023-09-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-04-25"
     },
     "colors": {
       "primary": "#85AAE1",
@@ -6536,14 +6629,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/jungle-pocket.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/jungle-pocket.webp",
     "costumes": [
       "Original",
       "Cheerleader"
     ],
     "release": {
       "jpDate": "2024-06-13",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-10-23"
     },
     "colors": {
       "primary": "#6AC43C",
@@ -6605,13 +6699,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/believe.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/believe.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-09-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-09-01"
     },
     "colors": {
       "primary": "#4BAECE",
@@ -6673,13 +6768,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/no-reason.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/no-reason.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-03-21",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-04-30"
     },
     "colors": {
       "primary": "#CB243E",
@@ -6742,13 +6838,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/still-in-love.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/still-in-love.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-08-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-08-14"
     },
     "colors": {
       "primary": "#D83A43",
@@ -6811,14 +6908,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/copano-rickey.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/copano-rickey.webp",
     "costumes": [
       "Original",
       "Parade"
     ],
     "release": {
       "jpDate": "2022-08-19",
-      "globalDate": "2026-07-16"
+      "globalDate": "2026-07-16",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#EEB42A",
@@ -6880,14 +6978,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/hokko-tarumae.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/hokko-tarumae.webp",
     "costumes": [
       "Original",
       "Summer Trip"
     ],
     "release": {
       "jpDate": "2023-01-10",
-      "globalDate": "2026-10-24"
+      "globalDate": "2026-10-24",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#D94149",
@@ -6949,14 +7048,15 @@
     "isPlayable": true,
     "isReleasedGlobal": true,
     "raceImage": "/trainees/race/wonder-acute.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/wonder-acute.webp",
     "costumes": [
       "Original",
       "Onsen"
     ],
     "release": {
       "jpDate": "2022-11-17",
-      "globalDate": "2026-09-24"
+      "globalDate": "2026-09-24",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#D85081",
@@ -7018,14 +7118,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/sounds-of-earth.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/sounds-of-earth.webp",
     "costumes": [
       "Original",
       "Valentine"
     ],
     "release": {
       "jpDate": "2024-04-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-09-16"
     },
     "colors": {
       "primary": "#CA4640",
@@ -7088,13 +7189,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/royce-and-royce.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/royce-and-royce.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-02-14",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-12-10"
     },
     "colors": {
       "primary": "#E69A22",
@@ -7157,14 +7259,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/katsuragi-ace.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/katsuragi-ace.webp",
     "costumes": [
       "Original",
       "New Year"
     ],
     "release": {
       "jpDate": "2023-07-10",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-03-07"
     },
     "colors": {
       "primary": "#7DB0E0",
@@ -7226,14 +7329,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/neo-universe.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/neo-universe.webp",
     "costumes": [
       "Original",
       "Autumn"
     ],
     "release": {
       "jpDate": "2023-04-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-01-11"
     },
     "colors": {
       "primary": "#5ABAE6",
@@ -7296,14 +7400,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/hishi-miracle.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/hishi-miracle.webp",
     "costumes": [
       "Original",
       "Alt Version"
     ],
     "release": {
       "jpDate": "2023-05-10",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-01-25"
     },
     "colors": {
       "primary": "#4A71B2",
@@ -7366,14 +7471,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/tap-dance-city.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/tap-dance-city.webp",
     "costumes": [
       "Original",
       "Ballroom"
     ],
     "release": {
       "jpDate": "2023-11-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-06-06"
     },
     "colors": {
       "primary": "#D44853",
@@ -7436,14 +7542,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/duramente.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/duramente.webp",
     "costumes": [
       "Original",
       "Claret Nosferatu"
     ],
     "release": {
       "jpDate": "2024-02-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-08-10"
     },
     "colors": {
       "primary": "#BF3344",
@@ -7506,14 +7613,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/rhein-kraft.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/rhein-kraft.webp",
     "costumes": [
       "Original",
       "Alt Version"
     ],
     "release": {
       "jpDate": "2024-03-21",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-08-27"
     },
     "colors": {
       "primary": "#F15B75",
@@ -7576,14 +7684,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/cesario.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/cesario.webp",
     "costumes": [
       "Original",
       "Wedding"
     ],
     "release": {
       "jpDate": "2024-09-10",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-12-22"
     },
     "colors": {
       "primary": "#948EAB",
@@ -7646,14 +7755,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/air-messiah.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/air-messiah.webp",
     "costumes": [
       "Original",
       "On the Wings of Dreams"
     ],
     "release": {
       "jpDate": "2024-11-18",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-02-07"
     },
     "colors": {
       "primary": "#2C2F9D",
@@ -7716,13 +7826,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/daring-heart.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/daring-heart.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-05-11",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-02-06"
     },
     "colors": {
       "primary": "#D0BA00",
@@ -7785,14 +7896,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/fusaichi-pandora.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/fusaichi-pandora.webp",
     "costumes": [
       "Original",
       "Summer"
     ],
     "release": {
       "jpDate": "2025-07-22",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-07-23"
     },
     "colors": {
       "primary": "#FD637F",
@@ -7855,13 +7967,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/buena-vista.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/buena-vista.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-11-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-10-12"
     },
     "colors": {
       "primary": "#C0AF3B",
@@ -7924,13 +8037,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/orfevre.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/orfevre.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-02-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-04-14"
     },
     "colors": {
       "primary": "#BE4134",
@@ -7993,14 +8107,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/gentildonna.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/gentildonna.webp",
     "costumes": [
       "Original",
       "Wedding"
     ],
     "release": {
       "jpDate": "2024-08-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-12-11"
     },
     "colors": {
       "primary": "#CF2F2B",
@@ -8063,13 +8178,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/win-variation.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/win-variation.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2024-12-10",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-02-22"
     },
     "colors": {
       "primary": "#C1213C",
@@ -8132,13 +8248,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/admire-groove.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/admire-groove.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-04-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-01-23"
     },
     "colors": {
       "primary": "#344D99",
@@ -8200,14 +8317,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/dream-journey.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/dream-journey.webp",
     "costumes": [
       "Original",
       "Christmas"
     ],
     "release": {
       "jpDate": "2024-06-26",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-11-01"
     },
     "colors": {
       "primary": "#332D1F",
@@ -8270,13 +8388,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/calstone-light-o.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/calstone-light-o.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2024-07-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-11-16"
     },
     "colors": {
       "primary": "#131B4C",
@@ -8339,14 +8458,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/durandal.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/durandal.webp",
     "costumes": [
       "Original",
       "Décoration Sacrée"
     ],
     "release": {
       "jpDate": "2024-09-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2027-12-29"
     },
     "colors": {
       "primary": "#EFA605",
@@ -8409,14 +8529,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/bubble-gum-fellow.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/bubble-gum-fellow.webp",
     "costumes": [
       "Original",
       "New Year"
     ],
     "release": {
       "jpDate": "2024-10-11",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-01-12"
     },
     "colors": {
       "primary": "#E5BD00",
@@ -8479,14 +8600,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/fenomeno.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/fenomeno.webp",
     "costumes": [
       "Original",
       "Violet Flame of Fortitude"
     ],
     "release": {
       "jpDate": "2025-04-21",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-05-21"
     },
     "colors": {
       "primary": "#574A74",
@@ -8549,13 +8671,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/almond-eye.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/almond-eye.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-02-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-12-17"
     },
     "colors": {
       "primary": "#69A9E9",
@@ -8618,13 +8741,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/lucky-lilac.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/lucky-lilac.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-04-10",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-01-16"
     },
     "colors": {
       "primary": "#454152",
@@ -8687,13 +8811,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/gran-alegria.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/gran-alegria.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-03-11",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-04-24"
     },
     "colors": {
       "primary": "#53565A",
@@ -8756,14 +8881,15 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/loves-only-you.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/loves-only-you.webp",
     "costumes": [
       "Original",
       "Beyond Dreams"
     ],
     "release": {
       "jpDate": "2025-05-21",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-06-11"
     },
     "colors": {
       "primary": "#424840",
@@ -8826,13 +8952,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/chrono-genesis.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/chrono-genesis.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-06-13",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-06-26"
     },
     "colors": {
       "primary": "#464647",
@@ -8895,13 +9022,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/curren-bouquetdor.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/curren-bouquetdor.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-06-15",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-03-02"
     },
     "colors": {
       "primary": "#8E8180",
@@ -8964,13 +9092,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/stay-gold.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/stay-gold.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2025-12-21",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-11-03"
     },
     "colors": {
       "primary": "#BFB33E",
@@ -9032,13 +9161,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/red-desire.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/red-desire.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-05-20",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-02-12"
     },
     "colors": {
       "primary": "#CB3A43",
@@ -9100,13 +9230,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/kiseki.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/kiseki.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-01-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2028-11-22"
     },
     "colors": {
       "primary": "#2C9C46",
@@ -9168,13 +9299,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/epiphaneia.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/epiphaneia.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-08-24",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-04-18"
     },
     "colors": {
       "primary": "#17AF87",
@@ -9236,13 +9368,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/victoire-pisa.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/victoire-pisa.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-03-19",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-01-01"
     },
     "colors": {
       "primary": "#4146B8",
@@ -9304,13 +9437,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/rose-kingdom.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/rose-kingdom.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-09-18",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-05-05"
     },
     "colors": {
       "primary": "#CB363D",
@@ -9372,13 +9506,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/rulership.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/rulership.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-07-21",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-03-26"
     },
     "colors": {
       "primary": "#BEAB08",
@@ -9440,13 +9575,14 @@
     "isPlayable": true,
     "isReleasedGlobal": false,
     "raceImage": "/trainees/race/phalaenopsis.webp",
-    "casualImage": null,
+    "casualImage": "/trainees/casual/phalaenopsis.webp",
     "costumes": [
       "Original"
     ],
     "release": {
       "jpDate": "2026-09-11",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": "2029-05-01"
     },
     "colors": {
       "primary": "#5BA4D9",
@@ -9513,7 +9649,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3DC3C2",
@@ -9577,7 +9714,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#FA83CB",
@@ -9643,7 +9781,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#009CBD",
@@ -9710,7 +9849,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#822B4A",
@@ -9760,65 +9900,6 @@
     }
   },
   {
-    "id": "casino-drive",
-    "charaId": 1139,
-    "category": "upcoming",
-    "nameEn": "Casino Drive",
-    "nameJp": "カジノドライヴ",
-    "emoji": "🎰",
-    "baseRarity": 3,
-    "isPlayable": false,
-    "isReleasedGlobal": false,
-    "raceImage": "",
-    "casualImage": null,
-    "costumes": [
-      "Upcoming"
-    ],
-    "release": {
-      "jpDate": "",
-      "globalDate": null
-    },
-    "colors": {
-      "primary": "#5198B0",
-      "secondary": "#DDE4E2"
-    },
-    "surface": {
-      "turf": "G",
-      "dirt": "G"
-    },
-    "distance": {
-      "short": "G",
-      "mile": "G",
-      "medium": "G",
-      "long": "G"
-    },
-    "style": {
-      "front": "G",
-      "pace": "G",
-      "late": "G",
-      "end": "G"
-    },
-    "bio": {
-      "tagline": "A project leader taking on the world's highest summit.",
-      "introQuote": "I'm Casino Drive. No matter how high the summit, every step takes you closer to the goal. I await your courageous investment.",
-      "voiceActor": {
-        "en": "",
-        "jp": "愛美"
-      },
-      "birthday": "March 7",
-      "heightCm": 165,
-      "weightNote": "",
-      "dormitory": "",
-      "schoolDivision": "",
-      "secrets": [
-        "Did you know? Her older sisters used to treat her like a dress-up doll when she was little."
-      ],
-      "realHorse": {
-        "record": "4-1-1-5"
-      }
-    }
-  },
-  {
     "id": "marche-lorraine",
     "charaId": 1140,
     "category": "upcoming",
@@ -9835,7 +9916,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#8B1538",
@@ -9901,7 +9983,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#7E2D40",
@@ -9933,7 +10016,7 @@
       "birthday": "March 10",
       "heightCm": 160,
       "weightNote": "",
-      "dormitory": "",
+      "dormitory": "Off-Campus / None",
       "schoolDivision": "",
       "secrets": [
         "Did you know? She has three pairs of jeans that she is carefully breaking in.",
@@ -9967,7 +10050,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#3CBBA7",
@@ -10032,7 +10116,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#4EA547",
@@ -10064,7 +10149,7 @@
       "birthday": "February 10",
       "heightCm": 155,
       "weightNote": "",
-      "dormitory": "",
+      "dormitory": "Off-Campus / None",
       "schoolDivision": "",
       "secrets": [
         "Did you know? If you want to know how she is doing, checking her older sister's Umastagram is faster."
@@ -10097,7 +10182,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#DA483A",
@@ -10129,11 +10215,71 @@
       "birthday": "May 23",
       "heightCm": 158,
       "weightNote": "",
-      "dormitory": "",
+      "dormitory": "Off-Campus / None",
       "schoolDivision": "",
       "secrets": [],
       "realHorse": {
         "record": "6-2-1-13"
+      }
+    }
+  },
+  {
+    "id": "casino-drive",
+    "charaId": 1139,
+    "category": "npc",
+    "nameEn": "Casino Drive",
+    "nameJp": "カジノドライヴ",
+    "emoji": "🎰",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/casino-drive.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#5198B0",
+      "secondary": "#DDE4E2"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "A project leader taking on the world's highest summit.",
+      "introQuote": "I'm Casino Drive. No matter how high the summit, every step takes you closer to the goal. I await your courageous investment.",
+      "voiceActor": {
+        "en": "",
+        "jp": "愛美"
+      },
+      "birthday": "March 7",
+      "heightCm": 165,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? Her older sisters used to treat her like a dress-up doll when she was little."
+      ],
+      "realHorse": {
+        "record": "4-1-1-5"
       }
     }
   },
@@ -10154,7 +10300,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#FFFFFF",
@@ -10186,7 +10333,7 @@
       "birthday": "March 20",
       "heightCm": 163,
       "weightNote": "",
-      "dormitory": "",
+      "dormitory": "Off-Campus / None",
       "schoolDivision": "",
       "secrets": [
         "Did you know? She's really good at tongue twisters."
@@ -10210,7 +10357,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#ED4F44",
@@ -10242,7 +10390,7 @@
       "birthday": "April 1",
       "heightCm": 160,
       "weightNote": "",
-      "dormitory": "",
+      "dormitory": "Off-Campus / None",
       "schoolDivision": "",
       "secrets": [
         "Did you know? She's popular among foodies for her soba noodle blog."
@@ -10266,7 +10414,8 @@
     ],
     "release": {
       "jpDate": "",
-      "globalDate": null
+      "globalDate": null,
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#6973AB",
@@ -10298,10 +10447,1503 @@
       "birthday": "March 14",
       "heightCm": 154,
       "weightNote": "",
-      "dormitory": "",
+      "dormitory": "Off-Campus / None",
       "schoolDivision": "",
       "secrets": [
         "Did you know? On social media she only posts pics of clothes she's bought or her nails after she's done them."
+      ]
+    }
+  },
+  {
+    "id": "montjeu",
+    "charaId": 2004,
+    "category": "npc",
+    "nameEn": "Montjeu",
+    "nameJp": "モンジュー",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/montjeu.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#DA483A",
+      "secondary": "#FFDA93"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "",
+        "jp": "櫻庭有紗"
+      },
+      "birthday": "April 4",
+      "heightCm": 172,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [],
+      "realHorse": {
+        "record": "11-2-0-3"
+      }
+    }
+  },
+  {
+    "id": "venus-paques",
+    "charaId": 2005,
+    "category": "npc",
+    "nameEn": "Venus Paques",
+    "nameJp": "ヴェニュスパーク",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/venus-paques.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#215A95",
+      "secondary": "#DB4977"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "",
+        "jp": "折原日菜"
+      },
+      "birthday": "April 27",
+      "heightCm": 155,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? Her master sometimes scolds her for being far too sloppy in her private life."
+      ]
+    }
+  },
+  {
+    "id": "rigantona",
+    "charaId": 2006,
+    "category": "npc",
+    "nameEn": "Rigantona",
+    "nameJp": "リガントーナ",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/rigantona.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#DA6642",
+      "secondary": "#755151"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "",
+        "jp": "井料愛良"
+      },
+      "birthday": "April 22",
+      "heightCm": 170,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She wears fluffy loungewear because she catches colds easily."
+      ]
+    }
+  },
+  {
+    "id": "sonon-elfie",
+    "charaId": 2007,
+    "category": "npc",
+    "nameEn": "Sonon Elfie",
+    "nameJp": "ソノンエルフィー",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/sonon-elfie.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#F07736",
+      "secondary": "#FFA6D1"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "",
+        "jp": "小清水亜美"
+      },
+      "birthday": "March 23",
+      "heightCm": 175,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She considers outings with Ms. Ryoka a reward for herself."
+      ]
+    }
+  },
+  {
+    "id": "st-2",
+    "charaId": 2008,
+    "category": "npc",
+    "nameEn": "ST-2",
+    "nameJp": "ST-2",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/st-2.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#FFFFFF"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "",
+        "jp": "石川由依"
+      },
+      "birthday": "August 2",
+      "heightCm": 157,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": []
+    }
+  },
+  {
+    "id": "light-hello",
+    "charaId": 9008,
+    "category": "npc",
+    "nameEn": "Light Hello",
+    "nameJp": "ライトハロー",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/light-hello.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#F482A2",
+      "secondary": "#92DDCD"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "The event producer connecting hearts and creating stages where everyone can shine.",
+      "introQuote": "My name's Light Hello, and I'm mainly an event planner. I'd be happy to give everyone on stage a nudge so they can shine their brightest.",
+      "voiceActor": {
+        "en": "Kana Ueda",
+        "jp": "植田佳奈"
+      },
+      "birthday": "March 25",
+      "heightCm": 157,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? Her singing voice is like her grandmother's."
+      ],
+      "measurements": "B95 · W65 · H89",
+      "threeSizes": {
+        "bust": 95,
+        "waist": 65,
+        "hip": 89
+      }
+    }
+  },
+  {
+    "id": "darley-arabian",
+    "charaId": 9040,
+    "category": "npc",
+    "nameEn": "Darley Arabian",
+    "nameJp": "ダーレーアラビアン",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/darley-arabian.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#D84556",
+      "secondary": "#DDAA4D"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "A cheerful and wise leader who values individuality.",
+      "introQuote": "I'm Darley Arabian. Every Umamusume has something that makes them special—each one a star. I'll help you fulfill their potential, little lamb!",
+      "voiceActor": {
+        "en": "",
+        "jp": "進藤尚美"
+      },
+      "birthday": "February 24",
+      "heightCm": 165,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "実は、落ち込んだ子を見つけるとおんぶして走り、励ましてくれる。"
+      ]
+    }
+  },
+  {
+    "id": "godolphin-barb",
+    "charaId": 9041,
+    "category": "npc",
+    "nameEn": "Godolphin Barb",
+    "nameJp": "ゴドルフィンバルブ",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/godolphin-barb.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#3381D8",
+      "secondary": "#20C8CF"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "An elegant teacher brimming with an all-encompassing kindness.",
+      "introQuote": "Call me Godolphin Barb. It's our bonds with the people important to us that give us the impetus to run. I will lend you my strength too.",
+      "voiceActor": {
+        "en": "",
+        "jp": "佐藤聡美"
+      },
+      "birthday": "February 24",
+      "heightCm": 160,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "実は、アニマルセラピー（特に猫）を指導によく活用するが、本人が一番癒されている。"
+      ]
+    }
+  },
+  {
+    "id": "byerley-turk",
+    "charaId": 9042,
+    "category": "npc",
+    "nameEn": "Byerley Turk",
+    "nameJp": "バイアリーターク",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/byerley-turk.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#BBA61D",
+      "secondary": "#7874C9"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "Beneath the tough, soldierly persona lies a heart with a deep love for her fellow Umamusume.",
+      "introQuote": "My name is Byerley Turk. Strength is of the utmost importance for an Umamusume. Those I train will become strong enough to carve their legends into the track.",
+      "voiceActor": {
+        "en": "",
+        "jp": "斎賀みつき"
+      },
+      "birthday": "February 24",
+      "heightCm": 167,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "実は、鳥の羽や翼を模した小物が好き。"
+      ]
+    }
+  },
+  {
+    "id": "sugar-lights",
+    "charaId": 9045,
+    "category": "npc",
+    "nameEn": "Sugar Lights",
+    "nameJp": "シュガーライツ",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/sugar-lights.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#5CC0AD",
+      "secondary": "#C85382"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "",
+        "jp": "石川由依"
+      },
+      "birthday": "June 10",
+      "heightCm": 157,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She likes shopping online but is terrible at it."
+      ]
+    }
+  },
+  {
+    "id": "st-lite",
+    "charaId": 9046,
+    "category": "npc",
+    "nameEn": "St Lite",
+    "nameJp": "セントライト",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/st-lite.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#5BB1DE",
+      "secondary": "#EBC6AC"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "Japan's first Triple Crown Umamusume, a model of how greatness is achieved.",
+      "introQuote": "St Lite. As the first to claim Japan's Triple Crown, I shall bestow wisdom and blessings upon you all.",
+      "voiceActor": {
+        "en": "",
+        "jp": "能登麻美子"
+      },
+      "birthday": "April 2",
+      "heightCm": 158,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She is a master of iaido."
+      ]
+    }
+  },
+  {
+    "id": "speed-symboli",
+    "charaId": 9047,
+    "category": "npc",
+    "nameEn": "Speed Symboli",
+    "nameJp": "スピードシンボリ",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/speed-symboli.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#10A546",
+      "secondary": "#E3E3E3"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "The legendary pioneer who forged a path to the world.",
+      "introQuote": "I am Speed Symboli, one who believes in the limitless potential within you. Now, shall we turn the world upside down?",
+      "voiceActor": {
+        "en": "",
+        "jp": "沢城みゆき"
+      },
+      "birthday": "May 3",
+      "heightCm": 170,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? During her racing career, she would often be moved to tears after crossing the finish line."
+      ]
+    }
+  },
+  {
+    "id": "haiseiko",
+    "charaId": 9048,
+    "category": "npc",
+    "nameEn": "Haiseiko",
+    "nameJp": "ハイセイコー",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/haiseiko.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#C23C94",
+      "secondary": "#E3F5FF"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "A nationwide superstar☆ The monster idol who sparked a frenzy♪",
+      "introQuote": "Hello, I'm Haiseiko! The original li'l Monster is gonna gobble up your heart, too. Chomp♪",
+      "voiceActor": {
+        "en": "",
+        "jp": "丹下桜"
+      },
+      "birthday": "March 6",
+      "heightCm": 167,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? Her go-to meal before a big event is a garlic dish. (This is just between us. ♪)"
+      ]
+    }
+  },
+  {
+    "id": "yunohana-bloom",
+    "charaId": 9051,
+    "category": "npc",
+    "nameEn": "Yunohana Bloom",
+    "nameJp": "ユノハナブルーム",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/yunohana-bloom.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#DA483A",
+      "secondary": "#FFDA93"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "",
+        "jp": "豊崎愛生"
+      },
+      "birthday": "June 26",
+      "heightCm": 162,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She starts looking forward to the year-end comedy competition months in advance."
+      ]
+    }
+  },
+  {
+    "id": "azuma",
+    "charaId": 9052,
+    "category": "npc",
+    "nameEn": "Azuma",
+    "nameJp": "吾妻",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/azuma.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#DE3B34",
+      "secondary": "#DDCCB3"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "She guides the way once every twelve years, praying for bonds that last forever.",
+      "introQuote": "My name is Azuma, shrine maiden of the Shuntaisai Festival. Let us protect and honor the bonds between Umamusume and humans... and pass them on to the next generation.",
+      "voiceActor": {
+        "en": "",
+        "jp": "三石琴乃"
+      },
+      "birthday": "",
+      "heightCm": 172,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": []
+    }
+  },
+  {
+    "id": "tazuna-hayakawa",
+    "charaId": 9001,
+    "category": "human",
+    "nameEn": "Tazuna Hayakawa",
+    "nameJp": "駿川たづな",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/tazuna-hayakawa.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#44A705",
+      "secondary": "#F3CD00"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "The secretary to the Tracen Academy director has a wonderful smile.",
+      "introQuote": "Hello. I'm Tazuna Hayakawa, the Tracen Academy director's secretary. I'm here to ensure that everyone has the best on-campus experience possible. ♪",
+      "voiceActor": {
+        "en": "Yukiyo Fujii",
+        "jp": "藤井ゆきよ"
+      },
+      "birthday": "May 2",
+      "heightCm": 166,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? On days when something good happens, she cooks dinner in a special clay pot to celebrate."
+      ],
+      "realHorse": {
+        "active": "1950-1951",
+        "record": "10-0-0-0"
+      }
+    }
+  },
+  {
+    "id": "yayoi-akikawa",
+    "charaId": 9002,
+    "category": "human",
+    "nameEn": "Yayoi Akikawa",
+    "nameJp": "秋川理事長",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/yayoi-akikawa.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#FC8056",
+      "secondary": "#D1BDBA"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "Welcome! Tracen Academy's director, brimming with love for her students.",
+      "introQuote": "I am Yayoi Akikawa, director of Tracen Academy! I intend to give my all for our students and the Trainers who support them!! By all means, rely on me as much as you please!!",
+      "voiceActor": {
+        "en": "Kaori Mizuhashi",
+        "jp": "水橋かおり"
+      },
+      "birthday": "March 15",
+      "heightCm": 140,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She almost added a revolving sushi bar to the cafeteria, but was stopped."
+      ],
+      "realHorse": {
+        "active": "1973-1975",
+        "record": "5-2-3-10"
+      }
+    }
+  },
+  {
+    "id": "etsuko-otonashi",
+    "charaId": 9003,
+    "category": "human",
+    "nameEn": "Etsuko Otonashi",
+    "nameJp": "乙名史記者",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/etsuko-otonashi.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#FFFFFF"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "Emiri Suyama",
+        "jp": "陶山恵実里"
+      },
+      "birthday": "May 3",
+      "heightCm": 168,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She can speak seven languages."
+      ]
+    }
+  },
+  {
+    "id": "aoi-kiryuin",
+    "charaId": 9004,
+    "category": "human",
+    "nameEn": "Aoi Kiryuin",
+    "nameJp": "桐生院トレーナー",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/aoi-kiryuin.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#464ED2",
+      "secondary": "#E48CFA"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "Meeting challenges head-on! This trainer is highly motivated.",
+      "introQuote": "Hello. I'm Aoi Kiryuin, a new trainer here at Tracen Academy. I'm still learning as I go, but I'll do my absolute best!",
+      "voiceActor": {
+        "en": "Miho Okasaki",
+        "jp": "岡咲美保"
+      },
+      "birthday": "October 13",
+      "heightCm": 155,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She once received a letter of commendation for catching a purse snatcher."
+      ]
+    }
+  },
+  {
+    "id": "sasami-anshinzawa",
+    "charaId": 9005,
+    "category": "human",
+    "nameEn": "Sasami Anshinzawa",
+    "nameJp": "安心沢刺々美",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/sasami-anshinzawa.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#DF4945",
+      "secondary": "#C3CACD"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "The subject of pointed interest wherever she goes. World's greatest(?) acupuncturist.",
+      "introQuote": "Sasami Anshinzawa, (apprentice of a) legendary acupuncturist, at your service! With one little poke, I'll have you ready to take on the world! Wow, right? No worries! ☆",
+      "voiceActor": {
+        "en": "Kikuko Inoue",
+        "jp": "井上喜久子"
+      },
+      "birthday": "November 11",
+      "heightCm": 173,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She makes all her own clothes."
+      ]
+    }
+  },
+  {
+    "id": "riko-kashimoto",
+    "charaId": 9006,
+    "category": "human",
+    "nameEn": "Riko Kashimoto",
+    "nameJp": "樫本理子",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/riko-kashimoto.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#54498C",
+      "secondary": "#8B9096"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "A professional straight from the URA, she is firm yet kind.",
+      "introQuote": "I'm Riko Kashimoto. It is the role of a trainer to look after the health of their Umamusume. Therefore, it's appropriate to have some level of anxiety regarding one's work.",
+      "voiceActor": {
+        "en": "Romi Park",
+        "jp": "朴璐美"
+      },
+      "birthday": "July 1",
+      "heightCm": 166,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? If she has more than two cups of coffee, she won't be able to sleep all night."
+      ]
+    }
+  },
+  {
+    "id": "beauty-anshinzawa",
+    "charaId": 9007,
+    "category": "human",
+    "nameEn": "Beauty Anshinzawa",
+    "nameJp": "ビューティー安心沢",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/beauty-anshinzawa.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#FFFFFF"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "",
+      "introQuote": "",
+      "voiceActor": {
+        "en": "",
+        "jp": "井上喜久子"
+      },
+      "birthday": "November 11",
+      "heightCm": 173,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? Her older sister was the first person ever to make her go \"Kyupiin!\""
+      ]
+    }
+  },
+  {
+    "id": "mei-satake",
+    "charaId": 9043,
+    "category": "human",
+    "nameEn": "Mei Satake",
+    "nameJp": "佐岳メイ",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/mei-satake.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#E4AC34",
+      "secondary": "#5E4B3C"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "A dream-chasing leader who never stops taking on the world.",
+      "introQuote": "I'm Mei Satake! Leave analysis of European races to me. Together, let's achieve the unprecedented dream of winning the Prix de l'Arc de Triomphe!",
+      "voiceActor": {
+        "en": "",
+        "jp": "堀江由衣"
+      },
+      "birthday": "April 11",
+      "heightCm": 141,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She is incredibly good at hand-pushing sumo."
+      ]
+    }
+  },
+  {
+    "id": "ryoka-tsurugi",
+    "charaId": 9044,
+    "category": "human",
+    "nameEn": "Ryoka Tsurugi",
+    "nameJp": "都留岐涼花",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/ryoka-tsurugi.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#B26FBD",
+      "secondary": "#FFAD93"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "A capable producer striving to create the ultimate entertainment.",
+      "introQuote": "I'm Ryoka Tsurugi. Each day, I produce a wide variety of content. I will deliver the most moving experiences to all of you.",
+      "voiceActor": {
+        "en": "",
+        "jp": "佐藤利奈"
+      },
+      "birthday": "September 30",
+      "heightCm": 160,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She eats sashimi with wasabi and nothing else."
+      ]
+    }
+  },
+  {
+    "id": "tucker-bryne",
+    "charaId": 9049,
+    "category": "human",
+    "nameEn": "Tucker Bryne",
+    "nameJp": "タッカーブライン",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/tucker-bryne.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#C4B076",
+      "secondary": "#00857D"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "She charges ahead with a fiery heart at the helm of the Desert Island Project.",
+      "introQuote": "My name is Tucker Bryne! I launched the Desert Island Project to help all you Umamusume soar to even greater heights! Now, unleash your instincts!!",
+      "voiceActor": {
+        "en": "",
+        "jp": "小林ゆう"
+      },
+      "birthday": "June 21",
+      "heightCm": 168,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She tried wearing contact lenses but gave up."
+      ]
+    }
+  },
+  {
+    "id": "kiyoko-hoshina",
+    "charaId": 9050,
+    "category": "human",
+    "nameEn": "Kiyoko Hoshina",
+    "nameJp": "保科健子",
+    "emoji": "🧑‍🏫",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/kiyoko-hoshina.webp",
+    "casualImage": null,
+    "costumes": [
+      "Staff / Human"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#316757",
+      "secondary": "#343F3E"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "A hot spring goddess who has mastered the art of \"recuperation.\"",
+      "introQuote": "My name is Kiyoko Hoshina, proprietress of Yukoma Inn. Hot springs do wonders for fatigue and injuries. You bet, good health comes first... Oh, pardon me. Hohoho!",
+      "voiceActor": {
+        "en": "",
+        "jp": "高垣彩陽"
+      },
+      "birthday": "April 7",
+      "heightCm": 170,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She attends a hula class once a week."
       ]
     }
   }

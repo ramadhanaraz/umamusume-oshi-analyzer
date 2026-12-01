@@ -1,6 +1,6 @@
 export type AptitudeGrade = 'S' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
 
-export type TraineeCategory = 'playable' | 'upcoming' | 'npc';
+export type TraineeCategory = 'playable' | 'upcoming' | 'npc' | 'human';
 
 export interface TraineeColors {
   primary: string;   // e.g. "#EE6DCB"
@@ -14,8 +14,9 @@ export interface TraineeThreeSizes {
 }
 
 export interface TraineeRelease {
-  jpDate: string;            // e.g. "2021-02-24" or "" if unreleased
-  globalDate: string | null; // e.g. "2025-06-26" or null if unreleased on Global
+  jpDate: string;                      // e.g. "2021-02-24" or "" if unreleased
+  globalDate: string | null;           // e.g. "2025-06-26" or null if unreleased on Global
+  globalEstimatedDate?: string | null; // e.g. "2027-03-20" from GameTora foresight when globalDate is null
 }
 
 export interface TraineeBio {
@@ -27,7 +28,7 @@ export interface TraineeBio {
   weightNote?: string;       // Humorous weight note, e.g. "Slight decrease (pre-race nerves)"
   measurements?: string;     // e.g. "B81 · W56 · H81"
   threeSizes?: TraineeThreeSizes;
-  dormitory: string;         // e.g. "Ritto Dormitory" | "Miho Dormitory"
+  dormitory: string;         // e.g. "Ritto Dormitory" | "Miho Dormitory" | "Lives Alone (Off-Campus)" | "Off-Campus / None"
   schoolDivision: string;    // e.g. "Junior Division" | "Senior Division"
   earsFact?: string;
   tailFact?: string;
@@ -40,7 +41,7 @@ export interface TraineeBio {
 
 export interface TraineeV2Fields {
   charaId: number;
-  category: TraineeCategory;   // 'playable' | 'upcoming' | 'npc'
+  category: TraineeCategory;   // 'playable' | 'upcoming' | 'npc' | 'human'
   isPlayable: boolean;         // category === 'playable'
   isReleasedGlobal: boolean;   // true if available on Global server
   raceImage: string;           // Local /trainees/race/{id}.webp path (or "" if pending)
@@ -80,7 +81,7 @@ export type TerminologyMode = 'global' | 'jp';
 export type WeightingMode = 'equal' | 'tiered' | 'linear';
 export type AptitudeFilterMode = 'aOnly' | 'acViable' | 'allGrades';
 export type PortraitLookMode = 'race' | 'casual';
-export type PoolFilterMode = 'all' | 'jpPlayable' | 'globalOnly' | 'upcoming' | 'npc';
+export type PoolFilterMode = 'all' | 'jpPlayable' | 'globalOnly' | 'upcoming' | 'npc' | 'human';
 export type AnalysisScope = 5 | 15 | 30 | 50;
 export type DistributionBasis = 'raw' | 'equalized';
 

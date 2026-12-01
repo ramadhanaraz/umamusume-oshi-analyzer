@@ -256,17 +256,27 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                   </div>
 
                   {category !== 'playable' ? (
-                    <div className="w-full bg-slate-950/80 backdrop-blur-md p-2 rounded-xl border border-fuchsia-500/30 shadow-xl text-center space-y-1">
+                    <div
+                      className={`w-full bg-slate-950/80 backdrop-blur-md p-2 rounded-xl border shadow-xl text-center space-y-1 ${
+                        category === 'human' ? 'border-sky-500/30' : 'border-fuchsia-500/30'
+                      }`}
+                    >
                       <span
                         className={`inline-block px-2 py-0.5 rounded-full border text-[9px] font-black uppercase tracking-wider ${
-                          category === 'upcoming'
-                            ? 'bg-violet-500/15 border-violet-500/35 text-violet-300'
-                            : 'bg-fuchsia-500/15 border-fuchsia-500/35 text-fuchsia-300'
+                          category === 'human'
+                            ? 'bg-sky-500/15 border-sky-500/35 text-sky-300'
+                            : category === 'upcoming'
+                            ? 'bg-fuchsia-500/15 border-fuchsia-500/35 text-fuchsia-300'
+                            : 'bg-violet-500/15 border-violet-500/35 text-violet-300'
                         }`}
                       >
-                        {category === 'upcoming' ? 'Upcoming Uma' : 'Story NPC'}
+                        {category === 'human'
+                          ? 'Staff / Human'
+                          : category === 'upcoming'
+                          ? 'Upcoming Uma'
+                          : 'Story NPC'}
                       </span>
-                      {t.bio?.measurements && (
+                      {category !== 'human' && t.bio?.measurements && (
                         <p className="text-[9px] font-mono text-pink-200">{t.bio.measurements}</p>
                       )}
                     </div>

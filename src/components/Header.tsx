@@ -39,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
   const tabs: { id: TabType; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'dashboard', label: 'Dashboard & Profile', icon: LayoutGrid },
     { id: 'roster', label: `My Top 50 Oshis (${activeCount})`, icon: ListOrdered },
-    { id: 'database', label: `Uma Database (${totalCount || 149})`, icon: Database },
+    { id: 'database', label: totalCount > 0 ? `Uma Database (${totalCount})` : 'Uma Database', icon: Database },
     ...(!isReadOnly
       ? [
           { id: 'sorter' as TabType, label: '🏆 Oshi Sorter', icon: Swords },

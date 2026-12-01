@@ -1,4 +1,4 @@
-import { Trainee, PortraitLookMode, PoolFilterMode } from '../types/trainee';
+import { Trainee, TraineeCategory, PortraitLookMode, PoolFilterMode } from '../types/trainee';
 
 /**
  * Legacy V1 trainee slug aliases for backward-compatible LocalStorage hydration
@@ -33,18 +33,20 @@ export function getTraineePortrait(
 }
 
 /**
- * Resolves a trainee's category ('playable' | 'upcoming' | 'npc') safely.
+ * Resolves a trainee's category ('playable' | 'upcoming' | 'npc' | 'human') safely.
  */
 export function getTraineeCategory(
   trainee: Pick<Trainee, 'category' | 'isPlayable' | 'charaId'>
-): 'playable' | 'upcoming' | 'npc' {
+): TraineeCategory {
   if (trainee.category) return trainee.category;
   if (trainee.isPlayable) return 'playable';
+  if (trainee.charaId >= 9000) return 'human';
   return trainee.charaId >= 2000 ? 'npc' : 'upcoming';
 }
 
 /**
  * Checks whether a trainee belongs to the selected server/pool filter.
+ * Note: 'all' (All Umas) is scoped to Umamusume (playable + upcoming + npc), excluding Staff / Human.
  */
 export function matchesPoolFilter(
   trainee: Pick<Trainee, 'category' | 'isPlayable' | 'isReleasedGlobal' | 'charaId'>,
@@ -60,9 +62,11 @@ export function matchesPoolFilter(
       return cat === 'upcoming';
     case 'npc':
       return cat === 'npc';
+    case 'human':
+      return cat === 'human';
     case 'all':
     default:
-      return true;
+      return cat === 'playable' || cat === 'upcoming' || cat === 'npc';
   }
 }
 
