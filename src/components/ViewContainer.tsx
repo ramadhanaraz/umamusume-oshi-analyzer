@@ -54,7 +54,8 @@ interface ViewContainerProps {
   onOpenBio: (trainee: Trainee) => void;
   onRemove: (rank: number) => void;
   onReorderList: (trainees: Trainee[]) => void;
-  onLoadPreset: (presetId: 'spica' | 'newEra' | 'new-era' | 'random') => void;
+  onApplySlots: (slots: OshiSlot[]) => void;
+  onLoadPreset: (presetId: string) => void;
   onAutoFillRemaining: () => void;
   onClear: () => void;
   onAddTrainee: (trainee: Trainee) => void;
@@ -90,6 +91,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   onOpenBio,
   onRemove,
   onReorderList,
+  onApplySlots,
   onLoadPreset,
   onAutoFillRemaining,
   onClear,
@@ -199,6 +201,10 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
       {/* 5. Presets & Backup View */}
       {activeTab === 'presets' && (
         <PresetsView
+          trainees={trainees}
+          slots={slots}
+          portraitLook={portraitLook}
+          onApplySlots={onApplySlots}
           onLoadPreset={onLoadPreset}
           onOpenExportCard={onOpenExportCard}
           onShare={onShare}

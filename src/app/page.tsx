@@ -20,6 +20,8 @@ function HomeContent() {
 
   const {
     slots,
+    localSavedSlots,
+    setSlots,
     isSharedPreview,
     copied,
     loadRosterFromStorage,
@@ -64,6 +66,7 @@ function HomeContent() {
     isClearModalOpen,
     isImportConfirmOpen,
     isExportOpen,
+    compatibilityFriendSlots,
     setActiveSlotRank,
     setActionMenuRank,
     setOpenedFromActionMenu,
@@ -71,6 +74,7 @@ function HomeContent() {
     setIsClearModalOpen,
     setIsImportConfirmOpen,
     setIsExportOpen,
+    setCompatibilityFriendSlots,
   } = useUIStore();
 
   const allTrainees = traineeRepository.getAllTraineesSync();
@@ -103,6 +107,7 @@ function HomeContent() {
 
   const activeTrainees = slots.filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null);
   const activeCount = activeTrainees.length;
+  const localSavedCount = localSavedSlots.filter((s) => s.trainee !== null).length;
   const analysis = calculateAnalysis(
     slots,
     mode,
@@ -131,11 +136,20 @@ function HomeContent() {
                 You are viewing a <strong>shared roster from a link</strong>. Your personal Top 50 remains safely saved.
               </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
+              {localSavedCount >= 5 && (
+                <button
+                  type="button"
+                  onClick={() => setCompatibilityFriendSlots(slots)}
+                  className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 hover:from-pink-400 hover:to-fuchsia-400 text-white font-black flex items-center gap-1.5 transition-all shadow-lg shadow-pink-500/30 active:scale-95 cursor-pointer"
+                >
+                  <span>💞 Compare With My Roster</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={exitSharedPreview}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Restore My List</span>
@@ -143,7 +157,7 @@ function HomeContent() {
               <button
                 type="button"
                 onClick={() => setIsImportConfirmOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black flex items-center gap-1.5 transition-all shadow-md shadow-amber-500/20 active:scale-95"
+                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black flex items-center gap-1.5 transition-all shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save as My List</span>
@@ -196,6 +210,7 @@ function HomeContent() {
         onOpenBio={setBioModalTrainee}
         onRemove={removeByRank}
         onReorderList={reorderList}
+        onApplySlots={setSlots}
         onLoadPreset={loadPreset}
         onAutoFillRemaining={autoFillRemaining}
         onClear={() => activeCount > 0 && setIsClearModalOpen(true)}
@@ -211,6 +226,8 @@ function HomeContent() {
       <ModalContainer
         trainees={allTrainees}
         slots={slots}
+        localSavedSlots={localSavedSlots}
+        isSharedPreview={isSharedPreview}
         activeCount={activeCount}
         activeTraineeRanks={activeTraineeRanks}
         analysis={analysis}
@@ -223,6 +240,9 @@ function HomeContent() {
         distributionBasis={distributionBasis}
         isExportOpen={isExportOpen}
         onCloseExport={() => setIsExportOpen(false)}
+        compatibilityFriendSlots={compatibilityFriendSlots}
+        onOpenCompatibility={setCompatibilityFriendSlots}
+        onCloseCompatibility={() => setCompatibilityFriendSlots(null)}
         bioModalTrainee={bioModalTrainee}
         onCloseBioModal={() => setBioModalTrainee(null)}
         onOpenBioModal={setBioModalTrainee}

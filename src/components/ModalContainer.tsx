@@ -17,10 +17,13 @@ import { TraineeModal } from './modals/TraineeModal';
 import { CardActionModal } from './modals/CardActionModal';
 import { ConfirmModal } from './modals/ConfirmModal';
 import { OshiBioModal } from './modals/OshiBioModal';
+import { CompatibilityModal } from './modals/CompatibilityModal';
 
 interface ModalContainerProps {
   trainees: Trainee[];
   slots: OshiSlot[];
+  localSavedSlots: OshiSlot[];
+  isSharedPreview?: boolean;
   activeCount: number;
   activeTraineeRanks: Record<string, number>;
   analysis: AnalysisResult;
@@ -34,6 +37,10 @@ interface ModalContainerProps {
 
   isExportOpen: boolean;
   onCloseExport: () => void;
+
+  compatibilityFriendSlots: OshiSlot[] | null;
+  onOpenCompatibility: (friendSlots: OshiSlot[]) => void;
+  onCloseCompatibility: () => void;
 
   bioModalTrainee: Trainee | null;
   onCloseBioModal: () => void;
@@ -64,6 +71,8 @@ interface ModalContainerProps {
 export const ModalContainer: React.FC<ModalContainerProps> = ({
   trainees,
   slots,
+  localSavedSlots,
+  isSharedPreview = false,
   activeCount,
   activeTraineeRanks,
   analysis,
@@ -76,6 +85,9 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   distributionBasis = 'equalized',
   isExportOpen,
   onCloseExport,
+  compatibilityFriendSlots,
+  onOpenCompatibility,
+  onCloseCompatibility,
   bioModalTrainee,
   onCloseBioModal,
   onOpenBioModal,
@@ -103,6 +115,11 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
         isOpen={isExportOpen}
         onClose={onCloseExport}
         slots={slots}
+        trainees={trainees}
+        onCompareWithFriend={(friendSlots) => {
+          onCloseExport();
+          onOpenCompatibility(friendSlots);
+        }}
         mode={mode}
         portraitLook={portraitLook}
         onChangePortraitLook={onChangePortraitLook}
@@ -115,6 +132,16 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
         distPct={analysis?.displayDistPct || analysis?.distPct}
         strategyScores={analysis?.styleRaw}
         distanceScores={analysis?.distanceRaw}
+      />
+
+      <CompatibilityModal
+        isOpen={compatibilityFriendSlots !== null}
+        onClose={onCloseCompatibility}
+        mySlots={isSharedPreview ? localSavedSlots : slots}
+        friendSlots={compatibilityFriendSlots || []}
+        trainees={trainees}
+        mode={mode}
+        portraitLook={portraitLook}
       />
 
       <OshiBioModal

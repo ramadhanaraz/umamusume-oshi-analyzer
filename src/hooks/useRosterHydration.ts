@@ -19,6 +19,27 @@ const createEmptySlots = (): OshiSlot[] =>
     trainee: null,
   }));
 
+function readLocalSavedSlots(): OshiSlot[] {
+  if (typeof window === 'undefined') return createEmptySlots();
+  try {
+    const savedRoster = localStorage.getItem(LOCAL_STORAGE_ROSTER_KEY);
+    if (!savedRoster) return createEmptySlots();
+    const parsedIds: unknown = JSON.parse(savedRoster);
+    if (!Array.isArray(parsedIds)) return createEmptySlots();
+    const map = new Map(TRAINEES.map((t) => [t.id, t]));
+    return Array.from({ length: TOTAL_SLOTS }, (_, i) => {
+      const raw = parsedIds[i];
+      const normalized = typeof raw === 'string' && raw.trim() ? normalizeTraineeId(raw) : '';
+      return {
+        rank: i + 1,
+        trainee: normalized ? map.get(normalized) || null : null,
+      };
+    });
+  } catch {
+    return createEmptySlots();
+  }
+}
+
 export function useRosterHydration() {
   const router = useRouter();
   const pathname = usePathname();
@@ -26,6 +47,7 @@ export function useRosterHydration() {
 
   // Roster Slots State
   const [slots, setSlots] = useState<OshiSlot[]>(createEmptySlots);
+  const [localSavedSlots, setLocalSavedSlots] = useState<OshiSlot[]>(createEmptySlots);
 
   // Calculation Formula States
   const [weightMode, setWeightMode] = useState<WeightingMode>('tiered');
@@ -40,6 +62,9 @@ export function useRosterHydration() {
   // 1. Initial Hydration: Load LocalStorage OR Shared Link
   // ----------------------------------------------------
   useEffect(() => {
+    const personalSlots = readLocalSavedSlots();
+    setLocalSavedSlots(personalSlots);
+
     const sharedParam =
       searchParams.get('roster') || searchParams.get('share') || searchParams.get('r');
 
@@ -63,18 +88,7 @@ export function useRosterHydration() {
 
     // 1B. Personal Mode: Load saved roster & formula settings from LocalStorage
     try {
-      const savedRoster = localStorage.getItem(LOCAL_STORAGE_ROSTER_KEY);
-      if (savedRoster) {
-        const parsedIds: string[] = JSON.parse(savedRoster);
-        const map = new Map(TRAINEES.map((t) => [t.id, t]));
-        const loadedSlots = Array.from({ length: TOTAL_SLOTS }, (_, i) => ({
-          rank: i + 1,
-          trainee: parsedIds[i] ? map.get(normalizeTraineeId(parsedIds[i])) || null : null,
-        }));
-        setSlots(loadedSlots);
-      } else {
-        setSlots(createEmptySlots());
-      }
+      setSlots(personalSlots);
 
       const savedSettings = localStorage.getItem(LOCAL_STORAGE_SETTINGS_KEY);
       if (savedSettings) {
@@ -100,6 +114,7 @@ export function useRosterHydration() {
     try {
       const ids = slots.map((s) => s.trainee?.id || '');
       localStorage.setItem(LOCAL_STORAGE_ROSTER_KEY, JSON.stringify(ids));
+      setLocalSavedSlots(slots);
 
       const settings = { weightMode, filterMode };
       localStorage.setItem(LOCAL_STORAGE_SETTINGS_KEY, JSON.stringify(settings));
@@ -113,18 +128,9 @@ export function useRosterHydration() {
   // ----------------------------------------------------
   const exitPreview = useCallback(() => {
     try {
-      const savedRoster = localStorage.getItem(LOCAL_STORAGE_ROSTER_KEY);
-      let restoredSlots = createEmptySlots();
-
-      if (savedRoster) {
-        const parsedIds: string[] = JSON.parse(savedRoster);
-        const map = new Map(TRAINEES.map((t) => [t.id, t]));
-        restoredSlots = Array.from({ length: TOTAL_SLOTS }, (_, i) => ({
-          rank: i + 1,
-          trainee: parsedIds[i] ? map.get(normalizeTraineeId(parsedIds[i])) || null : null,
-        }));
-      }
+      const restoredSlots = readLocalSavedSlots();
       setSlots(restoredSlots);
+      setLocalSavedSlots(restoredSlots);
 
       const savedSettings = localStorage.getItem(LOCAL_STORAGE_SETTINGS_KEY);
       if (savedSettings) {
@@ -151,6 +157,7 @@ export function useRosterHydration() {
     try {
       const ids = slots.map((s) => s.trainee?.id || '');
       localStorage.setItem(LOCAL_STORAGE_ROSTER_KEY, JSON.stringify(ids));
+      setLocalSavedSlots(slots);
 
       const settings = { weightMode, filterMode };
       localStorage.setItem(LOCAL_STORAGE_SETTINGS_KEY, JSON.stringify(settings));
@@ -198,9 +205,13 @@ export function useRosterHydration() {
     }
   };
 
+  const localSavedCount = localSavedSlots.filter((s) => s.trainee !== null).length;
+
   return {
     slots,
     setSlots,
+    localSavedSlots,
+    localSavedCount,
     weightMode,
     setWeightMode,
     filterMode,

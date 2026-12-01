@@ -139,9 +139,10 @@ def convert_to_webp(source: Path | bytes, dest_path: Path) -> bool:
 def bust_crop_to_webp(source: bytes, dest_path: Path) -> dict[str, Any] | None:
     """Crop a full-body transparent render to a 512x512 bust portrait using its alpha bbox.
 
-    Centers horizontally on (min_x + max_x) // 2 and crops a square from
-    (min_y - 3% of body height) down ~38% of body height so the ears, face,
-    and casual outfit shoulders match the framing of the 512x512 race portraits.
+    Centers horizontally on the standardized canvas midpoint (width // 2) so asymmetric
+    hair/ribbons do not shift faces off-center, and crops a square from the top of the
+    non-transparent bounds (min_y) down ~38% of body height so the vertical ear-to-shoulder
+    framing and head scale match the 512x512 race portraits.
     """
     try:
         dest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -153,14 +154,14 @@ def bust_crop_to_webp(source: bytes, dest_path: Path) -> dict[str, Any] | None:
             if not bbox:
                 return None
 
-            min_x, min_y, max_x, max_y = bbox
+            _min_x, min_y, _max_x, max_y = bbox
             body_height = max_y - min_y
             if body_height <= 0:
                 return None
 
-            center_x = (min_x + max_x) // 2
+            center_x = rgba.width // 2
             crop_size = max(1, round(body_height * 0.38))
-            top = round(min_y - body_height * 0.03)
+            top = min_y
             left = center_x - crop_size // 2
             crop_box = (left, top, left + crop_size, top + crop_size)
 
