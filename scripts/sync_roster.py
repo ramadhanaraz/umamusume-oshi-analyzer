@@ -264,7 +264,7 @@ def build_costumes(
     char_cards: list[dict[str, Any]],
     preserved_costumes: list[str] | None,
 ) -> list[str]:
-    if preserved_costumes:
+    if preserved_costumes and not (char_cards and preserved_costumes == ["Upcoming / NPC"]):
         # Preserve V1 human-friendly costume tags and append any newly released alts
         if len(char_cards) <= len(preserved_costumes):
             return list(preserved_costumes)
