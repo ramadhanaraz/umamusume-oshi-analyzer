@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Trainee, PortraitLookMode } from '../../types/trainee';
+import { getTraineeCategory } from '../../utils/traineeHelpers';
 import { Search, X, ArrowLeft, ArrowLeftRight, Check } from 'lucide-react';
 import { TraineePortrait } from '../common/TraineePortrait';
 
@@ -83,6 +84,7 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
             const existingRank = activeTraineeRanks[trainee.id];
             const isCurrentSlot = existingRank === rank;
             const isAlreadyInList = existingRank !== undefined && !isCurrentSlot;
+            const category = getTraineeCategory(trainee);
 
             return (
               <button
@@ -110,9 +112,15 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
                       <p className="text-xs font-bold text-slate-200 group-hover:text-pink-300 truncate">
                         {trainee.nameEn}
                       </p>
-                      {!trainee.isPlayable && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-300 font-bold shrink-0">
-                          NPC
+                      {category !== 'playable' && (
+                        <span
+                          className={`text-[9px] px-1.5 py-0.2 rounded font-bold shrink-0 border ${
+                            category === 'npc'
+                              ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
+                              : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
+                          }`}
+                        >
+                          {category === 'npc' ? 'NPC' : 'UPCOMING'}
                         </span>
                       )}
                     </div>

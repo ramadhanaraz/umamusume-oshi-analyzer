@@ -22,7 +22,7 @@ import { SorterResults } from './sorter/SorterResults';
 
 const SORTER_STORAGE_KEY = 'umamusume-top50-sorter-session';
 
-type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming'>;
+type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming' | 'npc'>;
 
 interface SorterViewProps {
   trainees: Trainee[];

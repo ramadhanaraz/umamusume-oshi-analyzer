@@ -2,19 +2,24 @@
   {
     "id": "special-week",
     "charaId": 1001,
+    "category": "playable",
     "nameEn": "Special Week",
     "nameJp": "スペシャルウィーク",
     "emoji": "🥕",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/001_100101_Special_Week.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1001_000001.png",
+    "raceImage": "/trainees/race/special-week.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Commander",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#EE6DCB",
       "secondary": "#FFDEF9"
@@ -61,24 +66,30 @@
       "realHorse": {
         "active": "1997-1999",
         "record": "10-4-2-1"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "silence-suzuka",
     "charaId": 1002,
+    "category": "playable",
     "nameEn": "Silence Suzuka",
     "nameJp": "サイレンススズカ",
     "emoji": "💨",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/002_100201_Silence_Suzuka.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1002_000001.png",
+    "raceImage": "/trainees/race/silence-suzuka.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#29BD70",
       "secondary": "#FFCE48"
@@ -125,25 +136,31 @@
       "realHorse": {
         "active": "1997-1998",
         "record": "9-1-0-6"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "tokai-teio",
     "charaId": 1003,
+    "category": "playable",
     "nameEn": "Tokai Teio",
     "nameJp": "トウカイテイオー",
     "emoji": "👑",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/003_100301_Tokai_Teio.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1003_000001.png",
+    "raceImage": "/trainees/race/tokai-teio.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Festival",
       "Anime Collab"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3376D2",
       "secondary": "#FF99D0"
@@ -190,25 +207,31 @@
       "realHorse": {
         "active": "1990-1993",
         "record": "9-0-0-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "maruzensky",
     "charaId": 1004,
+    "category": "playable",
     "nameEn": "Maruzensky",
     "nameJp": "マルゼンスキー",
     "emoji": "🚗",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/004_100401_Maruzensky.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1004_000001.png",
+    "raceImage": "/trainees/race/maruzensky.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#EA504A",
       "secondary": "#FFCD00"
@@ -255,25 +278,31 @@
       "realHorse": {
         "active": "1976-1977",
         "record": "8-0-0-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "fuji-kiseki",
     "charaId": 1005,
+    "category": "playable",
     "nameEn": "Fuji Kiseki",
     "nameJp": "フジキセキ",
     "emoji": "🎩",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/005_100501_Fuji_Kiseki.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1005_000001.png",
+    "raceImage": "/trainees/race/fuji-kiseki.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Cheerleader",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#444745",
       "secondary": "#33B839"
@@ -320,25 +349,31 @@
       "realHorse": {
         "active": "1994-1995",
         "record": "4-0-0-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "oguri-cap",
     "charaId": 1006,
+    "category": "playable",
     "nameEn": "Oguri Cap",
     "nameJp": "オグリキャップ",
     "emoji": "🍙",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/006_100601_Oguri_Cap.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1006_000001.png",
+    "raceImage": "/trainees/race/oguri-cap.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Anime Collab",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3A7AD2",
       "secondary": "#ECE7E7"
@@ -385,25 +420,31 @@
       "realHorse": {
         "active": "1987-1990",
         "record": "22-6-1-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "gold-ship",
     "charaId": 1007,
+    "category": "playable",
     "nameEn": "Gold Ship",
     "nameJp": "ゴールドシップ",
     "emoji": "⚓",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/007_100701_Gold_Ship.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1007_000001.png",
+    "raceImage": "/trainees/race/gold-ship.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Project L'Arc",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#DA3C57",
       "secondary": "#E9DA36"
@@ -450,24 +491,30 @@
       "realHorse": {
         "active": "2011-2015",
         "record": "13-3-2-10"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "vodka",
     "charaId": 1008,
+    "category": "playable",
     "nameEn": "Vodka",
     "nameJp": "ウオッカ",
     "emoji": "🏍️",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/008_100801_Vodka.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1008_000001.png",
+    "raceImage": "/trainees/race/vodka.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#D4C200",
       "secondary": "#3DD1D7"
@@ -514,25 +561,31 @@
       "realHorse": {
         "active": "2006-2010",
         "record": "10-5-3-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "daiwa-scarlet",
     "charaId": 1009,
+    "category": "playable",
     "nameEn": "Daiwa Scarlet",
     "nameJp": "ダイワスカーレット",
     "emoji": "🥇",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/009_100901_Daiwa_Scarlet.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1009_000001.png",
+    "raceImage": "/trainees/race/daiwa-scarlet.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Christmas",
       "Cobalt Gale"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#4F64D8",
       "secondary": "#E73472"
@@ -579,25 +632,31 @@
       "realHorse": {
         "active": "2006-2009",
         "record": "8-4-0-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "taiki-shuttle",
     "charaId": 1010,
+    "category": "playable",
     "nameEn": "Taiki Shuttle",
     "nameJp": "タイキシャトル",
     "emoji": "🤠",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/010_101001_Taiki_Shuttle.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1010_000001.png",
+    "raceImage": "/trainees/race/taiki-shuttle.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Valentine",
       "Camping"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#73C032",
       "secondary": "#FFAC42"
@@ -644,25 +703,31 @@
       "realHorse": {
         "active": "1997-1998",
         "record": "11-1-1-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "grass-wonder",
     "charaId": 1011,
+    "category": "playable",
     "nameEn": "Grass Wonder",
     "nameJp": "グラスワンダー",
     "emoji": "🍵",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/011_101101_Grass_Wonder.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1011_000001.png",
+    "raceImage": "/trainees/race/grass-wonder.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year",
       "Fantasy"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3A34AC",
       "secondary": "#E3493F"
@@ -709,24 +774,30 @@
       "realHorse": {
         "active": "1997-2000",
         "record": "9-1-0-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "hishi-amazon",
     "charaId": 1012,
+    "category": "playable",
     "nameEn": "Hishi Amazon",
     "nameJp": "ヒシアマゾン",
     "emoji": "🛡️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/012_101201_Hishi_Amazon.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1012_000001.png",
+    "raceImage": "/trainees/race/hishi-amazon.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#2185D0",
       "secondary": "#E6453A"
@@ -773,25 +844,31 @@
       "realHorse": {
         "active": "1993-1996",
         "record": "10-5-0-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mejiro-mcqueen",
     "charaId": 1013,
+    "category": "playable",
     "nameEn": "Mejiro McQueen",
     "nameJp": "メジロマックイーン",
     "emoji": "🍰",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/013_101301_Mejiro_McQueen.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1013_000001.png",
+    "raceImage": "/trainees/race/mejiro-mcqueen.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Anime Collab",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#00B5BE",
       "secondary": "#DFC8E7"
@@ -838,24 +915,30 @@
       "realHorse": {
         "active": "1990-1993",
         "record": "12-6-1-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "el-condor-pasa",
     "charaId": 1014,
+    "category": "playable",
     "nameEn": "El Condor Pasa",
     "nameJp": "エルコンドルパサー",
     "emoji": "🤼",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/014_101401_El_Condor_Pasa.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1014_000001.png",
+    "raceImage": "/trainees/race/el-condor-pasa.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Fantasy/Monk"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#DD4E31",
       "secondary": "#EFDB28"
@@ -902,24 +985,30 @@
       "realHorse": {
         "active": "1997-1999",
         "record": "8-3-0-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "tm-opera-o",
     "charaId": 1015,
+    "category": "playable",
     "nameEn": "TM Opera O",
     "nameJp": "テイエムオペラオー",
     "emoji": "👑",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/015_101501_TM_Opera_O.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1015_000001.png",
+    "raceImage": "/trainees/race/tm-opera-o.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F271C4",
       "secondary": "#FBE415"
@@ -966,24 +1055,30 @@
       "realHorse": {
         "active": "1998-2002",
         "record": "14-6-3-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "narita-brian",
     "charaId": 1016,
+    "category": "playable",
     "nameEn": "Narita Brian",
     "nameJp": "ナリタブライアン",
     "emoji": "🍖",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/016_101601_Narita_Brian.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1016_000001.png",
+    "raceImage": "/trainees/race/narita-brian.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "BLAZE"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#75358C",
       "secondary": "#D638A3"
@@ -1030,25 +1125,31 @@
       "realHorse": {
         "active": "1993-1996",
         "record": "12-3-1-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "symboli-rudolf",
     "charaId": 1017,
+    "category": "playable",
     "nameEn": "Symboli Rudolf",
     "nameJp": "シンボリルドルフ",
     "emoji": "📜",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/017_101701_Symboli_Rudolf.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1017_000001.png",
+    "raceImage": "/trainees/race/symboli-rudolf.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Festival",
       "Adamant Sovereign"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#1C7763",
       "secondary": "#C6314B"
@@ -1095,25 +1196,31 @@
       "realHorse": {
         "active": "1983-1986",
         "record": "13-1-1-1"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "air-groove",
     "charaId": 1018,
+    "category": "playable",
     "nameEn": "Air Groove",
     "nameJp": "エアグルーヴ",
     "emoji": "👑",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/018_101801_Air_Groove.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1018_000001.png",
+    "raceImage": "/trainees/race/air-groove.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding",
       "Eternal Hekateia"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#0092CB",
       "secondary": "#FAE053"
@@ -1160,24 +1267,30 @@
       "realHorse": {
         "active": "1995-1999",
         "record": "9-5-3-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "agnes-digital",
     "charaId": 1019,
+    "category": "playable",
     "nameEn": "Agnes Digital",
     "nameJp": "アグネスデジタル",
     "emoji": "📷",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/019_101901_Agnes_Digital.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1019_000001.png",
+    "raceImage": "/trainees/race/agnes-digital.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F37F96",
       "secondary": "#F9F189"
@@ -1224,25 +1337,31 @@
       "realHorse": {
         "active": "1999-2004",
         "record": "12-5-4-11"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "seiun-sky",
     "charaId": 1020,
+    "category": "playable",
     "nameEn": "Seiun Sky",
     "nameJp": "セイウンスカイ",
     "emoji": "🎣",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/020_102001_Seiun_Sky.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1020_000001.png",
+    "raceImage": "/trainees/race/seiun-sky.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#65D283",
       "secondary": "#F4DA40"
@@ -1289,24 +1408,30 @@
       "realHorse": {
         "active": "1998-2001",
         "record": "7-1-1-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "tamamo-cross",
     "charaId": 1021,
+    "category": "playable",
     "nameEn": "Tamamo Cross",
     "nameJp": "タマモクロス",
     "emoji": "⚡",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/021_102101_Tamamo_Cross.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1021_000001.png",
+    "raceImage": "/trainees/race/tamamo-cross.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Festival"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3290D6",
       "secondary": "#C6DAE7"
@@ -1353,25 +1478,31 @@
       "realHorse": {
         "active": "1987-1988",
         "record": "9-3-2-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "fine-motion",
     "charaId": 1022,
+    "category": "playable",
     "nameEn": "Fine Motion",
     "nameJp": "ファインモーション",
     "emoji": "🍜",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/022_102201_Fine_Motion.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1022_000001.png",
+    "raceImage": "/trainees/race/fine-motion.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Tracen-ken",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#20A95C",
       "secondary": "#EE5340"
@@ -1418,25 +1549,31 @@
       "realHorse": {
         "active": "2001-2004",
         "record": "8-3-0-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "biwa-hayahide",
     "charaId": 1023,
+    "category": "playable",
     "nameEn": "Biwa Hayahide",
     "nameJp": "ビワハヤヒデ",
     "emoji": "🍌",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/023_102301_Biwa_Hayahide.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1023_000001.png",
+    "raceImage": "/trainees/race/biwa-hayahide.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Mecha",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#B03D81",
       "secondary": "#E776B6"
@@ -1483,25 +1620,31 @@
       "realHorse": {
         "active": "1992-1994",
         "record": "10-5-0-1"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mayano-top-gun",
     "charaId": 1024,
+    "category": "playable",
     "nameEn": "Mayano Top Gun",
     "nameJp": "マヤノトップガン",
     "emoji": "✈️",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/024_102401_Mayano_Top_Gun.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1024_000001.png",
+    "raceImage": "/trainees/race/mayano-top-gun.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F57D38",
       "secondary": "#FFC845"
@@ -1548,25 +1691,31 @@
       "realHorse": {
         "active": "1994-1997",
         "record": "8-4-5-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "manhattan-cafe",
     "charaId": 1025,
+    "category": "playable",
     "nameEn": "Manhattan Cafe",
     "nameJp": "マンハッタンカフェ",
     "emoji": "☕",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/025_102501_Manhattan_Cafe.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1025_000001.png",
+    "raceImage": "/trainees/race/manhattan-cafe.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding",
       "Valentine"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#494541",
       "secondary": "#E8DD4C"
@@ -1613,24 +1762,30 @@
       "realHorse": {
         "active": "2001-2002",
         "record": "6-0-1-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mihono-bourbon",
     "charaId": 1026,
+    "category": "playable",
     "nameEn": "Mihono Bourbon",
     "nameJp": "ミホノブルボン",
     "emoji": "🤖",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/026_102601_Mihono_Bourbon.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1026_000001.png",
+    "raceImage": "/trainees/race/mihono-bourbon.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Valentine"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#EE60A1",
       "secondary": "#F0ED41"
@@ -1677,24 +1832,30 @@
       "realHorse": {
         "active": "1991-1992",
         "record": "7-1-0-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mejiro-ryan",
     "charaId": 1027,
+    "category": "playable",
     "nameEn": "Mejiro Ryan",
     "nameJp": "メジロライアン",
     "emoji": "💪",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/027_102701_Mejiro_Ryan.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1027_000001.png",
+    "raceImage": "/trainees/race/mejiro-ryan.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Valentine"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#14BAAE",
       "secondary": "#7C4D3A"
@@ -1741,24 +1902,30 @@
       "realHorse": {
         "active": "1989-1992",
         "record": "7-4-3-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "hishi-akebono",
     "charaId": 1028,
+    "category": "playable",
     "nameEn": "Hishi Akebono",
     "nameJp": "ヒシアケボノ",
     "emoji": "🍲",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/028_102801_Hishi_Akebono.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1028_000001.png",
+    "raceImage": "/trainees/race/hishi-akebono.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#208BCD",
       "secondary": "#FA6F8B"
@@ -1805,25 +1972,31 @@
       "realHorse": {
         "active": "1994-1998",
         "record": "6-1-6-17"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "yukino-bijin",
     "charaId": 1029,
+    "category": "playable",
     "nameEn": "Yukino Bijin",
     "nameJp": "ユキノビジン",
     "emoji": "❄️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/029_102901_Yukino_Bijin.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1029_000001.png",
+    "raceImage": "/trainees/race/yukino-bijin.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Valentine",
       "Hail the Harvest Princess"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#AF7E51",
       "secondary": "#C8D8EB"
@@ -1870,25 +2043,31 @@
       "realHorse": {
         "active": "1992-1993",
         "record": "6-2-0-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "rice-shower",
     "charaId": 1030,
+    "category": "playable",
     "nameEn": "Rice Shower",
     "nameJp": "ライスシャワー",
     "emoji": "🌹",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/030_103001_Rice_Shower.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1030_000001.png",
+    "raceImage": "/trainees/race/rice-shower.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Food Festival",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#384A86",
       "secondary": "#CA3E6D"
@@ -1935,25 +2114,31 @@
       "realHorse": {
         "active": "1991-1995",
         "record": "6-5-2-12"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "ines-fujin",
     "charaId": 1031,
+    "category": "playable",
     "nameEn": "Ines Fujin",
     "nameJp": "アイネスフウジン",
     "emoji": "🏃‍♀️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/031_103101_Ines_Fujin.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1031_000001.png",
+    "raceImage": "/trainees/race/ines-fujin.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Deserted Island",
       "Valentine"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F078C5",
       "secondary": "#54AE1B"
@@ -2000,25 +2185,31 @@
       "realHorse": {
         "active": "1989-1990",
         "record": "4-3-0-1"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "agnes-tachyon",
     "charaId": 1032,
+    "category": "playable",
     "nameEn": "Agnes Tachyon",
     "nameJp": "アグネスタキオン",
     "emoji": "🧪",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/032_103201_Agnes_Tachyon.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1032_000001.png",
+    "raceImage": "/trainees/race/agnes-tachyon.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Alt Version",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#35B2B6",
       "secondary": "#E2E868"
@@ -2065,24 +2256,30 @@
       "realHorse": {
         "active": "2000-2001",
         "record": "4-0-0-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "admire-vega",
     "charaId": 1033,
+    "category": "playable",
     "nameEn": "Admire Vega",
     "nameJp": "アドマイヤベガ",
     "emoji": "🌟",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/033_103301_Admire_Vega.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1033_000001.png",
+    "raceImage": "/trainees/race/admire-vega.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3865A1",
       "secondary": "#78D5E1"
@@ -2129,24 +2326,30 @@
       "realHorse": {
         "active": "1998-1999",
         "record": "4-1-0-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "inari-one",
     "charaId": 1034,
+    "category": "playable",
     "nameEn": "Inari One",
     "nameJp": "イナリワン",
     "emoji": "🦊",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/034_103401_Inari_One.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1034_000001.png",
+    "raceImage": "/trainees/race/inari-one.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Festival"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#AE419E",
       "secondary": "#EC86D0"
@@ -2193,25 +2396,31 @@
       "realHorse": {
         "active": "1986-1990",
         "record": "12-3-2-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "winning-ticket",
     "charaId": 1035,
+    "category": "playable",
     "nameEn": "Winning Ticket",
     "nameJp": "ウイニングチケット",
     "emoji": "🎫",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/035_103501_Winning_Ticket.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1035_000001.png",
+    "raceImage": "/trainees/race/winning-ticket.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "U.A.F.",
       "Steampunk"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#DD3D5B",
       "secondary": "#EDE233"
@@ -2258,24 +2467,30 @@
       "realHorse": {
         "active": "1992-1994",
         "record": "6-1-2-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "air-shakur",
     "charaId": 1036,
+    "category": "playable",
     "nameEn": "Air Shakur",
     "nameJp": "エアシャカール",
     "emoji": "💻",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/036_103601_Air_Shakur.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1036_000001.png",
+    "raceImage": "/trainees/race/air-shakur.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#2459B4",
       "secondary": "#E1E000"
@@ -2322,25 +2537,31 @@
       "realHorse": {
         "active": "1999-2002",
         "record": "4-6-1-9"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "eishin-flash",
     "charaId": 1037,
+    "category": "playable",
     "nameEn": "Eishin Flash",
     "nameJp": "エイシンフラッシュ",
     "emoji": "🍰",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/037_103701_Eishin_Flash.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1037_000001.png",
+    "raceImage": "/trainees/race/eishin-flash.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer Trip",
       "Valentine"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3D3B3A",
       "secondary": "#E33067"
@@ -2387,24 +2608,30 @@
       "realHorse": {
         "active": "2009-2013",
         "record": "6-3-7-11"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "curren-chan",
     "charaId": 1038,
+    "category": "playable",
     "nameEn": "Curren Chan",
     "nameJp": "カレンチャン",
     "emoji": "📸",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/038_103801_Curren_Chan.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1038_000001.png",
+    "raceImage": "/trainees/race/curren-chan.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F86669",
       "secondary": "#47423E"
@@ -2451,24 +2678,30 @@
       "realHorse": {
         "active": "2009-2013",
         "record": "9-3-1-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "kawakami-princess",
     "charaId": 1039,
+    "category": "playable",
     "nameEn": "Kawakami Princess",
     "nameJp": "カワカミプリンセス",
     "emoji": "🥊",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/039_103901_Kawakami_Princess.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1039_000001.png",
+    "raceImage": "/trainees/race/kawakami-princess.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Festival"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#E146A7",
       "secondary": "#00C7B1"
@@ -2515,25 +2748,31 @@
       "realHorse": {
         "active": "2006-2009",
         "record": "5-2-2-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "gold-city",
     "charaId": 1040,
+    "category": "playable",
     "nameEn": "Gold City",
     "nameJp": "ゴールドシチー",
     "emoji": "💄",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/040_104001_Gold_City.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1040_000001.png",
+    "raceImage": "/trainees/race/gold-city.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Deserted Island",
       "Festival"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#245099",
       "secondary": "#E63C5C"
@@ -2580,25 +2819,31 @@
       "realHorse": {
         "active": "1986-1989",
         "record": "3-4-3-10"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "sakura-bakushin-o",
     "charaId": 1041,
+    "category": "playable",
     "nameEn": "Sakura Bakushin O",
     "nameJp": "サクラバクシンオー",
     "emoji": "🌸",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/041_104101_Sakura_Bakushin_O.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1041_000001.png",
+    "raceImage": "/trainees/race/sakura-bakushin-o.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Ballroom",
       "Sports Festival"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#EE6FAB",
       "secondary": "#F2D4D7"
@@ -2645,24 +2890,30 @@
       "realHorse": {
         "active": "1992-1994",
         "record": "11-2-1-7"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "seeking-the-pearl",
     "charaId": 1042,
+    "category": "playable",
     "nameEn": "Seeking the Pearl",
     "nameJp": "シーキングザパール",
     "emoji": "🦪",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/042_104201_Seeking_the_Pearl.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1042_000001.png",
+    "raceImage": "/trainees/race/seeking-the-pearl.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#B02D40",
       "secondary": "#1690D4"
@@ -2709,24 +2960,30 @@
       "realHorse": {
         "active": "1996-1999",
         "record": "8-2-3-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "shinko-windy",
     "charaId": 1043,
+    "category": "playable",
     "nameEn": "Shinko Windy",
     "nameJp": "シンコウウインディ",
     "emoji": "🦷",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/043_104301_Shinko_Windy.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1043_000001.png",
+    "raceImage": "/trainees/race/shinko-windy.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Chomp-Chomp ☆ Scamp"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#63666A",
       "secondary": "#6F2678"
@@ -2773,24 +3030,30 @@
       "realHorse": {
         "active": "1995-1999",
         "record": "5-3-1-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "sweep-tosho",
     "charaId": 1044,
+    "category": "playable",
     "nameEn": "Sweep Tosho",
     "nameJp": "スイープトウショウ",
     "emoji": "🧙‍♀️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/044_104401_Sweep_Tosho.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1044_000001.png",
+    "raceImage": "/trainees/race/sweep-tosho.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#926DDA",
       "secondary": "#BC204B"
@@ -2837,25 +3100,31 @@
       "realHorse": {
         "active": "2003-2007",
         "record": "8-4-2-10"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "super-creek",
     "charaId": 1045,
+    "category": "playable",
     "nameEn": "Super Creek",
     "nameJp": "スーパークリーク",
     "emoji": "🍼",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/045_104501_Super_Creek.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1045_000001.png",
+    "raceImage": "/trainees/race/super-creek.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Warfare",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#5693DA",
       "secondary": "#C8C9C7"
@@ -2902,25 +3171,31 @@
       "realHorse": {
         "active": "1987-1990",
         "record": "8-2-2-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "smart-falcon",
     "charaId": 1046,
+    "category": "playable",
     "nameEn": "Smart Falcon",
     "nameJp": "スマートファルコン",
     "emoji": "🎤",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/046_104601_Smart_Falcon.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1046_000001.png",
+    "raceImage": "/trainees/race/smart-falcon.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Parade",
       "Grand Concert"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F8587B",
       "secondary": "#403A35"
@@ -2967,24 +3242,30 @@
       "realHorse": {
         "active": "2007-2012",
         "record": "23-4-1-6"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "zenno-rob-roy",
     "charaId": 1047,
+    "category": "playable",
     "nameEn": "Zenno Rob Roy",
     "nameJp": "ゼンノロブロイ",
     "emoji": "📖",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/047_104701_Zenno_Rob_Roy.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1047_000001.png",
+    "raceImage": "/trainees/race/zenno-rob-roy.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Autumn"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#5F9B26",
       "secondary": "#F3EA5D"
@@ -3031,25 +3312,31 @@
       "realHorse": {
         "active": "2003-2005",
         "record": "7-6-4-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "tosen-jordan",
     "charaId": 1048,
+    "category": "playable",
     "nameEn": "Tosen Jordan",
     "nameJp": "トーセンジョーダン",
     "emoji": "💅",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/048_104801_Tosen_Jordan.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1048_000001.png",
+    "raceImage": "/trainees/race/tosen-jordan.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween",
       "Summer Trip"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#25B8AE",
       "secondary": "#1C57B9"
@@ -3096,24 +3383,30 @@
       "realHorse": {
         "active": "2008-2014",
         "record": "9-4-2-15"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "nakayama-festa",
     "charaId": 1049,
+    "category": "playable",
     "nameEn": "Nakayama Festa",
     "nameJp": "ナカヤマフェスタ",
     "emoji": "🎲",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/049_104901_Nakayama_Festa.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1049_000001.png",
+    "raceImage": "/trainees/race/nakayama-festa.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#C0453F",
       "secondary": "#236192"
@@ -3160,25 +3453,31 @@
       "realHorse": {
         "active": "2008-2011",
         "record": "5-3-0-7"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "narita-taishin",
     "charaId": 1050,
+    "category": "playable",
     "nameEn": "Narita Taishin",
     "nameJp": "ナリタタイシン",
     "emoji": "🎧",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/050_105001_Narita_Taishin.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1050_000001.png",
+    "raceImage": "/trainees/race/narita-taishin.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Mecha",
       "Steampunk"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#E575CE",
       "secondary": "#F3DD6D"
@@ -3225,24 +3524,30 @@
       "realHorse": {
         "active": "1992-1995",
         "record": "4-6-1-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "nishino-flower",
     "charaId": 1051,
+    "category": "playable",
     "nameEn": "Nishino Flower",
     "nameJp": "ニシノフラワー",
     "emoji": "🌼",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/051_105101_Nishino_Flower.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1051_000001.png",
+    "raceImage": "/trainees/race/nishino-flower.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#E26ECB",
       "secondary": "#F6EB61"
@@ -3289,24 +3594,30 @@
       "realHorse": {
         "active": "1991-1993",
         "record": "7-1-3-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "haru-urara",
     "charaId": 1052,
+    "category": "playable",
     "nameEn": "Haru Urara",
     "nameJp": "ハルウララ",
     "emoji": "🌻",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/052_105201_Haru_Urara.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1052_000001.png",
+    "raceImage": "/trainees/race/haru-urara.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#FA7395",
       "secondary": "#EDE04B"
@@ -3353,24 +3664,30 @@
       "realHorse": {
         "active": "1998-2004",
         "record": "0-5-7-101"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "bamboo-memory",
     "charaId": 1053,
+    "category": "playable",
     "nameEn": "Bamboo Memory",
     "nameJp": "バンブーメモリー",
     "emoji": "🎍",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/053_105301_Bamboo_Memory.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1053_000001.png",
+    "raceImage": "/trainees/race/bamboo-memory.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer Trip"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#366965",
       "secondary": "#2D2926"
@@ -3417,23 +3734,29 @@
       "realHorse": {
         "active": "1987-1991",
         "record": "8-7-5-19"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "biko-pegasus",
     "charaId": 1054,
+    "category": "playable",
     "nameEn": "Biko Pegasus",
     "nameJp": "ビコーペガサス",
     "emoji": "🦸",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/054_105401_Biko_Pegasus.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1054_000001.png",
+    "raceImage": "/trainees/race/biko-pegasus.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#E7396F",
       "secondary": "#D162B8"
@@ -3480,24 +3803,30 @@
       "realHorse": {
         "active": "1993-1998",
         "record": "4-6-2-15"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "marvelous-sunday",
     "charaId": 1055,
+    "category": "playable",
     "nameEn": "Marvelous Sunday",
     "nameJp": "マーベラスサンデー",
     "emoji": "⭐",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/055_105501_Marvelous_Sunday.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1055_000001.png",
+    "raceImage": "/trainees/race/marvelous-sunday.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#CA46B0",
       "secondary": "#B52542"
@@ -3544,24 +3873,30 @@
       "realHorse": {
         "active": "1995-1997",
         "record": "10-2-1-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "matikanefukukitaru",
     "charaId": 1056,
+    "category": "playable",
     "nameEn": "Matikanefukukitaru",
     "nameJp": "マチカネフクキタル",
     "emoji": "🔮",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/056_105601_Matikane_Fukukitaru.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1056_000001.png",
+    "raceImage": "/trainees/race/matikanefukukitaru.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Full Armor"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3D89E9",
       "secondary": "#F8A717"
@@ -3608,24 +3943,30 @@
       "realHorse": {
         "active": "1996-2000",
         "record": "6-4-1-11"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mr-cb",
     "charaId": 1057,
+    "category": "playable",
     "nameEn": "Mr. C.B.",
     "nameJp": "ミスターシービー",
     "emoji": "🌿",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/057_105701_Mr._C.B..png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1057_000001.png",
+    "raceImage": "/trainees/race/mr-cb.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#6FC346",
       "secondary": "#FBE122"
@@ -3672,24 +4013,30 @@
       "realHorse": {
         "active": "1982-1985",
         "record": "8-3-1-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "meisho-doto",
     "charaId": 1058,
+    "category": "playable",
     "nameEn": "Meisho Doto",
     "nameJp": "メイショウドトウ",
     "emoji": "🐐",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/058_105801_Meisho_Doto.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1058_000001.png",
+    "raceImage": "/trainees/race/meisho-doto.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#46449B",
       "secondary": "#D64388"
@@ -3736,24 +4083,30 @@
       "realHorse": {
         "active": "1999-2001",
         "record": "10-8-2-7"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mejiro-dober",
     "charaId": 1059,
+    "category": "playable",
     "nameEn": "Mejiro Dober",
     "nameJp": "メジロドーベル",
     "emoji": "👓",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/059_105901_Mejiro_Dober.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1059_000001.png",
+    "raceImage": "/trainees/race/mejiro-dober.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Camping"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#19B49E",
       "secondary": "#6F3B42"
@@ -3800,25 +4153,31 @@
       "realHorse": {
         "active": "1996-1999",
         "record": "10-3-1-7"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "nice-nature",
     "charaId": 1060,
+    "category": "playable",
     "nameEn": "Nice Nature",
     "nameJp": "ナイスネイチャ",
     "emoji": "🥉",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/060_106001_Nice_Nature.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1060_000001.png",
+    "raceImage": "/trainees/race/nice-nature.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year",
       "Cheerleader"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#28A959",
       "secondary": "#B82720"
@@ -3865,25 +4224,31 @@
       "realHorse": {
         "active": "1990-1996",
         "record": "7-6-8-20"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "king-halo",
     "charaId": 1061,
+    "category": "playable",
     "nameEn": "King Halo",
     "nameJp": "キングヘイロー",
     "emoji": "👑",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/061_106101_King_Halo.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1061_000001.png",
+    "raceImage": "/trainees/race/king-halo.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding",
       "Cheerleader"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#0E9451",
       "secondary": "#1C57A5"
@@ -3930,24 +4295,30 @@
       "realHorse": {
         "active": "1997-2000",
         "record": "6-4-4-13"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "matikanetannhauser",
     "charaId": 1062,
+    "category": "playable",
     "nameEn": "Matikanetannhauser",
     "nameJp": "マチカネタンホイザ",
     "emoji": "👃",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/062_106201_Matikane_Tannhauser.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1062_000001.png",
+    "raceImage": "/trainees/race/matikanetannhauser.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Sports Festival"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#0F8DCE",
       "secondary": "#EE5B56"
@@ -3994,24 +4365,30 @@
       "realHorse": {
         "active": "1991-1995",
         "record": "8-2-2-20"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "ikuno-dictus",
     "charaId": 1063,
+    "category": "playable",
     "nameEn": "Ikuno Dictus",
     "nameJp": "イクノディクタス",
     "emoji": "👓",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/063_106301_Ikuno_Dictus.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1063_000001.png",
+    "raceImage": "/trainees/race/ikuno-dictus.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#49B73F",
       "secondary": "#C6D1D5"
@@ -4058,24 +4435,30 @@
       "realHorse": {
         "active": "1989-1993",
         "record": "9-8-5-29"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mejiro-palmer",
     "charaId": 1064,
+    "category": "playable",
     "nameEn": "Mejiro Palmer",
     "nameJp": "メジロパーマー",
     "emoji": "🏖️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/064_106401_Mejiro_Palmer.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1064_000001.png",
+    "raceImage": "/trainees/race/mejiro-palmer.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#27C79C",
       "secondary": "#865432"
@@ -4122,24 +4505,30 @@
       "realHorse": {
         "active": "1989-1994",
         "record": "9-5-2-22"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "daitaku-helios",
     "charaId": 1065,
+    "category": "playable",
     "nameEn": "Daitaku Helios",
     "nameJp": "ダイタクヘリオス",
     "emoji": "🥳",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/065_106501_Daitaku_Helios.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1065_000001.png",
+    "raceImage": "/trainees/race/daitaku-helios.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#5B64D5",
       "secondary": "#FBE247"
@@ -4186,23 +4575,29 @@
       "realHorse": {
         "active": "1989-1992",
         "record": "10-6-1-18"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "twin-turbo",
     "charaId": 1066,
+    "category": "playable",
     "nameEn": "Twin Turbo",
     "nameJp": "ツインターボ",
     "emoji": "🏎️",
     "baseRarity": 1,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/066_106601_Twin_Turbo.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1066_000001.png",
+    "raceImage": "/trainees/race/twin-turbo.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#1985D2",
       "secondary": "#27B784"
@@ -4249,25 +4644,31 @@
       "realHorse": {
         "active": "1990-1996",
         "record": "6-2-0-27"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "satono-diamond",
     "charaId": 1067,
+    "category": "playable",
     "nameEn": "Satono Diamond",
     "nameJp": "サトノダイヤモンド",
     "emoji": "💎",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/067_106701_Satono_Diamond.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1067_000001.png",
+    "raceImage": "/trainees/race/satono-diamond.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Project L'Arc",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#94BF01",
       "secondary": "#F9EB39"
@@ -4314,25 +4715,31 @@
       "realHorse": {
         "active": "2015-2018",
         "record": "8-1-3-6"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "kitasan-black",
     "charaId": 1068,
+    "category": "playable",
     "nameEn": "Kitasan Black",
     "nameJp": "キタサンブラック",
     "emoji": "🏮",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/068_106801_Kitasan_Black.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1068_000001.png",
+    "raceImage": "/trainees/race/kitasan-black.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Anime Collab",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#5A6065",
       "secondary": "#FC6D31"
@@ -4379,24 +4786,30 @@
       "realHorse": {
         "active": "2015-2018",
         "record": "12-2-4-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "sakura-chiyono-o",
     "charaId": 1069,
+    "category": "playable",
     "nameEn": "Sakura Chiyono O",
     "nameJp": "サクラチヨノオー",
     "emoji": "🌸",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/069_106901_Sakura_Chiyono_O.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1069_000001.png",
+    "raceImage": "/trainees/race/sakura-chiyono-o.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F9879D",
       "secondary": "#F7DDE2"
@@ -4443,24 +4856,30 @@
       "realHorse": {
         "active": "1987-1989",
         "record": "5-1-1-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "sirius-symboli",
     "charaId": 1070,
+    "category": "playable",
     "nameEn": "Sirius Symboli",
     "nameJp": "シリウスシンボリ",
     "emoji": "🐺",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/070_107001_Sirius_Symboli.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1070_000001.png",
+    "raceImage": "/trainees/race/sirius-symboli.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Twinkle Legends"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#248379",
       "secondary": "#E3628C"
@@ -4507,24 +4926,30 @@
       "realHorse": {
         "active": "1984-1988",
         "record": "4-4-2-16"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mejiro-ardan",
     "charaId": 1071,
+    "category": "playable",
     "nameEn": "Mejiro Ardan",
     "nameJp": "メジロアルダン",
     "emoji": "🫖",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/071_107101_Mejiro_Ardan.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1071_000001.png",
+    "raceImage": "/trainees/race/mejiro-ardan.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#28BAA5",
       "secondary": "#BFE4EB"
@@ -4571,24 +4996,30 @@
       "realHorse": {
         "active": "1988-1991",
         "record": "4-3-2-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "yaeno-muteki",
     "charaId": 1072,
+    "category": "playable",
     "nameEn": "Yaeno Muteki",
     "nameJp": "ヤエノムテキ",
     "emoji": "🥋",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/072_107201_Yaeno_Muteki.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1072_000001.png",
+    "raceImage": "/trainees/race/yaeno-muteki.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Warfare"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#DA483A",
       "secondary": "#FFDA93"
@@ -4635,23 +5066,29 @@
       "realHorse": {
         "active": "1988-1990",
         "record": "8-4-3-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "tsurumaru-tsuyoshi",
     "charaId": 1073,
+    "category": "playable",
     "nameEn": "Tsurumaru Tsuyoshi",
     "nameJp": "ツルマルツヨシ",
     "emoji": "🩹",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/073_107301_Tsurumaru_Tsuyoshi.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1073_000001.png",
+    "raceImage": "/trainees/race/tsurumaru-tsuyoshi.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#8F4DAC",
       "secondary": "#F5CD47"
@@ -4697,25 +5134,31 @@
       "realHorse": {
         "active": "1997-2001",
         "record": "5-0-1-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mejiro-bright",
     "charaId": 1074,
+    "category": "playable",
     "nameEn": "Mejiro Bright",
     "nameJp": "メジロブライト",
     "emoji": "🥞",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/074_107401_Mejiro_Bright.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1074_000001.png",
+    "raceImage": "/trainees/race/mejiro-bright.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#45C5C1",
       "secondary": "#9F5F54"
@@ -4762,23 +5205,29 @@
       "realHorse": {
         "active": "1996-2000",
         "record": "8-8-3-6"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "daring-tact",
     "charaId": 1075,
+    "category": "playable",
     "nameEn": "Daring Tact",
     "nameJp": "デアリングタクト",
     "emoji": "🌿",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/trainee/512/107501.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1075_000001.png",
+    "raceImage": "",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#79C6DB",
       "secondary": "#6C5953"
@@ -4825,24 +5274,30 @@
       "realHorse": {
         "active": "2019-2022",
         "record": "5-1-3-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "sakura-laurel",
     "charaId": 1076,
+    "category": "playable",
     "nameEn": "Sakura Laurel",
     "nameJp": "サクラローレル",
     "emoji": "🌺",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/075_107601_Sakura_Laurel.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1076_000001.png",
+    "raceImage": "/trainees/race/sakura-laurel.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F0638A",
       "secondary": "#FECDC9"
@@ -4888,25 +5343,31 @@
       "realHorse": {
         "active": "1994-1997",
         "record": "9-5-4-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "narita-top-road",
     "charaId": 1077,
+    "category": "playable",
     "nameEn": "Narita Top Road",
     "nameJp": "ナリタトップロード",
     "emoji": "⚽",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/076_107701_Narita_Top_Road.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1077_000001.png",
+    "raceImage": "/trainees/race/narita-top-road.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Tracen-ken",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#EA5BC0",
       "secondary": "#8F3D7D"
@@ -4953,24 +5414,30 @@
       "realHorse": {
         "active": "1998-2002",
         "record": "8-6-8-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "yamanin-zephyr",
     "charaId": 1078,
+    "category": "playable",
     "nameEn": "Yamanin Zephyr",
     "nameJp": "ヤマニンゼファー",
     "emoji": "🍃",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/077_107801_Yamanin_Zephyr.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1078_000001.png",
+    "raceImage": "/trainees/race/yamanin-zephyr.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Valentine"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#5192C1",
       "secondary": "#AE4544"
@@ -5016,23 +5483,29 @@
       "realHorse": {
         "active": "1991-1993",
         "record": "8-5-2-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "furioso",
     "charaId": 1079,
+    "category": "playable",
     "nameEn": "Furioso",
     "nameJp": "フリオーソ",
     "emoji": "🦁",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/078_107901_Furioso.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1079_000001.png",
+    "raceImage": "/trainees/race/furioso.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3F54BF",
       "secondary": "#DD3543"
@@ -5079,24 +5552,30 @@
       "realHorse": {
         "active": "2006-2012",
         "record": "11-14-2-12"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "transcend",
     "charaId": 1080,
+    "category": "playable",
     "nameEn": "Transcend",
     "nameJp": "トランセンド",
     "emoji": "📱",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/079_108001_Transcend.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1080_000001.png",
+    "raceImage": "/trainees/race/transcend.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Onsen"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#13A9B0",
       "secondary": "#F8475F"
@@ -5143,23 +5622,29 @@
       "realHorse": {
         "active": "2009-2012",
         "record": "10-5-1-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "espoir-city",
     "charaId": 1081,
+    "category": "playable",
     "nameEn": "Espoir City",
     "nameJp": "エスポワールシチー",
     "emoji": "🏙️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/080_108101_Espoir_City.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1081_000001.png",
+    "raceImage": "/trainees/race/espoir-city.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#D93842",
       "secondary": "#293AAB"
@@ -5206,24 +5691,30 @@
       "realHorse": {
         "active": "2008-2013",
         "record": "17-10-3-10"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "north-flight",
     "charaId": 1082,
+    "category": "playable",
     "nameEn": "North Flight",
     "nameJp": "ノースフライト",
     "emoji": "✈️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/081_108201_North_Flight.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1082_000001.png",
+    "raceImage": "/trainees/race/north-flight.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#CA3B61",
       "secondary": "#32B5D6"
@@ -5270,24 +5761,30 @@
       "realHorse": {
         "active": "1993-1994",
         "record": "8-2-0-1"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "symboli-kris-s",
     "charaId": 1083,
+    "category": "playable",
     "nameEn": "Symboli Kris S",
     "nameJp": "シンボリクリスエス",
     "emoji": "🦅",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/082_108301_Symboli_Kris_S.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1083_000001.png",
+    "raceImage": "/trainees/race/symboli-kris-s.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Halloween"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#12762F",
       "secondary": "#292D45"
@@ -5333,24 +5830,30 @@
       "realHorse": {
         "active": "2001-2003",
         "record": "8-2-4-1"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "tanino-gimlet",
     "charaId": 1084,
+    "category": "playable",
     "nameEn": "Tanino Gimlet",
     "nameJp": "タニノギムレット",
     "emoji": "🍸",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/083_108401_Tanino_Gimlet.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1084_000001.png",
+    "raceImage": "/trainees/race/tanino-gimlet.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#DAB610",
       "secondary": "#173061"
@@ -5396,24 +5899,30 @@
       "realHorse": {
         "active": "2001-2002",
         "record": "5-1-2-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "daiichi-ruby",
     "charaId": 1085,
+    "category": "playable",
     "nameEn": "Daiichi Ruby",
     "nameJp": "ダイイチルビー",
     "emoji": "♦️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/084_108501_Daiichi_Ruby.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1085_000001.png",
+    "raceImage": "/trainees/race/daiichi-ruby.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#D2445D",
       "secondary": "#6946A9"
@@ -5459,24 +5968,30 @@
       "realHorse": {
         "active": "1990-1993",
         "record": "6-6-1-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "mejiro-ramonu",
     "charaId": 1086,
+    "category": "playable",
     "nameEn": "Mejiro Ramonu",
     "nameJp": "メジロラモーヌ",
     "emoji": "💎",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/085_108601_Mejiro_Ramonu.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1086_000001.png",
+    "raceImage": "/trainees/race/mejiro-ramonu.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#4BB6AF",
       "secondary": "#3C5161"
@@ -5522,24 +6037,30 @@
       "realHorse": {
         "active": "1985-1986",
         "record": "9-0-0-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "aston-machan",
     "charaId": 1087,
+    "category": "playable",
     "nameEn": "Aston Machan",
     "nameJp": "アストンマーチャン",
     "emoji": "🤖",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/086_108701_Aston_Machan.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1087_000001.png",
+    "raceImage": "/trainees/race/aston-machan.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Valentine"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#CF4436",
       "secondary": "#E1DCCB"
@@ -5585,24 +6106,30 @@
       "realHorse": {
         "active": "2006-2008",
         "record": "5-2-0-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "satono-crown",
     "charaId": 1088,
+    "category": "playable",
     "nameEn": "Satono Crown",
     "nameJp": "サトノクラウン",
     "emoji": "🎩",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/087_108801_Satono_Crown.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1088_000001.png",
+    "raceImage": "/trainees/race/satono-crown.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#21713A",
       "secondary": "#F3F19D"
@@ -5648,24 +6175,30 @@
       "realHorse": {
         "active": "2014-2018",
         "record": "7-1-1-11"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "cheval-grand",
     "charaId": 1089,
+    "category": "playable",
     "nameEn": "Cheval Grand",
     "nameJp": "シュヴァルグラン",
     "emoji": "⛵",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/088_108901_Cheval_Grand.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1089_000001.png",
+    "raceImage": "/trainees/race/cheval-grand.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#64C3C1",
       "secondary": "#1E3872"
@@ -5711,23 +6244,29 @@
       "realHorse": {
         "active": "2014-2019",
         "record": "7-7-7-12"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "verxina",
     "charaId": 1090,
+    "category": "playable",
     "nameEn": "Verxina",
     "nameJp": "ヴィルシーナ",
     "emoji": "🪞",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/089_109001_Verxina.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1090_000001.png",
+    "raceImage": "/trainees/race/verxina.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#4747CC",
       "secondary": "#84C6E7"
@@ -5774,24 +6313,30 @@
       "realHorse": {
         "active": "2011-2014",
         "record": "5-5-2-9"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "vivlos",
     "charaId": 1091,
+    "category": "playable",
     "nameEn": "Vivlos",
     "nameJp": "ヴィブロス",
     "emoji": "💎",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/090_109101_Vivlos.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1091_000001.png",
+    "raceImage": "/trainees/race/vivlos.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#404FB1",
       "secondary": "#84D4E3"
@@ -5838,23 +6383,29 @@
       "realHorse": {
         "active": "2015-2018",
         "record": "4-6-0-7"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "dantsu-flame",
     "charaId": 1092,
+    "category": "playable",
     "nameEn": "Dantsu Flame",
     "nameJp": "ダンツフレーム",
     "emoji": "🔥",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/091_109201_Dantsu_Flame.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1092_000001.png",
+    "raceImage": "/trainees/race/dantsu-flame.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#E97D97",
       "secondary": "#119D76"
@@ -5901,24 +6452,30 @@
       "realHorse": {
         "active": "2000-2005",
         "record": "6-6-0-14"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "ksmiracle",
     "charaId": 1093,
+    "category": "playable",
     "nameEn": "K.S.Miracle",
     "nameJp": "ケイエスミラクル",
     "emoji": "🪄",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/092_109301_K.S.Miracle.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1093_000001.png",
+    "raceImage": "/trainees/race/ksmiracle.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Alt Version"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#85AAE1",
       "secondary": "#EBD64A"
@@ -5964,24 +6521,30 @@
       "realHorse": {
         "active": "1991-1991",
         "record": "5-2-1-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "jungle-pocket",
     "charaId": 1094,
+    "category": "playable",
     "nameEn": "Jungle Pocket",
     "nameJp": "ジャングルポケット",
     "emoji": "📢",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/093_109401_Jungle_Pocket.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1094_000001.png",
+    "raceImage": "/trainees/race/jungle-pocket.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Cheerleader"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#6AC43C",
       "secondary": "#E6D734"
@@ -6027,23 +6590,29 @@
       "realHorse": {
         "active": "2000-2002",
         "record": "5-3-2-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "believe",
     "charaId": 1095,
+    "category": "playable",
     "nameEn": "Believe",
     "nameJp": "ビリーヴ",
     "emoji": "🕊️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/094_109501_Believe.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1095_000001.png",
+    "raceImage": "/trainees/race/believe.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#4BAECE",
       "secondary": "#C63663"
@@ -6089,23 +6658,29 @@
       "tailFact": "Her grooming brush is a master artisan's little-known masterpiece",
       "realHorse": {
         "record": "10-3-5-10"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "no-reason",
     "charaId": 1096,
+    "category": "playable",
     "nameEn": "No Reason",
     "nameJp": "ノーリーズン",
     "emoji": "💥",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/095_109601_No_Reason.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1096_000001.png",
+    "raceImage": "/trainees/race/no-reason.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#CB243E",
       "secondary": "#9AD2F5"
@@ -6152,23 +6727,29 @@
       "realHorse": {
         "active": "2002-2004",
         "record": "3-1-0-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "still-in-love",
     "charaId": 1097,
+    "category": "playable",
     "nameEn": "Still in Love",
     "nameJp": "スティルインラブ",
     "emoji": "🖤",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/096_109701_Still_in_Love.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1097_000001.png",
+    "raceImage": "/trainees/race/still-in-love.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#D83A43",
       "secondary": "#6FBBF1"
@@ -6215,24 +6796,30 @@
       "realHorse": {
         "active": "2002-2005",
         "record": "5-2-1-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "copano-rickey",
     "charaId": 1098,
+    "category": "playable",
     "nameEn": "Copano Rickey",
     "nameJp": "コパノリッキー",
     "emoji": "☯️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/097_109801_Copano_Rickey.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1098_000001.png",
+    "raceImage": "/trainees/race/copano-rickey.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Parade"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#EEB42A",
       "secondary": "#D93C49"
@@ -6278,24 +6865,30 @@
       "realHorse": {
         "active": "2012-2017",
         "record": "16-3-3-11"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "hokko-tarumae",
     "charaId": 1099,
+    "category": "playable",
     "nameEn": "Hokko Tarumae",
     "nameJp": "ホッコータルマエ",
     "emoji": "🏖️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/098_109901_Hokko_Tarumae.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1099_000001.png",
+    "raceImage": "/trainees/race/hokko-tarumae.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer Trip"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#D94149",
       "secondary": "#CDDEE0"
@@ -6341,24 +6934,30 @@
       "realHorse": {
         "active": "2011-2016",
         "record": "17-5-7-10"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "wonder-acute",
     "charaId": 1100,
+    "category": "playable",
     "nameEn": "Wonder Acute",
     "nameJp": "ワンダーアキュート",
     "emoji": "👵",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": true,
-    "raceImage": "/trainees/099_110001_Wonder_Acute.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1100_000001.png",
+    "raceImage": "/trainees/race/wonder-acute.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Onsen"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#D85081",
       "secondary": "#D8D2D9"
@@ -6404,24 +7003,30 @@
       "realHorse": {
         "active": "2009-2015",
         "record": "13-10-8-17"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "sounds-of-earth",
     "charaId": 1102,
+    "category": "playable",
     "nameEn": "Sounds of Earth",
     "nameJp": "サウンズオブアース",
     "emoji": "🎻",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/100_110201_Sounds_of_Earth.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1102_000001.png",
+    "raceImage": "/trainees/race/sounds-of-earth.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Valentine"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#CA4640",
       "secondary": "#305991"
@@ -6468,23 +7073,29 @@
       "realHorse": {
         "active": "2013-2018",
         "record": "2-8-1-19"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "royce-and-royce",
     "charaId": 1103,
+    "category": "playable",
     "nameEn": "Royce and Royce",
     "nameJp": "ロイスアンドロイス",
     "emoji": "🎩",
     "baseRarity": 2,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/101_110301_Royce_and_Royce.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1103_000001.png",
+    "raceImage": "/trainees/race/royce-and-royce.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#E69A22",
       "secondary": "#CC382E"
@@ -6531,24 +7142,30 @@
       "realHorse": {
         "active": "1992-1996",
         "record": "3-9-7-9"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "katsuragi-ace",
     "charaId": 1104,
+    "category": "playable",
     "nameEn": "Katsuragi Ace",
     "nameJp": "カツラギエース",
     "emoji": "🃏",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/102_110401_Katsuragi_Ace.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1104_000001.png",
+    "raceImage": "/trainees/race/katsuragi-ace.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#7DB0E0",
       "secondary": "#F77696"
@@ -6594,24 +7211,30 @@
       "realHorse": {
         "active": "1982-1984",
         "record": "10-4-1-7"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "neo-universe",
     "charaId": 1105,
+    "category": "playable",
     "nameEn": "Neo Universe",
     "nameJp": "ネオユニヴァース",
     "emoji": "🌌",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/103_110501_Neo_Universe.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1105_000001.png",
+    "raceImage": "/trainees/race/neo-universe.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Autumn"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#5ABAE6",
       "secondary": "#F8DB55"
@@ -6658,24 +7281,30 @@
       "realHorse": {
         "active": "2002-2004",
         "record": "7-0-3-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "hishi-miracle",
     "charaId": 1106,
+    "category": "playable",
     "nameEn": "Hishi Miracle",
     "nameJp": "ヒシミラクル",
     "emoji": "🏖️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/104_110601_Hishi_Miracle.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1106_000001.png",
+    "raceImage": "/trainees/race/hishi-miracle.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Alt Version"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#4A71B2",
       "secondary": "#BDD1E9"
@@ -6722,24 +7351,30 @@
       "realHorse": {
         "active": "2001-2005",
         "record": "6-3-4-15"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "tap-dance-city",
     "charaId": 1107,
+    "category": "playable",
     "nameEn": "Tap Dance City",
     "nameJp": "タップダンスシチー",
     "emoji": "👞",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/105_110701_Tap_Dance_City.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1107_000001.png",
+    "raceImage": "/trainees/race/tap-dance-city.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Ballroom"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#D44853",
       "secondary": "#4840AD"
@@ -6786,24 +7421,30 @@
       "realHorse": {
         "active": "2000-2006",
         "record": "12-6-7-17"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "duramente",
     "charaId": 1108,
+    "category": "playable",
     "nameEn": "Duramente",
     "nameJp": "ドゥラメンテ",
     "emoji": "💥",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/106_110801_Duramente.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1108_000001.png",
+    "raceImage": "/trainees/race/duramente.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Claret Nosferatu"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#BF3344",
       "secondary": "#4E4E4E"
@@ -6850,24 +7491,30 @@
       "realHorse": {
         "active": "2014-2016",
         "record": "5-4-0-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "rhein-kraft",
     "charaId": 1109,
+    "category": "playable",
     "nameEn": "Rhein Kraft",
     "nameJp": "ラインクラフト",
     "emoji": "🎀",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/107_110901_Rhein_Kraft.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1109_000001.png",
+    "raceImage": "/trainees/race/rhein-kraft.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Alt Version"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#F15B75",
       "secondary": "#2C9679"
@@ -6914,24 +7561,30 @@
       "realHorse": {
         "active": "2004-2006",
         "record": "6-3-2-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "cesario",
     "charaId": 1110,
+    "category": "playable",
     "nameEn": "Cesario",
     "nameJp": "シーザリオ",
     "emoji": "🎭",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/108_111001_Cesario.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1110_000001.png",
+    "raceImage": "/trainees/race/cesario.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#948EAB",
       "secondary": "#0A3874"
@@ -6978,24 +7631,30 @@
       "realHorse": {
         "active": "2004-2005",
         "record": "5-1-0-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "air-messiah",
     "charaId": 1111,
+    "category": "playable",
     "nameEn": "Air Messiah",
     "nameJp": "エアメサイア",
     "emoji": "🕊️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/109_111101_Air_Messiah.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1111_000001.png",
+    "raceImage": "/trainees/race/air-messiah.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "On the Wings of Dreams"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#2C2F9D",
       "secondary": "#FFFD8C"
@@ -7042,23 +7701,29 @@
       "realHorse": {
         "active": "2004-2006",
         "record": "4-4-2-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "daring-heart",
     "charaId": 1112,
+    "category": "playable",
     "nameEn": "Daring Heart",
     "nameJp": "デアリングハート",
     "emoji": "💖",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/110_111201_Daring_Heart.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1112_000001.png",
+    "raceImage": "/trainees/race/daring-heart.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#D0BA00",
       "secondary": "#38312B"
@@ -7105,24 +7770,30 @@
       "realHorse": {
         "active": "2004-2008",
         "record": "4-4-4-14"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "fusaichi-pandora",
     "charaId": 1113,
+    "category": "playable",
     "nameEn": "Fusaichi Pandora",
     "nameJp": "フサイチパンドラ",
     "emoji": "📦",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/111_111301_Fusaichi_Pandora.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1113_000001.png",
+    "raceImage": "/trainees/race/fusaichi-pandora.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Summer"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#FD637F",
       "secondary": "#FBD872"
@@ -7169,23 +7840,29 @@
       "realHorse": {
         "active": "2005-2007",
         "record": "4-4-4-9"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "buena-vista",
     "charaId": 1114,
+    "category": "playable",
     "nameEn": "Buena Vista",
     "nameJp": "ブエナビスタ",
     "emoji": "🌄",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/112_111401_Buena_Vista.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1114_000001.png",
+    "raceImage": "/trainees/race/buena-vista.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#C0AF3B",
       "secondary": "#583D3E"
@@ -7232,23 +7909,29 @@
       "realHorse": {
         "active": "2008-2011",
         "record": "9-8-3-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "orfevre",
     "charaId": 1115,
+    "category": "playable",
     "nameEn": "Orfevre",
     "nameJp": "オルフェーヴル",
     "emoji": "👑",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/113_111501_Orfevre.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1115_000001.png",
+    "raceImage": "/trainees/race/orfevre.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#BE4134",
       "secondary": "#ECD898"
@@ -7295,24 +7978,30 @@
       "realHorse": {
         "active": "2010-2013",
         "record": "12-6-1-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "gentildonna",
     "charaId": 1116,
+    "category": "playable",
     "nameEn": "Gentildonna",
     "nameJp": "ジェンティルドンナ",
     "emoji": "🦍",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/114_111601_Gentildonna.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1116_000001.png",
+    "raceImage": "/trainees/race/gentildonna.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Wedding"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#CF2F2B",
       "secondary": "#533C3D"
@@ -7359,23 +8048,29 @@
       "realHorse": {
         "active": "2011-2014",
         "record": "10-4-1-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "win-variation",
     "charaId": 1117,
+    "category": "playable",
     "nameEn": "Win Variation",
     "nameJp": "ウインバリアシオン",
     "emoji": "🩰",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/115_111701_Win_Variation.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1117_000001.png",
+    "raceImage": "/trainees/race/win-variation.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#C1213C",
       "secondary": "#BAD7F4"
@@ -7422,23 +8117,29 @@
       "realHorse": {
         "active": "2010-2015",
         "record": "4-7-2-10"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "admire-groove",
     "charaId": 1118,
+    "category": "playable",
     "nameEn": "Admire Groove",
     "nameJp": "アドマイヤグルーヴ",
     "emoji": "💃",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/116_111801_Admire_Groove.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1118_000001.png",
+    "raceImage": "/trainees/race/admire-groove.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#344D99",
       "secondary": "#5CBAC8"
@@ -7484,24 +8185,30 @@
       "tailFact": "She can trim it like a professional",
       "realHorse": {
         "record": "8-1-3-9"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "dream-journey",
     "charaId": 1119,
+    "category": "playable",
     "nameEn": "Dream Journey",
     "nameJp": "ドリームジャーニー",
     "emoji": "🎒",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/117_111901_Dream_Journey.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1119_000001.png",
+    "raceImage": "/trainees/race/dream-journey.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Christmas"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#332D1F",
       "secondary": "#E6E08A"
@@ -7548,23 +8255,29 @@
       "realHorse": {
         "active": "2006-2011",
         "record": "9-3-5-14"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "calstone-light-o",
     "charaId": 1120,
+    "category": "playable",
     "nameEn": "Calstone Light O",
     "nameJp": "カルストンライトオ",
     "emoji": "⚡",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/118_112001_Calstone_Light_O.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1120_000001.png",
+    "raceImage": "/trainees/race/calstone-light-o.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#131B4C",
       "secondary": "#F7EB49"
@@ -7611,24 +8324,30 @@
       "realHorse": {
         "active": "2000-2005",
         "record": "9-4-7-16"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "durandal",
     "charaId": 1121,
+    "category": "playable",
     "nameEn": "Durandal",
     "nameJp": "デュランダル",
     "emoji": "⚔️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/119_112101_Durandal.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1121_000001.png",
+    "raceImage": "/trainees/race/durandal.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Décoration Sacrée"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#EFA605",
       "secondary": "#D22630"
@@ -7675,24 +8394,30 @@
       "realHorse": {
         "active": "2001-2005",
         "record": "8-4-1-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "bubble-gum-fellow",
     "charaId": 1124,
+    "category": "playable",
     "nameEn": "Bubble Gum Fellow",
     "nameJp": "バブルガムフェロー",
     "emoji": "🫧",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/120_112401_Bubble_Gum_Fellow.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1124_000001.png",
+    "raceImage": "/trainees/race/bubble-gum-fellow.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "New Year"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#E5BD00",
       "secondary": "#0047BB"
@@ -7739,24 +8464,30 @@
       "realHorse": {
         "active": "1995-1997",
         "record": "7-2-3-1"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "fenomeno",
     "charaId": 1127,
+    "category": "playable",
     "nameEn": "Fenomeno",
     "nameJp": "フェノーメノ",
     "emoji": "🪲",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/121_112701_Fenomeno.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1127_000001.png",
+    "raceImage": "/trainees/race/fenomeno.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Violet Flame of Fortitude"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#574A74",
       "secondary": "#F4DB4E"
@@ -7803,23 +8534,29 @@
       "realHorse": {
         "active": "2011-2015",
         "record": "7-2-0-9"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "almond-eye",
     "charaId": 1129,
+    "category": "playable",
     "nameEn": "Almond Eye",
     "nameJp": "アーモンドアイ",
     "emoji": "👁️",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/122_112901_Almond_Eye.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1129_000001.png",
+    "raceImage": "/trainees/race/almond-eye.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#69A9E9",
       "secondary": "#CC3300"
@@ -7866,23 +8603,29 @@
       "realHorse": {
         "active": "2017-2020",
         "record": "11-2-1-1"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "lucky-lilac",
     "charaId": 1130,
+    "category": "playable",
     "nameEn": "Lucky Lilac",
     "nameJp": "ラッキーライラック",
     "emoji": "🪻",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/123_113001_Lucky_Lilac.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1130_000001.png",
+    "raceImage": "/trainees/race/lucky-lilac.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#454152",
       "secondary": "#907594"
@@ -7929,23 +8672,29 @@
       "realHorse": {
         "active": "2017-2020",
         "record": "7-4-3-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "gran-alegria",
     "charaId": 1131,
+    "category": "playable",
     "nameEn": "Gran Alegria",
     "nameJp": "グランアレグリア",
     "emoji": "🎉",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/124_113101_Gran_Alegria.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1131_000001.png",
+    "raceImage": "/trainees/race/gran-alegria.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#53565A",
       "secondary": "#EF4D60"
@@ -7992,24 +8741,30 @@
       "realHorse": {
         "active": "2018-2021",
         "record": "9-2-2-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "loves-only-you",
     "charaId": 1132,
+    "category": "playable",
     "nameEn": "Loves Only You",
     "nameJp": "ラヴズオンリーユー",
     "emoji": "🫶",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/125_113201_Loves_Only_You.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1132_000001.png",
+    "raceImage": "/trainees/race/loves-only-you.webp",
+    "casualImage": null,
     "costumes": [
       "Original",
       "Beyond Dreams"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#424840",
       "secondary": "#268745"
@@ -8056,23 +8811,29 @@
       "realHorse": {
         "active": "2018-2021",
         "record": "8-2-3-3"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "chrono-genesis",
     "charaId": 1133,
+    "category": "playable",
     "nameEn": "Chrono Genesis",
     "nameJp": "クロノジェネシス",
     "emoji": "⏳",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/126_113301_Chrono_Genesis.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1133_000001.png",
+    "raceImage": "/trainees/race/chrono-genesis.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#464647",
       "secondary": "#50A19F"
@@ -8119,23 +8880,29 @@
       "realHorse": {
         "active": "2018-2021",
         "record": "8-3-4-2"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "curren-bouquetdor",
     "charaId": 1134,
+    "category": "playable",
     "nameEn": "Curren Bouquetd'or",
     "nameJp": "カレンブーケドール",
     "emoji": "💐",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/127_113401_Curren_Bouquetdor.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1134_000001.png",
+    "raceImage": "/trainees/race/curren-bouquetdor.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#8E8180",
       "secondary": "#473D3C"
@@ -8182,23 +8949,29 @@
       "realHorse": {
         "active": "2018-2021",
         "record": "2-7-3-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "stay-gold",
     "charaId": 1135,
+    "category": "playable",
     "nameEn": "Stay Gold",
     "nameJp": "ステイゴールド",
     "emoji": "✨",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/128_113501_Stay_Gold.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1135_000001.png",
+    "raceImage": "/trainees/race/stay-gold.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#BFB33E",
       "secondary": "#49699C"
@@ -8244,23 +9017,29 @@
       "tailFact": "Somehow stays silky no matter what environment it's exposed to",
       "realHorse": {
         "record": "7-12-8-23"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "red-desire",
     "charaId": 1136,
+    "category": "playable",
     "nameEn": "Red Desire",
     "nameJp": "レッドディザイア",
     "emoji": "🥀",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/129_113601_Red_Desire.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1136_000001.png",
+    "raceImage": "/trainees/race/red-desire.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#CB3A43",
       "secondary": "#802F2D"
@@ -8306,23 +9085,29 @@
       "tailFact": "She cleanses it with cold water even in winter",
       "realHorse": {
         "record": "4-3-3-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "kiseki",
     "charaId": 1137,
+    "category": "playable",
     "nameEn": "Kiseki",
     "nameJp": "キセキ",
     "emoji": "🌈",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/130_113701_Kiseki.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1137_000001.png",
+    "raceImage": "/trainees/race/kiseki.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#2C9C46",
       "secondary": "#C8DBE9"
@@ -8368,23 +9153,29 @@
       "tailFact": "She unconsciously fiddles with it while drawing manga pages",
       "realHorse": {
         "record": "4-6-6-17"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "epiphaneia",
     "charaId": 1141,
+    "category": "playable",
     "nameEn": "Epiphaneia",
     "nameJp": "エピファネイア",
     "emoji": "⚡",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/131_114101_Epiphaneia.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1141_000001.png",
+    "raceImage": "/trainees/race/epiphaneia.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#17AF87",
       "secondary": "#D0DEE8"
@@ -8430,23 +9221,29 @@
       "tailFact": "She uses the same deep-sea water shampoo as Cesario",
       "realHorse": {
         "record": "6-2-1-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "victoire-pisa",
     "charaId": 1143,
+    "category": "playable",
     "nameEn": "Victoire Pisa",
     "nameJp": "ヴィクトワールピサ",
     "emoji": "🗼",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/132_114301_Victoire_Pisa.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1143_000001.png",
+    "raceImage": "/trainees/race/victoire-pisa.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#4146B8",
       "secondary": "#F1EB9D"
@@ -8492,23 +9289,29 @@
       "tailFact": "She ties it up with a turquoise-adorned hair tie",
       "realHorse": {
         "record": "8-1-2-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "rose-kingdom",
     "charaId": 1144,
+    "category": "playable",
     "nameEn": "Rose Kingdom",
     "nameJp": "ローズキングダム",
     "emoji": "🌹",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/trainee/512/114401.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1144_000001.png",
+    "raceImage": "",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#CB363D",
       "secondary": "#52606B"
@@ -8554,23 +9357,29 @@
       "tailFact": "Gives off the scent of roses when it flutters in the wind",
       "realHorse": {
         "record": "6-2-3-14"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "rulership",
     "charaId": 1145,
+    "category": "playable",
     "nameEn": "Rulership",
     "nameJp": "ルーラーシップ",
     "emoji": "👑",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "/trainees/133_114501_Rulership.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1145_000001.png",
+    "raceImage": "/trainees/race/rulership.webp",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#BEAB08",
       "secondary": "#3A4C5C"
@@ -8616,23 +9425,29 @@
       "tailFact": "Often has marks from her sleeping bag",
       "realHorse": {
         "record": "8-2-4-6"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "phalaenopsis",
     "charaId": 1149,
+    "category": "playable",
     "nameEn": "Phalaenopsis",
     "nameJp": "ファレノプシス",
     "emoji": "🦋",
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/trainee/512/114901.png",
-    "casualImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1149_000001.png",
+    "raceImage": "",
+    "casualImage": null,
     "costumes": [
       "Original"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#5BA4D9",
       "secondary": "#AE4555"
@@ -8677,23 +9492,29 @@
       "tailFact": "She always ties it up with a motoyui hair cord before bed",
       "realHorse": {
         "record": "7-1-1-7"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "samson-big",
     "charaId": 1101,
+    "category": "upcoming",
     "nameEn": "Samson Big",
     "nameJp": "サムソンビッグ",
     "emoji": "🍀",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1101_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3DC3C2",
       "secondary": "#F0688E"
@@ -8735,23 +9556,29 @@
       "realHorse": {
         "active": "1993-1997",
         "record": "4-4-3-24"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "sakura-chitose-o",
     "charaId": 1126,
+    "category": "upcoming",
     "nameEn": "Sakura Chitose O",
     "nameJp": "サクラチトセオー",
     "emoji": "🌸",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1126_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#FA83CB",
       "secondary": "#D8C8D1"
@@ -8795,23 +9622,29 @@
       },
       "realHorse": {
         "record": "9-3-3-6"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "blast-onepiece",
     "charaId": 1128,
+    "category": "upcoming",
     "nameEn": "Blast Onepiece",
     "nameJp": "ブラストワンピース",
     "emoji": "🌊",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1128_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#009CBD",
       "secondary": "#0CB85F"
@@ -8856,23 +9689,29 @@
       "realHorse": {
         "active": "2017-2021",
         "record": "7-0-1-10"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "forever-young",
     "charaId": 1138,
+    "category": "upcoming",
     "nameEn": "Forever Young",
     "nameJp": "フォーエバーヤング",
     "emoji": "⭐",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1138_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#822B4A",
       "secondary": "#D8CED2"
@@ -8916,23 +9755,29 @@
       },
       "realHorse": {
         "record": "11-1-3-0"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "casino-drive",
     "charaId": 1139,
+    "category": "upcoming",
     "nameEn": "Casino Drive",
     "nameJp": "カジノドライヴ",
     "emoji": "🎰",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1139_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#5198B0",
       "secondary": "#DDE4E2"
@@ -8969,23 +9814,29 @@
       ],
       "realHorse": {
         "record": "4-1-1-5"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "marche-lorraine",
     "charaId": 1140,
+    "category": "upcoming",
     "nameEn": "Marche Lorraine",
     "nameJp": "マルシュロレーヌ",
     "emoji": "🎭",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1140_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#8B1538",
       "secondary": "#E9A2B2"
@@ -9029,23 +9880,29 @@
       },
       "realHorse": {
         "record": "9-2-2-9"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "logotype",
     "charaId": 1142,
+    "category": "upcoming",
     "nameEn": "Logotype",
     "nameJp": "ロゴタイプ",
     "emoji": "✒️",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1142_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#7E2D40",
       "secondary": "#BD9B60"
@@ -9089,23 +9946,29 @@
       },
       "realHorse": {
         "record": "6-4-4-16"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "efforia",
     "charaId": 1146,
+    "category": "upcoming",
     "nameEn": "Efforia",
     "nameJp": "エフフォーリア",
     "emoji": "🔥",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1146_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#3CBBA7",
       "secondary": "#B33137"
@@ -9148,23 +10011,29 @@
       },
       "realHorse": {
         "record": "6-1-0-4"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "titleholder",
     "charaId": 1148,
+    "category": "upcoming",
     "nameEn": "Titleholder",
     "nameJp": "タイトルホルダー",
     "emoji": "🏆",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1148_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#4EA547",
       "secondary": "#EBE367"
@@ -9207,23 +10076,29 @@
       },
       "realHorse": {
         "record": "7-3-1-8"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "win-marilyn",
     "charaId": 1153,
+    "category": "upcoming",
     "nameEn": "Win Marilyn",
     "nameJp": "ウインマリリン",
     "emoji": "💃",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/1153_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Upcoming"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#DA483A",
       "secondary": "#FFDA93"
@@ -9258,23 +10133,29 @@
       "secrets": [],
       "realHorse": {
         "record": "6-2-1-13"
-      }
+      },
+      "weightNote": ""
     }
   },
   {
     "id": "happy-meek",
     "charaId": 2001,
+    "category": "npc",
     "nameEn": "Happy Meek",
     "nameJp": "ハッピーミーク",
     "emoji": "🎀",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/2001_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Story NPC"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#FFFFFF",
       "secondary": "#FFFFFF"
@@ -9308,23 +10189,29 @@
       "schoolDivision": "",
       "secrets": [
         "Did you know? She's really good at tongue twisters."
-      ]
+      ],
+      "weightNote": ""
     }
   },
   {
     "id": "bitter-glasse",
     "charaId": 2002,
+    "category": "npc",
     "nameEn": "Bitter Glasse",
     "nameJp": "ビターグラッセ",
     "emoji": "🕶️",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/2002_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Story NPC"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#ED4F44",
       "secondary": "#674445"
@@ -9358,23 +10245,29 @@
       "schoolDivision": "",
       "secrets": [
         "Did you know? She's popular among foodies for her soba noodle blog."
-      ]
+      ],
+      "weightNote": ""
     }
   },
   {
     "id": "little-cocon",
     "charaId": 2003,
+    "category": "npc",
     "nameEn": "Little Cocon",
     "nameJp": "リトルココン",
     "emoji": "🩰",
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "https://media.gametora.com/umamusume/characters/portrait/profile/2003_000001.png",
+    "raceImage": "",
     "casualImage": null,
     "costumes": [
-      "Upcoming / NPC"
+      "Story NPC"
     ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null
+    },
     "colors": {
       "primary": "#6973AB",
       "secondary": "#61C9F5"
@@ -9408,7 +10301,8 @@
       "schoolDivision": "",
       "secrets": [
         "Did you know? On social media she only posts pics of clothes she's bought or her nails after she's done them."
-      ]
+      ],
+      "weightNote": ""
     }
   }
 ]

@@ -105,16 +105,23 @@ describe('Zustand Stores', () => {
     expect(migratedRaw[1]).toBe('matikanefukukitaru');
   });
 
-  it('persists portraitLook and analysisScope in settings store and bioModalTrainee in UI store', () => {
-    const { setPortraitLook, setAnalysisScope, loadSavedSettings } = useSettingsStore.getState();
+  it('persists portraitLook, analysisScope, and distributionBasis in settings store and bioModalTrainee in UI store', () => {
+    const { setPortraitLook, setAnalysisScope, setDistributionBasis, loadSavedSettings } =
+      useSettingsStore.getState();
     setPortraitLook('casual');
-    setAnalysisScope(10);
+    setAnalysisScope(15);
+    setDistributionBasis('equalized');
 
-    useSettingsStore.setState({ portraitLook: 'race', analysisScope: 50 });
+    useSettingsStore.setState({
+      portraitLook: 'race',
+      analysisScope: 50,
+      distributionBasis: 'raw',
+    });
     loadSavedSettings();
 
     expect(useSettingsStore.getState().portraitLook).toBe('casual');
-    expect(useSettingsStore.getState().analysisScope).toBe(10);
+    expect(useSettingsStore.getState().analysisScope).toBe(15);
+    expect(useSettingsStore.getState().distributionBasis).toBe('equalized');
 
     useUIStore.getState().setBioModalTrainee(TRAINEES[0]);
     expect(useUIStore.getState().bioModalTrainee?.id).toBe(TRAINEES[0].id);

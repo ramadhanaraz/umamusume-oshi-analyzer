@@ -4,11 +4,13 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { toPng } from 'html-to-image';
 import { Download, Share2, Copy, Check, X, Sparkles, Crown } from 'lucide-react';
-import { TerminologyMode, TERMINOLOGY, WeightingMode, AptitudeFilterMode } from '../../types/trainee';
+import { TerminologyMode, TERMINOLOGY, WeightingMode, AptitudeFilterMode, PortraitLookMode } from '../../types/trainee';
 import { ArchetypeDetails, OshiSlot } from '../../utils/calculator';
 import { getRankPillStyle } from '../../utils/gradeStyles';
 import { encodeRosterToUrl } from '../../utils/urlSerializer';
 import { AppLogo } from '../AppLogo';
+import { TraineePortrait } from '../common/TraineePortrait';
+import { PortraitLookToggle } from '../common/PortraitLookToggle';
 
 interface ExportCardModalProps {
   isOpen: boolean;
@@ -17,6 +19,8 @@ interface ExportCardModalProps {
   mode?: TerminologyMode;
   weightMode?: WeightingMode;
   filterMode?: AptitudeFilterMode;
+  portraitLook?: PortraitLookMode;
+  onChangePortraitLook?: (look: PortraitLookMode) => void;
   archetype?: ArchetypeDetails;
   stylePct?: Record<string, number>;
   distPct?: Record<string, number>;
@@ -31,6 +35,8 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
   mode = 'global',
   weightMode = 'tiered',
   filterMode = 'aOnly',
+  portraitLook = 'race',
+  onChangePortraitLook,
   archetype = {
     badge: '🏇 Stable Archetype',
     title: 'The Leader (先行) Tactician',
@@ -181,8 +187,13 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
 
           {/* Quick Actions Bar */}
           <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-slate-950/40 p-3 rounded-2xl border border-slate-800/80 shrink-0">
-            <div className="text-xs text-slate-400">
-              Assigned Slots: <strong className="text-white font-mono font-bold">{filledCount}/50</strong>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="text-xs text-slate-400">
+                Assigned Slots: <strong className="text-white font-mono font-bold">{filledCount}/50</strong>
+              </div>
+              {onChangePortraitLook && (
+                <PortraitLookToggle lookMode={portraitLook} onChange={onChangePortraitLook} />
+              )}
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -289,28 +300,27 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                     <div className="grid grid-cols-12 gap-2.5 flex-1 min-h-[320px]">
                       {/* Rank #1 Spotlight Card */}
                       <div
-                        className={`col-span-6 h-full relative rounded-2xl overflow-hidden bg-[#0d1426] ${getCardBorder(
+                        className={`col-span-6 h-full relative rounded-2xl overflow-hidden isolate [transform:translateZ(0)] bg-[#0d1426] ${getCardBorder(
                           1
                         )}`}
                       >
-                        {slot1?.trainee?.image ? (
+                        {slot1?.trainee ? (
                           <>
-                            <img
-                              src={slot1.trainee.image}
-                              alt=""
-                              aria-hidden="true"
-                              className="absolute inset-0 w-full h-full object-cover blur-xl opacity-75 scale-135 brightness-125 saturate-[2.2] pointer-events-none"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent z-0" />
-                            <img
-                              src={slot1.trainee.image}
+                            <TraineePortrait
+                              trainee={slot1.trainee}
+                              lookMode={portraitLook}
+                              priority
                               alt={mode === 'jp' ? slot1.trainee.nameJp : slot1.trainee.nameEn}
-                              className="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
+                              className="absolute inset-0 w-full h-full"
+                              auraClassName="absolute inset-0 w-full h-full object-cover blur-xl opacity-75 scale-135 brightness-125 saturate-[2.2] pointer-events-none"
+                              imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
+                              emojiClassName="text-4xl"
                             />
+                            <div className="absolute -inset-x-px -bottom-px top-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent z-0 pointer-events-none" />
                           </>
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-4xl bg-slate-900 text-slate-500">
-                            {slot1?.trainee?.emoji || '❓'}
+                            ❓
                           </div>
                         )}
 
@@ -322,7 +332,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                           <span>★ 1</span>
                         </div>
 
-                        <div className="absolute inset-x-0 bottom-0 pt-16 pb-2.5 px-3 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-10">
+                        <div className="absolute -inset-x-px -bottom-px pt-16 pb-2.5 px-3 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-10">
                           <p className="text-sm font-black text-white leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] tracking-tight">
                             {slot1?.trainee
                               ? mode === 'jp'
@@ -342,28 +352,27 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                           return (
                             <div
                               key={rankNum}
-                              className={`relative rounded-xl overflow-hidden bg-[#0d1426] ${getCardBorder(
+                              className={`relative rounded-xl overflow-hidden isolate [transform:translateZ(0)] bg-[#0d1426] ${getCardBorder(
                                 rankNum
                               )}`}
                             >
-                              {t?.image ? (
+                              {t ? (
                                 <>
-                                  <img
-                                    src={t.image}
-                                    alt=""
-                                    aria-hidden="true"
-                                    className="absolute inset-0 w-full h-full object-cover blur-xl opacity-75 scale-135 brightness-125 saturate-[2.2] pointer-events-none"
-                                  />
-                                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent z-0" />
-                                  <img
-                                    src={t.image}
+                                  <TraineePortrait
+                                    trainee={t}
+                                    lookMode={portraitLook}
+                                    priority
                                     alt={mode === 'jp' ? t.nameJp : t.nameEn}
-                                    className="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+                                    className="absolute inset-0 w-full h-full"
+                                    auraClassName="absolute inset-0 w-full h-full object-cover blur-xl opacity-75 scale-135 brightness-125 saturate-[2.2] pointer-events-none"
+                                    imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-115 origin-top z-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+                                    emojiClassName="text-2xl"
                                   />
+                                  <div className="absolute -inset-x-px -bottom-px top-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent z-0 pointer-events-none" />
                                 </>
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center text-2xl bg-slate-900 text-slate-500">
-                                  {t?.emoji || '❓'}
+                                  ❓
                                 </div>
                               )}
 
@@ -375,7 +384,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                                 <span>{rankNum}</span>
                               </div>
 
-                              <div className="absolute inset-x-0 bottom-0 pt-8 pb-1.5 px-2 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10">
+                              <div className="absolute -inset-x-px -bottom-px pt-8 pb-1.5 px-2 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10">
                                 <p className="text-[11px] font-black text-white truncate leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                                   {t
                                     ? mode === 'jp'

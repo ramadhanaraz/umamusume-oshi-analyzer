@@ -674,6 +674,8 @@ export const RosterView: React.FC<RosterViewProps> = ({
             <img
               src="/chibis/AgnesDigitalChibi1.png"
               alt="Agnes Digital - Waiting for Oshis"
+              loading="lazy"
+              decoding="async"
               className="chibi-avatar w-32 sm:w-44 h-auto drop-shadow-[0_8px_20px_rgba(236,72,153,0.25)] relative z-10 transition-transform duration-300 group-hover:scale-105 select-none"
             />
           </div>

@@ -6,6 +6,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { Trash2, MoreVertical, Info } from 'lucide-react';
 import { Trainee, TerminologyMode, PortraitLookMode } from '../types/trainee';
 import { getGradeBadgeStyle, getRankPillStyle } from '../utils/gradeStyles';
+import { getTraineeCategory } from '../utils/traineeHelpers';
 import { TraineePortrait } from './common/TraineePortrait';
 
 interface OshiCardProps {
@@ -84,7 +85,8 @@ export const OshiCard: React.FC<OshiCardProps> = ({
 
   const displayName = mode === 'jp' ? trainee.nameJp || trainee.nameEn : trainee.nameEn;
   const subName = mode === 'jp' ? trainee.nameEn : trainee.nameJp;
-  const isNpc = trainee.isPlayable === false;
+  const category = getTraineeCategory(trainee);
+  const isNonPlayable = category !== 'playable';
 
   // ----------------------------------------------------
   // A. COMPACT VIEW: Ultra-Slim, Fast Reordering Row
@@ -125,9 +127,15 @@ export const OshiCard: React.FC<OshiCardProps> = ({
                 ({subName})
               </span>
             )}
-            {isNpc && (
-              <span className="px-1.5 py-0.2 rounded bg-fuchsia-500/15 border border-fuchsia-500/30 text-[9px] font-bold text-fuchsia-300 shrink-0">
-                NPC
+            {isNonPlayable && (
+              <span
+                className={`px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 border ${
+                  category === 'npc'
+                    ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
+                    : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
+                }`}
+              >
+                {category === 'npc' ? 'NPC' : 'UPCOMING'}
               </span>
             )}
           </div>
@@ -291,10 +299,16 @@ export const OshiCard: React.FC<OshiCardProps> = ({
             )}
           </div>
 
-          {isNpc ? (
+          {isNonPlayable ? (
             <div className="flex items-center gap-1.5 text-[10px]">
-              <span className="px-2 py-0.5 rounded-md bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-300 font-bold">
-                Upcoming / NPC
+              <span
+                className={`px-2 py-0.5 rounded-md font-bold border ${
+                  category === 'npc'
+                    ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
+                    : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
+                }`}
+              >
+                {category === 'npc' ? 'Story NPC' : 'Upcoming Uma'}
               </span>
               {trainee.bio?.measurements && (
                 <span className="font-mono text-pink-200/90 hidden sm:inline">
@@ -332,7 +346,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
 
       {/* Right: 2x4 Aptitude Grid (or NPC note) & Action Buttons */}
       <div className="flex items-center gap-3 self-end sm:self-auto w-full sm:w-auto justify-between sm:justify-end">
-        {isNpc ? (
+        {isNonPlayable ? (
           <div className="px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800/80 text-[10px] text-slate-400 italic">
             Excluded from aptitude math until playable debut
           </div>

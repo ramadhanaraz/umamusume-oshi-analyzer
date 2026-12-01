@@ -6,6 +6,7 @@ import {
   Sparkles,
   Calendar,
   Ruler,
+  Scale,
   Home,
   Mic,
   Quote,
@@ -16,14 +17,33 @@ import {
   Trophy,
   Ear,
   Heart,
+  Palette,
+  Copy,
+  Check,
+  Globe,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { Trainee, PortraitLookMode } from '../../types/trainee';
+import { getTraineeCategory, parseRaceRecord } from '../../utils/traineeHelpers';
 import { TraineePortrait } from '../common/TraineePortrait';
+import { ScratchSecretCard } from '../common/ScratchSecretCard';
 
 interface OshiBioModalProps {
   trainee: Trainee | null;
   initialLook?: PortraitLookMode;
   onClose: () => void;
+}
+
+function formatReleaseDate(iso?: string | null): string {
+  if (!iso || !iso.trim()) return '';
+  const parts = iso.trim().split('-');
+  if (parts.length !== 3) return iso;
+  const [y, m, d] = parts.map((p) => parseInt(p, 10));
+  if (isNaN(y) || isNaN(m) || isNaN(d)) return iso;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabel = months[m - 1];
+  return monthLabel ? `${monthLabel} ${d}, ${y}` : iso;
 }
 
 export const OshiBioModal: React.FC<OshiBioModalProps> = ({
@@ -32,10 +52,14 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
   onClose,
 }) => {
   const [modalLook, setModalLook] = useState<PortraitLookMode>(initialLook);
+  const [copiedHex, setCopiedHex] = useState<'primary' | 'secondary' | null>(null);
+  const [revealedSecrets, setRevealedSecrets] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     if (!trainee) return;
     setModalLook(trainee.casualImage ? initialLook : 'race');
+    setRevealedSecrets({});
+    setCopiedHex(null);
   }, [trainee, initialLook]);
 
   useEffect(() => {
@@ -52,6 +76,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
   const primary = trainee.colors?.primary || '#EC4899';
   const secondary = trainee.colors?.secondary || '#6366F1';
   const bio = trainee.bio;
+  const category = getTraineeCategory(trainee);
   const hasCasual = Boolean(trainee.casualImage);
   const activeLook: PortraitLookMode = hasCasual ? modalLook : 'race';
 
@@ -59,6 +84,53 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
     bio?.voiceActor?.en && bio?.voiceActor?.jp
       ? `${bio.voiceActor.en} (${bio.voiceActor.jp})`
       : bio?.voiceActor?.en || bio?.voiceActor?.jp || 'TBA';
+
+  const jpDateFormatted = formatReleaseDate(trainee.release?.jpDate);
+  const globalDateFormatted = formatReleaseDate(trainee.release?.globalDate);
+  const jpReleaseLabel =
+    jpDateFormatted ||
+    (category === 'playable' ? 'Released (JP)' : category === 'upcoming' ? 'TBA / Upcoming' : 'Story NPC');
+  const globalReleaseLabel =
+    globalDateFormatted ||
+    (trainee.isReleasedGlobal ? 'Released (Global)' : 'TBA / Upcoming');
+
+  const parsedRecord = parseRaceRecord(bio?.realHorse?.record);
+  const hasRealHorse = Boolean(bio?.realHorse && (bio.realHorse.active || bio.realHorse.record));
+
+  const secretsCount = bio?.secrets?.length || 0;
+  const allSecretsRevealed =
+    secretsCount > 0 &&
+    Array.from({ length: secretsCount }, (_, i) => i).every((i) => revealedSecrets[i]);
+
+  const handleCopyHex = async (hex: string, slot: 'primary' | 'secondary') => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(hex);
+      }
+      setCopiedHex(slot);
+      setTimeout(() => {
+        setCopiedHex((prev) => (prev === slot ? null : prev));
+      }, 1800);
+    } catch {
+      // Fallback: still provide visual feedback if clipboard API is restricted
+      setCopiedHex(slot);
+      setTimeout(() => {
+        setCopiedHex((prev) => (prev === slot ? null : prev));
+      }, 1800);
+    }
+  };
+
+  const handleToggleRevealAll = () => {
+    if (allSecretsRevealed) {
+      setRevealedSecrets({});
+    } else {
+      const next: Record<number, boolean> = {};
+      for (let i = 0; i < secretsCount; i++) {
+        next[i] = true;
+      }
+      setRevealedSecrets(next);
+    }
+  };
 
   return (
     <div
@@ -82,9 +154,9 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
           {/* Subtle bottom fade into modal body */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#0b101e]/95 pointer-events-none" />
 
-          {/* Left: Status & Color Swatches */}
+          {/* Left: Status Badges */}
           <div className="relative z-10 flex flex-wrap items-center gap-1.5">
-            {trainee.isPlayable ? (
+            {category === 'playable' ? (
               <>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-black text-amber-300 shadow-md">
                   <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
@@ -100,25 +172,15 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                   {trainee.isReleasedGlobal ? 'Global & JP' : 'JP Playable'}
                 </span>
               </>
-            ) : (
+            ) : category === 'upcoming' ? (
               <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-fuchsia-400/40 text-[10px] font-black text-fuchsia-300 shadow-md">
-                Upcoming / NPC
+                Upcoming Uma
+              </span>
+            ) : (
+              <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-violet-400/40 text-[10px] font-black text-violet-300 shadow-md">
+                Story NPC Rival
               </span>
             )}
-
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-slate-200 shadow-md">
-              <span
-                className="w-2.5 h-2.5 rounded-full border border-white/40 shrink-0"
-                style={{ backgroundColor: primary }}
-              />
-              <span>{primary}</span>
-              <span className="text-slate-500">/</span>
-              <span
-                className="w-2.5 h-2.5 rounded-full border border-white/40 shrink-0"
-                style={{ backgroundColor: secondary }}
-              />
-              <span>{secondary}</span>
-            </div>
           </div>
 
           {/* Right: Close Button */}
@@ -126,7 +188,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close bio modal"
-            className="relative z-10 p-2 rounded-xl bg-slate-950/80 hover:bg-slate-900 text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-lg"
+            className="relative z-10 p-2 rounded-xl bg-slate-950/80 hover:bg-slate-900 text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-lg cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -163,7 +225,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalLook('race')}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
+                    className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                       activeLook === 'race'
                         ? 'bg-pink-600 text-white shadow-sm'
                         : 'text-slate-400 hover:text-slate-200'
@@ -175,7 +237,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalLook('casual')}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
+                    className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                       activeLook === 'casual'
                         ? 'bg-cyan-600 text-white shadow-sm'
                         : 'text-slate-400 hover:text-slate-200'
@@ -187,7 +249,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 </div>
               ) : (
                 <span className="text-[10px] font-mono text-slate-500 px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-800">
-                  Profile Portrait
+                  Race Portrait
                 </span>
               )}
             </div>
@@ -223,22 +285,12 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                   <span className="text-slate-400">CV:</span>
                   <strong className="text-white font-semibold">{vaDisplay}</strong>
                 </span>
-
-                {bio?.realHorse && (bio.realHorse.active || bio.realHorse.record) && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900/90 border border-slate-800">
-                    <Trophy className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span className="text-slate-400">RL:</span>
-                    <strong className="text-amber-200 font-mono text-[10px]">
-                      {[bio.realHorse.active, bio.realHorse.record].filter(Boolean).join(' • ')}
-                    </strong>
-                  </span>
-                )}
               </div>
             </div>
           </div>
 
-          {/* Compact Profile Stats Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {/* 1. Vitals & Server Release Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
               <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 <Calendar className="w-3 h-3 text-rose-400" />
@@ -261,6 +313,19 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
             <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
               <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <Scale className="w-3 h-3 text-amber-400" />
+                <span>Weight</span>
+              </div>
+              <p
+                className="text-xs font-black text-amber-200 leading-snug line-clamp-2"
+                title={bio?.weightNote || 'Secret'}
+              >
+                {bio?.weightNote || 'Secret'}
+              </p>
+            </div>
+
+            <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 <Heart className="w-3 h-3 text-pink-400" />
                 <span>3-Sizes</span>
               </div>
@@ -272,7 +337,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
             <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
               <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 <Home className="w-3 h-3 text-emerald-400" />
-                <span>Dormitory</span>
+                <span>Dormitory &amp; Division</span>
               </div>
               <p className="text-xs font-black text-white truncate" title={bio?.dormitory || 'Tracen Academy'}>
                 {bio?.dormitory || 'Tracen Academy'}
@@ -284,7 +349,190 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 </p>
               )}
             </div>
+
+            <div className="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <Globe className="w-3 h-3 text-indigo-400" />
+                <span>Server Release</span>
+              </div>
+              <div className="space-y-0.5 text-[11px]">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-slate-400 font-semibold">JP:</span>
+                  <span className="font-mono font-bold text-cyan-200 truncate">{jpReleaseLabel}</span>
+                </div>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-slate-400 font-semibold">Global:</span>
+                  <span
+                    className={`font-mono font-bold truncate ${
+                      trainee.isReleasedGlobal || globalDateFormatted
+                        ? 'text-emerald-300'
+                        : 'text-slate-500'
+                    }`}
+                  >
+                    {globalReleaseLabel}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
+
+          {/* 2. Upgraded Signature Theme Colors Card */}
+          <div className="p-4 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <Palette className="w-3.5 h-3.5 text-pink-400" />
+                <span>Signature Theme Colors</span>
+              </div>
+              <span className="text-[10px] text-slate-500">Click swatch to copy hex</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {/* Primary Swatch */}
+              <button
+                type="button"
+                onClick={() => handleCopyHex(primary, 'primary')}
+                className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-700 transition-all text-left group cursor-pointer"
+                aria-label={`Copy primary color ${primary}`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className="w-10 h-10 rounded-xl border border-white/25 shadow-md shrink-0"
+                    style={{ backgroundColor: primary }}
+                  />
+                  <div className="min-w-0">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">
+                      Primary
+                    </span>
+                    <span className="text-xs font-mono font-black text-white">
+                      {primary.toUpperCase()}
+                    </span>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] font-bold text-slate-300 group-hover:text-white shrink-0">
+                  {copiedHex === 'primary' ? (
+                    <>
+                      <Check className="w-3 h-3 text-emerald-400" />
+                      <span className="text-emerald-300">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3 text-slate-400" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </span>
+              </button>
+
+              {/* Secondary Swatch */}
+              <button
+                type="button"
+                onClick={() => handleCopyHex(secondary, 'secondary')}
+                className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-700 transition-all text-left group cursor-pointer"
+                aria-label={`Copy secondary color ${secondary}`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className="w-10 h-10 rounded-xl border border-white/25 shadow-md shrink-0"
+                    style={{ backgroundColor: secondary }}
+                  />
+                  <div className="min-w-0">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">
+                      Secondary
+                    </span>
+                    <span className="text-xs font-mono font-black text-white">
+                      {secondary.toUpperCase()}
+                    </span>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] font-bold text-slate-300 group-hover:text-white shrink-0">
+                  {copiedHex === 'secondary' ? (
+                    <>
+                      <Check className="w-3 h-3 text-emerald-400" />
+                      <span className="text-emerald-300">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3 text-slate-400" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </span>
+              </button>
+            </div>
+
+            {/* Smooth Two-Tone Gradient Bar */}
+            <div
+              className="h-2.5 w-full rounded-full border border-white/15 shadow-inner"
+              style={{
+                background: `linear-gradient(90deg, ${primary} 0%, ${secondary} 100%)`,
+              }}
+            />
+          </div>
+
+          {/* 3. Upgraded Real-Life Thoroughbred Heritage Panel */}
+          {hasRealHorse && (
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/[0.07] via-slate-950/85 to-slate-950/90 border border-amber-500/25 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-amber-300">
+                  <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Real-Life Thoroughbred Heritage</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px]">
+                  {bio?.realHorse?.active && (
+                    <span className="px-2 py-0.5 rounded-lg bg-slate-900/90 border border-slate-800 font-mono font-bold text-slate-200">
+                      Active: <span className="text-amber-200">{bio.realHorse.active}</span>
+                    </span>
+                  )}
+                  {parsedRecord && (
+                    <span className="px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/30 font-mono font-bold text-amber-200">
+                      {parsedRecord.totalStarts} Starts
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {parsedRecord ? (
+                <div className="grid grid-cols-4 gap-2 text-center">
+                  <div className="p-2 rounded-xl bg-amber-400/10 border border-amber-400/30">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-amber-300 block">
+                      1st Place
+                    </span>
+                    <span className="text-base font-mono font-black text-amber-200">
+                      {parsedRecord.first}
+                    </span>
+                  </div>
+                  <div className="p-2 rounded-xl bg-slate-300/10 border border-slate-400/30">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-300 block">
+                      2nd Place
+                    </span>
+                    <span className="text-base font-mono font-black text-slate-100">
+                      {parsedRecord.second}
+                    </span>
+                  </div>
+                  <div className="p-2 rounded-xl bg-amber-700/15 border border-amber-600/35">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-amber-400/90 block">
+                      3rd Place
+                    </span>
+                    <span className="text-base font-mono font-black text-amber-300">
+                      {parsedRecord.third}
+                    </span>
+                  </div>
+                  <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">
+                      Unplaced
+                    </span>
+                    <span className="text-base font-mono font-black text-slate-300">
+                      {parsedRecord.unplaced}
+                    </span>
+                  </div>
+                </div>
+              ) : bio?.realHorse?.record ? (
+                <p className="text-xs font-mono font-bold text-amber-200">
+                  Career Record: {bio.realHorse.record}
+                </p>
+              ) : null}
+            </div>
+          )}
 
           {/* Intro Quote */}
           {bio?.introQuote && (
@@ -327,24 +575,50 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
             </div>
           )}
 
-          {/* "Did You Know?" Tracen Secrets */}
+          {/* 4. Interactive Scratch-to-Reveal Tracen Secrets */}
           {bio?.secrets && bio.secrets.length > 0 && (
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-black text-amber-300 uppercase tracking-wider">
-                <Sparkles className="w-4 h-4 text-amber-400" />
-                <span>Tracen Secrets — &ldquo;Did You Know?&rdquo;</span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-black text-amber-300 uppercase tracking-wider">
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span>Tracen Secrets — &ldquo;Did You Know?&rdquo;</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleToggleRevealAll}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-[10px] font-bold text-amber-300 hover:text-amber-200 transition-colors cursor-pointer shrink-0"
+                >
+                  {allSecretsRevealed ? (
+                    <>
+                      <EyeOff className="w-3 h-3" />
+                      <span>Hide All</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-3 h-3" />
+                      <span>Reveal All</span>
+                    </>
+                  )}
+                </button>
               </div>
+
               <ul className="space-y-2">
                 {bio.secrets.map((secret, idx) => (
-                  <li
-                    key={idx}
-                    className="p-3 rounded-2xl bg-gradient-to-r from-amber-500/5 via-slate-900/80 to-slate-950/80 border border-amber-500/20 text-xs text-slate-200 leading-relaxed flex items-start gap-2.5"
-                  >
-                    <span className="w-5 h-5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <span>{secret}</span>
-                  </li>
+                  <ScratchSecretCard
+                    key={`${trainee.id}-secret-${idx}`}
+                    index={idx}
+                    secret={secret}
+                    isRevealed={Boolean(revealedSecrets[idx])}
+                    onReveal={() =>
+                      setRevealedSecrets((prev) => ({
+                        ...prev,
+                        [idx]: true,
+                      }))
+                    }
+                    primaryColor={primary}
+                    secondaryColor={secondary}
+                  />
                 ))}
               </ul>
             </div>

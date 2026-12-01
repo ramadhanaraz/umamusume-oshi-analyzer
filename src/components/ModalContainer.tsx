@@ -24,6 +24,7 @@ interface ModalContainerProps {
   analysis: AnalysisResult;
   mode: TerminologyMode;
   portraitLook?: PortraitLookMode;
+  onChangePortraitLook?: (look: PortraitLookMode) => void;
   weightMode?: WeightingMode;
   filterMode?: AptitudeFilterMode;
 
@@ -64,6 +65,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   analysis,
   mode,
   portraitLook = 'race',
+  onChangePortraitLook,
   weightMode = 'tiered',
   filterMode = 'aOnly',
   isExportOpen,
@@ -96,11 +98,13 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
         onClose={onCloseExport}
         slots={slots}
         mode={mode}
+        portraitLook={portraitLook}
+        onChangePortraitLook={onChangePortraitLook}
         weightMode={weightMode}
         filterMode={filterMode}
         archetype={analysis?.archetype}
-        stylePct={analysis?.stylePct}
-        distPct={analysis?.distPct}
+        stylePct={analysis?.displayStylePct || analysis?.stylePct}
+        distPct={analysis?.displayDistPct || analysis?.distPct}
         strategyScores={analysis?.styleRaw}
         distanceScores={analysis?.distanceRaw}
       />

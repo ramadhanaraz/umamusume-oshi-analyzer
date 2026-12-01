@@ -19,8 +19,8 @@ export function normalizeTraineeId(id: string): string {
 }
 
 /**
- * Resolves the appropriate portrait URL for a trainee given the active portrait look.
- * Automatically falls back to `raceImage` for NPCs where `casualImage` is null.
+ * Resolves the appropriate local portrait path for a trainee given the active portrait look.
+ * Automatically falls back to `raceImage` when `casualImage` is null.
  */
 export function getTraineePortrait(
   trainee: Pick<Trainee, 'raceImage' | 'casualImage' | 'image'>,
@@ -33,21 +33,115 @@ export function getTraineePortrait(
 }
 
 /**
+ * Resolves a trainee's category ('playable' | 'upcoming' | 'npc') safely.
+ */
+export function getTraineeCategory(
+  trainee: Pick<Trainee, 'category' | 'isPlayable' | 'charaId'>
+): 'playable' | 'upcoming' | 'npc' {
+  if (trainee.category) return trainee.category;
+  if (trainee.isPlayable) return 'playable';
+  return trainee.charaId >= 2000 ? 'npc' : 'upcoming';
+}
+
+/**
  * Checks whether a trainee belongs to the selected server/pool filter.
  */
 export function matchesPoolFilter(
-  trainee: Pick<Trainee, 'isPlayable' | 'isReleasedGlobal'>,
+  trainee: Pick<Trainee, 'category' | 'isPlayable' | 'isReleasedGlobal' | 'charaId'>,
   poolFilter: PoolFilterMode
 ): boolean {
+  const cat = getTraineeCategory(trainee);
   switch (poolFilter) {
     case 'jpPlayable':
-      return trainee.isPlayable === true;
+      return cat === 'playable';
     case 'globalOnly':
-      return trainee.isPlayable === true && trainee.isReleasedGlobal === true;
+      return cat === 'playable' && trainee.isReleasedGlobal === true;
     case 'upcoming':
-      return trainee.isPlayable === false;
+      return cat === 'upcoming';
+    case 'npc':
+      return cat === 'npc';
     case 'all':
     default:
       return true;
   }
+}
+
+const MONTH_NAME_TO_INDEX: Record<string, number> = {
+  january: 1,
+  february: 2,
+  march: 3,
+  april: 4,
+  may: 5,
+  june: 6,
+  july: 7,
+  august: 8,
+  september: 9,
+  october: 10,
+  november: 11,
+  december: 12,
+};
+
+/**
+ * Parses a formatted birthday like "May 2" into { month: 5, day: 2, dayOfYear: 502 }.
+ */
+export function parseBirthday(birthday?: string): {
+  month: number;
+  day: number;
+  sortKey: number;
+} | null {
+  if (!birthday) return null;
+  const match = birthday.trim().match(/^([A-Za-z]+)\s+(\d{1,2})$/);
+  if (!match) return null;
+  const month = MONTH_NAME_TO_INDEX[match[1].toLowerCase()];
+  const day = parseInt(match[2], 10);
+  if (!month || isNaN(day) || day < 1 || day > 31) return null;
+  return { month, day, sortKey: month * 100 + day };
+}
+
+/**
+ * Extracts the starting active year from a realHorse.active string (e.g. "1997-1999" -> 1997).
+ */
+export function parseActiveStartYear(active?: string): number | null {
+  if (!active) return null;
+  const match = active.match(/(\d{4})/);
+  if (!match) return null;
+  const year = parseInt(match[1], 10);
+  return isNaN(year) ? null : year;
+}
+
+export type ActiveDecadeBucket = '1970s-80s' | '1990s' | '2000s' | '2010s+';
+
+export function getActiveDecadeBucket(active?: string): ActiveDecadeBucket | null {
+  const year = parseActiveStartYear(active);
+  if (year === null) return null;
+  if (year < 1990) return '1970s-80s';
+  if (year < 2000) return '1990s';
+  if (year < 2010) return '2000s';
+  return '2010s+';
+}
+
+/**
+ * Parses a race record string like "10-4-2-1" into structured podium stats.
+ */
+export function parseRaceRecord(record?: string): {
+  first: number;
+  second: number;
+  third: number;
+  unplaced: number;
+  totalStarts: number;
+} | null {
+  if (!record) return null;
+  const parts = record
+    .trim()
+    .split('-')
+    .map((n) => parseInt(n.trim(), 10));
+  if (parts.length < 4 || parts.some((n) => isNaN(n) || n < 0)) return null;
+  const [first, second, third, unplaced] = parts;
+  return {
+    first,
+    second,
+    third,
+    unplaced,
+    totalStarts: first + second + third + unplaced,
+  };
 }

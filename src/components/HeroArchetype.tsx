@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { AnalysisScope } from '../types/trainee';
+import { AnalysisScope, DistributionBasis } from '../types/trainee';
 import { ArchetypeDetails } from '../utils/calculator';
 import { Sparkles } from 'lucide-react';
 
@@ -10,6 +10,7 @@ interface HeroArchetypeProps {
   activeCount: number;
   totalRosterCount?: number;
   analysisScope?: AnalysisScope;
+  distributionBasis?: DistributionBasis;
   excludedNpcCount?: number;
   onFillMore: () => void;
   isReadOnly?: boolean;
@@ -20,13 +21,17 @@ export const HeroArchetype: React.FC<HeroArchetypeProps> = ({
   activeCount,
   totalRosterCount,
   analysisScope = 50,
+  distributionBasis = 'raw',
   excludedNpcCount = 0,
   onFillMore,
   isReadOnly = false,
 }) => {
-  const badgeLabel = archetype.badge.startsWith('👑') || archetype.badge.startsWith('🏇') || archetype.badge.startsWith('🔭')
-    ? archetype.badge
-    : `👑 ${archetype.badge}`;
+  const badgeLabel =
+    archetype.badge.startsWith('👑') ||
+    archetype.badge.startsWith('🏇') ||
+    archetype.badge.startsWith('🔭')
+      ? archetype.badge
+      : `👑 ${archetype.badge}`;
 
   const totalFilled = totalRosterCount ?? activeCount;
 
@@ -45,6 +50,11 @@ export const HeroArchetype: React.FC<HeroArchetypeProps> = ({
             <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 text-white/90 text-[10px] font-mono font-bold uppercase tracking-wider border border-white/10">
               <span>Top {analysisScope} Scope</span>
             </div>
+            {distributionBasis === 'equalized' && (
+              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-950/60 text-cyan-200 text-[10px] font-mono font-bold uppercase tracking-wider border border-cyan-400/30">
+                <span>Roster-Equalized</span>
+              </div>
+            )}
           </div>
 
           {/* Archetype Title */}
@@ -80,7 +90,7 @@ export const HeroArchetype: React.FC<HeroArchetypeProps> = ({
           </span>
           {excludedNpcCount > 0 && (
             <span className="mt-1.5 px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[10px] text-amber-200 font-semibold">
-              {excludedNpcCount} NPC{excludedNpcCount > 1 ? 's' : ''} excluded from aptitude math
+              {excludedNpcCount} Upcoming/NPC excluded from math
             </span>
           )}
 

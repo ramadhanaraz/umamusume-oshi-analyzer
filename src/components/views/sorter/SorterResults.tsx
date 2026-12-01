@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Trainee, TerminologyMode } from '../../../types/trainee';
+import { TraineePortrait } from '../../common/TraineePortrait';
 import { Sparkles, CheckCircle2, RotateCcw, Check, Heart, Trophy, Flame } from 'lucide-react';
 
 interface SorterResultsProps {
@@ -196,6 +197,8 @@ export const SorterResults: React.FC<SorterResultsProps> = ({
           <img
             src="/chibis/AgnesDigitalChibi1-2.png"
             alt="Agnes Digital - Ultimate Oshi Fan"
+            loading="lazy"
+            decoding="async"
             className="chibi-avatar w-40 sm:w-52 h-auto drop-shadow-[0_8px_16px_rgba(236,72,153,0.22)] relative z-10 select-none pointer-events-auto will-change-transform"
           />
           <span className="text-[10px] font-mono text-pink-300/90 font-bold tracking-widest mt-2 uppercase bg-black/60 px-3.5 py-1 rounded-full border border-pink-500/30 shadow-md">
@@ -298,31 +301,17 @@ const TraineeResultCard: React.FC<TraineeResultCardProps> = ({
       }`}
     >
       {/* Character Artwork & Soft Ambient Glow */}
-      {trainee.image ? (
-        <>
-          {/* 1. Subtle Ambient Glow */}
-          <img
-            src={trainee.image}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-60 transition-opacity duration-300"
-          />
+      <TraineePortrait
+        trainee={trainee}
+        alt={trainee.nameEn}
+        className="absolute inset-0 w-full h-full"
+        auraClassName="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-60 transition-opacity duration-300"
+        imgClassName="absolute inset-0 w-full h-full object-cover object-top z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105"
+        emojiClassName="text-4xl"
+      />
 
-          {/* 2. 100% Full-Brightness Sharp Portrait */}
-          <img
-            src={trainee.image}
-            alt={trainee.nameEn}
-            className="absolute inset-0 w-full h-full object-cover object-top z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105"
-          />
-
-          {/* 3. Localized Bottom Dissolve Gradient */}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-[1]" />
-        </>
-      ) : (
-        <div className="absolute inset-0 flex items-center justify-center text-4xl text-slate-600 bg-slate-900">
-          {trainee.emoji || '❓'}
-        </div>
-      )}
+      {/* Localized Bottom Dissolve Gradient */}
+      <div className="absolute -inset-x-px -bottom-px h-24 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-[1]" />
 
       {/* Podium-Colored Numbering Badge & Selection Checkbox Header */}
       <div className="relative z-10 flex items-center justify-between">

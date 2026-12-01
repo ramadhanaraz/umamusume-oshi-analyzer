@@ -9,6 +9,7 @@ import {
   AptitudeFilterMode,
   PortraitLookMode,
   AnalysisScope,
+  DistributionBasis,
 } from '../types/trainee';
 import { OshiSlot, AnalysisResult } from '../utils/calculator';
 import { TabType } from './Header';
@@ -30,6 +31,8 @@ interface ViewContainerProps {
   setPortraitLook: (look: PortraitLookMode) => void;
   analysisScope: AnalysisScope;
   setAnalysisScope: (scope: AnalysisScope) => void;
+  distributionBasis: DistributionBasis;
+  setDistributionBasis: (basis: DistributionBasis) => void;
 
   // Settings & Analysis
   weightMode: WeightingMode;
@@ -70,6 +73,8 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   setPortraitLook,
   analysisScope,
   setAnalysisScope,
+  distributionBasis,
+  setDistributionBasis,
   weightMode,
   setWeightMode,
   filterMode,
@@ -105,6 +110,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             activeCount={analysis.activeCount}
             totalRosterCount={activeCount}
             analysisScope={analysisScope}
+            distributionBasis={distributionBasis}
             excludedNpcCount={analysis.excludedNpcCount}
             isReadOnly={isSharedPreview}
             onFillMore={() => setActiveTab('roster')}
@@ -113,6 +119,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             slots={slots}
             mode={mode}
             portraitLook={portraitLook}
+            onChangePortraitLook={setPortraitLook}
             isReadOnly={isSharedPreview}
             onSelectSlot={onSelectSlot}
             onOpenActionMenu={onOpenActionMenu}
@@ -126,6 +133,8 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             setFilterMode={setFilterMode}
             analysisScope={analysisScope}
             setAnalysisScope={setAnalysisScope}
+            distributionBasis={distributionBasis}
+            setDistributionBasis={setDistributionBasis}
           />
           <AnalyticsDashboard mode={mode} analysis={analysis} />
         </div>

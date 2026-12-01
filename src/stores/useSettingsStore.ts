@@ -5,6 +5,7 @@ import {
   TerminologyMode,
   PortraitLookMode,
   AnalysisScope,
+  DistributionBasis,
 } from '../types/trainee';
 import { useRosterStore } from './useRosterStore';
 
@@ -12,6 +13,7 @@ const SETTINGS_STORAGE_KEY = 'umamusume-top50-calc-settings';
 const TERMINOLOGY_STORAGE_KEY = 'umamusume-top50-terminology-mode';
 const PORTRAIT_LOOK_STORAGE_KEY = 'umamusume-top50-portrait-look';
 const ANALYSIS_SCOPE_STORAGE_KEY = 'umamusume-top50-analysis-scope';
+const DISTRIBUTION_BASIS_STORAGE_KEY = 'umamusume-top50-distribution-basis';
 
 interface SettingsState {
   weightMode: WeightingMode;
@@ -19,12 +21,14 @@ interface SettingsState {
   mode: TerminologyMode;
   portraitLook: PortraitLookMode;
   analysisScope: AnalysisScope;
+  distributionBasis: DistributionBasis;
 
   setWeightMode: (mode: WeightingMode) => void;
   setFilterMode: (mode: AptitudeFilterMode) => void;
   setMode: (mode: TerminologyMode) => void;
   setPortraitLook: (look: PortraitLookMode) => void;
   setAnalysisScope: (scope: AnalysisScope) => void;
+  setDistributionBasis: (basis: DistributionBasis) => void;
   loadSavedSettings: () => void;
   saveCurrentSettings: () => void;
 }
@@ -35,6 +39,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   mode: 'global',
   portraitLook: 'race',
   analysisScope: 50,
+  distributionBasis: 'raw',
 
   setWeightMode: (weightMode) => {
     set({ weightMode });
@@ -99,6 +104,17 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     }
   },
 
+  setDistributionBasis: (distributionBasis) => {
+    set({ distributionBasis });
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(DISTRIBUTION_BASIS_STORAGE_KEY, distributionBasis);
+      } catch (e) {
+        console.error('Failed to save distribution basis to LocalStorage', e);
+      }
+    }
+  },
+
   saveCurrentSettings: () => {
     if (typeof window !== 'undefined') {
       try {
@@ -140,8 +156,13 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       }
 
       const savedScope = Number(localStorage.getItem(ANALYSIS_SCOPE_STORAGE_KEY));
-      if (savedScope === 10 || savedScope === 25 || savedScope === 50) {
+      if (savedScope === 5 || savedScope === 15 || savedScope === 30 || savedScope === 50) {
         set({ analysisScope: savedScope });
+      }
+
+      const savedBasis = localStorage.getItem(DISTRIBUTION_BASIS_STORAGE_KEY);
+      if (savedBasis === 'raw' || savedBasis === 'equalized') {
+        set({ distributionBasis: savedBasis });
       }
     } catch (e) {
       console.error('Failed to load settings from LocalStorage', e);

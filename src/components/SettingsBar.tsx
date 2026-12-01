@@ -1,8 +1,14 @@
 'use client';
 
 import React from 'react';
-import { WeightingMode, AptitudeFilterMode, AnalysisScope } from '../types/trainee';
-import { SlidersHorizontal, Scale, Layers, CheckCircle2, Target } from 'lucide-react';
+import {
+  WeightingMode,
+  AptitudeFilterMode,
+  AnalysisScope,
+  DistributionBasis,
+} from '../types/trainee';
+import { SCOPE_TIER_LABELS } from '../utils/calculator';
+import { SlidersHorizontal, Scale, Layers, CheckCircle2, Target, BarChart3 } from 'lucide-react';
 
 interface SettingsBarProps {
   weightMode: WeightingMode;
@@ -11,9 +17,16 @@ interface SettingsBarProps {
   setFilterMode: (mode: AptitudeFilterMode) => void;
   analysisScope?: AnalysisScope;
   setAnalysisScope?: (scope: AnalysisScope) => void;
+  distributionBasis?: DistributionBasis;
+  setDistributionBasis?: (basis: DistributionBasis) => void;
 }
 
-const SCOPE_OPTIONS: AnalysisScope[] = [10, 25, 50];
+const SCOPE_OPTIONS: { scope: AnalysisScope; label: string }[] = [
+  { scope: 5, label: 'Top 5' },
+  { scope: 15, label: 'Top 15' },
+  { scope: 30, label: 'Top 30' },
+  { scope: 50, label: 'Top 50' },
+];
 
 export const SettingsBar: React.FC<SettingsBarProps> = ({
   weightMode,
@@ -22,11 +35,13 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
   setFilterMode,
   analysisScope = 50,
   setAnalysisScope,
+  distributionBasis = 'raw',
+  setDistributionBasis,
 }) => {
   return (
     <div className="p-5 sm:p-6 rounded-3xl bg-[#0e1424] border border-slate-800/90 shadow-xl space-y-5">
-      {/* Header + Dashboard Analysis Scope Toggle */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
+      {/* Header + Tier-Aligned Scope & Distribution Basis Controls */}
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 border-b border-slate-800/80 pb-4">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center border border-pink-500/20 shrink-0">
             <SlidersHorizontal className="w-4 h-4" />
@@ -36,43 +51,86 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
               Fandom Profile Diagnostics &amp; Scope
             </h3>
             <p className="text-[11px] text-slate-400">
-              Compare your core Top 10 favorites against your Top 25 or full Top 50, and tune weighting curves
+              {SCOPE_TIER_LABELS[analysisScope]} • Compare Raw Share vs. Playable Roster-Equalized bias
             </p>
           </div>
         </div>
 
-        {/* Segmented Analysis Scope Pill Toggle: Top 10 | Top 25 | Top 50 */}
-        {setAnalysisScope && (
-          <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
-              <Target className="w-3.5 h-3.5 text-amber-400" />
-              <span>Scope:</span>
-            </span>
-            <div
-              className="inline-flex items-center bg-slate-950/90 p-1 rounded-xl border border-slate-800 shadow-inner"
-              role="group"
-              aria-label="Dashboard analysis scope"
-            >
-              {SCOPE_OPTIONS.map((scope) => {
-                const isActive = analysisScope === scope;
-                return (
-                  <button
-                    key={scope}
-                    type="button"
-                    onClick={() => setAnalysisScope(scope)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all whitespace-nowrap ${
-                      isActive
-                        ? 'bg-gradient-to-r from-amber-500 to-pink-500 text-slate-950 shadow-sm shadow-amber-500/25'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Top {scope}
-                  </button>
-                );
-              })}
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          {/* Distribution Basis Toggle: Raw Share vs. Roster-Equalized */}
+          {setDistributionBasis && (
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1 whitespace-nowrap">
+                <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Basis:</span>
+              </span>
+              <div
+                className="inline-flex items-center bg-slate-950/90 p-1 rounded-xl border border-slate-800 shadow-inner"
+                role="group"
+                aria-label="Distribution basis toggle"
+              >
+                <button
+                  type="button"
+                  onClick={() => setDistributionBasis('raw')}
+                  title="Direct weighted share of your ranked Oshis"
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-black transition-all whitespace-nowrap ${
+                    distributionBasis === 'raw'
+                      ? 'bg-slate-800 text-white shadow-sm border border-slate-700'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  Raw Share
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDistributionBasis('equalized')}
+                  title="Adjusts for CyGames' playable roster skew (Pace/Late/Medium heavy) by normalizing against the full playable roster baseline"
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-black transition-all whitespace-nowrap ${
+                    distributionBasis === 'equalized'
+                      ? 'bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 shadow-sm shadow-cyan-500/25'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  Roster-Equalized
+                </button>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+
+          {/* 4-Tier Analysis Scope Pill Toggle: Top 5 | Top 15 | Top 30 | Top 50 */}
+          {setAnalysisScope && (
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1 whitespace-nowrap">
+                <Target className="w-3.5 h-3.5 text-amber-400" />
+                <span>Scope:</span>
+              </span>
+              <div
+                className="inline-flex items-center bg-slate-950/90 p-1 rounded-xl border border-slate-800 shadow-inner"
+                role="group"
+                aria-label="Dashboard analysis scope"
+              >
+                {SCOPE_OPTIONS.map(({ scope, label }) => {
+                  const isActive = analysisScope === scope;
+                  return (
+                    <button
+                      key={scope}
+                      type="button"
+                      title={SCOPE_TIER_LABELS[scope]}
+                      onClick={() => setAnalysisScope(scope)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-black transition-all whitespace-nowrap ${
+                        isActive
+                          ? 'bg-gradient-to-r from-amber-500 to-pink-500 text-slate-950 shadow-sm shadow-amber-500/25'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

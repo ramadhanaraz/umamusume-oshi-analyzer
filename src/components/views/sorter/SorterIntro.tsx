@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { PoolFilterMode } from '../../../types/trainee';
 
-type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming'>;
+type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming' | 'npc'>;
 
 interface SorterIntroProps {
   totalTrainees: number;
@@ -312,6 +312,8 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
           <img
             src="/chibis/AgnesDigitalChibi1-2.png"
             alt="Agnes Digital - Ultimate Oshi Fan"
+            loading="lazy"
+            decoding="async"
             className="chibi-avatar w-40 sm:w-52 h-auto drop-shadow-[0_8px_16px_rgba(236,72,153,0.18)] relative z-10 select-none pointer-events-auto will-change-transform"
           />
           <span className="text-[10px] font-mono text-pink-300/90 font-bold tracking-widest mt-2 uppercase bg-black/50 px-3.5 py-1 rounded-full border border-pink-500/30 shadow-md">

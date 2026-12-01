@@ -1,6 +1,5 @@
 import { Trainee } from '../types/trainee';
 import { TRAINEES } from '../data/trainees';
-import { TRAINEE_PORTRAITS } from '../data/traineePortraits';
 import { normalizeTraineeId } from '../utils/traineeHelpers';
 
 export interface ITraineeRepository {
@@ -12,11 +11,13 @@ export interface ITraineeRepository {
 
 export class StaticTraineeRepository implements ITraineeRepository {
   private trainees: Trainee[];
-  private portraitsMap: Record<string, string>;
+  private portraitById: Record<string, string>;
 
-  constructor(traineesData = TRAINEES, portraitsData = TRAINEE_PORTRAITS) {
+  constructor(traineesData = TRAINEES) {
     this.trainees = traineesData;
-    this.portraitsMap = portraitsData;
+    this.portraitById = Object.fromEntries(
+      traineesData.filter((t) => t.raceImage).map((t) => [t.id, t.raceImage])
+    );
   }
 
   async getAllTrainees(): Promise<Trainee[]> {
@@ -43,7 +44,7 @@ export class StaticTraineeRepository implements ITraineeRepository {
   getPortraitUrl(portraitPath?: string): string {
     if (!portraitPath) return '/images/trainees/default.jpg';
     const normalized = normalizeTraineeId(portraitPath);
-    return this.portraitsMap[portraitPath] || this.portraitsMap[normalized] || portraitPath;
+    return this.portraitById[normalized] || portraitPath;
   }
 
   getAllTraineesSync(): Trainee[] {

@@ -1,53 +1,53 @@
 #!/usr/bin/env python3
-"""Sync Umamusume trainee roster, dual portraits, colors, bios, 3-sizes, and
-Tracen secrets from GameTora's dynamic umamusume.json manifest into
-src/data/trainees.json.
+"""Unified local .webp media pipeline & GameTora roster sync for Umawife Analyzer.
 
-Preserves all V1 IDs (with legacy slug aliasing for Matikanetannhauser and
-Matikanefukukitaru), custom emojis, costumes, and local /public/trainees/ paths.
+Fetches playable JP Umas, upcoming announced Umas (1000 <= charaId < 2000),
+and story NPC rivals (charaId >= 2000) from GameTora's dynamic umamusume.json
+manifest into src/data/trainees.json.
+
+All portraits are stored locally as optimized 512x512 .webp files under:
+  - public/trainees/race/{id}.webp
+  - public/trainees/casual/{id}.webp  (Casual Street Clothes / 私服 only)
+
+Zero external media.gametora.com URLs are written into src/data/trainees.json.
 """
 
 from __future__ import annotations
 
 import argparse
 import calendar
+import io
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
 
+from PIL import Image
+
 MANIFEST_URL = "https://gametora.com/data/manifests/umamusume.json"
 DATA_BASE_URL = "https://gametora.com/data/umamusume"
-MEDIA_BASE_URL = "https://media.gametora.com/umamusume/characters/portrait"
-USER_AGENT = "umamusume-oshi-analyzer-sync/2.0 (+https://github.com/ramadhanaraz/umamusume-oshi-analyzer)"
+MEDIA_BASE_URL = "https://media.gametora.com/umamusume/characters"
+USER_AGENT = (
+    "umamusume-oshi-analyzer-sync/2.1 "
+    "(+https://github.com/ramadhanaraz/umamusume-oshi-analyzer)"
+)
+
+WEBP_MAX_SIZE = (512, 512)
+WEBP_QUALITY = 85
+WEBP_METHOD = 6
 
 LEGACY_ID_ALIASES: dict[str, str] = {
     "matikane-tannhauser": "matikanetannhauser",
     "matikane-fukukitaru": "matikanefukukitaru",
 }
 
-DEFAULT_NEW_EMOJIS: dict[str, str] = {
-    # New playable JP Umas
-    "daring-tact": "🌿",
-    "rose-kingdom": "🌹",
-    "phalaenopsis": "🦋",
-    # Announced / unreleased 1xxx Umas
-    "samson-big": "🍀",
-    "sakura-chitose-o": "🌸",
-    "blast-onepiece": "🌊",
-    "forever-young": "⭐",
-    "casino-drive": "🎰",
-    "marche-lorraine": "🎭",
-    "logotype": "✒️",
-    "efforia": "🔥",
-    "titleholder": "🏆",
-    "win-marilyn": "💃",
-    # Rival NPC 2xxx Umas
-    "happy-meek": "🎀",
-    "bitter-glasse": "🕶️",
-    "little-cocon": "🩰",
+CATEGORY_FALLBACK_EMOJIS: dict[str, str] = {
+    "playable": "🐴",
+    "upcoming": "🌟",
+    "npc": "🎭",
 }
 
 JP_DORM_MAP: dict[str, str] = {
@@ -69,6 +69,38 @@ def fetch_json(url: str) -> Any:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def fetch_bytes(url: str) -> bytes | None:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            if resp.status == 200:
+                return resp.read()
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError):
+        return None
+    return None
+
+
+def convert_to_webp(source: Path | bytes, dest_path: Path) -> bool:
+    """Convert an image file or raw image bytes into an optimized max-512x512 .webp."""
+    try:
+        dest_path.parent.mkdir(parents=True, exist_ok=True)
+        img_input: Any = io.BytesIO(source) if isinstance(source, bytes) else source
+        with Image.open(img_input) as img:
+            if img.mode not in ("RGBA", "RGB"):
+                img = img.convert("RGBA")
+            img.thumbnail(WEBP_MAX_SIZE, Image.Resampling.LANCZOS)
+            img.save(
+                dest_path,
+                format="WEBP",
+                quality=WEBP_QUALITY,
+                method=WEBP_METHOD,
+            )
+        return True
+    except Exception as exc:
+        print(f"Warning: failed to convert image to {dest_path}: {exc}", file=sys.stderr)
+        return False
+
+
 def normalize_id(raw_id: str) -> str:
     cleaned = raw_id.strip()
     return LEGACY_ID_ALIASES.get(cleaned, cleaned)
@@ -88,49 +120,22 @@ def safe_grade(val: Any) -> str:
     return "G"
 
 
-def load_v1_preserved_data(repo_root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
-    """Collect existing IDs, emojis, costumes, and local /trainees/*.png paths
-    from existing trainees.json (if present), trainees.ts, and traineePortraits.ts.
+def classify_category(char_id: int, is_playable: bool) -> str:
+    if is_playable:
+        return "playable"
+    if 1000 <= char_id < 2000:
+        return "upcoming"
+    return "npc"
+
+
+def load_preserved_metadata(repo_root: Path) -> dict[str, dict[str, Any]]:
+    """Load preserved emojis, costumes, and legacy PNG paths from existing trainees.json
+    (plus traineePortraits.ts if still present during first-time PNG->WebP migration).
     """
     preserved: dict[str, dict[str, Any]] = {}
-    local_portraits: dict[str, str] = {}
-
     public_dir = repo_root / "public"
 
-    def register_local_portrait(tid: str, path_str: str) -> None:
-        if not path_str or not path_str.startswith("/trainees/"):
-            return
-        disk_path = public_dir / path_str.lstrip("/")
-        if disk_path.exists():
-            local_portraits[normalize_id(tid)] = path_str
-
-    # 1. Load from traineePortraits.ts (V1 canonical local assets)
-    portraits_ts = repo_root / "src" / "data" / "traineePortraits.ts"
-    if portraits_ts.exists():
-        content = portraits_ts.read_text(encoding="utf-8")
-        for match in re.finditer(r"'([^']+)'\s*:\s*'([^']+)'", content):
-            register_local_portrait(match.group(1), match.group(2))
-
-    # 2. Load from trainees.ts (V1 bootstrap emojis & costumes)
-    trainees_ts = repo_root / "src" / "data" / "trainees.ts"
-    if trainees_ts.exists():
-        content = trainees_ts.read_text(encoding="utf-8")
-        line_re = re.compile(
-            r"\{\s*id:\s*'([^']+)'[^}]*?emoji:\s*'([^']+)'[^}]*?costumes:\s*(\[[^\]]*\])"
-        )
-        for match in line_re.finditer(content):
-            nid = normalize_id(match.group(1))
-            emoji = match.group(2)
-            try:
-                costumes = json.loads(match.group(3))
-            except json.JSONDecodeError:
-                costumes = ["Original"]
-            preserved[nid] = {
-                "emoji": emoji,
-                "costumes": costumes if isinstance(costumes, list) and costumes else ["Original"],
-            }
-
-    # 3. Overlay from existing trainees.json (idempotent subsequent syncs)
+    # 1. Existing trainees.json (canonical source for committed emojis & costumes)
     trainees_json = repo_root / "src" / "data" / "trainees.json"
     if trainees_json.exists():
         try:
@@ -142,16 +147,54 @@ def load_v1_preserved_data(repo_root: Path) -> tuple[dict[str, dict[str, Any]], 
                     nid = normalize_id(str(item["id"]))
                     entry = preserved.setdefault(nid, {})
                     if item.get("emoji"):
-                        entry["emoji"] = item["emoji"]
+                        entry["emoji"] = str(item["emoji"])
                     if isinstance(item.get("costumes"), list) and item["costumes"]:
-                        entry["costumes"] = item["costumes"]
+                        entry["costumes"] = [str(c) for c in item["costumes"]]
                     race_img = item.get("raceImage") or item.get("image") or ""
-                    if isinstance(race_img, str):
-                        register_local_portrait(nid, race_img)
+                    if isinstance(race_img, str) and race_img.startswith("/trainees/") and race_img.endswith(".png"):
+                        disk = public_dir / race_img.lstrip("/")
+                        if disk.exists():
+                            entry["legacy_png"] = disk
         except (json.JSONDecodeError, OSError) as exc:
             print(f"Warning: could not read existing trainees.json: {exc}", file=sys.stderr)
 
-    return preserved, local_portraits
+    # 2. Legacy traineePortraits.ts (only used if still present during migration)
+    portraits_ts = repo_root / "src" / "data" / "traineePortraits.ts"
+    if portraits_ts.exists():
+        content = portraits_ts.read_text(encoding="utf-8")
+        for match in re.finditer(r"'([^']+)'\s*:\s*'([^']+)'", content):
+            nid = normalize_id(match.group(1))
+            rel_path = match.group(2)
+            if rel_path.startswith("/trainees/") and rel_path.endswith(".png"):
+                disk = public_dir / rel_path.lstrip("/")
+                if disk.exists():
+                    preserved.setdefault(nid, {})["legacy_png"] = disk
+
+    return preserved
+
+
+def migrate_legacy_pngs(
+    repo_root: Path,
+    preserved: dict[str, dict[str, Any]],
+    cleanup_pngs: bool = True,
+) -> int:
+    """Convert any legacy /public/trainees/*.png files to /public/trainees/race/{id}.webp."""
+    race_dir = repo_root / "public" / "trainees" / "race"
+    race_dir.mkdir(parents=True, exist_ok=True)
+    converted = 0
+
+    for tid, meta in preserved.items():
+        legacy_png: Path | None = meta.get("legacy_png")
+        if not legacy_png or not legacy_png.exists():
+            continue
+        dest = race_dir / f"{tid}.webp"
+        if not dest.exists():
+            if convert_to_webp(legacy_png, dest):
+                converted += 1
+        if cleanup_pngs and dest.exists() and legacy_png.exists():
+            legacy_png.unlink()
+
+    return converted
 
 
 def extract_secrets(raw_secrets: Any) -> list[str]:
@@ -217,6 +260,8 @@ def build_bio(
     if not secrets:
         secrets = extract_secrets(prof_ja.get("secrets"))
 
+    weight_note = pick_profile_field(prof_en, trans_en, prof_ja, "weight")
+
     bio: dict[str, Any] = {
         "tagline": pick_profile_field(prof_en, trans_en, prof_ja, "tagline"),
         "introQuote": pick_profile_field(prof_en, trans_en, prof_ja, "self_intro"),
@@ -226,6 +271,7 @@ def build_bio(
         },
         "birthday": format_birthday(char.get("birth_month"), char.get("birth_day")),
         "heightCm": int(char["height"]) if isinstance(char.get("height"), (int, float)) else 0,
+        "weightNote": weight_note,
         "dormitory": pick_profile_field(prof_en, trans_en, prof_ja, "dorm", JP_DORM_MAP),
         "schoolDivision": pick_profile_field(prof_en, trans_en, prof_ja, "class", JP_DIVISION_MAP),
         "secrets": secrets,
@@ -263,19 +309,23 @@ def build_bio(
 def build_costumes(
     char_cards: list[dict[str, Any]],
     preserved_costumes: list[str] | None,
+    category: str,
 ) -> list[str]:
-    if preserved_costumes and not (char_cards and preserved_costumes == ["Upcoming / NPC"]):
-        # Preserve V1 human-friendly costume tags and append any newly released alts
+    if preserved_costumes and not (
+        char_cards and preserved_costumes in (["Upcoming / NPC"], ["Upcoming"], ["Story NPC"])
+    ):
         if len(char_cards) <= len(preserved_costumes):
             return list(preserved_costumes)
         extras = [
             str(card.get("title") or f"Alt #{idx + 1}").strip()
-            for idx, card in enumerate(char_cards[len(preserved_costumes) :], start=len(preserved_costumes))
+            for idx, card in enumerate(
+                char_cards[len(preserved_costumes) :], start=len(preserved_costumes)
+            )
         ]
         return list(preserved_costumes) + extras
 
     if not char_cards:
-        return ["Upcoming / NPC"]
+        return ["Upcoming"] if category == "upcoming" else ["Story NPC"]
 
     costumes = ["Original"]
     for idx, card in enumerate(char_cards[1:], start=2):
@@ -288,16 +338,220 @@ def should_include_character(char: dict[str, Any]) -> bool:
     char_id = char.get("char_id")
     if not isinstance(char_id, int):
         return False
-    # All Tracen Academy Umamusume (playable + announced/unreleased)
     if 1000 <= char_id < 2000:
         return True
-    # Iconic rival NPC Umamusume (Happy Meek, Bitter Glasse, Little Cocon, etc.)
     if 2000 <= char_id < 3000 and char.get("race") == "uma":
         return True
     return False
 
 
+def discover_casual_candidates(
+    char_id: int,
+    slug: str,
+    media_entry: dict[str, Any] | None,
+) -> list[str]:
+    """Build candidate URLs for Casual Street Clothes (私服) portraits.
+
+    Explicitly avoids _000001 (blue Tracen training bib) and _000002 / uniform assets.
+    """
+    candidates: list[str] = []
+
+    # 1. Inspect character_media metadata if present for explicit casual / plain-clothes variants
+    if isinstance(media_entry, dict):
+        portraits = media_entry.get("portraits") or media_entry.get("profile") or []
+        if isinstance(portraits, list):
+            for entry in portraits:
+                if isinstance(entry, str):
+                    lower = entry.lower()
+                    if any(bad in lower for bad in ("_000001", "_000002", "uniform", "racing", "training")):
+                        continue
+                    if "000003" in lower or "casual" in lower or "plain" in lower:
+                        url = entry if entry.startswith("http") else f"{MEDIA_BASE_URL}/{entry.lstrip('/')}"
+                        candidates.append(url)
+                elif isinstance(entry, dict):
+                    label = str(entry.get("label") or entry.get("name") or entry.get("type") or "").lower()
+                    path = str(entry.get("url") or entry.get("path") or entry.get("id") or "")
+                    if not path or any(bad in label for bad in ("uniform", "training", "racing", "bib")):
+                        continue
+                    if "casual" in label or "plain" in label or "私服" in label or "000003" in path:
+                        url = (
+                            path
+                            if path.startswith("http")
+                            else f"{MEDIA_BASE_URL}/portrait/profile/{path}.png"
+                            if not path.endswith((".png", ".webp"))
+                            else f"{MEDIA_BASE_URL}/{path.lstrip('/')}"
+                        )
+                        candidates.append(url)
+
+    # 2. Standard GameTora casual street clothes endpoints (never _000001 or _000002!)
+    candidates.extend(
+        [
+            f"{MEDIA_BASE_URL}/portrait/profile/{char_id}_000003.png",
+            f"{MEDIA_BASE_URL}/official-art/{slug}-casual.png",
+            f"{MEDIA_BASE_URL}/portrait/profile/{char_id}_000003.webp",
+            f"{MEDIA_BASE_URL}/official-art/{slug}-casual.webp",
+        ]
+    )
+
+    # Deduplicate preserving priority order
+    seen: set[str] = set()
+    unique: list[str] = []
+    for u in candidates:
+        if u not in seen:
+            seen.add(u)
+            unique.append(u)
+    return unique
+
+
+def ensure_local_race_webp(
+    repo_root: Path,
+    tid: str,
+    char_id: int,
+    base_card: dict[str, Any] | None,
+    is_playable: bool,
+    download_missing: bool,
+) -> str:
+    """Ensure public/trainees/race/{tid}.webp exists locally; returns local public path or ''."""
+    dest = repo_root / "public" / "trainees" / "race" / f"{tid}.webp"
+    if dest.exists():
+        return f"/trainees/race/{tid}.webp"
+
+    if not download_missing:
+        return ""
+
+    if is_playable and base_card is not None:
+        source_url = f"{MEDIA_BASE_URL}/portrait/trainee/512/{base_card['card_id']}.png"
+    else:
+        source_url = f"{MEDIA_BASE_URL}/portrait/profile/{char_id}_000001.png"
+
+    raw = fetch_bytes(source_url)
+    if raw and convert_to_webp(raw, dest):
+        return f"/trainees/race/{tid}.webp"
+
+    return ""
+
+
+def ensure_local_casual_webp(
+    repo_root: Path,
+    tid: str,
+    char_id: int,
+    slug: str,
+    is_playable: bool,
+    media_entry: dict[str, Any] | None,
+    download_missing: bool,
+) -> str | None:
+    """Ensure public/trainees/casual/{tid}.webp exists for playable Umas with Casual Street Clothes."""
+    if not is_playable:
+        return None
+
+    dest = repo_root / "public" / "trainees" / "casual" / f"{tid}.webp"
+    if dest.exists():
+        return f"/trainees/casual/{tid}.webp"
+
+    if not download_missing:
+        return None
+
+    for url in discover_casual_candidates(char_id, slug, media_entry):
+        raw = fetch_bytes(url)
+        if raw and convert_to_webp(raw, dest):
+            return f"/trainees/casual/{tid}.webp"
+
+    return None
+
+
+def migrate_local_only(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
+    """Offline migration pass: converts legacy /public/trainees/*.png to local .webp,
+    removes redundant PNGs, strips external media.gametora.com URLs from trainees.json,
+    and upgrades every entry to the V2.1 schema (category, bio.weightNote, release).
+    """
+    preserved = load_preserved_metadata(repo_root)
+    converted = 0 if dry_run else migrate_legacy_pngs(repo_root, preserved, cleanup_pngs=True)
+
+    trainees_json = repo_root / "src" / "data" / "trainees.json"
+    if not trainees_json.exists():
+        raise RuntimeError("src/data/trainees.json not found for local migration.")
+
+    existing = json.loads(trainees_json.read_text(encoding="utf-8"))
+    upgraded: list[dict[str, Any]] = []
+
+    for item in existing:
+        tid = normalize_id(str(item["id"]))
+        char_id = int(item["charaId"])
+        is_playable = bool(item.get("isPlayable", True))
+        category = classify_category(char_id, is_playable)
+
+        race_disk = repo_root / "public" / "trainees" / "race" / f"{tid}.webp"
+        casual_disk = repo_root / "public" / "trainees" / "casual" / f"{tid}.webp"
+
+        race_image = f"/trainees/race/{tid}.webp" if race_disk.exists() else ""
+        casual_image = (
+            f"/trainees/casual/{tid}.webp" if (is_playable and casual_disk.exists()) else None
+        )
+
+        bio = dict(item.get("bio") or {})
+        bio.setdefault("weightNote", "")
+
+        release = item.get("release")
+        if not isinstance(release, dict):
+            release = {
+                "jpDate": "",
+                "globalDate": None,
+            }
+
+        costumes = item.get("costumes") or (["Original"] if is_playable else [category.title()])
+        if not is_playable and costumes == ["Upcoming / NPC"]:
+            costumes = ["Upcoming"] if category == "upcoming" else ["Story NPC"]
+
+        record = {
+            "id": tid,
+            "charaId": char_id,
+            "category": category,
+            "nameEn": item["nameEn"],
+            "nameJp": item["nameJp"],
+            "emoji": item.get("emoji") or CATEGORY_FALLBACK_EMOJIS[category],
+            "baseRarity": item.get("baseRarity", 3),
+            "isPlayable": category == "playable",
+            "isReleasedGlobal": bool(item.get("isReleasedGlobal")) and category == "playable",
+            "raceImage": race_image,
+            "casualImage": casual_image,
+            "costumes": costumes,
+            "release": release,
+            "colors": item["colors"],
+            "surface": item["surface"],
+            "distance": item["distance"],
+            "style": item["style"],
+            "bio": bio,
+        }
+        upgraded.append(record)
+
+    upgraded.sort(
+        key=lambda r: (
+            0 if r["category"] == "playable" else (1 if r["category"] == "upcoming" else 2),
+            r["charaId"],
+        )
+    )
+
+    if not dry_run:
+        trainees_json.write_text(
+            json.dumps(upgraded, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+
+    race_local = sum(1 for r in upgraded if r["raceImage"])
+    casual_local = sum(1 for r in upgraded if r["casualImage"])
+    print(
+        f"Local migration complete: converted {converted} legacy PNGs -> WebP; "
+        f"{len(upgraded)} Umas ({race_local} local race .webp, {casual_local} local casual .webp)."
+    )
+    return upgraded
+
+
 def sync_roster(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
+    preserved_meta = load_preserved_metadata(repo_root)
+    if not dry_run:
+        converted_legacy = migrate_legacy_pngs(repo_root, preserved_meta, cleanup_pngs=True)
+        if converted_legacy:
+            print(f"Migrated {converted_legacy} legacy PNG portraits to local .webp.")
+
     print(f"Fetching GameTora manifest from {MANIFEST_URL}...")
     manifest = fetch_json(MANIFEST_URL)
 
@@ -319,6 +573,21 @@ def sync_roster(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
         f"{DATA_BASE_URL}/static/character_profile_translations.{manifest['static/character_profile_translations']}.json"
     )
 
+    media_by_char: dict[int, dict[str, Any]] = {}
+    if "character_media" in manifest:
+        try:
+            raw_media = fetch_json(f"{DATA_BASE_URL}/character_media.{manifest['character_media']}.json")
+            if isinstance(raw_media, list):
+                for entry in raw_media:
+                    if isinstance(entry, dict) and isinstance(entry.get("char_id"), int):
+                        media_by_char[entry["char_id"]] = entry
+            elif isinstance(raw_media, dict):
+                for k, v in raw_media.items():
+                    if str(k).isdigit() and isinstance(v, dict):
+                        media_by_char[int(k)] = v
+        except Exception as exc:
+            print(f"Warning: could not fetch character_media: {exc}", file=sys.stderr)
+
     cards_by_char: dict[int, list[dict[str, Any]]] = {}
     for card in cards:
         cid = card.get("char_id")
@@ -328,13 +597,15 @@ def sync_roster(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
         card_list.sort(key=lambda c: int(c.get("card_id", 0)))
 
     profiles_by_char = {
-        int(p["char_id"]): p for p in char_profiles if isinstance(p, dict) and isinstance(p.get("char_id"), int)
+        int(p["char_id"]): p
+        for p in char_profiles
+        if isinstance(p, dict) and isinstance(p.get("char_id"), int)
     }
     translations_by_char = {
-        int(t["char_id"]): t for t in profile_translations if isinstance(t, dict) and isinstance(t.get("char_id"), int)
+        int(t["char_id"]): t
+        for t in profile_translations
+        if isinstance(t, dict) and isinstance(t.get("char_id"), int)
     }
-
-    preserved_meta, local_portraits = load_v1_preserved_data(repo_root)
 
     synced: list[dict[str, Any]] = []
     for char in characters:
@@ -344,27 +615,52 @@ def sync_roster(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
         char_id = int(char["char_id"])
         raw_slug = str(char.get("url_name") or "").strip()
         if not raw_slug:
-            raw_slug = re.sub(r"[^a-z0-9]+", "-", str(char.get("name_en") or f"uma-{char_id}").lower()).strip("-")
+            raw_slug = re.sub(
+                r"[^a-z0-9]+", "-", str(char.get("name_en") or f"uma-{char_id}").lower()
+            ).strip("-")
         tid = normalize_id(raw_slug)
 
         char_cards = cards_by_char.get(char_id, [])
         is_playable = bool(char.get("playable")) and len(char_cards) > 0
+        category = classify_category(char_id, is_playable)
         is_released_global = bool(char.get("playable_en")) and is_playable
 
         base_card: dict[str, Any] | None = None
         if is_playable:
             expected_base_id = char_id * 100 + 1
-            base_card = next((c for c in char_cards if c.get("card_id") == expected_base_id), char_cards[0])
+            base_card = next(
+                (c for c in char_cards if c.get("card_id") == expected_base_id), char_cards[0]
+            )
 
-        # Dual portrait resolution
-        profile_portrait_url = f"{MEDIA_BASE_URL}/profile/{char_id}_000001.png"
-        if is_playable and base_card is not None:
-            local_path = local_portraits.get(tid)
-            race_image = local_path if local_path else f"{MEDIA_BASE_URL}/trainee/512/{base_card['card_id']}.png"
-            casual_image: str | None = profile_portrait_url
-        else:
-            race_image = profile_portrait_url
-            casual_image = None
+        # Unified local .webp portrait resolution (delta downloads missing assets only)
+        race_image = ensure_local_race_webp(
+            repo_root=repo_root,
+            tid=tid,
+            char_id=char_id,
+            base_card=base_card,
+            is_playable=is_playable,
+            download_missing=not dry_run,
+        )
+        casual_image = ensure_local_casual_webp(
+            repo_root=repo_root,
+            tid=tid,
+            char_id=char_id,
+            slug=raw_slug,
+            is_playable=is_playable,
+            media_entry=media_by_char.get(char_id),
+            download_missing=not dry_run,
+        )
+
+        # Release dates from base card
+        jp_date = ""
+        global_date: str | None = None
+        if base_card is not None:
+            raw_jp = base_card.get("release")
+            if isinstance(raw_jp, str) and raw_jp.strip():
+                jp_date = raw_jp.strip()
+            raw_en = base_card.get("release_en")
+            if isinstance(raw_en, str) and raw_en.strip():
+                global_date = raw_en.strip()
 
         # Aptitudes & rarity
         if is_playable and base_card is not None:
@@ -376,9 +672,10 @@ def sync_roster(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
             apt_padded = ["G"] * 10
             base_rarity = 3
 
+        # Deterministic zero-AI emoji preservation + category fallback
         prev = preserved_meta.get(tid, {})
-        emoji = prev.get("emoji") or DEFAULT_NEW_EMOJIS.get(tid) or "🐴"
-        costumes = build_costumes(char_cards, prev.get("costumes"))
+        emoji = prev.get("emoji") or CATEGORY_FALLBACK_EMOJIS[category]
+        costumes = build_costumes(char_cards, prev.get("costumes"), category)
 
         colors = {
             "primary": normalize_hex(char.get("color_main"), "#EC4899"),
@@ -394,15 +691,20 @@ def sync_roster(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
         record = {
             "id": tid,
             "charaId": char_id,
+            "category": category,
             "nameEn": str(char.get("name_en") or tid).strip(),
             "nameJp": str(char.get("name_ja") or "").strip(),
             "emoji": emoji,
             "baseRarity": base_rarity,
-            "isPlayable": is_playable,
+            "isPlayable": category == "playable",
             "isReleasedGlobal": is_released_global,
             "raceImage": race_image,
             "casualImage": casual_image,
             "costumes": costumes,
+            "release": {
+                "jpDate": jp_date,
+                "globalDate": global_date,
+            },
             "colors": colors,
             "surface": {
                 "turf": apt_padded[0],
@@ -424,18 +726,25 @@ def sync_roster(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
         }
         synced.append(record)
 
-    # Deterministic ordering: playable trainees first by charaId, then upcoming/NPC Umas by charaId
-    synced.sort(key=lambda r: (0 if r["isPlayable"] else 1, r["charaId"]))
+    # Deterministic ordering: playable -> upcoming -> npc, sorted by charaId
+    synced.sort(
+        key=lambda r: (
+            0 if r["category"] == "playable" else (1 if r["category"] == "upcoming" else 2),
+            r["charaId"],
+        )
+    )
 
-    playable_count = sum(1 for r in synced if r["isPlayable"])
+    playable_count = sum(1 for r in synced if r["category"] == "playable")
     global_count = sum(1 for r in synced if r["isReleasedGlobal"])
-    npc_count = sum(1 for r in synced if not r["isPlayable"])
-    local_img_count = sum(1 for r in synced if r["raceImage"].startswith("/trainees/"))
+    upcoming_count = sum(1 for r in synced if r["category"] == "upcoming")
+    npc_count = sum(1 for r in synced if r["category"] == "npc")
+    race_local = sum(1 for r in synced if r["raceImage"].startswith("/trainees/race/"))
+    casual_local = sum(1 for r in synced if (r["casualImage"] or "").startswith("/trainees/casual/"))
 
     print(
-        f"Synced {len(synced)} Umas: {playable_count} JP playable "
-        f"({global_count} Global), {npc_count} Upcoming/NPC "
-        f"({local_img_count} local /trainees/ portraits preserved)."
+        f"Synced {len(synced)} Umas: {playable_count} playable ({global_count} Global), "
+        f"{upcoming_count} upcoming, {npc_count} story NPC "
+        f"({race_local} local race .webp, {casual_local} local casual .webp)."
     )
 
     if not dry_run:
@@ -448,16 +757,26 @@ def sync_roster(repo_root: Path, dry_run: bool = False) -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sync Umamusume roster from GameTora manifest.")
+    parser = argparse.ArgumentParser(
+        description="Sync Umamusume roster & local .webp portraits from GameTora manifest."
+    )
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Fetch and process roster without writing src/data/trainees.json",
+        help="Process roster without downloading images or writing src/data/trainees.json",
+    )
+    parser.add_argument(
+        "--migrate-local",
+        action="store_true",
+        help="Offline migration: convert legacy PNGs to local .webp and upgrade trainees.json schema",
     )
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
-    sync_roster(repo_root, dry_run=args.dry_run)
+    if args.migrate_local:
+        migrate_local_only(repo_root, dry_run=args.dry_run)
+    else:
+        sync_roster(repo_root, dry_run=args.dry_run)
     return 0
 
 

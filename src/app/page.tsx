@@ -49,6 +49,8 @@ function HomeContent() {
     setPortraitLook,
     analysisScope,
     setAnalysisScope,
+    distributionBasis,
+    setDistributionBasis,
     loadSavedSettings,
   } = useSettingsStore();
 
@@ -90,7 +92,15 @@ function HomeContent() {
 
   const activeTrainees = slots.filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null);
   const activeCount = activeTrainees.length;
-  const analysis = calculateAnalysis(slots, mode, weightMode, filterMode, analysisScope);
+  const analysis = calculateAnalysis(
+    slots,
+    mode,
+    weightMode,
+    filterMode,
+    analysisScope,
+    distributionBasis,
+    allTrainees
+  );
 
   const activeTraineeRanks = activeTrainees.reduce<Record<string, number>>((acc, curr) => {
     acc[curr.trainee.id] = curr.rank;
@@ -151,6 +161,8 @@ function HomeContent() {
         setPortraitLook={setPortraitLook}
         analysisScope={analysisScope}
         setAnalysisScope={setAnalysisScope}
+        distributionBasis={distributionBasis}
+        setDistributionBasis={setDistributionBasis}
         isSharedPreview={isSharedPreview}
         weightMode={weightMode}
         setWeightMode={setWeightMode}
@@ -193,6 +205,7 @@ function HomeContent() {
         analysis={analysis}
         mode={mode}
         portraitLook={portraitLook}
+        onChangePortraitLook={setPortraitLook}
         weightMode={weightMode}
         filterMode={filterMode}
         isExportOpen={isExportOpen}
