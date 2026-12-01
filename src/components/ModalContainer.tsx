@@ -146,7 +146,9 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
 
       <OshiBioModal
         trainee={bioModalTrainee}
+        allTrainees={trainees}
         initialLook={portraitLook}
+        onSelectTrainee={onOpenBioModal}
         onClose={onCloseBioModal}
       />
 

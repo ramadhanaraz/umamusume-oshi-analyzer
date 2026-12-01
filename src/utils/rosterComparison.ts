@@ -299,3 +299,205 @@ export function compareRosters(
     friend,
   };
 }
+
+export type OshiDiffTierId = 'tier1' | 'tier2' | 'tier3' | 'tier4';
+
+export interface OshiDiffTier {
+  id: OshiDiffTierId;
+  label: string;
+  shortLabel: string;
+  start: number;
+  end: number;
+  accentClass: string;
+}
+
+export const DIFF_TIERS: OshiDiffTier[] = [
+  {
+    id: 'tier1',
+    label: 'Tier 1 — Top 5 Crowned',
+    shortLabel: 'Ranks 1–5',
+    start: 1,
+    end: 5,
+    accentClass: 'from-amber-500/20 to-pink-500/15 border-amber-400/35 text-amber-200',
+  },
+  {
+    id: 'tier2',
+    label: 'Tier 2 — Inner Circle',
+    shortLabel: 'Ranks 6–15',
+    start: 6,
+    end: 15,
+    accentClass: 'from-pink-500/15 to-fuchsia-500/15 border-pink-400/30 text-pink-200',
+  },
+  {
+    id: 'tier3',
+    label: 'Tier 3 — Core Stable',
+    shortLabel: 'Ranks 16–30',
+    start: 16,
+    end: 30,
+    accentClass: 'from-cyan-500/15 to-blue-500/15 border-cyan-400/30 text-cyan-200',
+  },
+  {
+    id: 'tier4',
+    label: 'Tier 4 — Honorable Mentions',
+    shortLabel: 'Ranks 31–50',
+    start: 31,
+    end: 50,
+    accentClass: 'from-slate-500/15 to-slate-700/15 border-slate-500/30 text-slate-200',
+  },
+];
+
+export type DiffBadgeKind =
+  | 'exact'
+  | 'higher'
+  | 'lower'
+  | 'only-you'
+  | 'only-friend'
+  | 'empty';
+
+export interface SideBySideEntryBadge {
+  kind: DiffBadgeKind;
+  label: string;
+  delta?: number;
+  opposingRank?: number;
+}
+
+export interface SideBySideDiffRow {
+  rank: number;
+  tierId: OshiDiffTierId;
+  myTrainee: Trainee | null;
+  friendTrainee: Trainee | null;
+  myBadge: SideBySideEntryBadge;
+  friendBadge: SideBySideEntryBadge;
+  isExactMatch: boolean;
+  hasSharedTrainee: boolean;
+  hasOnlyYou: boolean;
+  hasOnlyFriend: boolean;
+  maxAbsDelta: number;
+}
+
+export interface SideBySideDiffResult {
+  rows: SideBySideDiffRow[];
+  exactCount: number;
+  sharedRowCount: number;
+  onlyYouRowCount: number;
+  onlyFriendRowCount: number;
+  biggestGapsCount: number;
+}
+
+function getTierIdForRank(rank: number): OshiDiffTierId {
+  if (rank <= 5) return 'tier1';
+  if (rank <= 15) return 'tier2';
+  if (rank <= 30) return 'tier3';
+  return 'tier4';
+}
+
+/**
+ * Builds all 50 rank-aligned Side-by-Side Diff rows (#1-#50) with Git-diff badges:
+ *  - `= EXACT`: same Uma at exact same rank
+ *  - `▲ +N` / `▼ -N`: shared Uma with exact rank delta and opposing slot
+ *  - `+ ONLY YOU` / `+ ONLY FRIEND`: exclusive to one side's Top 50
+ */
+export function buildSideBySideDiff(
+  mySlots: OshiSlot[],
+  friendSlots: OshiSlot[],
+  allTrainees: Trainee[]
+): SideBySideDiffResult {
+  const traineeMap = new Map(allTrainees.map((t) => [t.id, t]));
+  const myData = buildNormalizedRankMap(mySlots, traineeMap);
+  const friendData = buildNormalizedRankMap(friendSlots, traineeMap);
+
+  const rows: SideBySideDiffRow[] = [];
+  let exactCount = 0;
+  let sharedRowCount = 0;
+  let onlyYouRowCount = 0;
+  let onlyFriendRowCount = 0;
+  let biggestGapsCount = 0;
+
+  for (let i = 0; i < 50; i++) {
+    const rank = i + 1;
+    const myTrainee = myData.normalizedSlots[i]?.trainee || null;
+    const friendTrainee = friendData.normalizedSlots[i]?.trainee || null;
+
+    const isExactMatch = Boolean(myTrainee && friendTrainee && myTrainee.id === friendTrainee.id);
+
+    let myBadge: SideBySideEntryBadge = { kind: 'empty', label: '' };
+    let friendBadge: SideBySideEntryBadge = { kind: 'empty', label: '' };
+    let maxAbsDelta = 0;
+
+    if (myTrainee) {
+      if (isExactMatch) {
+        myBadge = { kind: 'exact', label: '= EXACT', delta: 0, opposingRank: rank };
+      } else {
+        const opp = friendData.rankMap.get(myTrainee.id);
+        if (opp) {
+          const diff = opp.rank - rank; // positive => You ranked her higher (smaller rank number)
+          const absDelta = Math.abs(diff);
+          maxAbsDelta = Math.max(maxAbsDelta, absDelta);
+          myBadge =
+            diff > 0
+              ? { kind: 'higher', label: `▲ +${absDelta}`, delta: absDelta, opposingRank: opp.rank }
+              : { kind: 'lower', label: `▼ -${absDelta}`, delta: absDelta, opposingRank: opp.rank };
+        } else {
+          myBadge = { kind: 'only-you', label: '+ ONLY YOU' };
+        }
+      }
+    }
+
+    if (friendTrainee) {
+      if (isExactMatch) {
+        friendBadge = { kind: 'exact', label: '= EXACT', delta: 0, opposingRank: rank };
+      } else {
+        const opp = myData.rankMap.get(friendTrainee.id);
+        if (opp) {
+          const diff = opp.rank - rank; // positive => Friend ranked her higher
+          const absDelta = Math.abs(diff);
+          maxAbsDelta = Math.max(maxAbsDelta, absDelta);
+          friendBadge =
+            diff > 0
+              ? { kind: 'higher', label: `▲ +${absDelta}`, delta: absDelta, opposingRank: opp.rank }
+              : { kind: 'lower', label: `▼ -${absDelta}`, delta: absDelta, opposingRank: opp.rank };
+        } else {
+          friendBadge = { kind: 'only-friend', label: '+ ONLY FRIEND' };
+        }
+      }
+    }
+
+    const hasSharedTrainee =
+      isExactMatch ||
+      myBadge.kind === 'higher' ||
+      myBadge.kind === 'lower' ||
+      friendBadge.kind === 'higher' ||
+      friendBadge.kind === 'lower';
+    const hasOnlyYou = myBadge.kind === 'only-you';
+    const hasOnlyFriend = friendBadge.kind === 'only-friend';
+
+    if (isExactMatch) exactCount++;
+    if (hasSharedTrainee) sharedRowCount++;
+    if (hasOnlyYou) onlyYouRowCount++;
+    if (hasOnlyFriend) onlyFriendRowCount++;
+    if (maxAbsDelta > 0) biggestGapsCount++;
+
+    rows.push({
+      rank,
+      tierId: getTierIdForRank(rank),
+      myTrainee,
+      friendTrainee,
+      myBadge,
+      friendBadge,
+      isExactMatch,
+      hasSharedTrainee,
+      hasOnlyYou,
+      hasOnlyFriend,
+      maxAbsDelta,
+    });
+  }
+
+  return {
+    rows,
+    exactCount,
+    sharedRowCount,
+    onlyYouRowCount,
+    onlyFriendRowCount,
+    biggestGapsCount,
+  };
+}

@@ -9,7 +9,7 @@ import {
   getPresetPreviewTrainees,
 } from '../../data/presets';
 import { parseRosterText } from '../rosterImporter';
-import { compareRosters, decodeFriendLinkToSlots } from '../rosterComparison';
+import { compareRosters, decodeFriendLinkToSlots, buildSideBySideDiff } from '../rosterComparison';
 import { encodeRosterToUrl } from '../urlSerializer';
 import { OshiSlot } from '../calculator';
 import { PresetsView } from '../../components/views/PresetsView';
@@ -206,5 +206,96 @@ describe('Part 2: Curated Presets, Plain-Text Importer & Oshi Compatibility Sync
     fireEvent.click(screen.getByRole('button', { name: /Compare Rosters/i }));
     expect(onCompareWithFriend).toHaveBeenCalledTimes(1);
     expect(onCompareWithFriend.mock.calls[0][0][0].trainee?.id).toBe('gold-ship');
+  });
+
+  it('builds 50-row Side-by-Side Diff across 4 Oshi tiers with Git-diff badges and interactive filter chips', () => {
+    const mySlots = makeSlots([
+      'special-week',   // #1 (Friend #2 -> ▲ +1)
+      'gold-ship',      // #2 (Friend #10 -> ▲ +8)
+      'oguri-cap',      // #3 (ONLY YOU)
+      'tokai-teio',     // #4 (= EXACT)
+      'maruzensky',     // #5 (ONLY YOU)
+    ]);
+    const friendSlots = makeSlots([
+      'rice-shower',    // #1 (ONLY FRIEND)
+      'special-week',   // #2 (You #1 -> ▼ -1)
+      'haru-urara',     // #3 (ONLY FRIEND)
+      'tokai-teio',     // #4 (= EXACT)
+      'silence-suzuka', // #5 (ONLY FRIEND)
+      'mejiro-mcqueen',
+      'symboli-rudolf',
+      'vodka',
+      'daiwa-scarlet',
+      'gold-ship',      // #10 (You #2 -> ▼ -8)
+    ]);
+
+    const diff = buildSideBySideDiff(mySlots, friendSlots, TRAINEES);
+    expect(diff.rows).toHaveLength(50);
+    expect(diff.exactCount).toBe(1);
+    expect(diff.rows[0].myBadge).toEqual({
+      kind: 'higher',
+      label: '▲ +1',
+      delta: 1,
+      opposingRank: 2,
+    });
+    expect(diff.rows[0].friendBadge).toEqual({
+      kind: 'only-friend',
+      label: '+ ONLY FRIEND',
+    });
+    expect(diff.rows[1].myBadge).toEqual({
+      kind: 'higher',
+      label: '▲ +8',
+      delta: 8,
+      opposingRank: 10,
+    });
+    expect(diff.rows[2].myBadge.label).toBe('+ ONLY YOU');
+    expect(diff.rows[3].isExactMatch).toBe(true);
+    expect(diff.rows[3].myBadge.label).toBe('= EXACT');
+    expect(diff.rows[9].tierId).toBe('tier2');
+    expect(diff.rows[9].friendBadge).toEqual({
+      kind: 'lower',
+      label: '▼ -8',
+      delta: 8,
+      opposingRank: 2,
+    });
+
+    render(
+      <CompatibilityModal
+        isOpen
+        onClose={vi.fn()}
+        mySlots={mySlots}
+        friendSlots={friendSlots}
+        trainees={TRAINEES}
+        mode="global"
+      />
+    );
+
+    // Switch to Side-by-Side Diff (#1-#50)
+    fireEvent.click(screen.getByRole('tab', { name: /Side-by-Side Diff/i }));
+    expect(screen.getByTestId('side-by-side-diff-view')).toBeInTheDocument();
+
+    // All 4 official Oshi tier headers are rendered
+    expect(screen.getByText(/Tier 1 — Top 5 Crowned/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tier 2 — Inner Circle/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tier 3 — Core Stable/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tier 4 — Honorable Mentions/i)).toBeInTheDocument();
+
+    // Exact match and delta badges visible
+    expect(screen.getAllByText('= EXACT').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText('▲ +8')).toBeInTheDocument();
+    expect(screen.getByText('▼ -8')).toBeInTheDocument();
+    expect(screen.getAllByText('+ ONLY YOU').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText('+ ONLY FRIEND').length).toBeGreaterThanOrEqual(2);
+
+    // Filter to Biggest Gaps -> row #2 (delta 8) comes before row #1 (delta 1)
+    fireEvent.click(screen.getByRole('button', { name: /Biggest Gaps/i }));
+    expect(screen.getByTestId('diff-row-2')).toBeInTheDocument();
+    expect(screen.getByTestId('diff-row-10')).toBeInTheDocument();
+    expect(screen.queryByTestId('diff-row-4')).toBeNull(); // Exact match has delta 0
+
+    // Filter to Only You -> row #3 visible, row #4 hidden
+    fireEvent.click(screen.getByRole('button', { name: /Only You/i }));
+    expect(screen.getByTestId('diff-row-3')).toBeInTheDocument();
+    expect(screen.queryByTestId('diff-row-4')).toBeNull();
   });
 });

@@ -19,6 +19,61 @@ export interface TraineeRelease {
   globalEstimatedDate?: string | null; // e.g. "2027-03-20" from GameTora foresight when globalDate is null
 }
 
+export type CareerYear = 'Junior' | 'Classic' | 'Senior';
+export type RaceGrade = 'G1' | 'G2' | 'G3' | 'OP' | 'Pre-OP' | 'Debut';
+
+export interface TraineeCareerObjective {
+  step: number;
+  raceName: string;
+  condition: string;          // e.g. "Place 1st in the Oka Sho"
+  year: CareerYear;
+  turn: number;               // 1–72
+  halfMonth: string;          // e.g. "Early Apr", "Late May"
+  grade: RaceGrade;
+  surface?: 'Turf' | 'Dirt';
+  distance?: string;          // e.g. "1600m"
+}
+
+export interface TraineeCareerRival {
+  raceName: string;
+  grade: RaceGrade;
+  year: CareerYear;
+  turn: number;               // 1–72
+  halfMonth: string;          // e.g. "Early Apr"
+  isObjectiveRace: boolean;
+  surface?: 'Turf' | 'Dirt';
+  distance?: string;
+  rivals: string[];           // Matched canonical trainee ID slugs
+}
+
+export interface TraineePedigreeNode {
+  name: string;
+  traineeId?: string;         // Matched trainee ID slug if in roster
+}
+
+export interface TraineePedigree {
+  sire?: TraineePedigreeNode;
+  dam?: TraineePedigreeNode;
+  sireSire?: TraineePedigreeNode;
+  sireDam?: TraineePedigreeNode;
+  damSire?: TraineePedigreeNode;
+  damDam?: TraineePedigreeNode;
+}
+
+export interface TraineeRealHorse {
+  active?: string;            // e.g. "1997-1999" (used for Era classification)
+  record?: string;            // e.g. "10-4-2-1"
+  country?: string;           // e.g. "Japan"
+  races?: number;
+  wins?: number;
+  earnings?: string;          // e.g. "¥1,092,623,000"
+  dob?: string;               // e.g. "May 2, 1995"
+  dod?: string;               // "Alive" or formatted death date e.g. "Apr 27, 2018"
+  siblings?: number;
+  offspring?: number;
+  pedigree?: TraineePedigree;
+}
+
 export interface TraineeBio {
   tagline: string;
   introQuote: string;
@@ -28,15 +83,18 @@ export interface TraineeBio {
   weightNote?: string;       // Humorous weight note, e.g. "Slight decrease (pre-race nerves)"
   measurements?: string;     // e.g. "B81 · W56 · H81"
   threeSizes?: TraineeThreeSizes;
+  shoes?: string;            // e.g. "Left: 23.5cm Right: 23.0cm"
+  strongPoints?: string;
+  weakPoints?: string;
+  family?: string;
   dormitory: string;         // e.g. "Ritto Dormitory" | "Miho Dormitory" | "Lives Alone (Off-Campus)" | "Off-Campus / None"
   schoolDivision: string;    // e.g. "Junior Division" | "Senior Division"
   earsFact?: string;
   tailFact?: string;
   secrets: string[];         // "Did you know?" Tracen trivia
-  realHorse?: {
-    active?: string;         // e.g. "1997-1999" (used for Era classification)
-    record?: string;         // e.g. "10-4-2-1"
-  };
+  objectives?: TraineeCareerObjective[];
+  careerRivals?: TraineeCareerRival[];
+  realHorse?: TraineeRealHorse;
 }
 
 export interface TraineeV2Fields {
