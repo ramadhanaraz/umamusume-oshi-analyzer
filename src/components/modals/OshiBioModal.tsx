@@ -26,7 +26,11 @@ import {
 } from 'lucide-react';
 import { Trainee, PortraitLookMode } from '../../types/trainee';
 import { getTraineeCategory, parseRaceRecord } from '../../utils/traineeHelpers';
-import { getUmaBioGlassStyle, hexToRgba } from '../../utils/colorHelpers';
+import {
+  getUmaBioGlassStyle,
+  hexToRgba,
+  getReadableAccentTextColor,
+} from '../../utils/colorHelpers';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { ScratchSecretCard } from '../common/ScratchSecretCard';
 
@@ -78,6 +82,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
   const primary = trainee.colors?.primary || '#EC4899';
   const secondary = trainee.colors?.secondary || '#6366F1';
+  const taglineColor = getReadableAccentTextColor(secondary, primary);
   const bio = trainee.bio;
   const category = getTraineeCategory(trainee);
   const hasCasual = Boolean(trainee.casualImage);
@@ -143,13 +148,13 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
+      className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="oshi-bio-modal-title"
     >
-      {/* Full-Fledged Two-Color Frosted Glassmorphic Bio Modal */}
+      {/* Full-Fledged Two-Color Frosted Glassmorphic Bio Modal (luminance-guarded) */}
       <div
         className="w-full max-w-2xl max-h-[90vh] backdrop-blur-2xl border border-white/20 rounded-3xl shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_28px_90px_rgba(0,0,0,0.75)] overflow-hidden flex flex-col animate-scaleIn relative"
         style={getUmaBioGlassStyle(primary, secondary)}
@@ -161,12 +166,12 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
           <div className="flex flex-wrap items-center gap-1.5">
             {category === 'playable' ? (
               <>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/20 text-[10px] font-black text-amber-300 shadow-sm">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-md border border-white/20 text-[10px] font-black text-amber-300 shadow-sm">
                   <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
                   <span>{trainee.baseRarity}★</span>
                 </span>
                 <span
-                  className={`px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border text-[10px] font-black shadow-sm ${
+                  className={`px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-md border text-[10px] font-black shadow-sm ${
                     trainee.isReleasedGlobal
                       ? 'border-emerald-400/45 text-emerald-300'
                       : 'border-cyan-400/45 text-cyan-300'
@@ -176,11 +181,11 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 </span>
               </>
             ) : category === 'upcoming' ? (
-              <span className="px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-fuchsia-400/45 text-[10px] font-black text-fuchsia-300 shadow-sm">
+              <span className="px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-md border border-fuchsia-400/45 text-[10px] font-black text-fuchsia-300 shadow-sm">
                 Upcoming Uma
               </span>
             ) : (
-              <span className="px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-violet-400/45 text-[10px] font-black text-violet-300 shadow-sm">
+              <span className="px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-md border border-violet-400/45 text-[10px] font-black text-violet-300 shadow-sm">
                 Story NPC Rival
               </span>
             )}
@@ -191,7 +196,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close bio modal"
-            className="p-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-md cursor-pointer"
+            className="p-2 rounded-xl bg-slate-950/40 hover:bg-white/[0.16] text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-md cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -225,7 +230,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               {/* In-Modal Race Outfit | Casual Switcher */}
               {hasCasual ? (
                 <div
-                  className="inline-flex items-center bg-slate-950/60 backdrop-blur-md p-0.5 rounded-xl border border-white/15 shadow-inner"
+                  className="inline-flex items-center bg-slate-950/55 backdrop-blur-md p-0.5 rounded-xl border border-white/15 shadow-inner"
                   role="group"
                   aria-label="Switch portrait look"
                 >
@@ -255,7 +260,7 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                   </button>
                 </div>
               ) : (
-                <span className="text-[10px] font-mono text-slate-300/80 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/15">
+                <span className="text-[10px] font-mono text-slate-300/80 px-2.5 py-0.5 rounded-full bg-slate-950/40 border border-white/15">
                   Race Portrait
                 </span>
               )}
@@ -280,14 +285,14 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
               {bio?.tagline && (
                 <p
                   className="text-xs sm:text-sm font-bold italic leading-snug pt-0.5"
-                  style={{ color: secondary === '#FFFFFF' ? '#f9a8d4' : secondary }}
+                  style={{ color: taglineColor }}
                 >
                   &ldquo;{bio.tagline}&rdquo;
                 </p>
               )}
 
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-[11px] text-slate-200">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/[0.06] backdrop-blur-md border border-white/15">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/40 backdrop-blur-md border border-white/15">
                   <Mic className="w-3.5 h-3.5 text-pink-400 shrink-0" />
                   <span className="text-slate-300">CV:</span>
                   <strong className="text-white font-semibold">{vaDisplay}</strong>

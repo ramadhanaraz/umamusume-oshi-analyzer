@@ -179,13 +179,13 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/65 backdrop-blur-md animate-fadeIn overflow-y-auto select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/50 backdrop-blur-sm animate-fadeIn overflow-y-auto select-none"
       onClick={onClose}
     >
       <div
         ref={containerRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl bg-slate-950/55 backdrop-blur-2xl border border-white/20 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] flex flex-col max-h-[96vh] my-auto"
+        className="relative w-full max-w-5xl bg-slate-950/40 backdrop-blur-2xl border border-white/20 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] flex flex-col max-h-[96vh] my-auto"
       >
         {/* Modal Window Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">

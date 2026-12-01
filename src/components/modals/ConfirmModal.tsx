@@ -50,11 +50,11 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-slate-950/65 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fadeIn"
+      className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className={`bg-slate-950/55 backdrop-blur-2xl border ${border} rounded-3xl w-full max-w-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] space-y-5 animate-scaleIn relative`}
+        className={`bg-slate-950/40 backdrop-blur-2xl border ${border} rounded-3xl w-full max-w-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] space-y-5 animate-scaleIn relative`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
