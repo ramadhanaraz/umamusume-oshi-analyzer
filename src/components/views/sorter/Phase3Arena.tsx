@@ -2,8 +2,9 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { Trainee, TerminologyMode } from '../../../types/trainee';
+import { Trainee, TerminologyMode, PortraitLookMode } from '../../../types/trainee';
 import { Crown, Heart, Sparkles, RotateCcw } from 'lucide-react';
+import { TraineePortrait } from '../../common/TraineePortrait';
 
 interface Phase3ArenaProps {
   left: Trainee;
@@ -11,6 +12,7 @@ interface Phase3ArenaProps {
   comparisonsDone: number;
   totalEstimate: number;
   mode: TerminologyMode;
+  portraitLook?: PortraitLookMode;
   onChoose: (choice: 'LEFT' | 'RIGHT' | 'TIE') => void;
   onUndo?: () => void;
   canUndo?: boolean;
@@ -22,6 +24,7 @@ export const Phase3Arena: React.FC<Phase3ArenaProps> = ({
   comparisonsDone,
   totalEstimate,
   mode,
+  portraitLook = 'race',
   onChoose,
   onUndo,
   canUndo = false,
@@ -69,26 +72,18 @@ export const Phase3Arena: React.FC<Phase3ArenaProps> = ({
           onClick={() => onChoose('LEFT')}
           className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-pink-500/30 bg-[#0a0f1d] hover:border-pink-400 transition-all duration-300 p-2.5 sm:p-6 flex flex-col justify-between aspect-[3/4] sm:aspect-square text-left shadow-xl hover:scale-[1.01] active:scale-95 cursor-pointer ring-1 ring-pink-500/20 hover:ring-pink-400/40"
         >
-          {left.image ? (
-            <>
-              <img
-                src={left.image}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-45 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-65 transition-opacity"
-              />
-              <img
-                src={left.image}
-                alt={left.nameEn}
-                className="absolute inset-0 w-full h-full object-cover object-top z-0 drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-20 sm:h-32 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-[1]" />
-            </>
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center text-4xl sm:text-6xl text-slate-600 bg-slate-900">
-              {left.emoji || '❓'}
-            </div>
-          )}
+          <div className="absolute inset-0 z-0">
+            <TraineePortrait
+              trainee={left}
+              lookMode={portraitLook}
+              alt={left.nameEn}
+              className="w-full h-full"
+              imgClassName="w-full h-full object-cover object-top drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
+              auraClassName="absolute inset-0 w-full h-full object-cover blur-3xl opacity-45 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-65 transition-opacity"
+              emojiClassName="text-5xl sm:text-6xl"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-20 sm:h-32 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-20" />
+          </div>
 
           <div className="relative z-10 flex justify-between items-center">
             <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-lg sm:rounded-xl bg-pink-600 text-white font-black text-[9px] sm:text-xs uppercase tracking-wider shadow-lg flex items-center gap-1">
@@ -118,26 +113,18 @@ export const Phase3Arena: React.FC<Phase3ArenaProps> = ({
           onClick={() => onChoose('RIGHT')}
           className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-[#0a0f1d] hover:border-cyan-400 transition-all duration-300 p-2.5 sm:p-6 flex flex-col justify-between aspect-[3/4] sm:aspect-square text-left shadow-xl hover:scale-[1.01] active:scale-95 cursor-pointer ring-1 ring-cyan-500/20 hover:ring-cyan-400/40"
         >
-          {right.image ? (
-            <>
-              <img
-                src={right.image}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-45 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-65 transition-opacity"
-              />
-              <img
-                src={right.image}
-                alt={right.nameEn}
-                className="absolute inset-0 w-full h-full object-cover object-top z-0 drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-20 sm:h-32 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-[1]" />
-            </>
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center text-4xl sm:text-6xl text-slate-600 bg-slate-900">
-              {right.emoji || '❓'}
-            </div>
-          )}
+          <div className="absolute inset-0 z-0">
+            <TraineePortrait
+              trainee={right}
+              lookMode={portraitLook}
+              alt={right.nameEn}
+              className="w-full h-full"
+              imgClassName="w-full h-full object-cover object-top drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
+              auraClassName="absolute inset-0 w-full h-full object-cover blur-3xl opacity-45 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-65 transition-opacity"
+              emojiClassName="text-5xl sm:text-6xl"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-20 sm:h-32 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-20" />
+          </div>
 
           <div className="relative z-10 flex justify-between items-center">
             <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-lg sm:rounded-xl bg-cyan-600 text-white font-black text-[9px] sm:text-xs uppercase tracking-wider shadow-lg flex items-center gap-1">

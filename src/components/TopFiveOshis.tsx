@@ -1,16 +1,19 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Crown, ChevronRight, MoreVertical, Plus } from 'lucide-react';
-import { Trainee, TerminologyMode } from '../types/trainee';
+import { Crown, ChevronRight, MoreVertical, Plus, Info } from 'lucide-react';
+import { Trainee, TerminologyMode, PortraitLookMode } from '../types/trainee';
 import { OshiSlot } from '../utils/calculator';
 import { getGradeBadgeStyle, getRankPillStyle } from '../utils/gradeStyles';
+import { TraineePortrait } from './common/TraineePortrait';
 
 interface TopFiveOshisProps {
   slots: OshiSlot[];
   mode: TerminologyMode;
+  portraitLook?: PortraitLookMode;
   onSelectSlot: (rank: number) => void;
   onOpenActionMenu: (rank: number) => void;
+  onOpenBio?: (trainee: Trainee) => void;
   onManageTop50: () => void;
   isReadOnly?: boolean;
 }
@@ -18,8 +21,10 @@ interface TopFiveOshisProps {
 export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
   slots,
   mode,
+  portraitLook = 'race',
   onSelectSlot,
   onOpenActionMenu,
+  onOpenBio,
   onManageTop50,
   isReadOnly = false,
 }) => {
@@ -103,23 +108,18 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                 !t && isReadOnly ? 'cursor-default' : 'cursor-pointer hover:scale-[1.02] active:scale-98'
               } ${getCardBorder(slot.rank)}`}
             >
-              {t?.image ? (
+              {t ? (
                 <>
-                  {/* Chromatic background aura */}
-                  <img
-                    src={t.image}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover blur-xl opacity-80 scale-135 brightness-125 saturate-[2.2] pointer-events-none group-hover:opacity-95 transition-opacity"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none" />
-
-                  {/* Sharp Full Portrait */}
-                  <img
-                    src={t.image}
+                  <TraineePortrait
+                    trainee={t}
+                    lookMode={portraitLook}
                     alt={mode === 'jp' ? t.nameJp : t.nameEn}
-                    className="w-full h-full object-cover object-top relative z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
+                    className="w-full h-full"
+                    imgClassName="w-full h-full object-cover object-top drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
+                    auraClassName="absolute inset-0 w-full h-full object-cover blur-xl opacity-80 scale-135 brightness-125 saturate-[2.2] pointer-events-none group-hover:opacity-95 transition-opacity"
+                    emojiClassName="text-5xl"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none z-[1]" />
                 </>
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-slate-950/80 text-slate-500 group-hover:text-slate-300 transition-colors p-3 text-center">
@@ -143,23 +143,41 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                 <span>{slot.rank === 1 ? '★ 1' : slot.rank}</span>
               </div>
 
-              {/* Action Menu Trigger Button (Hidden in Read-Only Mode) */}
-              {!isReadOnly && t && (
-                <button
-                  type="button"
-                  aria-label="Card Actions"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpenActionMenu(slot.rank);
-                  }}
-                  className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/70 hover:bg-black/90 text-slate-300 hover:text-white backdrop-blur-md border border-white/10 z-20 transition-all active:scale-90 shadow-md"
-                >
-                  <MoreVertical className="w-4 h-4" />
-                </button>
+              {/* Top-Right Controls: Bio Info + Action Menu */}
+              {t && (
+                <div className="absolute top-2.5 right-2.5 flex items-center gap-1 z-20">
+                  {onOpenBio && (
+                    <button
+                      type="button"
+                      aria-label={`View ${t.nameEn} bio and secrets`}
+                      title="Bio & Secrets"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenBio(t);
+                      }}
+                      className="p-1.5 rounded-lg bg-black/70 hover:bg-amber-500 hover:text-slate-950 text-amber-300 backdrop-blur-md border border-white/10 transition-all active:scale-90 shadow-md"
+                    >
+                      <Info className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  {!isReadOnly && (
+                    <button
+                      type="button"
+                      aria-label="Card Actions"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenActionMenu(slot.rank);
+                      }}
+                      className="p-1.5 rounded-lg bg-black/70 hover:bg-black/90 text-slate-300 hover:text-white backdrop-blur-md border border-white/10 transition-all active:scale-90 shadow-md"
+                    >
+                      <MoreVertical className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
               )}
 
-              {/* Top Overlay: Track Surface Pills */}
-              {t && (
+              {/* Top Overlay: Track Surface Pills (Playable only) */}
+              {t && t.isPlayable !== false && (
                 <div
                   className={`absolute inset-x-0 top-0 pt-11 pb-3 px-2 bg-gradient-to-b from-slate-950/95 via-slate-950/70 to-transparent z-10 transition-all duration-300 ${
                     isOverlayOpen
@@ -224,37 +242,48 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                     </h4>
                   </div>
 
-                  <div className="space-y-1 w-full bg-slate-950/75 backdrop-blur-md p-1 rounded-xl border border-slate-800/80 shadow-xl">
-                    {/* Row 1: Running Style */}
-                    <div className="grid grid-cols-4 gap-1 text-center font-mono">
-                      {(['front', 'pace', 'late', 'end'] as const).map((key) => (
-                        <div
-                          key={key}
-                          className={`py-0.5 px-0.5 rounded border text-[9px] leading-tight flex items-center justify-center gap-0.5 shadow-sm ${getGradeBadgeStyle(
-                            t.style?.[key]
-                          )}`}
-                        >
-                          <span className="opacity-70 text-[8px] font-medium">{labels[key]}:</span>
-                          <strong className="font-black">{t.style?.[key] || 'G'}</strong>
-                        </div>
-                      ))}
+                  {t.isPlayable === false ? (
+                    <div className="w-full bg-slate-950/80 backdrop-blur-md p-2 rounded-xl border border-fuchsia-500/30 shadow-xl text-center space-y-1">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-fuchsia-500/15 border border-fuchsia-500/30 text-[9px] font-black text-fuchsia-300 uppercase tracking-wider">
+                        Upcoming / NPC
+                      </span>
+                      {t.bio?.measurements && (
+                        <p className="text-[9px] font-mono text-pink-200">{t.bio.measurements}</p>
+                      )}
                     </div>
+                  ) : (
+                    <div className="space-y-1 w-full bg-slate-950/75 backdrop-blur-md p-1 rounded-xl border border-slate-800/80 shadow-xl">
+                      {/* Row 1: Running Style */}
+                      <div className="grid grid-cols-4 gap-1 text-center font-mono">
+                        {(['front', 'pace', 'late', 'end'] as const).map((key) => (
+                          <div
+                            key={key}
+                            className={`py-0.5 px-0.5 rounded border text-[9px] leading-tight flex items-center justify-center gap-0.5 shadow-sm ${getGradeBadgeStyle(
+                              t.style?.[key]
+                            )}`}
+                          >
+                            <span className="opacity-70 text-[8px] font-medium">{labels[key]}:</span>
+                            <strong className="font-black">{t.style?.[key] || 'G'}</strong>
+                          </div>
+                        ))}
+                      </div>
 
-                    {/* Row 2: Distance Range */}
-                    <div className="grid grid-cols-4 gap-1 text-center font-mono">
-                      {(['short', 'mile', 'medium', 'long'] as const).map((key) => (
-                        <div
-                          key={key}
-                          className={`py-0.5 px-0.5 rounded border text-[9px] leading-tight flex items-center justify-center gap-0.5 shadow-sm ${getGradeBadgeStyle(
-                            t.distance?.[key]
-                          )}`}
-                        >
-                          <span className="opacity-70 text-[8px] font-medium">{labels[key]}:</span>
-                          <strong className="font-black">{t.distance?.[key] || 'G'}</strong>
-                        </div>
-                      ))}
+                      {/* Row 2: Distance Range */}
+                      <div className="grid grid-cols-4 gap-1 text-center font-mono">
+                        {(['short', 'mile', 'medium', 'long'] as const).map((key) => (
+                          <div
+                            key={key}
+                            className={`py-0.5 px-0.5 rounded border text-[9px] leading-tight flex items-center justify-center gap-0.5 shadow-sm ${getGradeBadgeStyle(
+                              t.distance?.[key]
+                            )}`}
+                          >
+                            <span className="opacity-70 text-[8px] font-medium">{labels[key]}:</span>
+                            <strong className="font-black">{t.distance?.[key] || 'G'}</strong>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               )}
             </div>

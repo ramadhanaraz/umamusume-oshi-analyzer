@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { Trainee, TerminologyMode } from '../../types/trainee';
+import { Trainee, TerminologyMode, PortraitLookMode, PoolFilterMode } from '../../types/trainee';
 import { SorterState, Phase3MergeState } from '../../types/sorter';
+import { matchesPoolFilter } from '../../utils/traineeHelpers';
 import {
   shuffleArray,
   partitionBalanced,
@@ -21,9 +22,12 @@ import { SorterResults } from './sorter/SorterResults';
 
 const SORTER_STORAGE_KEY = 'umamusume-top50-sorter-session';
 
+type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming'>;
+
 interface SorterViewProps {
   trainees: Trainee[];
   mode: TerminologyMode;
+  portraitLook?: PortraitLookMode;
   activeCount?: number;
   onApplyRoster: (sortedTrainees: Trainee[]) => void;
 }
@@ -68,9 +72,26 @@ const createDefaultState = (trainees: Trainee[]): SorterState => {
 export const SorterView: React.FC<SorterViewProps> = ({
   trainees,
   mode,
+  portraitLook = 'race',
   activeCount = 0,
   onApplyRoster,
 }) => {
+  const [poolFilter, setPoolFilter] = useState<SorterPoolOption>('all');
+
+  const poolCounts = useMemo(
+    () => ({
+      all: trainees.length,
+      jpPlayable: trainees.filter((t) => t.isPlayable).length,
+      globalOnly: trainees.filter((t) => t.isPlayable && t.isReleasedGlobal).length,
+    }),
+    [trainees]
+  );
+
+  const poolTrainees = useMemo(
+    () => trainees.filter((t) => matchesPoolFilter(t, poolFilter)),
+    [trainees, poolFilter]
+  );
+
   const [state, setState] = useState<SorterState>(() => createDefaultState(trainees));
   const [p3History, setP3History] = useState<Phase3MergeState[]>([]);
   const [isViewingIntro, setIsViewingIntro] = useState(true);
@@ -132,7 +153,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
   // SESSION CONTROLS
   // ----------------------------------------------------------------
   const handleStartFresh = () => {
-    const freshState = createDefaultState(trainees);
+    const freshState = createDefaultState(poolTrainees);
     localStorage.removeItem(SORTER_STORAGE_KEY);
     setState(freshState);
     setP3History([]);
@@ -150,7 +171,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
 
   const executeReset = () => {
     localStorage.removeItem(SORTER_STORAGE_KEY);
-    setState(createDefaultState(trainees));
+    setState(createDefaultState(poolTrainees));
     setP3History([]);
     setHasSavedSession(false);
     setIsViewingIntro(true);
@@ -240,7 +261,9 @@ export const SorterView: React.FC<SorterViewProps> = ({
         return startPhase2(newQualifiers, updatedLedger);
       }
 
-      const unpicked = trainees.filter((t) => !updatedLedger[t.id].p1_qualified);
+      const unpicked = Object.values(updatedLedger)
+        .filter((entry) => !entry.p1_qualified)
+        .map((entry) => entry.trainee);
 
       if (prev.p1_cycle === 1) {
         const nextPool = shuffleArray(unpicked);
@@ -479,7 +502,10 @@ export const SorterView: React.FC<SorterViewProps> = ({
       {/* 1. Intro View */}
       {isViewingIntro && (
         <SorterIntro
-          totalTrainees={trainees.length}
+          totalTrainees={poolTrainees.length}
+          poolFilter={poolFilter}
+          onChangePoolFilter={setPoolFilter}
+          poolCounts={poolCounts}
           hasActiveSession={hasSavedSession}
           activeSessionSummary={getSessionSummaryText()}
           onStart={handleStartFresh}
@@ -524,6 +550,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
               totalGroups={state.p1_groups.length}
               totalQualified={state.p1_qualifiers.length}
               mode={mode}
+              portraitLook={portraitLook}
               onTogglePick={handleP1Toggle}
               onConfirmGroup={handleP1ConfirmGroup}
             />
@@ -539,6 +566,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
               totalClusters={state.p2_groups.length}
               totalQualifiers={state.p2_qualifiers.length}
               mode={mode}
+              portraitLook={portraitLook}
               onPick={handleP2Pick}
               onConfirmCluster={handleP2ConfirmCluster}
             />
@@ -552,6 +580,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
               comparisonsDone={state.p3.comparisonsDone}
               totalEstimate={state.p3.totalComparisonsEstimate}
               mode={mode}
+              portraitLook={portraitLook}
               onChoose={handleP3Choice}
               onUndo={handleP3Undo}
               canUndo={p3History.length > 0}

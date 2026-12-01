@@ -2,13 +2,14 @@
 
 import React, { useState } from 'react';
 import { Trainee } from '../../types/trainee';
-import { X, RefreshCw, ArrowRightLeft, Trash2 } from 'lucide-react';
+import { X, RefreshCw, ArrowRightLeft, Trash2, BookOpen } from 'lucide-react';
 
 interface CardActionModalProps {
   rank: number;
   trainee: Trainee;
   totalCount: number;
   onClose: () => void;
+  onOpenBio?: () => void;
   onChangeTrainee: (rank: number) => void;
   onMoveToRank: (fromRank: number, toRank: number) => void;
   onRemove: (rank: number) => void;
@@ -19,6 +20,7 @@ export const CardActionModal: React.FC<CardActionModalProps> = ({
   trainee,
   totalCount,
   onClose,
+  onOpenBio,
   onChangeTrainee,
   onMoveToRank,
   onRemove,
@@ -63,6 +65,28 @@ export const CardActionModal: React.FC<CardActionModalProps> = ({
 
         {/* Action Options */}
         <div className="p-4 space-y-3">
+          {/* Option 0: View Bio & Secrets */}
+          {onOpenBio && (
+            <button
+              onClick={onOpenBio}
+              className="w-full flex items-center justify-between p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-amber-500/60 hover:bg-slate-900/60 transition-all text-left group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center border border-amber-500/20">
+                  <BookOpen className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-white group-hover:text-amber-300">
+                    View Bio &amp; Tracen Secrets
+                  </p>
+                  <p className="text-[10px] text-slate-400">
+                    Inspect 3-sizes, VA, quotes, quirks, and Race/Casual portraits
+                  </p>
+                </div>
+              </div>
+            </button>
+          )}
+
           {/* Option 1: Change Trainee */}
           <button
             onClick={() => {

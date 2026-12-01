@@ -1,9 +1,17 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Search, X, Plus, Check, Star, Users, Trash2 } from 'lucide-react';
-import { Trainee, TerminologyMode, TERMINOLOGY } from '../../types/trainee';
+import { Search, X, Plus, Check, Star, Users, Trash2, Info, Sparkles, Globe } from 'lucide-react';
+import {
+  Trainee,
+  TerminologyMode,
+  PortraitLookMode,
+  PoolFilterMode,
+} from '../../types/trainee';
 import { getGradeBadgeStyle } from '../../utils/gradeStyles';
+import { matchesPoolFilter } from '../../utils/traineeHelpers';
+import { TraineePortrait } from '../common/TraineePortrait';
+import { PortraitLookToggle } from '../common/PortraitLookToggle';
 
 export type AptitudeFilterTag =
   | 'turf'
@@ -23,7 +31,10 @@ interface DatabaseViewProps {
   activeTraineeRanks?: Record<string, number>;
   onAddTrainee: (trainee: Trainee) => void;
   onRemoveTrainee?: (rank: number) => void;
+  onOpenBio?: (trainee: Trainee) => void;
   mode?: TerminologyMode;
+  portraitLook?: PortraitLookMode;
+  onChangePortraitLook?: (look: PortraitLookMode) => void;
   maxSlots?: number;
   isReadOnly?: boolean;
 }
@@ -57,18 +68,33 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
   activeTraineeRanks = {},
   onAddTrainee,
   onRemoveTrainee,
+  onOpenBio,
   mode = 'global',
+  portraitLook = 'race',
+  onChangePortraitLook,
   maxSlots = 50,
   isReadOnly = false,
 }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [poolFilter, setPoolFilter] = useState<PoolFilterMode>('all');
   const [selectedFilters, setSelectedFilters] = useState<AptitudeFilterTag[]>([]);
 
-  const dict = TERMINOLOGY[mode] || TERMINOLOGY.global;
-  const isFiltering = searchQuery.trim() !== '' || selectedFilters.length > 0;
+  const isFiltering =
+    searchQuery.trim() !== '' || selectedFilters.length > 0 || poolFilter !== 'all';
   const isRosterFull = activeTraineeIds.length >= maxSlots;
 
+  const poolCounts = useMemo(
+    () => ({
+      all: trainees.length,
+      jpPlayable: trainees.filter((t) => t.isPlayable).length,
+      globalOnly: trainees.filter((t) => t.isPlayable && t.isReleasedGlobal).length,
+      upcoming: trainees.filter((t) => !t.isPlayable).length,
+    }),
+    [trainees]
+  );
+
   const isAptitudeViable = (tag: AptitudeFilterTag, trainee: Trainee): boolean => {
+    if (!trainee.isPlayable) return false;
     switch (tag) {
       case 'turf':
         return ['S', 'A'].includes(trainee.surface.turf);
@@ -104,15 +130,19 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
   const handleClearFilters = () => {
     setSelectedFilters([]);
     setSearchQuery('');
+    setPoolFilter('all');
   };
 
   const filteredTrainees = useMemo(() => {
     return trainees.filter((trainee) => {
+      if (!matchesPoolFilter(trainee, poolFilter)) return false;
+
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         const matchEn = trainee.nameEn?.toLowerCase().includes(q);
         const matchJp = trainee.nameJp?.includes(q);
-        if (!matchEn && !matchJp) return false;
+        const matchDorm = trainee.bio?.dormitory?.toLowerCase().includes(q);
+        if (!matchEn && !matchJp && !matchDorm) return false;
       }
 
       if (selectedFilters.length === 0) return true;
@@ -138,7 +168,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
 
       return true;
     });
-  }, [trainees, searchQuery, selectedFilters]);
+  }, [trainees, poolFilter, searchQuery, selectedFilters]);
 
   const labels = {
     front: mode === 'jp' ? '逃' : 'FR',
@@ -161,46 +191,91 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
           </div>
           <div>
             <h2 className="text-base sm:text-lg font-black text-white tracking-tight">
-              All Playable Roster
+              Umamusume Character Database
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Browse and pick from all {trainees.length} official playable trainees
+              Browse {poolCounts.jpPlayable} playable JP trainees &amp; {poolCounts.upcoming} upcoming/NPC Umas — tap any info icon for bios &amp; secrets
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs">
-          <span className="text-slate-400 font-medium">Top 50 Roster:</span>
-          <span className="font-mono font-black text-pink-400">
-            {activeTraineeIds.length} / {maxSlots}
-          </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {onChangePortraitLook && (
+            <PortraitLookToggle lookMode={portraitLook} onChange={onChangePortraitLook} />
+          )}
+
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
+            <span className="text-slate-400 font-medium">Top 50:</span>
+            <span className="font-mono font-black text-pink-400">
+              {activeTraineeIds.length} / {maxSlots}
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Sticky Database Filter Header (Mobile Optimized) */}
       <div className="sticky top-[185px] sm:top-[116px] md:top-[120px] z-30 py-1.5 sm:py-3 pb-2 sm:pb-5 bg-[#070b16]/95 backdrop-blur-md shadow-[0_12px_24px_-10px_rgba(7,11,22,0.95)] transition-all">
-        <div className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-[#0e1424] border border-slate-800/90 shadow-xl space-y-2 sm:space-y-3">
-          {/* Search Input & Counter */}
-          <div className="flex items-center justify-between gap-2 sm:gap-3">
-            <div className="relative flex-1">
-              <Search className="w-3.5 sm:w-4 h-3.5 sm:h-4 absolute left-3 top-2.5 text-slate-500" />
-              <input
-                type="text"
-                placeholder="Search by English or Japanese name..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 sm:pl-9 pr-7 sm:pr-8 py-1.5 sm:py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search query"
-                  className="absolute right-2.5 top-2 sm:top-2.5 text-slate-500 hover:text-white"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
+        <div className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-[#0e1424] border border-slate-800/90 shadow-xl space-y-2.5 sm:space-y-3">
+          {/* Server & Pool Filter Pills Row */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5 touch-pan-x"
+              role="group"
+              aria-label="Server and pool filter"
+            >
+              {(
+                [
+                  {
+                    id: 'all',
+                    label: `All Umas (JP + Upcoming)`,
+                    count: poolCounts.all,
+                    activeClass: 'bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-md shadow-pink-600/25',
+                  },
+                  {
+                    id: 'jpPlayable',
+                    label: 'JP Playable',
+                    count: poolCounts.jpPlayable,
+                    activeClass: 'bg-cyan-600 text-white shadow-md shadow-cyan-600/25',
+                  },
+                  {
+                    id: 'globalOnly',
+                    label: 'Global Server Only',
+                    count: poolCounts.globalOnly,
+                    activeClass: 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25',
+                  },
+                  {
+                    id: 'upcoming',
+                    label: 'Upcoming / NPC',
+                    count: poolCounts.upcoming,
+                    activeClass: 'bg-fuchsia-600 text-white shadow-md shadow-fuchsia-600/25',
+                  },
+                ] as const
+              ).map((pill) => {
+                const isSelected = poolFilter === pill.id;
+                return (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    onClick={() => setPoolFilter(pill.id)}
+                    className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
+                      isSelected
+                        ? pill.activeClass
+                        : 'bg-slate-950/80 text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700'
+                    }`}
+                  >
+                    {pill.id === 'globalOnly' && <Globe className="w-3 h-3 shrink-0" />}
+                    {pill.id === 'upcoming' && <Sparkles className="w-3 h-3 shrink-0" />}
+                    <span>{pill.label}</span>
+                    <span
+                      className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
+                        isSelected ? 'bg-black/25 text-white' : 'bg-slate-900 text-slate-500'
+                      }`}
+                    >
+                      {pill.count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="text-[10px] sm:text-[11px] font-mono font-semibold px-1 sm:px-2 shrink-0 text-right text-slate-400">
@@ -211,18 +286,40 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
             </div>
           </div>
 
-          {/* Horizontally Scrollable Filter Chips */}
+          {/* Search Input */}
+          <div className="relative flex-1">
+            <Search className="w-3.5 sm:w-4 h-3.5 sm:h-4 absolute left-3 top-2.5 text-slate-500" />
+            <input
+              type="text"
+              placeholder="Search by English name, Japanese name, or dormitory..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 sm:pl-9 pr-7 sm:pr-8 py-1.5 sm:py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search query"
+                className="absolute right-2.5 top-2 sm:top-2.5 text-slate-500 hover:text-white"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Horizontally Scrollable Aptitude Filter Chips */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto custom-scrollbar pb-1 pt-0.5 text-[10px] sm:text-[11px] touch-pan-x">
             <button
               type="button"
-              onClick={handleClearFilters}
+              onClick={() => setSelectedFilters([])}
               className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl font-bold whitespace-nowrap transition-all shrink-0 ${
                 selectedFilters.length === 0
                   ? 'bg-pink-600 text-white shadow-md shadow-pink-600/25'
                   : 'bg-slate-950/80 text-slate-400 border border-slate-800 hover:text-slate-200 hover:border-slate-700'
               }`}
             >
-              All
+              Any Aptitude
             </button>
 
             <div className="h-4 sm:h-5 w-px bg-slate-800 shrink-0" />
@@ -349,6 +446,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
             const assignedRank = activeTraineeRanks[trainee.id];
             const displayName = mode === 'jp' ? trainee.nameJp || trainee.nameEn : trainee.nameEn;
             const subName = mode === 'jp' ? trainee.nameEn : trainee.nameJp;
+            const isNpc = !trainee.isPlayable;
 
             const rarityTheme = getRarityTheme(trainee.baseRarity);
 
@@ -361,35 +459,36 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     : 'border-slate-800/90 hover:border-slate-700/90 hover:bg-[#0e1424]'
                 }`}
               >
-                {/* Card Top: Portrait, Name & Base Star Badge */}
-                <div className="flex items-start justify-between gap-3">
+                {/* Card Top: Portrait, Name, Status & Bio Button */}
+                <div className="flex items-start justify-between gap-2.5">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shrink-0 shadow-md">
-                      {trainee.image ? (
-                        <>
-                          <img
-                            src={trainee.image}
-                            alt=""
-                            aria-hidden="true"
-                            className="absolute inset-0 w-full h-full object-cover blur-sm opacity-60 scale-125"
-                          />
-                          <img
-                            src={trainee.image}
-                            alt={displayName}
-                            className="relative z-10 w-full h-full object-cover object-top"
-                          />
-                        </>
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-xl">
-                          {trainee.emoji || '🐴'}
-                        </div>
-                      )}
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onOpenBio?.(trainee)}
+                      title={`View ${displayName} bio & secrets`}
+                      className="relative w-12 h-12 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shrink-0 shadow-md hover:ring-2 hover:ring-amber-400/60 transition-all cursor-pointer"
+                    >
+                      <TraineePortrait
+                        trainee={trainee}
+                        lookMode={portraitLook}
+                        alt={displayName}
+                        emojiClassName="text-xl"
+                      />
+                    </button>
 
                     <div className="min-w-0">
-                      <h4 className="text-sm font-black text-white truncate tracking-tight">
-                        {displayName}
-                      </h4>
+                      <div className="flex items-center gap-1.5">
+                        <h4 className="text-sm font-black text-white truncate tracking-tight">
+                          {displayName}
+                        </h4>
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25"
+                          style={{
+                            background: `linear-gradient(90deg, ${trainee.colors?.primary || '#EC4899'} 50%, ${trainee.colors?.secondary || '#6366F1'} 50%)`,
+                          }}
+                          title="Signature colors"
+                        />
+                      </div>
                       {subName && (
                         <p className="text-[11px] text-slate-400 font-medium truncate">
                           {subName}
@@ -398,77 +497,132 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     </div>
                   </div>
 
-                  <div
-                    className={`flex items-center gap-0.5 px-2 py-0.5 rounded-lg border text-[10px] font-black shrink-0 ${rarityTheme.badge}`}
-                  >
-                    <Star className={`w-3 h-3 ${rarityTheme.star}`} />
-                    <span>{rarityTheme.label}</span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {isNpc ? (
+                      <span className="px-2 py-0.5 rounded-lg border border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-300 text-[10px] font-black">
+                        NPC
+                      </span>
+                    ) : (
+                      <div className="flex items-center gap-1">
+                        {trainee.isReleasedGlobal && (
+                          <span
+                            title="Available on Global server"
+                            className="px-1.5 py-0.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 text-[9px] font-black"
+                          >
+                            GL
+                          </span>
+                        )}
+                        <div
+                          className={`flex items-center gap-0.5 px-2 py-0.5 rounded-lg border text-[10px] font-black ${rarityTheme.badge}`}
+                        >
+                          <Star className={`w-3 h-3 ${rarityTheme.star}`} />
+                          <span>{rarityTheme.label}</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {onOpenBio && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenBio(trainee)}
+                        aria-label={`View ${displayName} bio and secrets`}
+                        title="Bio & Secrets"
+                        className="p-1.5 rounded-lg bg-slate-900 hover:bg-amber-500/20 border border-slate-800 hover:border-amber-500/40 text-amber-400 transition-all active:scale-90"
+                      >
+                        <Info className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
 
-                {/* Card Middle: Surface & 2x4 Aptitude Grid */}
-                <div className="space-y-2 bg-slate-950/60 p-2.5 rounded-2xl border border-slate-800/80">
-                  <div className="flex items-center justify-between font-mono text-[10px] pb-1 border-b border-slate-800/60">
-                    <div className="flex items-center gap-1 text-slate-400">
-                      <span>Turf:</span>
-                      <span
-                        className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
-                          trainee.surface?.turf
-                        )}`}
-                      >
-                        {trainee.surface?.turf || 'G'}
-                      </span>
+                {/* Card Middle: Aptitude Matrix (Playable) OR Lore Preview (Upcoming / NPC) */}
+                {isNpc ? (
+                  <div className="flex-1 flex flex-col justify-between space-y-2 bg-slate-950/60 p-3 rounded-2xl border border-fuchsia-500/20">
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className="text-fuchsia-300 font-bold uppercase tracking-wider">
+                          Upcoming / Unreleased Uma
+                        </span>
+                        {trainee.bio?.measurements && (
+                          <span className="font-mono text-pink-200 font-bold">
+                            {trainee.bio.measurements}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-slate-300 italic line-clamp-2 leading-relaxed">
+                        {trainee.bio?.tagline
+                          ? `"${trainee.bio.tagline}"`
+                          : 'Announced Tracen Academy character — rankable in your Top 50!'}
+                      </p>
                     </div>
-                    <div className="flex items-center gap-1 text-slate-400">
-                      <span>Dirt:</span>
-                      <span
-                        className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
-                          trainee.surface?.dirt
-                        )}`}
-                      >
-                        {trainee.surface?.dirt || 'G'}
-                      </span>
+                    <p className="text-[10px] text-slate-500 pt-1 border-t border-slate-800/60">
+                      Rankable in Top 50 • Excluded from Dashboard aptitude math
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-2 bg-slate-950/60 p-2.5 rounded-2xl border border-slate-800/80">
+                    <div className="flex items-center justify-between font-mono text-[10px] pb-1 border-b border-slate-800/60">
+                      <div className="flex items-center gap-1 text-slate-400">
+                        <span>Turf:</span>
+                        <span
+                          className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
+                            trainee.surface?.turf
+                          )}`}
+                        >
+                          {trainee.surface?.turf || 'G'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1 text-slate-400">
+                        <span>Dirt:</span>
+                        <span
+                          className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
+                            trainee.surface?.dirt
+                          )}`}
+                        >
+                          {trainee.surface?.dirt || 'G'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1 font-mono text-center">
+                      {/* Row 1: Running Styles */}
+                      <div className="grid grid-cols-4 gap-1">
+                        {(['front', 'pace', 'late', 'end'] as const).map((key) => {
+                          const grade = trainee.style?.[key] || 'G';
+                          return (
+                            <div
+                              key={key}
+                              className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
+                                grade
+                              )}`}
+                            >
+                              <span className="opacity-70 text-[8px]">{labels[key]}:</span>
+                              <span>{grade}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Row 2: Distances */}
+                      <div className="grid grid-cols-4 gap-1">
+                        {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
+                          const grade = trainee.distance?.[key] || 'G';
+                          return (
+                            <div
+                              key={key}
+                              className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
+                                grade
+                              )}`}
+                            >
+                              <span className="opacity-70 text-[8px]">{labels[key]}:</span>
+                              <span>{grade}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
-
-                  <div className="space-y-1 font-mono text-center">
-                    {/* Row 1: Running Styles */}
-                    <div className="grid grid-cols-4 gap-1">
-                      {(['front', 'pace', 'late', 'end'] as const).map((key) => {
-                        const grade = trainee.style?.[key] || 'G';
-                        return (
-                          <div
-                            key={key}
-                            className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
-                              grade
-                            )}`}
-                          >
-                            <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                            <span>{grade}</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {/* Row 2: Distances */}
-                    <div className="grid grid-cols-4 gap-1">
-                      {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
-                        const grade = trainee.distance?.[key] || 'G';
-                        return (
-                          <div
-                            key={key}
-                            className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
-                              grade
-                            )}`}
-                          >
-                            <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                            <span>{grade}</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
+                )}
 
                 {/* Card Bottom: In-Roster Status & Quick Remove */}
                 <div>

@@ -12,27 +12,28 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://uma-oshi-analyzer.vercel.app'),
   title: {
-    default: 'Umamusume Top 50 Oshi Strategy Analyzer',
-    template: '%s | Umamusume Oshi Analyzer',
+    default: 'Umawife Analyzer — Oshi Matchmaker & Fandom Profile',
+    template: '%s | Umawife Analyzer',
   },
   description:
-    'Rank your top 50 favorite Umamusume trainees with an interactive 3-phase matchmaker tournament, discover your running style archetype, and export custom HD summary cards.',
-  applicationName: 'Umamusume Top 50 Oshi Strategy Analyzer',
+    'Rank your Top 50 favorite Umamusume trainees with an interactive 3-phase Oshi Matchmaker tournament, explore Tracen bios & secrets, discover your trainer archetype, and export custom HD profile cards.',
+  applicationName: 'Umawife Analyzer',
   keywords: [
     'Umamusume',
     'Uma Musume',
     'Pretty Derby',
+    'Umawife Analyzer',
     'Oshi Sorter',
+    'Oshi Matchmaker',
     'Top 50 Oshis',
     'Umander',
-    'Strategy Analyzer',
+    'Fandom Profile',
     'Agnes Digital',
-    'Running Style',
     'GameTora',
   ],
   authors: [{ name: 'Uma Oshi Community' }],
   creator: 'Umamusume Fan Project',
-  publisher: 'Umamusume Top 50 Oshi Strategy Analyzer',
+  publisher: 'Umawife Analyzer',
   robots: {
     index: true,
     follow: true,
@@ -48,24 +49,24 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://uma-oshi-analyzer.vercel.app/',
-    siteName: 'Umamusume Top 50 Oshi Strategy Analyzer',
-    title: 'Umamusume Top 50 Oshi Strategy Analyzer',
+    siteName: 'Umawife Analyzer',
+    title: 'Umawife Analyzer — Oshi Matchmaker & Fandom Profile',
     description:
-      'Match and rank your ultimate 50 Oshis with Agnes Digital! Analyze your running style distribution and export high-res profile cards.',
+      'Match and rank your ultimate 50 Oshis with Agnes Digital! Explore Tracen bios & secrets, discover your trainer archetype, and export high-res profile cards.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Umamusume Top 50 Oshi Strategy Analyzer Preview Banner',
+        alt: 'Umawife Analyzer — Oshi Matchmaker & Fandom Profile Preview Banner',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Umamusume Top 50 Oshi Strategy Analyzer',
+    title: 'Umawife Analyzer — Oshi Matchmaker & Fandom Profile',
     description:
-      'Match and rank your ultimate 50 Oshis with Agnes Digital! Analyze your running style distribution and export high-res profile cards.',
+      'Match and rank your ultimate 50 Oshis with Agnes Digital! Explore Tracen bios & secrets, discover your trainer archetype, and export high-res profile cards.',
     images: ['/og-image.png'],
   },
 };

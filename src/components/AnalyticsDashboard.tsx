@@ -15,6 +15,8 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
   const dict = TERMINOLOGY[mode] || TERMINOLOGY.global;
   const {
     activeCount,
+    playableCount,
+    scope,
     stylePct,
     distPct,
     surfPct,
@@ -30,7 +32,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
   const styleKeys: Array<keyof typeof dict.style> = ['front', 'pace', 'late', 'end'];
   const distanceKeys: Array<keyof typeof dict.distance> = ['short', 'mile', 'medium', 'long'];
 
-  const hasTrainees = activeCount > 0;
+  const hasTrainees = (playableCount ?? activeCount) > 0;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch animate-fadeIn">
@@ -49,14 +51,14 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                 Running Style Share
               </h3>
               <p className="text-[11px] text-slate-400">
-                Tactical execution & pacing tendency
+                Pacing affinity across your Top {scope || 50}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-mono font-bold">
-              100% Total
+              Top {scope || 50}
             </span>
           </div>
         </div>
@@ -140,14 +142,14 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                 Distance & Track Affinity
               </h3>
               <p className="text-[11px] text-slate-400">
-                Track range capacity & surface adaptability
+                Track range &amp; surface affinity across Top {scope || 50}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 text-[10px] font-mono font-bold">
-              100% Total
+              Top {scope || 50}
             </span>
           </div>
         </div>

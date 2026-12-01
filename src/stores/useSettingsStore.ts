@@ -1,18 +1,30 @@
 import { create } from 'zustand';
-import { WeightingMode, AptitudeFilterMode, TerminologyMode } from '../types/trainee';
+import {
+  WeightingMode,
+  AptitudeFilterMode,
+  TerminologyMode,
+  PortraitLookMode,
+  AnalysisScope,
+} from '../types/trainee';
 import { useRosterStore } from './useRosterStore';
 
 const SETTINGS_STORAGE_KEY = 'umamusume-top50-calc-settings';
 const TERMINOLOGY_STORAGE_KEY = 'umamusume-top50-terminology-mode';
+const PORTRAIT_LOOK_STORAGE_KEY = 'umamusume-top50-portrait-look';
+const ANALYSIS_SCOPE_STORAGE_KEY = 'umamusume-top50-analysis-scope';
 
 interface SettingsState {
   weightMode: WeightingMode;
   filterMode: AptitudeFilterMode;
   mode: TerminologyMode;
+  portraitLook: PortraitLookMode;
+  analysisScope: AnalysisScope;
 
   setWeightMode: (mode: WeightingMode) => void;
   setFilterMode: (mode: AptitudeFilterMode) => void;
   setMode: (mode: TerminologyMode) => void;
+  setPortraitLook: (look: PortraitLookMode) => void;
+  setAnalysisScope: (scope: AnalysisScope) => void;
   loadSavedSettings: () => void;
   saveCurrentSettings: () => void;
 }
@@ -21,6 +33,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   weightMode: 'tiered',
   filterMode: 'aOnly',
   mode: 'global',
+  portraitLook: 'race',
+  analysisScope: 50,
 
   setWeightMode: (weightMode) => {
     set({ weightMode });
@@ -63,6 +77,28 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     }
   },
 
+  setPortraitLook: (portraitLook) => {
+    set({ portraitLook });
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(PORTRAIT_LOOK_STORAGE_KEY, portraitLook);
+      } catch (e) {
+        console.error('Failed to save portrait look to LocalStorage', e);
+      }
+    }
+  },
+
+  setAnalysisScope: (analysisScope) => {
+    set({ analysisScope });
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(ANALYSIS_SCOPE_STORAGE_KEY, String(analysisScope));
+      } catch (e) {
+        console.error('Failed to save analysis scope to LocalStorage', e);
+      }
+    }
+  },
+
   saveCurrentSettings: () => {
     if (typeof window !== 'undefined') {
       try {
@@ -81,16 +117,31 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   loadSavedSettings: () => {
     if (typeof window === 'undefined') return;
     try {
+      const validWeights: WeightingMode[] = ['equal', 'tiered', 'linear'];
+      const validFilters: AptitudeFilterMode[] = ['aOnly', 'acViable', 'allGrades'];
+
       const savedSettings = localStorage.getItem(SETTINGS_STORAGE_KEY);
       if (savedSettings) {
         const parsed = JSON.parse(savedSettings);
-        if (parsed.weightMode) set({ weightMode: parsed.weightMode });
-        if (parsed.filterMode) set({ filterMode: parsed.filterMode });
+        if (parsed && typeof parsed === 'object') {
+          if (validWeights.includes(parsed.weightMode)) set({ weightMode: parsed.weightMode });
+          if (validFilters.includes(parsed.filterMode)) set({ filterMode: parsed.filterMode });
+        }
       }
 
       const savedMode = localStorage.getItem(TERMINOLOGY_STORAGE_KEY);
       if (savedMode === 'global' || savedMode === 'jp') {
         set({ mode: savedMode });
+      }
+
+      const savedLook = localStorage.getItem(PORTRAIT_LOOK_STORAGE_KEY);
+      if (savedLook === 'race' || savedLook === 'casual') {
+        set({ portraitLook: savedLook });
+      }
+
+      const savedScope = Number(localStorage.getItem(ANALYSIS_SCOPE_STORAGE_KEY));
+      if (savedScope === 10 || savedScope === 25 || savedScope === 50) {
+        set({ analysisScope: savedScope });
       }
     } catch (e) {
       console.error('Failed to load settings from LocalStorage', e);

@@ -1,6 +1,7 @@
 import LZString from 'lz-string';
 import { Trainee, WeightingMode, AptitudeFilterMode } from '../types/trainee';
 import { OshiSlot } from './calculator';
+import { normalizeTraineeId } from './traineeHelpers';
 
 const getLZ = () => {
   if (typeof LZString !== 'undefined' && LZString.compressToEncodedURIComponent) {
@@ -43,6 +44,7 @@ export function encodeRosterToUrl(
 
 /**
  * Decompresses and extracts the roster slots along with their saved calculation modes.
+ * Automatically resolves legacy V1 trainee slug aliases (e.g., matikane-tannhauser -> matikanetannhauser).
  */
 export function decodeRosterFromUrl(
   compressed: string,
@@ -61,12 +63,17 @@ export function decodeRosterFromUrl(
     if (!raw) return defaultResult;
 
     const map = new Map(database.map((t) => [t.id, t]));
+    const resolveTrainee = (rawId: string | undefined): Trainee | null => {
+      if (!rawId || !rawId.trim()) return null;
+      const normalized = normalizeTraineeId(rawId);
+      return map.get(normalized) || map.get(rawId.trim()) || null;
+    };
 
     // Format A: Modern JSON payload (Includes calculations)
     if (raw.trim().startsWith('{')) {
       const parsed = JSON.parse(raw);
       const ids: string[] = Array.isArray(parsed.ids) ? parsed.ids : [];
-      const trainees = ids.map((id) => (id?.trim() ? map.get(id.trim()) || null : null));
+      const trainees = ids.map((id) => resolveTrainee(id));
 
       const validWeights: WeightingMode[] = ['equal', 'tiered', 'linear'];
       const validFilters: AptitudeFilterMode[] = ['aOnly', 'acViable', 'allGrades'];
@@ -80,7 +87,7 @@ export function decodeRosterFromUrl(
 
     // Format B: Legacy CSV fallback
     const ids = raw.split(',');
-    const trainees = ids.map((id) => (id.trim() ? map.get(id.trim()) || null : null));
+    const trainees = ids.map((id) => resolveTrainee(id));
     return {
       trainees,
       weightMode: 'tiered',

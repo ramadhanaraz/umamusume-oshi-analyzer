@@ -1,6 +1,7 @@
 import { Trainee } from '../types/trainee';
 import { TRAINEES } from '../data/trainees';
 import { TRAINEE_PORTRAITS } from '../data/traineePortraits';
+import { normalizeTraineeId } from '../utils/traineeHelpers';
 
 export interface ITraineeRepository {
   getAllTrainees(): Promise<Trainee[]>;
@@ -23,7 +24,8 @@ export class StaticTraineeRepository implements ITraineeRepository {
   }
 
   async getTraineeById(id: string): Promise<Trainee | null> {
-    const found = this.trainees.find((t) => t.id === id);
+    const normalized = normalizeTraineeId(id);
+    const found = this.trainees.find((t) => t.id === normalized);
     return found ? { ...found } : null;
   }
 
@@ -40,7 +42,8 @@ export class StaticTraineeRepository implements ITraineeRepository {
 
   getPortraitUrl(portraitPath?: string): string {
     if (!portraitPath) return '/images/trainees/default.jpg';
-    return this.portraitsMap[portraitPath] || portraitPath;
+    const normalized = normalizeTraineeId(portraitPath);
+    return this.portraitsMap[portraitPath] || this.portraitsMap[normalized] || portraitPath;
   }
 
   getAllTraineesSync(): Trainee[] {
@@ -48,7 +51,8 @@ export class StaticTraineeRepository implements ITraineeRepository {
   }
 
   getTraineeByIdSync(id: string): Trainee | null {
-    return this.trainees.find((t) => t.id === id) || null;
+    const normalized = normalizeTraineeId(id);
+    return this.trainees.find((t) => t.id === normalized) || null;
   }
 }
 

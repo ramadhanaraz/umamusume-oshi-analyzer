@@ -38,8 +38,19 @@ function HomeContent() {
     exportCSV,
   } = useRosterStore();
 
-  const { weightMode, setWeightMode, filterMode, setFilterMode, mode, setMode, loadSavedSettings } =
-    useSettingsStore();
+  const {
+    weightMode,
+    setWeightMode,
+    filterMode,
+    setFilterMode,
+    mode,
+    setMode,
+    portraitLook,
+    setPortraitLook,
+    analysisScope,
+    setAnalysisScope,
+    loadSavedSettings,
+  } = useSettingsStore();
 
   const {
     activeTab,
@@ -47,12 +58,14 @@ function HomeContent() {
     activeSlotRank,
     actionMenuRank,
     openedFromActionMenu,
+    bioModalTrainee,
     isClearModalOpen,
     isImportConfirmOpen,
     isExportOpen,
     setActiveSlotRank,
     setActionMenuRank,
     setOpenedFromActionMenu,
+    setBioModalTrainee,
     setIsClearModalOpen,
     setIsImportConfirmOpen,
     setIsExportOpen,
@@ -62,7 +75,8 @@ function HomeContent() {
 
   useEffect(() => {
     loadSavedSettings();
-    const sharedParam = searchParams.get('roster') || searchParams.get('r');
+    const sharedParam =
+      searchParams.get('roster') || searchParams.get('share') || searchParams.get('r');
     if (sharedParam) {
       const decodedSettings = loadRosterFromUrlParam(sharedParam);
       if (decodedSettings) {
@@ -76,7 +90,7 @@ function HomeContent() {
 
   const activeTrainees = slots.filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null);
   const activeCount = activeTrainees.length;
-  const analysis = calculateAnalysis(slots, mode, weightMode, filterMode);
+  const analysis = calculateAnalysis(slots, mode, weightMode, filterMode, analysisScope);
 
   const activeTraineeRanks = activeTrainees.reduce<Record<string, number>>((acc, curr) => {
     acc[curr.trainee.id] = curr.rank;
@@ -133,6 +147,10 @@ function HomeContent() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         mode={mode}
+        portraitLook={portraitLook}
+        setPortraitLook={setPortraitLook}
+        analysisScope={analysisScope}
+        setAnalysisScope={setAnalysisScope}
         isSharedPreview={isSharedPreview}
         weightMode={weightMode}
         setWeightMode={setWeightMode}
@@ -152,6 +170,7 @@ function HomeContent() {
           setOpenedFromActionMenu(false);
           setActiveSlotRank(r);
         }}
+        onOpenBio={setBioModalTrainee}
         onRemove={removeByRank}
         onReorderList={reorderList}
         onLoadPreset={loadPreset}
@@ -173,10 +192,14 @@ function HomeContent() {
         activeTraineeRanks={activeTraineeRanks}
         analysis={analysis}
         mode={mode}
+        portraitLook={portraitLook}
         weightMode={weightMode}
         filterMode={filterMode}
         isExportOpen={isExportOpen}
         onCloseExport={() => setIsExportOpen(false)}
+        bioModalTrainee={bioModalTrainee}
+        onCloseBioModal={() => setBioModalTrainee(null)}
+        onOpenBioModal={setBioModalTrainee}
         activeSlotRank={activeSlotRank}
         openedFromActionMenu={openedFromActionMenu}
         onSelectTrainee={(t) => {

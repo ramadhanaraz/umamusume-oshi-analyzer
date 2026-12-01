@@ -1,39 +1,78 @@
 'use client';
 
 import React from 'react';
-import { WeightingMode, AptitudeFilterMode } from '../types/trainee';
-import { SlidersHorizontal, Scale, Layers, CheckCircle2 } from 'lucide-react';
+import { WeightingMode, AptitudeFilterMode, AnalysisScope } from '../types/trainee';
+import { SlidersHorizontal, Scale, Layers, CheckCircle2, Target } from 'lucide-react';
 
 interface SettingsBarProps {
   weightMode: WeightingMode;
   setWeightMode: (mode: WeightingMode) => void;
   filterMode: AptitudeFilterMode;
   setFilterMode: (mode: AptitudeFilterMode) => void;
+  analysisScope?: AnalysisScope;
+  setAnalysisScope?: (scope: AnalysisScope) => void;
 }
+
+const SCOPE_OPTIONS: AnalysisScope[] = [10, 25, 50];
 
 export const SettingsBar: React.FC<SettingsBarProps> = ({
   weightMode,
   setWeightMode,
   filterMode,
   setFilterMode,
+  analysisScope = 50,
+  setAnalysisScope,
 }) => {
   return (
     <div className="p-5 sm:p-6 rounded-3xl bg-[#0e1424] border border-slate-800/90 shadow-xl space-y-5">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800/80 pb-3.5">
+      {/* Header + Dashboard Analysis Scope Toggle */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center border border-pink-500/20">
+          <div className="w-8 h-8 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center border border-pink-500/20 shrink-0">
             <SlidersHorizontal className="w-4 h-4" />
           </div>
           <div>
             <h3 className="text-sm font-black text-white tracking-tight">
-              Calculation Settings & Formula Engine
+              Fandom Profile Diagnostics &amp; Scope
             </h3>
             <p className="text-[11px] text-slate-400">
-              Customize how trainee ranks and aptitude grades are weighted into your stable archetype
+              Compare your core Top 10 favorites against your Top 25 or full Top 50, and tune weighting curves
             </p>
           </div>
         </div>
+
+        {/* Segmented Analysis Scope Pill Toggle: Top 10 | Top 25 | Top 50 */}
+        {setAnalysisScope && (
+          <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+              <Target className="w-3.5 h-3.5 text-amber-400" />
+              <span>Scope:</span>
+            </span>
+            <div
+              className="inline-flex items-center bg-slate-950/90 p-1 rounded-xl border border-slate-800 shadow-inner"
+              role="group"
+              aria-label="Dashboard analysis scope"
+            >
+              {SCOPE_OPTIONS.map((scope) => {
+                const isActive = analysisScope === scope;
+                return (
+                  <button
+                    key={scope}
+                    type="button"
+                    onClick={() => setAnalysisScope(scope)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all whitespace-nowrap ${
+                      isActive
+                        ? 'bg-gradient-to-r from-amber-500 to-pink-500 text-slate-950 shadow-sm shadow-amber-500/25'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Top {scope}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

@@ -12,8 +12,8 @@ const DiscordIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.
 
 export const Footer: React.FC = () => {
   const currentYear = 2026;
-  const appVersion = 'Release v1.0-build1';
-  const lastUpdated = '30 August 2026';
+  const appVersion = 'Release v2.0';
+  const lastUpdated = 'December 2026';
 
   return (
     <footer className="w-full bg-[#080c18] border-t border-slate-800/80 text-slate-400 text-xs mt-16">
@@ -28,11 +28,11 @@ export const Footer: React.FC = () => {
               <div className="flex items-center gap-2 text-slate-200 font-bold">
                 <AppLogo size="xs" />
                 <span className="text-sm font-black text-white tracking-tight leading-snug">
-                  Umamusume Top 50 Oshi Strategy Analyzer
+                  Umawife Analyzer
                 </span>
               </div>
               <p className="text-[11px] leading-relaxed text-slate-400">
-                An open-source stable analysis toolkit to calculate your roster archetype, strategy bias, and distance viability across your favorite trainees.
+                An open-source Umamusume Oshi Matchmaker &amp; Fandom Profile toolkit to rank your Top 50 favorites, explore Tracen bios &amp; secrets, and discover your trainer archetype.
               </p>
             </div>
             <p className="text-[10px] text-slate-400 leading-normal pt-2 border-t border-slate-900">
@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
               <span className="text-sm font-black text-white tracking-tight">Data & Asset Credits</span>
             </div>
             <p className="text-[11px] leading-relaxed text-slate-400">
-              Database stats, trainee base aptitudes, and official character portrait assets are referenced from{' '}
+              Database stats, trainee base aptitudes, bios, and official character portrait assets are referenced from{' '}
               <a
                 href="https://gametora.com/umamusume"
                 target="_blank"
@@ -136,7 +136,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Copyright Strip */}
         <div className="pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
-          <p>© {currentYear} Uma Musume Top 50 Oshi Strategy Analyzer. Open source under GNU GPL-3.0.</p>
+          <p>© {currentYear} Umawife Analyzer (Umamusume Oshi Matchmaker &amp; Fandom Profile). Open source under GNU GPL-3.0.</p>
           <div className="flex items-center gap-1.5">
             <span>Built with</span>
             <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />

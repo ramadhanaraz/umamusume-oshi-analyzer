@@ -36,4 +36,49 @@ describe('Calculator Utilities', () => {
     expect(result.activeCount).toBe(2);
     expect(result.turfCount).toBeGreaterThan(0);
   });
+
+  it('excludes non-playable NPC Umas from aptitude math without skewing percentages', () => {
+    const playable = TRAINEES.find((t) => t.id === 'special-week')!;
+    const npc = TRAINEES.find((t) => !t.isPlayable)!;
+    expect(npc).toBeDefined();
+
+    const slotsPlayableOnly = Array.from({ length: 50 }, (_, i) => ({
+      rank: i + 1,
+      trainee: i === 0 ? playable : null,
+    }));
+    const slotsWithNpc = Array.from({ length: 50 }, (_, i) => ({
+      rank: i + 1,
+      trainee: i === 0 ? playable : i === 1 ? npc : null,
+    }));
+
+    const baseRes = calculateAnalysis(slotsPlayableOnly, 'global', 'tiered', 'allGrades');
+    const mixedRes = calculateAnalysis(slotsWithNpc, 'global', 'tiered', 'allGrades');
+
+    expect(mixedRes.activeCount).toBe(2);
+    expect(mixedRes.playableCount).toBe(1);
+    expect(mixedRes.excludedNpcCount).toBe(1);
+    expect(mixedRes.styleRaw).toEqual(baseRes.styleRaw);
+    expect(mixedRes.distanceRaw).toEqual(baseRes.distanceRaw);
+    expect(mixedRes.surfaceRaw).toEqual(baseRes.surfaceRaw);
+    expect(mixedRes.stylePct).toEqual(baseRes.stylePct);
+  });
+
+  it('respects Top 10 / Top 25 / Top 50 analysis scopes', () => {
+    const playableList = TRAINEES.filter((t) => t.isPlayable).slice(0, 30);
+    const slots = Array.from({ length: 50 }, (_, i) => ({
+      rank: i + 1,
+      trainee: playableList[i] || null,
+    }));
+
+    const top10 = calculateAnalysis(slots, 'global', 'equal', 'aOnly', 10);
+    const top25 = calculateAnalysis(slots, 'global', 'equal', 'aOnly', 25);
+    const top50 = calculateAnalysis(slots, 'global', 'equal', 'aOnly', 50);
+
+    expect(top10.activeCount).toBe(10);
+    expect(top25.activeCount).toBe(25);
+    expect(top50.activeCount).toBe(30);
+    expect(top10.scope).toBe(10);
+    expect(top25.scope).toBe(25);
+    expect(top50.scope).toBe(50);
+  });
 });

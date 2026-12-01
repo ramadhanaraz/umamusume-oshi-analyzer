@@ -7,6 +7,7 @@ import { Trainee, WeightingMode, AptitudeFilterMode } from '../types/trainee';
 import { OshiSlot } from '../utils/calculator';
 import { encodeRosterToUrl, decodeRosterFromUrl } from '../utils/urlSerializer';
 import { TRAINEES } from '../data/trainees';
+import { normalizeTraineeId } from '../utils/traineeHelpers';
 
 const TOTAL_SLOTS = 50;
 const LOCAL_STORAGE_ROSTER_KEY = 'umamusume-top50-roster';
@@ -39,7 +40,8 @@ export function useRosterHydration() {
   // 1. Initial Hydration: Load LocalStorage OR Shared Link
   // ----------------------------------------------------
   useEffect(() => {
-    const sharedParam = searchParams.get('roster') || searchParams.get('r');
+    const sharedParam =
+      searchParams.get('roster') || searchParams.get('share') || searchParams.get('r');
 
     if (sharedParam) {
       // 1A. Shared Link Mode: Decode and display without touching LocalStorage
@@ -67,7 +69,7 @@ export function useRosterHydration() {
         const map = new Map(TRAINEES.map((t) => [t.id, t]));
         const loadedSlots = Array.from({ length: TOTAL_SLOTS }, (_, i) => ({
           rank: i + 1,
-          trainee: parsedIds[i] ? map.get(parsedIds[i]) || null : null,
+          trainee: parsedIds[i] ? map.get(normalizeTraineeId(parsedIds[i])) || null : null,
         }));
         setSlots(loadedSlots);
       } else {
@@ -119,7 +121,7 @@ export function useRosterHydration() {
         const map = new Map(TRAINEES.map((t) => [t.id, t]));
         restoredSlots = Array.from({ length: TOTAL_SLOTS }, (_, i) => ({
           rank: i + 1,
-          trainee: parsedIds[i] ? map.get(parsedIds[i]) || null : null,
+          trainee: parsedIds[i] ? map.get(normalizeTraineeId(parsedIds[i])) || null : null,
         }));
       }
       setSlots(restoredSlots);

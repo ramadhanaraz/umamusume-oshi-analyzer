@@ -1,13 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Trainee } from '../../types/trainee';
+import { Trainee, PortraitLookMode } from '../../types/trainee';
 import { Search, X, ArrowLeft, ArrowLeftRight, Check } from 'lucide-react';
+import { TraineePortrait } from '../common/TraineePortrait';
 
 interface TraineeModalProps {
   rank: number;
   trainees: Trainee[];
   activeTraineeRanks: Record<string, number>;
+  portraitLook?: PortraitLookMode;
   onSelect: (trainee: Trainee) => void;
   onClose: () => void;
   onBack?: () => void;
@@ -17,6 +19,7 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
   rank,
   trainees,
   activeTraineeRanks,
+  portraitLook = 'race',
   onSelect,
   onClose,
   onBack,
@@ -94,9 +97,25 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-xl select-none">{trainee.emoji}</span>
+                  <div className="w-9 h-9 rounded-xl overflow-hidden border border-slate-700/70 shrink-0 bg-slate-900">
+                    <TraineePortrait
+                      trainee={trainee}
+                      lookMode={portraitLook}
+                      showAura={false}
+                      emojiClassName="text-lg"
+                    />
+                  </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-200 group-hover:text-pink-300 truncate">{trainee.nameEn}</p>
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-xs font-bold text-slate-200 group-hover:text-pink-300 truncate">
+                        {trainee.nameEn}
+                      </p>
+                      {!trainee.isPlayable && (
+                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-300 font-bold shrink-0">
+                          NPC
+                        </span>
+                      )}
+                    </div>
                     <p className="text-[10px] text-slate-400 truncate">{trainee.nameJp}</p>
                   </div>
                 </div>

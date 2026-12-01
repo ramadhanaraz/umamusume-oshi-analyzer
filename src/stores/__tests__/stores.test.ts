@@ -86,4 +86,40 @@ describe('Zustand Stores', () => {
     expect(useSettingsStore.getState().weightMode).toBe('linear');
     expect(useSettingsStore.getState().filterMode).toBe('allGrades');
   });
+
+  it('migrates legacy V1 Matikane slugs during Zustand LocalStorage hydration', () => {
+    localStorage.setItem(
+      'umamusume-top50-roster',
+      JSON.stringify(['matikane-tannhauser', 'matikane-fukukitaru', 'special-week'])
+    );
+
+    useRosterStore.getState().loadRosterFromStorage();
+    const slots = useRosterStore.getState().slots;
+
+    expect(slots[0].trainee?.id).toBe('matikanetannhauser');
+    expect(slots[1].trainee?.id).toBe('matikanefukukitaru');
+    expect(slots[2].trainee?.id).toBe('special-week');
+
+    const migratedRaw = JSON.parse(localStorage.getItem('umamusume-top50-roster') || '[]');
+    expect(migratedRaw[0]).toBe('matikanetannhauser');
+    expect(migratedRaw[1]).toBe('matikanefukukitaru');
+  });
+
+  it('persists portraitLook and analysisScope in settings store and bioModalTrainee in UI store', () => {
+    const { setPortraitLook, setAnalysisScope, loadSavedSettings } = useSettingsStore.getState();
+    setPortraitLook('casual');
+    setAnalysisScope(10);
+
+    useSettingsStore.setState({ portraitLook: 'race', analysisScope: 50 });
+    loadSavedSettings();
+
+    expect(useSettingsStore.getState().portraitLook).toBe('casual');
+    expect(useSettingsStore.getState().analysisScope).toBe(10);
+
+    useUIStore.getState().setBioModalTrainee(TRAINEES[0]);
+    expect(useUIStore.getState().bioModalTrainee?.id).toBe(TRAINEES[0].id);
+
+    useUIStore.getState().closeAllModals();
+    expect(useUIStore.getState().bioModalTrainee).toBeNull();
+  });
 });

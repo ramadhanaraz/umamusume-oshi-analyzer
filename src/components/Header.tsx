@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { AppLogo } from './AppLogo';
 
-export type TabType = 'dashboard' | 'roster' | 'database' | 'archetype' | 'sorter' | 'presets';
+export type TabType = 'dashboard' | 'roster' | 'database' | 'sorter' | 'presets';
 
 interface HeaderProps {
   activeTab: TabType;
@@ -37,17 +37,12 @@ export const Header: React.FC<HeaderProps> = ({
   isReadOnly = false,
 }) => {
   const tabs: { id: TabType; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'dashboard', label: 'Dashboard & Analytics', icon: LayoutGrid },
+    { id: 'dashboard', label: 'Dashboard & Profile', icon: LayoutGrid },
     { id: 'roster', label: `My Top 50 Oshis (${activeCount})`, icon: ListOrdered },
-    { id: 'database', label: `All Playable Trainees (${totalCount || 133})`, icon: Database },
+    { id: 'database', label: `Uma Database (${totalCount || 149})`, icon: Database },
     ...(!isReadOnly
       ? [
           { id: 'sorter' as TabType, label: '🏆 Oshi Sorter', icon: Swords },
-        ]
-      : []),
-    { id: 'archetype', label: 'Strategy Center', icon: Sparkles },
-    ...(!isReadOnly
-      ? [
           { id: 'presets' as TabType, label: 'Share & Export', icon: FolderDown },
         ]
       : []),
@@ -80,10 +75,10 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div className="flex flex-col justify-center">
               <h1 className="text-base sm:text-xl font-black tracking-tight leading-snug bg-gradient-to-r from-amber-400 via-rose-400 to-cyan-400 bg-clip-text text-transparent group-hover:brightness-110 transition-all">
-                Umamusume Top 50 Oshi Strategy Analyzer
+                Umawife Analyzer
               </h1>
               <p className="text-[11px] sm:text-xs text-slate-400 font-medium leading-snug mt-0.5 group-hover:text-slate-300 transition-colors">
-                Rank your favorite 50 trainees to determine your optimal running style and race affinity.
+                Oshi Matchmaker &amp; Fandom Profile — Rank your Top 50 favorites, explore Tracen bios, and discover your trainer archetype.
               </p>
             </div>
           </Link>
@@ -126,7 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               disabled={isReadOnly}
               onClick={!isReadOnly ? onOpenExport : undefined}
-              title={isReadOnly ? 'Export card is disabled in shared preview mode' : 'Export Strategy Card'}
+              title={isReadOnly ? 'Export card is disabled in shared preview mode' : 'Export Oshi Profile Card'}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 isReadOnly
                   ? 'bg-slate-900 border border-slate-800 text-slate-500 cursor-not-allowed opacity-50'

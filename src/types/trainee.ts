@@ -1,6 +1,46 @@
 export type AptitudeGrade = 'S' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
 
-export interface Trainee {
+export interface TraineeColors {
+  primary: string;   // e.g. "#EE6DCB"
+  secondary: string; // e.g. "#FFDEF9"
+}
+
+export interface TraineeThreeSizes {
+  bust: number;
+  waist: number;
+  hip: number;
+}
+
+export interface TraineeBio {
+  tagline: string;
+  introQuote: string;
+  voiceActor: { en: string; jp: string };
+  birthday: string;
+  heightCm: number;
+  measurements?: string;     // e.g. "B81 · W56 · H81"
+  threeSizes?: TraineeThreeSizes;
+  dormitory: string;         // e.g. "Ritto Dormitory" | "Miho Dormitory"
+  schoolDivision: string;    // e.g. "Junior Division" | "Senior Division"
+  earsFact?: string;
+  tailFact?: string;
+  secrets: string[];         // "Did you know?" Tracen trivia
+  realHorse?: {
+    active?: string;         // e.g. "1997-1999" (used for Era classification)
+    record?: string;
+  };
+}
+
+export interface TraineeV2Fields {
+  charaId: number;
+  isPlayable: boolean;         // false for announced/NPC Umas
+  isReleasedGlobal: boolean;   // true if available on Global server
+  raceImage: string;           // Original race outfit 512x512 portrait
+  casualImage: string | null;  // Casual/school 512x512 portrait (null for NPCs)
+  colors: TraineeColors;
+  bio: TraineeBio;
+}
+
+export interface Trainee extends TraineeV2Fields {
   id: string;
   nameEn: string;
   nameJp: string;
@@ -29,6 +69,9 @@ export interface Trainee {
 export type TerminologyMode = 'global' | 'jp';
 export type WeightingMode = 'equal' | 'tiered' | 'linear';
 export type AptitudeFilterMode = 'aOnly' | 'acViable' | 'allGrades';
+export type PortraitLookMode = 'race' | 'casual';
+export type PoolFilterMode = 'all' | 'jpPlayable' | 'globalOnly' | 'upcoming';
+export type AnalysisScope = 10 | 25 | 50;
 
 export interface TerminologyDictionary {
   surface: {

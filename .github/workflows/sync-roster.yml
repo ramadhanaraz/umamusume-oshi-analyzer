@@ -1,0 +1,68 @@
+name: Sync Umamusume Roster from GameTora
+
+on:
+  schedule:
+    # Run monthly on the 1st at 06:00 UTC
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-roster:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync trainee roster from GameTora manifest
+        run: python3 scripts/sync_roster.py
+
+      - name: Check for roster changes
+        id: git_diff
+        run: |
+          if git diff --quiet src/data/trainees.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js & verify tests
+        if: steps.git_diff.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & run test suite
+        if: steps.git_diff.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm test
+
+      - name: Create Pull Request
+        if: steps.git_diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(data): sync Umamusume trainee roster from GameTora'
+          branch: chore/sync-roster
+          delete-branch: true
+          title: 'chore(data): Monthly Umamusume Roster Sync (GameTora)'
+          body: |
+            Automated monthly roster sync powered by `scripts/sync_roster.py`.
+
+            ### What changed
+            - Resolved latest dataset hashes from `https://gametora.com/data/manifests/umamusume.json`
+            - Updated playable JP Umas, Global release flags, upcoming/NPC Umas (`isPlayable: false`), dual portraits, theme hex colors, bios, 3-sizes, and Tracen secrets in `src/data/trainees.json`
+            - Preserved all V1 IDs, custom emojis, and local `/public/trainees/` portrait paths
+            - Verified Vitest test suite passes
+          labels: |
+            automated
+            data-sync

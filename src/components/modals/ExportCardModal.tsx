@@ -242,10 +242,10 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                     </div>
                     <div>
                       <h1 className="text-lg font-black tracking-tight leading-none bg-gradient-to-r from-amber-400 via-rose-400 to-cyan-400 bg-clip-text text-transparent">
-                        Umamusume Top 50 Oshi Strategy Analyzer
+                        Umawife Analyzer
                       </h1>
                       <p className="text-[11px] text-slate-400 mt-1 font-medium">
-                        Oshi Archetype Profile & Strategy Distribution
+                        Oshi Matchmaker &amp; Fandom Profile • Top 50 Showcase
                       </p>
                     </div>
                   </div>
@@ -489,7 +489,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                 <div className="relative z-10 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px] text-slate-400 shrink-0">
                   <div className="flex items-center gap-1.5">
                     <Sparkles className="w-3 h-3 text-pink-400" />
-                    <span>Generated via Umamusume Top 50 Oshi Strategy Analyzer</span>
+                    <span>Generated via Umawife Analyzer — Oshi Matchmaker &amp; Fandom Profile</span>
                   </div>
                   <span>Data by GameTora • Open Source GNU GPL-3.0</span>
                 </div>

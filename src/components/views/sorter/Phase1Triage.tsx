@@ -2,8 +2,9 @@
 'use client';
 
 import React from 'react';
-import { Trainee, TerminologyMode } from '../../../types/trainee';
+import { Trainee, TerminologyMode, PortraitLookMode } from '../../../types/trainee';
 import { Check, ArrowRight, Heart } from 'lucide-react';
+import { TraineePortrait } from '../../common/TraineePortrait';
 
 interface Phase1TriageProps {
   group: Trainee[];
@@ -13,6 +14,7 @@ interface Phase1TriageProps {
   totalGroups: number;
   totalQualified: number;
   mode: TerminologyMode;
+  portraitLook?: PortraitLookMode;
   onTogglePick: (id: string) => void;
   onConfirmGroup: () => void;
 }
@@ -25,6 +27,7 @@ export const Phase1Triage: React.FC<Phase1TriageProps> = ({
   totalGroups,
   totalQualified,
   mode,
+  portraitLook = 'race',
   onTogglePick,
   onConfirmGroup,
 }) => {
@@ -83,26 +86,18 @@ export const Phase1Triage: React.FC<Phase1TriageProps> = ({
               }`}
             >
               {/* Character Artwork */}
-              {trainee.image ? (
-                <>
-                  <img
-                    src={trainee.image}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-60 transition-opacity"
-                  />
-                  <img
-                    src={trainee.image}
-                    alt={trainee.nameEn}
-                    className="absolute inset-0 w-full h-full object-cover object-top z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-[1]" />
-                </>
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-3xl sm:text-4xl text-slate-600 bg-slate-900">
-                  {trainee.emoji || '❓'}
-                </div>
-              )}
+              <div className="absolute inset-0 z-0">
+                <TraineePortrait
+                  trainee={trainee}
+                  lookMode={portraitLook}
+                  alt={trainee.nameEn}
+                  className="w-full h-full"
+                  imgClassName="w-full h-full object-cover object-top drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105"
+                  auraClassName="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-60 transition-opacity"
+                  emojiClassName="text-4xl sm:text-5xl"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-20" />
+              </div>
 
               {/* Selection Status Badge */}
               <div className="relative z-10 flex justify-end">

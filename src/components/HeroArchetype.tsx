@@ -1,12 +1,16 @@
 'use client';
 
 import React from 'react';
+import { AnalysisScope } from '../types/trainee';
 import { ArchetypeDetails } from '../utils/calculator';
 import { Sparkles } from 'lucide-react';
 
 interface HeroArchetypeProps {
   archetype: ArchetypeDetails;
   activeCount: number;
+  totalRosterCount?: number;
+  analysisScope?: AnalysisScope;
+  excludedNpcCount?: number;
   onFillMore: () => void;
   isReadOnly?: boolean;
 }
@@ -14,23 +18,33 @@ interface HeroArchetypeProps {
 export const HeroArchetype: React.FC<HeroArchetypeProps> = ({
   archetype,
   activeCount,
+  totalRosterCount,
+  analysisScope = 50,
+  excludedNpcCount = 0,
   onFillMore,
   isReadOnly = false,
 }) => {
-  const badgeLabel = archetype.badge.startsWith('👑')
+  const badgeLabel = archetype.badge.startsWith('👑') || archetype.badge.startsWith('🏇') || archetype.badge.startsWith('🔭')
     ? archetype.badge
     : `👑 ${archetype.badge}`;
+
+  const totalFilled = totalRosterCount ?? activeCount;
 
   return (
     <div
       className={`p-6 sm:p-8 rounded-3xl bg-gradient-to-br ${archetype.gradient} border ${archetype.border} shadow-2xl space-y-4 text-white relative overflow-hidden select-none`}
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        {/* Left Column: Badge, Title, Description & Strategy */}
+        {/* Left Column: Badge, Title, Description & Fandom Vibe */}
         <div className="space-y-3.5 max-w-2xl">
-          {/* Yellow Capitalized Pill Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 text-amber-200 text-xs font-bold uppercase tracking-widest border border-white/10 shadow-sm">
-            <span>{badgeLabel}</span>
+          {/* Pill Badges */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 text-amber-200 text-xs font-bold uppercase tracking-widest border border-white/10 shadow-sm">
+              <span>{badgeLabel}</span>
+            </div>
+            <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 text-white/90 text-[10px] font-mono font-bold uppercase tracking-wider border border-white/10">
+              <span>Top {analysisScope} Scope</span>
+            </div>
           </div>
 
           {/* Archetype Title */}
@@ -43,11 +57,11 @@ export const HeroArchetype: React.FC<HeroArchetypeProps> = ({
             {archetype.description}
           </p>
 
-          {/* Recommended Strategy Callout */}
+          {/* Trainer Vibe Callout */}
           <div className={`flex items-start gap-2 pt-1 text-xs ${archetype.accent} font-medium`}>
             <Sparkles className="w-4 h-4 shrink-0 mt-0.5" />
             <span className="leading-snug">
-              <strong className="text-white font-black">Recommended Strategy:</strong>{' '}
+              <strong className="text-white font-black">Trainer Vibe:</strong>{' '}
               {archetype.strategy}
             </span>
           </div>
@@ -56,17 +70,22 @@ export const HeroArchetype: React.FC<HeroArchetypeProps> = ({
         {/* Right Column: Counter Box */}
         <div className="w-full md:w-auto shrink-0 bg-black/25 rounded-2xl p-5 sm:p-6 border border-white/15 flex flex-col items-center justify-center min-w-[210px] text-center shadow-xl">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-white/80">
-            Top Oshis Analyzed
+            Top {analysisScope} Analyzed
           </span>
           <span className="text-4xl sm:text-5xl font-black text-white my-1.5 tracking-tight">
             {activeCount}
           </span>
           <span className="text-xs text-white/80 font-medium">
-            out of 50 slots filled
+            out of {analysisScope} slots in scope
           </span>
+          {excludedNpcCount > 0 && (
+            <span className="mt-1.5 px-2 py-0.5 rounded-full bg-black/30 border border-white/10 text-[10px] text-amber-200 font-semibold">
+              {excludedNpcCount} NPC{excludedNpcCount > 1 ? 's' : ''} excluded from aptitude math
+            </span>
+          )}
 
           {/* Fill More Action Button (Hidden in Read-Only Mode) */}
-          {!isReadOnly && activeCount < 50 && (
+          {!isReadOnly && totalFilled < 50 && (
             <button
               type="button"
               onClick={onFillMore}

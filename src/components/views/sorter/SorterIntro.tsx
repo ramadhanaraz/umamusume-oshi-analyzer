@@ -17,10 +17,18 @@ import {
   Star,
   Check,
   Heart,
+  Globe,
+  Sparkles,
 } from 'lucide-react';
+import { PoolFilterMode } from '../../../types/trainee';
+
+type SorterPoolOption = Exclude<PoolFilterMode, 'upcoming'>;
 
 interface SorterIntroProps {
   totalTrainees: number;
+  poolFilter?: SorterPoolOption;
+  onChangePoolFilter?: (pool: SorterPoolOption) => void;
+  poolCounts?: { all: number; jpPlayable: number; globalOnly: number };
   hasActiveSession?: boolean;
   activeSessionSummary?: string;
   onStart: () => void;
@@ -30,6 +38,9 @@ interface SorterIntroProps {
 
 export const SorterIntro: React.FC<SorterIntroProps> = ({
   totalTrainees,
+  poolFilter = 'all',
+  onChangePoolFilter,
+  poolCounts,
   hasActiveSession = false,
   activeSessionSummary = '',
   onStart,
@@ -141,7 +152,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
       {/* Hero Welcome Banner with Agnes Digital Chibi */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-950/40 via-slate-900 to-indigo-950/40 border border-pink-500/25 p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
         
-        {/* Left Column: Text, Warning & CTA */}
+        {/* Left Column: Text, Pool Filter, Warning & CTA */}
         <div className="space-y-4 text-center md:text-left max-w-2xl relative z-10 flex-1">
           {/* Umander Pill Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-500/20 to-pink-500/20 text-rose-300 border border-rose-500/30 text-xs font-black uppercase tracking-widest shadow-sm">
@@ -157,8 +168,72 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-            Stuck with an empty list or torn between endless faves among all <strong className="text-white font-bold">{totalTrainees}</strong> trainees? Let Agnes Digital guide you through this fun matchmaker tournament to seamlessly sort and rank your ultimate Oshi roster!
+            Stuck with an empty list or torn between endless faves among <strong className="text-white font-bold">{totalTrainees}</strong> trainees? Let Agnes Digital guide you through this fun matchmaker tournament to seamlessly sort and rank your ultimate Oshi roster!
           </p>
+
+          {/* Server & Pool Filter Pills */}
+          {onChangePoolFilter && (
+            <div className="space-y-1.5 pt-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Tournament Roster Pool
+              </span>
+              <div
+                className="flex flex-wrap items-center justify-center md:justify-start gap-1.5"
+                role="group"
+                aria-label="Sorter character pool"
+              >
+                {(
+                  [
+                    {
+                      id: 'all',
+                      label: 'All Umas (JP + Upcoming)',
+                      count: poolCounts?.all,
+                      activeClass: 'bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-md shadow-pink-600/25',
+                    },
+                    {
+                      id: 'jpPlayable',
+                      label: 'JP Playable',
+                      count: poolCounts?.jpPlayable,
+                      activeClass: 'bg-cyan-600 text-white shadow-md shadow-cyan-600/25',
+                    },
+                    {
+                      id: 'globalOnly',
+                      label: 'Global Server Only',
+                      count: poolCounts?.globalOnly,
+                      activeClass: 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25',
+                    },
+                  ] as const
+                ).map((pill) => {
+                  const isSelected = poolFilter === pill.id;
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => onChangePoolFilter(pill.id)}
+                      className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                        isSelected
+                          ? pill.activeClass
+                          : 'bg-slate-950/80 text-slate-300 border border-slate-800 hover:text-white hover:border-slate-700'
+                      }`}
+                    >
+                      {pill.id === 'all' && <Sparkles className="w-3 h-3 shrink-0" />}
+                      {pill.id === 'globalOnly' && <Globe className="w-3 h-3 shrink-0" />}
+                      <span>{pill.label}</span>
+                      {pill.count !== undefined && (
+                        <span
+                          className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
+                            isSelected ? 'bg-black/25 text-white' : 'bg-slate-900 text-slate-500'
+                          }`}
+                        >
+                          {pill.count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Quick Highlights */}
           <div className="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3 text-xs font-medium text-slate-300">
