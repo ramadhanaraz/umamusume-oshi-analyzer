@@ -17,8 +17,8 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#EE6DCB",
@@ -49,6 +49,7 @@
       },
       "birthday": "May 2",
       "heightCm": 158,
+      "weightNote": "Slight decrease (pre-race nerves)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -66,8 +67,7 @@
       "realHorse": {
         "active": "1997-1999",
         "record": "10-4-2-1"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -87,8 +87,8 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#29BD70",
@@ -119,6 +119,7 @@
       },
       "birthday": "May 1",
       "heightCm": 161,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -136,8 +137,7 @@
       "realHorse": {
         "active": "1997-1998",
         "record": "9-1-0-6"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -158,8 +158,8 @@
       "Anime Collab"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#3376D2",
@@ -190,6 +190,7 @@
       },
       "birthday": "April 20",
       "heightCm": 150,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -207,8 +208,7 @@
       "realHorse": {
         "active": "1990-1993",
         "record": "9-0-0-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -229,8 +229,8 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#EA504A",
@@ -261,6 +261,7 @@
       },
       "birthday": "May 19",
       "heightCm": 164,
+      "weightNote": "Optimal form",
       "dormitory": "Lives alone",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -278,8 +279,7 @@
       "realHorse": {
         "active": "1976-1977",
         "record": "8-0-0-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -300,8 +300,8 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-07-12",
+      "globalDate": "2025-10-02"
     },
     "colors": {
       "primary": "#444745",
@@ -332,6 +332,7 @@
       },
       "birthday": "April 15",
       "heightCm": 168,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -349,8 +350,7 @@
       "realHorse": {
         "active": "1994-1995",
         "record": "4-0-0-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -371,8 +371,8 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#3A7AD2",
@@ -403,6 +403,7 @@
       },
       "birthday": "March 27",
       "heightCm": 167,
+      "weightNote": "Slight increase (overate)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -420,8 +421,7 @@
       "realHorse": {
         "active": "1987-1990",
         "record": "22-6-1-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -442,8 +442,8 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#DA3C57",
@@ -474,6 +474,7 @@
       },
       "birthday": "March 6",
       "heightCm": 170,
+      "weightNote": "Unmeasurable",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "???",
       "secrets": [
@@ -491,8 +492,7 @@
       "realHorse": {
         "active": "2011-2015",
         "record": "13-3-2-10"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -512,8 +512,8 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#D4C200",
@@ -544,6 +544,7 @@
       },
       "birthday": "April 4",
       "heightCm": 165,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -561,8 +562,7 @@
       "realHorse": {
         "active": "2006-2010",
         "record": "10-5-3-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -583,8 +583,8 @@
       "Cobalt Gale"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#4F64D8",
@@ -615,6 +615,7 @@
       },
       "birthday": "May 13",
       "heightCm": 163,
+      "weightNote": "Unclear (refused measurement)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -632,8 +633,7 @@
       "realHorse": {
         "active": "2006-2009",
         "record": "8-4-0-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -654,8 +654,8 @@
       "Camping"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#73C032",
@@ -686,6 +686,7 @@
       },
       "birthday": "March 23",
       "heightCm": 172,
+      "weightNote": "Slight increase (but it's no problem!)",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -703,8 +704,7 @@
       "realHorse": {
         "active": "1997-1998",
         "record": "11-1-1-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -725,8 +725,8 @@
       "Fantasy"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#3A34AC",
@@ -757,6 +757,7 @@
       },
       "birthday": "February 18",
       "heightCm": 152,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -774,8 +775,7 @@
       "realHorse": {
         "active": "1997-2000",
         "record": "9-1-0-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -795,8 +795,8 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-06-21",
+      "globalDate": "2025-09-17"
     },
     "colors": {
       "primary": "#2185D0",
@@ -827,6 +827,7 @@
       },
       "birthday": "March 26",
       "heightCm": 160,
+      "weightNote": "Slight increase (no comment)",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -844,8 +845,7 @@
       "realHorse": {
         "active": "1993-1996",
         "record": "10-5-0-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -866,8 +866,8 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#00B5BE",
@@ -898,6 +898,7 @@
       },
       "birthday": "April 3",
       "heightCm": 159,
+      "weightNote": "Slight increase (making frantic adjustments!)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -915,8 +916,7 @@
       "realHorse": {
         "active": "1990-1993",
         "record": "12-6-1-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -936,8 +936,8 @@
       "Fantasy/Monk"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#DD4E31",
@@ -968,6 +968,7 @@
       },
       "birthday": "March 17",
       "heightCm": 163,
+      "weightNote": "Slight increase (the weightlifting's working!)",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -985,8 +986,7 @@
       "realHorse": {
         "active": "1997-1999",
         "record": "8-3-0-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1006,8 +1006,8 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-03-02",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#F271C4",
@@ -1038,6 +1038,7 @@
       },
       "birthday": "March 13",
       "heightCm": 156,
+      "weightNote": "Perpetually perfect (according to herself)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -1055,8 +1056,7 @@
       "realHorse": {
         "active": "1998-2002",
         "record": "14-6-3-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1076,8 +1076,8 @@
       "BLAZE"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-05-17",
+      "globalDate": "2025-08-20"
     },
     "colors": {
       "primary": "#75358C",
@@ -1108,6 +1108,7 @@
       },
       "birthday": "May 3",
       "heightCm": 160,
+      "weightNote": "No impediment to racing",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1125,8 +1126,7 @@
       "realHorse": {
         "active": "1993-1996",
         "record": "12-3-1-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1147,8 +1147,8 @@
       "Adamant Sovereign"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#1C7763",
@@ -1179,6 +1179,7 @@
       },
       "birthday": "March 13",
       "heightCm": 165,
+      "weightNote": "Nearly ideal",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1196,8 +1197,7 @@
       "realHorse": {
         "active": "1983-1986",
         "record": "13-1-1-1"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1218,8 +1218,8 @@
       "Eternal Hekateia"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#0092CB",
@@ -1250,6 +1250,7 @@
       },
       "birthday": "April 6",
       "heightCm": 165,
+      "weightNote": "Amazing form",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1267,8 +1268,7 @@
       "realHorse": {
         "active": "1995-1999",
         "record": "9-5-3-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1288,8 +1288,8 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-09-20",
+      "globalDate": "2025-11-19"
     },
     "colors": {
       "primary": "#F37F96",
@@ -1320,6 +1320,7 @@
       },
       "birthday": "May 15",
       "heightCm": 143,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -1337,8 +1338,7 @@
       "realHorse": {
         "active": "1999-2004",
         "record": "12-5-4-11"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1359,8 +1359,8 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-06-10",
+      "globalDate": "2025-09-07"
     },
     "colors": {
       "primary": "#65D283",
@@ -1391,6 +1391,7 @@
       },
       "birthday": "April 26",
       "heightCm": 155,
+      "weightNote": "Undeclared",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -1408,8 +1409,7 @@
       "realHorse": {
         "active": "1998-2001",
         "record": "7-1-1-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1429,8 +1429,8 @@
       "Festival"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-12-22",
+      "globalDate": "2026-01-22"
     },
     "colors": {
       "primary": "#3290D6",
@@ -1461,6 +1461,7 @@
       },
       "birthday": "May 23",
       "heightCm": 140,
+      "weightNote": "Unweighable",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1478,8 +1479,7 @@
       "realHorse": {
         "active": "1987-1988",
         "record": "9-3-2-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1500,8 +1500,8 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-12-14",
+      "globalDate": "2026-01-15"
     },
     "colors": {
       "primary": "#20A95C",
@@ -1532,6 +1532,7 @@
       },
       "birthday": "January 27",
       "heightCm": 158,
+      "weightNote": "Slightly up (too much ramen?)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1549,8 +1550,7 @@
       "realHorse": {
         "active": "2001-2004",
         "record": "8-3-0-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1571,8 +1571,8 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-03-18",
+      "globalDate": "2025-07-10"
     },
     "colors": {
       "primary": "#B03D81",
@@ -1603,6 +1603,7 @@
       },
       "birthday": "March 10",
       "heightCm": 171,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1620,8 +1621,7 @@
       "realHorse": {
         "active": "1992-1994",
         "record": "10-5-0-1"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1642,8 +1642,8 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#F57D38",
@@ -1674,6 +1674,7 @@
       },
       "birthday": "March 24",
       "heightCm": 143,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -1691,8 +1692,7 @@
       "realHorse": {
         "active": "1994-1997",
         "record": "8-4-5-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1713,8 +1713,8 @@
       "Valentine"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-10-20",
+      "globalDate": "2025-12-08"
     },
     "colors": {
       "primary": "#494541",
@@ -1745,6 +1745,7 @@
       },
       "birthday": "March 5",
       "heightCm": 155,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1762,8 +1763,7 @@
       "realHorse": {
         "active": "2001-2002",
         "record": "6-0-1-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1783,8 +1783,8 @@
       "Valentine"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-03-09",
+      "globalDate": "2025-07-02"
     },
     "colors": {
       "primary": "#EE60A1",
@@ -1815,6 +1815,7 @@
       },
       "birthday": "April 25",
       "heightCm": 160,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1832,8 +1833,7 @@
       "realHorse": {
         "active": "1991-1992",
         "record": "7-1-0-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1853,8 +1853,8 @@
       "Valentine"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#14BAAE",
@@ -1885,6 +1885,7 @@
       },
       "birthday": "April 11",
       "heightCm": 163,
+      "weightNote": "Slight increase (the weightlifting's working!)",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -1902,8 +1903,7 @@
       "realHorse": {
         "active": "1989-1992",
         "record": "7-4-3-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1923,8 +1923,8 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-09-10",
+      "globalDate": "2025-11-11"
     },
     "colors": {
       "primary": "#208BCD",
@@ -1955,6 +1955,7 @@
       },
       "birthday": "February 27",
       "heightCm": 180,
+      "weightNote": "Supersized",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -1972,8 +1973,7 @@
       "realHorse": {
         "active": "1994-1998",
         "record": "6-1-6-17"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -1994,8 +1994,8 @@
       "Hail the Harvest Princess"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-09-12",
+      "globalDate": "2026-08-05"
     },
     "colors": {
       "primary": "#AF7E51",
@@ -2026,6 +2026,7 @@
       },
       "birthday": "March 10",
       "heightCm": 156,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -2043,8 +2044,7 @@
       "realHorse": {
         "active": "1992-1993",
         "record": "6-2-0-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2065,8 +2065,8 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#384A86",
@@ -2097,6 +2097,7 @@
       },
       "birthday": "March 5",
       "heightCm": 145,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2114,8 +2115,7 @@
       "realHorse": {
         "active": "1991-1995",
         "record": "6-5-2-12"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2136,8 +2136,8 @@
       "Valentine"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-05-10",
+      "globalDate": "2026-04-30"
     },
     "colors": {
       "primary": "#F078C5",
@@ -2168,6 +2168,7 @@
       },
       "birthday": "April 10",
       "heightCm": 167,
+      "weightNote": "A bit heavier than last time (too many protein bars?)",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2185,8 +2186,7 @@
       "realHorse": {
         "active": "1989-1990",
         "record": "4-3-0-1"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2207,8 +2207,8 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#35B2B6",
@@ -2239,6 +2239,7 @@
       },
       "birthday": "April 13",
       "heightCm": 159,
+      "weightNote": "Refused measurement",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2256,8 +2257,7 @@
       "realHorse": {
         "active": "2000-2001",
         "record": "4-0-0-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2277,8 +2277,8 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-02-16",
+      "globalDate": "2026-03-05"
     },
     "colors": {
       "primary": "#3865A1",
@@ -2309,6 +2309,7 @@
       },
       "birthday": "March 12",
       "heightCm": 157,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2326,8 +2327,7 @@
       "realHorse": {
         "active": "1998-1999",
         "record": "4-1-0-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2347,8 +2347,8 @@
       "Festival"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-06-10",
+      "globalDate": "2026-05-28"
     },
     "colors": {
       "primary": "#AE419E",
@@ -2379,6 +2379,7 @@
       },
       "birthday": "May 7",
       "heightCm": 139,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2396,8 +2397,7 @@
       "realHorse": {
         "active": "1986-1990",
         "record": "12-3-2-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2418,8 +2418,8 @@
       "Steampunk"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#DD3D5B",
@@ -2450,6 +2450,7 @@
       },
       "birthday": "March 21",
       "heightCm": 157,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2467,8 +2468,7 @@
       "realHorse": {
         "active": "1992-1994",
         "record": "6-1-2-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2488,8 +2488,8 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-07-11",
+      "globalDate": "2026-06-18"
     },
     "colors": {
       "primary": "#2459B4",
@@ -2520,6 +2520,7 @@
       },
       "birthday": "February 26",
       "heightCm": 168,
+      "weightNote": "Could not be measured",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2537,8 +2538,7 @@
       "realHorse": {
         "active": "1999-2002",
         "record": "4-6-1-9"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2559,8 +2559,8 @@
       "Valentine"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-08-20",
+      "globalDate": "2025-10-30"
     },
     "colors": {
       "primary": "#3D3B3A",
@@ -2591,6 +2591,7 @@
       },
       "birthday": "March 27",
       "heightCm": 160,
+      "weightNote": "No change (without even 1g of error)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2608,8 +2609,7 @@
       "realHorse": {
         "active": "2009-2013",
         "record": "6-3-7-11"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2629,8 +2629,8 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-04-15",
+      "globalDate": "2025-07-27"
     },
     "colors": {
       "primary": "#F86669",
@@ -2661,6 +2661,7 @@
       },
       "birthday": "March 31",
       "heightCm": 155,
+      "weightNote": "Secret ♥",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -2678,8 +2679,7 @@
       "realHorse": {
         "active": "2009-2013",
         "record": "9-3-1-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2699,8 +2699,8 @@
       "Festival"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-10-11",
+      "globalDate": "2025-12-01"
     },
     "colors": {
       "primary": "#E146A7",
@@ -2731,6 +2731,7 @@
       },
       "birthday": "June 5",
       "heightCm": 154,
+      "weightNote": "No change (well, obviously!)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -2748,8 +2749,7 @@
       "realHorse": {
         "active": "2006-2009",
         "record": "5-2-2-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2770,8 +2770,8 @@
       "Festival"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-07-20",
+      "globalDate": "2025-10-07"
     },
     "colors": {
       "primary": "#245099",
@@ -2802,6 +2802,7 @@
       },
       "birthday": "April 16",
       "heightCm": 158,
+      "weightNote": "Didn't show up for measurements",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2819,8 +2820,7 @@
       "realHorse": {
         "active": "1986-1989",
         "record": "3-4-3-10"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2841,8 +2841,8 @@
       "Sports Festival"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#EE6FAB",
@@ -2873,6 +2873,7 @@
       },
       "birthday": "April 14",
       "heightCm": 158,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2890,8 +2891,7 @@
       "realHorse": {
         "active": "1992-1994",
         "record": "11-2-1-7"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2911,8 +2911,8 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-09-20",
+      "globalDate": "2026-08-12"
     },
     "colors": {
       "primary": "#B02D40",
@@ -2943,6 +2943,7 @@
       },
       "birthday": "April 16",
       "heightCm": 168,
+      "weightNote": "World-class perfection",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -2960,8 +2961,7 @@
       "realHorse": {
         "active": "1996-1999",
         "record": "8-2-3-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -2981,8 +2981,8 @@
       "Chomp-Chomp ☆ Scamp"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2023-02-13",
+      "globalDate": "2026-11-21"
     },
     "colors": {
       "primary": "#63666A",
@@ -3013,6 +3013,7 @@
       },
       "birthday": "April 14",
       "heightCm": 152,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -3030,8 +3031,7 @@
       "realHorse": {
         "active": "1995-1999",
         "record": "5-3-1-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3051,8 +3051,8 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-06-20",
+      "globalDate": "2026-06-04"
     },
     "colors": {
       "primary": "#926DDA",
@@ -3083,6 +3083,7 @@
       },
       "birthday": "May 9",
       "heightCm": 139,
+      "weightNote": "Refuses to be weighed",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -3100,8 +3101,7 @@
       "realHorse": {
         "active": "2003-2007",
         "record": "8-4-2-10"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3122,8 +3122,8 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#5693DA",
@@ -3154,6 +3154,7 @@
       },
       "birthday": "May 27",
       "heightCm": 168,
+      "weightNote": "Slight increase (the reason is a secret)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -3171,8 +3172,7 @@
       "realHorse": {
         "active": "1987-1990",
         "record": "8-2-2-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3193,8 +3193,8 @@
       "Grand Concert"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-05-06",
+      "globalDate": "2025-08-11"
     },
     "colors": {
       "primary": "#F8587B",
@@ -3225,6 +3225,7 @@
       },
       "birthday": "April 4",
       "heightCm": 156,
+      "weightNote": "Slight decrease (on a tight budget)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -3242,8 +3243,7 @@
       "realHorse": {
         "active": "2007-2012",
         "record": "23-4-1-6"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3263,8 +3263,8 @@
       "Autumn"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-12-12",
+      "globalDate": "2026-10-07"
     },
     "colors": {
       "primary": "#5F9B26",
@@ -3295,6 +3295,7 @@
       },
       "birthday": "March 27",
       "heightCm": 140,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -3312,8 +3313,7 @@
       "realHorse": {
         "active": "2003-2005",
         "record": "7-6-4-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3334,8 +3334,8 @@
       "Summer Trip"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-11-08",
+      "globalDate": "2025-12-18"
     },
     "colors": {
       "primary": "#25B8AE",
@@ -3366,6 +3366,7 @@
       },
       "birthday": "February 4",
       "heightCm": 157,
+      "weightNote": "No comment",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -3383,8 +3384,7 @@
       "realHorse": {
         "active": "2008-2014",
         "record": "9-4-2-15"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3404,8 +3404,8 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-11-09",
+      "globalDate": "2026-09-15"
     },
     "colors": {
       "primary": "#C0453F",
@@ -3436,6 +3436,7 @@
       },
       "birthday": "April 5",
       "heightCm": 159,
+      "weightNote": "No impediment to racing",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -3453,8 +3454,7 @@
       "realHorse": {
         "active": "2008-2011",
         "record": "5-3-0-7"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3475,8 +3475,8 @@
       "Steampunk"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-04-26",
+      "globalDate": "2025-08-03"
     },
     "colors": {
       "primary": "#E575CE",
@@ -3507,6 +3507,7 @@
       },
       "birthday": "June 10",
       "heightCm": 145,
+      "weightNote": "Refused measurement",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -3524,8 +3525,7 @@
       "realHorse": {
         "active": "1992-1995",
         "record": "4-6-1-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3545,8 +3545,8 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-04-11",
+      "globalDate": "2026-04-12"
     },
     "colors": {
       "primary": "#E26ECB",
@@ -3577,6 +3577,7 @@
       },
       "birthday": "April 19",
       "heightCm": 135,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -3594,8 +3595,7 @@
       "realHorse": {
         "active": "1991-1993",
         "record": "7-1-3-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3615,8 +3615,8 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#FA7395",
@@ -3647,6 +3647,7 @@
       },
       "birthday": "February 27",
       "heightCm": 140,
+      "weightNote": "Slight increase (but not a big deal)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -3664,8 +3665,7 @@
       "realHorse": {
         "active": "1998-2004",
         "record": "0-5-7-101"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3685,8 +3685,8 @@
       "Summer Trip"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-08-10",
+      "globalDate": "2026-07-07"
     },
     "colors": {
       "primary": "#366965",
@@ -3717,6 +3717,7 @@
       },
       "birthday": "May 14",
       "heightCm": 157,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -3734,8 +3735,7 @@
       "realHorse": {
         "active": "1987-1991",
         "record": "8-7-5-19"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3754,7 +3754,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-02-14",
       "globalDate": null
     },
     "colors": {
@@ -3786,6 +3786,7 @@
       },
       "birthday": "February 8",
       "heightCm": 144,
+      "weightNote": "Slight increase (eating lots to grow big!)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -3803,8 +3804,7 @@
       "realHorse": {
         "active": "1993-1998",
         "record": "4-6-2-15"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3824,7 +3824,7 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-06-19",
       "globalDate": null
     },
     "colors": {
@@ -3856,6 +3856,7 @@
       },
       "birthday": "May 31",
       "heightCm": 145,
+      "weightNote": "Marvelous!",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -3873,8 +3874,7 @@
       "realHorse": {
         "active": "1995-1997",
         "record": "10-2-1-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3894,8 +3894,8 @@
       "Full Armor"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#3D89E9",
@@ -3926,6 +3926,7 @@
       },
       "birthday": "May 22",
       "heightCm": 158,
+      "weightNote": "Slight decrease because today is an unlucky day",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -3943,8 +3944,7 @@
       "realHorse": {
         "active": "1996-2000",
         "record": "6-4-1-11"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -3964,7 +3964,7 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-02-24",
       "globalDate": null
     },
     "colors": {
@@ -3996,6 +3996,7 @@
       },
       "birthday": "April 7",
       "heightCm": 166,
+      "weightNote": "No change",
       "dormitory": "Lives alone",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -4013,8 +4014,7 @@
       "realHorse": {
         "active": "1982-1985",
         "record": "8-3-1-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4034,8 +4034,8 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-08-11",
+      "globalDate": "2025-10-21"
     },
     "colors": {
       "primary": "#46449B",
@@ -4066,6 +4066,7 @@
       },
       "birthday": "March 25",
       "heightCm": 164,
+      "weightNote": "Very slight increase",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -4083,8 +4084,7 @@
       "realHorse": {
         "active": "1999-2001",
         "record": "10-8-2-7"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4104,8 +4104,8 @@
       "Camping"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-11-19",
+      "globalDate": "2025-12-28"
     },
     "colors": {
       "primary": "#19B49E",
@@ -4136,6 +4136,7 @@
       },
       "birthday": "May 6",
       "heightCm": 157,
+      "weightNote": "No change",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -4153,8 +4154,7 @@
       "realHorse": {
         "active": "1996-1999",
         "record": "10-3-1-7"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4175,8 +4175,8 @@
       "Cheerleader"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#28A959",
@@ -4207,6 +4207,7 @@
       },
       "birthday": "April 16",
       "heightCm": 157,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -4224,8 +4225,7 @@
       "realHorse": {
         "active": "1990-1996",
         "record": "7-6-8-20"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4246,8 +4246,8 @@
       "Cheerleader"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2021-02-24",
+      "globalDate": "2025-06-26"
     },
     "colors": {
       "primary": "#0E9451",
@@ -4278,6 +4278,7 @@
       },
       "birthday": "April 28",
       "heightCm": 159,
+      "weightNote": "Perfect",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -4295,8 +4296,7 @@
       "realHorse": {
         "active": "1997-2000",
         "record": "6-4-4-13"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4316,8 +4316,8 @@
       "Sports Festival"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-02-24",
+      "globalDate": "2026-03-12"
     },
     "colors": {
       "primary": "#0F8DCE",
@@ -4348,6 +4348,7 @@
       },
       "birthday": "May 7",
       "heightCm": 155,
+      "weightNote": "Slightly up (feeling snackish)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -4365,8 +4366,7 @@
       "realHorse": {
         "active": "1991-1995",
         "record": "8-2-2-20"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4386,7 +4386,7 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-02-24",
       "globalDate": null
     },
     "colors": {
@@ -4418,6 +4418,7 @@
       },
       "birthday": "April 16",
       "heightCm": 163,
+      "weightNote": "Perfect form",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -4435,8 +4436,7 @@
       "realHorse": {
         "active": "1989-1993",
         "record": "9-8-5-29"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4456,8 +4456,8 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-05-20",
+      "globalDate": "2026-05-10"
     },
     "colors": {
       "primary": "#27C79C",
@@ -4488,6 +4488,7 @@
       },
       "birthday": "March 21",
       "heightCm": 160,
+      "weightNote": "Slightly down",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -4505,8 +4506,7 @@
       "realHorse": {
         "active": "1989-1994",
         "record": "9-5-2-22"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4526,8 +4526,8 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2023-01-20",
+      "globalDate": "2026-11-05"
     },
     "colors": {
       "primary": "#5B64D5",
@@ -4558,6 +4558,7 @@
       },
       "birthday": "April 10",
       "heightCm": 156,
+      "weightNote": "Wahey!",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -4575,8 +4576,7 @@
       "realHorse": {
         "active": "1989-1992",
         "record": "10-6-1-18"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4595,7 +4595,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-02-24",
       "globalDate": null
     },
     "colors": {
@@ -4627,6 +4627,7 @@
       },
       "birthday": "April 13",
       "heightCm": 146,
+      "weightNote": "Unweighable",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -4644,8 +4645,7 @@
       "realHorse": {
         "active": "1990-1996",
         "record": "6-2-0-27"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4666,8 +4666,8 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-03-07",
+      "globalDate": "2026-03-22"
     },
     "colors": {
       "primary": "#94BF01",
@@ -4698,6 +4698,7 @@
       },
       "birthday": "January 30",
       "heightCm": 158,
+      "weightNote": "Same as before, okay?",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -4715,8 +4716,7 @@
       "realHorse": {
         "active": "2015-2018",
         "record": "8-1-3-6"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4737,8 +4737,8 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-02-24",
+      "globalDate": "2026-03-12"
     },
     "colors": {
       "primary": "#5A6065",
@@ -4769,6 +4769,7 @@
       },
       "birthday": "March 10",
       "heightCm": 162,
+      "weightNote": "I'm a growing Uma!",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -4786,8 +4787,7 @@
       "realHorse": {
         "active": "2015-2018",
         "record": "12-2-4-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4807,8 +4807,8 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-01-20",
+      "globalDate": "2026-02-11"
     },
     "colors": {
       "primary": "#F9879D",
@@ -4839,6 +4839,7 @@
       },
       "birthday": "February 19",
       "heightCm": 156,
+      "weightNote": "Slightly down",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -4856,8 +4857,7 @@
       "realHorse": {
         "active": "1987-1989",
         "record": "5-1-1-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4877,7 +4877,7 @@
       "Twinkle Legends"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-07-21",
       "globalDate": null
     },
     "colors": {
@@ -4909,6 +4909,7 @@
       },
       "birthday": "March 26",
       "heightCm": 167,
+      "weightNote": "Couldn't care less",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -4926,8 +4927,7 @@
       "realHorse": {
         "active": "1984-1988",
         "record": "4-4-2-16"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -4947,8 +4947,8 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-02-08",
+      "globalDate": "2026-02-25"
     },
     "colors": {
       "primary": "#28BAA5",
@@ -4979,6 +4979,7 @@
       },
       "birthday": "March 28",
       "heightCm": 162,
+      "weightNote": "It's a secret ♪",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -4996,8 +4997,7 @@
       "realHorse": {
         "active": "1988-1991",
         "record": "4-3-2-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5017,8 +5017,8 @@
       "Warfare"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-04-19",
+      "globalDate": "2026-04-20"
     },
     "colors": {
       "primary": "#DA483A",
@@ -5049,6 +5049,7 @@
       },
       "birthday": "April 11",
       "heightCm": 159,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5066,8 +5067,7 @@
       "realHorse": {
         "active": "1988-1990",
         "record": "8-4-3-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5086,7 +5086,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-02-14",
       "globalDate": null
     },
     "colors": {
@@ -5118,6 +5118,7 @@
       },
       "birthday": "April 6",
       "heightCm": 160,
+      "weightNote": "Gaining weight",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -5134,8 +5135,7 @@
       "realHorse": {
         "active": "1997-2001",
         "record": "5-0-1-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5156,8 +5156,8 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-03-18",
+      "globalDate": "2026-03-26"
     },
     "colors": {
       "primary": "#45C5C1",
@@ -5188,6 +5188,7 @@
       },
       "birthday": "April 19",
       "heightCm": 157,
+      "weightNote": "Gained a bit of weight (I did eat a lot!)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5205,8 +5206,7 @@
       "realHorse": {
         "active": "1996-2000",
         "record": "8-8-3-6"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5219,13 +5219,13 @@
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/daring-tact.webp",
     "casualImage": null,
     "costumes": [
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-11-16",
       "globalDate": null
     },
     "colors": {
@@ -5257,6 +5257,7 @@
       },
       "birthday": "April 15",
       "heightCm": 158,
+      "weightNote": "Natural fluctuations",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -5274,8 +5275,7 @@
       "realHorse": {
         "active": "2019-2022",
         "record": "5-1-3-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5295,7 +5295,7 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-04-10",
       "globalDate": null
     },
     "colors": {
@@ -5327,6 +5327,7 @@
       },
       "birthday": "May 8",
       "heightCm": 162,
+      "weightNote": "No problem!",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5343,8 +5344,7 @@
       "realHorse": {
         "active": "1994-1997",
         "record": "9-5-4-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5365,7 +5365,7 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-08-24",
       "globalDate": null
     },
     "colors": {
@@ -5397,6 +5397,7 @@
       },
       "birthday": "April 4",
       "heightCm": 166,
+      "weightNote": "Ideal",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5414,8 +5415,7 @@
       "realHorse": {
         "active": "1998-2002",
         "record": "8-6-8-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5435,8 +5435,8 @@
       "Valentine"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-10-19",
+      "globalDate": "2026-09-01"
     },
     "colors": {
       "primary": "#5192C1",
@@ -5467,6 +5467,7 @@
       },
       "birthday": "May 27",
       "heightCm": 154,
+      "weightNote": "Light as the wind",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -5483,8 +5484,7 @@
       "realHorse": {
         "active": "1991-1993",
         "record": "8-5-2-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5503,7 +5503,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-01-20",
       "globalDate": null
     },
     "colors": {
@@ -5535,6 +5535,7 @@
       },
       "birthday": "May 1",
       "heightCm": 161,
+      "weightNote": "Right on target",
       "dormitory": "Lives alone",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5552,8 +5553,7 @@
       "realHorse": {
         "active": "2006-2012",
         "record": "11-14-2-12"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5573,7 +5573,7 @@
       "Onsen"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-03-12",
       "globalDate": null
     },
     "colors": {
@@ -5605,6 +5605,7 @@
       },
       "birthday": "March 9",
       "heightCm": 164,
+      "weightNote": "Classified",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5622,8 +5623,7 @@
       "realHorse": {
         "active": "2009-2012",
         "record": "10-5-1-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5642,7 +5642,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-09-09",
       "globalDate": null
     },
     "colors": {
@@ -5674,6 +5674,7 @@
       },
       "birthday": "April 22",
       "heightCm": 153,
+      "weightNote": "Like I'd tell you!",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5691,8 +5692,7 @@
       "realHorse": {
         "active": "2008-2013",
         "record": "17-10-3-10"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5712,7 +5712,7 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-05-20",
       "globalDate": null
     },
     "colors": {
@@ -5744,6 +5744,7 @@
       },
       "birthday": "April 12",
       "heightCm": 156,
+      "weightNote": "Still growing",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5761,8 +5762,7 @@
       "realHorse": {
         "active": "1993-1994",
         "record": "8-2-0-1"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5782,7 +5782,7 @@
       "Halloween"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-03-20",
       "globalDate": null
     },
     "colors": {
@@ -5814,6 +5814,7 @@
       },
       "birthday": "January 21",
       "heightCm": 170,
+      "weightNote": "Overwhelming",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5830,8 +5831,7 @@
       "realHorse": {
         "active": "2001-2003",
         "record": "8-2-4-1"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5851,7 +5851,7 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-05-19",
       "globalDate": null
     },
     "colors": {
@@ -5883,6 +5883,7 @@
       },
       "birthday": "May 4",
       "heightCm": 166,
+      "weightNote": "Perfect",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5899,8 +5900,7 @@
       "realHorse": {
         "active": "2001-2002",
         "record": "5-1-2-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5920,7 +5920,7 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-03-10",
       "globalDate": null
     },
     "colors": {
@@ -5952,6 +5952,7 @@
       },
       "birthday": "April 15",
       "heightCm": 141,
+      "weightNote": "Making splendid progress",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -5968,8 +5969,7 @@
       "realHorse": {
         "active": "1990-1993",
         "record": "6-6-1-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -5989,7 +5989,7 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-10-19",
       "globalDate": null
     },
     "colors": {
@@ -6021,6 +6021,7 @@
       },
       "birthday": "April 9",
       "heightCm": 165,
+      "weightNote": "Enviably ideal",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -6037,8 +6038,7 @@
       "realHorse": {
         "active": "1985-1986",
         "record": "9-0-0-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6058,8 +6058,8 @@
       "Valentine"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-10-11",
+      "globalDate": "2026-08-25"
     },
     "colors": {
       "primary": "#CF4436",
@@ -6090,6 +6090,7 @@
       },
       "birthday": "March 5",
       "heightCm": 152,
+      "weightNote": "??? carrots' worth",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -6106,8 +6107,7 @@
       "realHorse": {
         "active": "2006-2008",
         "record": "5-2-0-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6127,7 +6127,7 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-12-11",
       "globalDate": null
     },
     "colors": {
@@ -6159,6 +6159,7 @@
       },
       "birthday": "March 10",
       "heightCm": 163,
+      "weightNote": "That's a secret",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -6175,8 +6176,7 @@
       "realHorse": {
         "active": "2014-2018",
         "record": "7-1-1-11"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6196,7 +6196,7 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-12-20",
       "globalDate": null
     },
     "colors": {
@@ -6228,6 +6228,7 @@
       },
       "birthday": "March 14",
       "heightCm": 160,
+      "weightNote": "Stability: Good",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -6244,8 +6245,7 @@
       "realHorse": {
         "active": "2014-2019",
         "record": "7-7-7-12"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6264,7 +6264,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-05-12",
       "globalDate": null
     },
     "colors": {
@@ -6296,6 +6296,7 @@
       },
       "birthday": "March 5",
       "heightCm": 158,
+      "weightNote": "Precise",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -6313,8 +6314,7 @@
       "realHorse": {
         "active": "2011-2014",
         "record": "5-5-2-9"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6334,7 +6334,7 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-01-19",
       "globalDate": null
     },
     "colors": {
@@ -6366,6 +6366,7 @@
       },
       "birthday": "April 9",
       "heightCm": 156,
+      "weightNote": "Steadily on the low side",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -6383,8 +6384,7 @@
       "realHorse": {
         "active": "2015-2018",
         "record": "4-6-0-7"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6403,7 +6403,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-10-18",
       "globalDate": null
     },
     "colors": {
@@ -6435,6 +6435,7 @@
       },
       "birthday": "April 19",
       "heightCm": 163,
+      "weightNote": "Not confident",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -6452,8 +6453,7 @@
       "realHorse": {
         "active": "2000-2005",
         "record": "6-6-0-14"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6473,7 +6473,7 @@
       "Alt Version"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-09-20",
       "globalDate": null
     },
     "colors": {
@@ -6505,6 +6505,7 @@
       },
       "birthday": "March 16",
       "heightCm": 156,
+      "weightNote": "Slim",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -6521,8 +6522,7 @@
       "realHorse": {
         "active": "1991-1991",
         "record": "5-2-1-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6542,7 +6542,7 @@
       "Cheerleader"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-06-13",
       "globalDate": null
     },
     "colors": {
@@ -6574,6 +6574,7 @@
       },
       "birthday": "May 7",
       "heightCm": 158,
+      "weightNote": "Dunno",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -6590,8 +6591,7 @@
       "realHorse": {
         "active": "2000-2002",
         "record": "5-3-2-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6610,7 +6610,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-09-19",
       "globalDate": null
     },
     "colors": {
@@ -6642,6 +6642,7 @@
       },
       "birthday": "April 26",
       "heightCm": 156,
+      "weightNote": "Solid form",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -6658,8 +6659,7 @@
       "tailFact": "Her grooming brush is a master artisan's little-known masterpiece",
       "realHorse": {
         "record": "10-3-5-10"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6678,7 +6678,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-03-21",
       "globalDate": null
     },
     "colors": {
@@ -6710,6 +6710,7 @@
       },
       "birthday": "June 4",
       "heightCm": 160,
+      "weightNote": "A little out of shape?",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -6727,8 +6728,7 @@
       "realHorse": {
         "active": "2002-2004",
         "record": "3-1-0-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6747,7 +6747,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-08-24",
       "globalDate": null
     },
     "colors": {
@@ -6779,6 +6779,7 @@
       },
       "birthday": "May 2",
       "heightCm": 153,
+      "weightNote": "Alluring",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -6796,8 +6797,7 @@
       "realHorse": {
         "active": "2002-2005",
         "record": "5-2-1-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6817,8 +6817,8 @@
       "Parade"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-08-19",
+      "globalDate": "2026-07-16"
     },
     "colors": {
       "primary": "#EEB42A",
@@ -6849,6 +6849,7 @@
       },
       "birthday": "March 24",
       "heightCm": 165,
+      "weightNote": "That's a secret ☆",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -6865,8 +6866,7 @@
       "realHorse": {
         "active": "2012-2017",
         "record": "16-3-3-11"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6886,8 +6886,8 @@
       "Summer Trip"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2023-01-10",
+      "globalDate": "2026-10-24"
     },
     "colors": {
       "primary": "#D94149",
@@ -6918,6 +6918,7 @@
       },
       "birthday": "May 26",
       "heightCm": 162,
+      "weightNote": "No change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -6934,8 +6935,7 @@
       "realHorse": {
         "active": "2011-2016",
         "record": "17-5-7-10"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -6955,8 +6955,8 @@
       "Onsen"
     ],
     "release": {
-      "jpDate": "",
-      "globalDate": null
+      "jpDate": "2022-11-17",
+      "globalDate": "2026-09-24"
     },
     "colors": {
       "primary": "#D85081",
@@ -6987,6 +6987,7 @@
       },
       "birthday": "March 14",
       "heightCm": 159,
+      "weightNote": "Wandering all over",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -7003,8 +7004,7 @@
       "realHorse": {
         "active": "2009-2015",
         "record": "13-10-8-17"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7024,7 +7024,7 @@
       "Valentine"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-04-19",
       "globalDate": null
     },
     "colors": {
@@ -7056,6 +7056,7 @@
       },
       "birthday": "April 12",
       "heightCm": 161,
+      "weightNote": "Benissimo!",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7073,8 +7074,7 @@
       "realHorse": {
         "active": "2013-2018",
         "record": "2-8-1-19"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7093,7 +7093,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-02-14",
       "globalDate": null
     },
     "colors": {
@@ -7125,6 +7125,7 @@
       },
       "birthday": "March 10",
       "heightCm": 159,
+      "weightNote": "The aura of the strongest",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7142,8 +7143,7 @@
       "realHorse": {
         "active": "1992-1996",
         "record": "3-9-7-9"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7163,7 +7163,7 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-07-10",
       "globalDate": null
     },
     "colors": {
@@ -7195,6 +7195,7 @@
       },
       "birthday": "April 24",
       "heightCm": 165,
+      "weightNote": "Ace tier",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -7211,8 +7212,7 @@
       "realHorse": {
         "active": "1982-1984",
         "record": "10-4-1-7"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7232,7 +7232,7 @@
       "Autumn"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-04-19",
       "globalDate": null
     },
     "colors": {
@@ -7264,6 +7264,7 @@
       },
       "birthday": "May 21",
       "heightCm": 160,
+      "weightNote": "A cosmic mystery",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -7281,8 +7282,7 @@
       "realHorse": {
         "active": "2002-2004",
         "record": "7-0-3-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7302,7 +7302,7 @@
       "Alt Version"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-05-10",
       "globalDate": null
     },
     "colors": {
@@ -7334,6 +7334,7 @@
       },
       "birthday": "March 31",
       "heightCm": 156,
+      "weightNote": "Average",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -7351,8 +7352,7 @@
       "realHorse": {
         "active": "2001-2005",
         "record": "6-3-4-15"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7372,7 +7372,7 @@
       "Ballroom"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2023-11-20",
       "globalDate": null
     },
     "colors": {
@@ -7404,6 +7404,7 @@
       },
       "birthday": "March 16",
       "heightCm": 170,
+      "weightNote": "Doesn't bother me",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -7421,8 +7422,7 @@
       "realHorse": {
         "active": "2000-2006",
         "record": "12-6-7-17"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7442,7 +7442,7 @@
       "Claret Nosferatu"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-02-24",
       "globalDate": null
     },
     "colors": {
@@ -7474,6 +7474,7 @@
       },
       "birthday": "March 22",
       "heightCm": 166,
+      "weightNote": "Amazing form",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7491,8 +7492,7 @@
       "realHorse": {
         "active": "2014-2016",
         "record": "5-4-0-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7512,7 +7512,7 @@
       "Alt Version"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-03-21",
       "globalDate": null
     },
     "colors": {
@@ -7544,6 +7544,7 @@
       },
       "birthday": "April 4",
       "heightCm": 157,
+      "weightNote": "Warm and fuzzy",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7561,8 +7562,7 @@
       "realHorse": {
         "active": "2004-2006",
         "record": "6-3-2-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7582,7 +7582,7 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-09-10",
       "globalDate": null
     },
     "colors": {
@@ -7614,6 +7614,7 @@
       },
       "birthday": "March 31",
       "heightCm": 167,
+      "weightNote": "Slight decrease (dieting before a race)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7631,8 +7632,7 @@
       "realHorse": {
         "active": "2004-2005",
         "record": "5-1-0-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7652,7 +7652,7 @@
       "On the Wings of Dreams"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-11-18",
       "globalDate": null
     },
     "colors": {
@@ -7684,6 +7684,7 @@
       },
       "birthday": "February 4",
       "heightCm": 162,
+      "weightNote": "Regular as clockwork",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7701,8 +7702,7 @@
       "realHorse": {
         "active": "2004-2006",
         "record": "4-4-2-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7721,7 +7721,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-05-11",
       "globalDate": null
     },
     "colors": {
@@ -7753,6 +7753,7 @@
       },
       "birthday": "March 9",
       "heightCm": 165,
+      "weightNote": "Bold",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7770,8 +7771,7 @@
       "realHorse": {
         "active": "2004-2008",
         "record": "4-4-4-14"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7791,7 +7791,7 @@
       "Summer"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-07-22",
       "globalDate": null
     },
     "colors": {
@@ -7823,6 +7823,7 @@
       },
       "birthday": "February 27",
       "heightCm": 165,
+      "weightNote": "Looking good♡",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7840,8 +7841,7 @@
       "realHorse": {
         "active": "2005-2007",
         "record": "4-4-4-9"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7860,7 +7860,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-11-19",
       "globalDate": null
     },
     "colors": {
@@ -7892,6 +7892,7 @@
       },
       "birthday": "March 14",
       "heightCm": 159,
+      "weightNote": "Slight decrease (pre-race adjustments)",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -7909,8 +7910,7 @@
       "realHorse": {
         "active": "2008-2011",
         "record": "9-8-3-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7929,7 +7929,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-02-24",
       "globalDate": null
     },
     "colors": {
@@ -7961,6 +7961,7 @@
       },
       "birthday": "May 14",
       "heightCm": 165,
+      "weightNote": "A golden glow",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -7978,8 +7979,7 @@
       "realHorse": {
         "active": "2010-2013",
         "record": "12-6-1-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -7999,7 +7999,7 @@
       "Wedding"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-08-24",
       "globalDate": null
     },
     "colors": {
@@ -8031,6 +8031,7 @@
       },
       "birthday": "February 20",
       "heightCm": 167,
+      "weightNote": "Powerful",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -8048,8 +8049,7 @@
       "realHorse": {
         "active": "2011-2014",
         "record": "10-4-1-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8068,7 +8068,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-12-10",
       "globalDate": null
     },
     "colors": {
@@ -8100,6 +8100,7 @@
       },
       "birthday": "April 10",
       "heightCm": 159,
+      "weightNote": "Gaining weight",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -8117,8 +8118,7 @@
       "realHorse": {
         "active": "2010-2015",
         "record": "4-7-2-10"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8137,7 +8137,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-04-20",
       "globalDate": null
     },
     "colors": {
@@ -8169,6 +8169,7 @@
       },
       "birthday": "April 30",
       "heightCm": 165,
+      "weightNote": "Amazing form",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -8185,8 +8186,7 @@
       "tailFact": "She can trim it like a professional",
       "realHorse": {
         "record": "8-1-3-9"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8206,7 +8206,7 @@
       "Christmas"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-06-26",
       "globalDate": null
     },
     "colors": {
@@ -8238,6 +8238,7 @@
       },
       "birthday": "February 24",
       "heightCm": 144,
+      "weightNote": "Unknown",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -8255,8 +8256,7 @@
       "realHorse": {
         "active": "2006-2011",
         "record": "9-3-5-14"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8275,7 +8275,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-07-19",
       "globalDate": null
     },
     "colors": {
@@ -8307,6 +8307,7 @@
       },
       "birthday": "May 3",
       "heightCm": 159,
+      "weightNote": "Growing at top speed",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -8324,8 +8325,7 @@
       "realHorse": {
         "active": "2000-2005",
         "record": "9-4-7-16"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8345,7 +8345,7 @@
       "Décoration Sacrée"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-09-20",
       "globalDate": null
     },
     "colors": {
@@ -8377,6 +8377,7 @@
       },
       "birthday": "May 25",
       "heightCm": 162,
+      "weightNote": "Faithfully maintained",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -8394,8 +8395,7 @@
       "realHorse": {
         "active": "2001-2005",
         "record": "8-4-1-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8415,7 +8415,7 @@
       "New Year"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2024-10-11",
       "globalDate": null
     },
     "colors": {
@@ -8447,6 +8447,7 @@
       },
       "birthday": "April 11",
       "heightCm": 166,
+      "weightNote": "Just as declared",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -8464,8 +8465,7 @@
       "realHorse": {
         "active": "1995-1997",
         "record": "7-2-3-1"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8485,7 +8485,7 @@
       "Violet Flame of Fortitude"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-04-21",
       "globalDate": null
     },
     "colors": {
@@ -8517,6 +8517,7 @@
       },
       "birthday": "April 20",
       "heightCm": 171,
+      "weightNote": "Monstrous",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -8534,8 +8535,7 @@
       "realHorse": {
         "active": "2011-2015",
         "record": "7-2-0-9"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8554,7 +8554,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-02-24",
       "globalDate": null
     },
     "colors": {
@@ -8586,6 +8586,7 @@
       },
       "birthday": "March 10",
       "heightCm": 163,
+      "weightNote": "Perfect, of course",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -8603,8 +8604,7 @@
       "realHorse": {
         "active": "2017-2020",
         "record": "11-2-1-1"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8623,7 +8623,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-04-10",
       "globalDate": null
     },
     "colors": {
@@ -8655,6 +8655,7 @@
       },
       "birthday": "April 3",
       "heightCm": 162,
+      "weightNote": "Graceful progress",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -8672,8 +8673,7 @@
       "realHorse": {
         "active": "2017-2020",
         "record": "7-4-3-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8692,7 +8692,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-03-11",
       "globalDate": null
     },
     "colors": {
@@ -8724,6 +8724,7 @@
       },
       "birthday": "January 24",
       "heightCm": 160,
+      "weightNote": "Growing by about 10 miles!",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -8741,8 +8742,7 @@
       "realHorse": {
         "active": "2018-2021",
         "record": "9-2-2-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8762,7 +8762,7 @@
       "Beyond Dreams"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-05-21",
       "globalDate": null
     },
     "colors": {
@@ -8794,6 +8794,7 @@
       },
       "birthday": "March 26",
       "heightCm": 158,
+      "weightNote": "Members-only info",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -8811,8 +8812,7 @@
       "realHorse": {
         "active": "2018-2021",
         "record": "8-2-3-3"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8831,7 +8831,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-06-13",
       "globalDate": null
     },
     "colors": {
@@ -8863,6 +8863,7 @@
       },
       "birthday": "March 6",
       "heightCm": 152,
+      "weightNote": "Historic",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -8880,8 +8881,7 @@
       "realHorse": {
         "active": "2018-2021",
         "record": "8-3-4-2"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8900,7 +8900,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-06-15",
       "globalDate": null
     },
     "colors": {
@@ -8932,6 +8932,7 @@
       },
       "birthday": "April 23",
       "heightCm": 153,
+      "weightNote": "Harmonious progress",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -8949,8 +8950,7 @@
       "realHorse": {
         "active": "2018-2021",
         "record": "2-7-3-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -8969,7 +8969,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2025-12-21",
       "globalDate": null
     },
     "colors": {
@@ -9001,6 +9001,7 @@
       },
       "birthday": "March 24",
       "heightCm": 142,
+      "weightNote": "Doesn't gain weight no matter how much she eats",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -9017,8 +9018,7 @@
       "tailFact": "Somehow stays silky no matter what environment it's exposed to",
       "realHorse": {
         "record": "7-12-8-23"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9037,7 +9037,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-05-20",
       "globalDate": null
     },
     "colors": {
@@ -9069,6 +9069,7 @@
       },
       "birthday": "April 19",
       "heightCm": 160,
+      "weightNote": "A sacred secret",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -9085,8 +9086,7 @@
       "tailFact": "She cleanses it with cold water even in winter",
       "realHorse": {
         "record": "4-3-3-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9105,7 +9105,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-01-19",
       "globalDate": null
     },
     "colors": {
@@ -9137,6 +9137,7 @@
       },
       "birthday": "May 13",
       "heightCm": 166,
+      "weightNote": "Adjustments underway to great acclaim!",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -9153,8 +9154,7 @@
       "tailFact": "She unconsciously fiddles with it while drawing manga pages",
       "realHorse": {
         "record": "4-6-6-17"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9173,7 +9173,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-08-24",
       "globalDate": null
     },
     "colors": {
@@ -9205,6 +9205,7 @@
       },
       "birthday": "February 11",
       "heightCm": 159,
+      "weightNote": "Fateful",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -9221,8 +9222,7 @@
       "tailFact": "She uses the same deep-sea water shampoo as Cesario",
       "realHorse": {
         "record": "6-2-1-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9241,7 +9241,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-03-19",
       "globalDate": null
     },
     "colors": {
@@ -9273,6 +9273,7 @@
       },
       "birthday": "March 31",
       "heightCm": 161,
+      "weightNote": "Slight increase",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -9289,8 +9290,7 @@
       "tailFact": "She ties it up with a turquoise-adorned hair tie",
       "realHorse": {
         "record": "8-1-2-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9303,13 +9303,13 @@
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/rose-kingdom.webp",
     "casualImage": null,
     "costumes": [
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-09-18",
       "globalDate": null
     },
     "colors": {
@@ -9341,6 +9341,7 @@
       },
       "birthday": "May 10",
       "heightCm": 155,
+      "weightNote": "Regal form",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -9357,8 +9358,7 @@
       "tailFact": "Gives off the scent of roses when it flutters in the wind",
       "realHorse": {
         "record": "6-2-3-14"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9377,7 +9377,7 @@
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-07-21",
       "globalDate": null
     },
     "colors": {
@@ -9409,6 +9409,7 @@
       },
       "birthday": "May 15",
       "heightCm": 160,
+      "weightNote": "Didn't show up for measurements",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -9425,8 +9426,7 @@
       "tailFact": "Often has marks from her sleeping bag",
       "realHorse": {
         "record": "8-2-4-6"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9439,13 +9439,13 @@
     "baseRarity": 3,
     "isPlayable": true,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/phalaenopsis.webp",
     "casualImage": null,
     "costumes": [
       "Original"
     ],
     "release": {
-      "jpDate": "",
+      "jpDate": "2026-09-11",
       "globalDate": null
     },
     "colors": {
@@ -9477,6 +9477,7 @@
       },
       "birthday": "April 4",
       "heightCm": 151,
+      "weightNote": "A dazzling change",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -9492,8 +9493,7 @@
       "tailFact": "She always ties it up with a motoyui hair cord before bed",
       "realHorse": {
         "record": "7-1-1-7"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9506,7 +9506,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/samson-big.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -9544,6 +9544,7 @@
       },
       "birthday": "April 14",
       "heightCm": 143,
+      "weightNote": "",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [],
@@ -9556,8 +9557,7 @@
       "realHorse": {
         "active": "1993-1997",
         "record": "4-4-3-24"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9570,7 +9570,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/sakura-chitose-o.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -9608,6 +9608,7 @@
       },
       "birthday": "May 11",
       "heightCm": 164,
+      "weightNote": "",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -9622,8 +9623,7 @@
       },
       "realHorse": {
         "record": "9-3-3-6"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9636,7 +9636,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/blast-onepiece.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -9674,6 +9674,7 @@
       },
       "birthday": "April 2",
       "heightCm": 174,
+      "weightNote": "",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -9689,8 +9690,7 @@
       "realHorse": {
         "active": "2017-2021",
         "record": "7-0-1-10"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9703,7 +9703,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/forever-young.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -9741,6 +9741,7 @@
       },
       "birthday": "February 24",
       "heightCm": 167,
+      "weightNote": "",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Senior Division",
       "secrets": [
@@ -9755,8 +9756,7 @@
       },
       "realHorse": {
         "record": "11-1-3-0"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9807,6 +9807,7 @@
       },
       "birthday": "March 7",
       "heightCm": 165,
+      "weightNote": "",
       "dormitory": "",
       "schoolDivision": "",
       "secrets": [
@@ -9814,8 +9815,7 @@
       ],
       "realHorse": {
         "record": "4-1-1-5"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9828,7 +9828,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/marche-lorraine.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -9866,6 +9866,7 @@
       },
       "birthday": "February 4",
       "heightCm": 157,
+      "weightNote": "",
       "dormitory": "Ritto Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -9880,8 +9881,7 @@
       },
       "realHorse": {
         "record": "9-2-2-9"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9894,7 +9894,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/logotype.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -9932,6 +9932,7 @@
       },
       "birthday": "March 10",
       "heightCm": 160,
+      "weightNote": "",
       "dormitory": "",
       "schoolDivision": "",
       "secrets": [
@@ -9946,8 +9947,7 @@
       },
       "realHorse": {
         "record": "6-4-4-16"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -9960,7 +9960,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/efforia.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -9998,6 +9998,7 @@
       },
       "birthday": "March 10",
       "heightCm": 164,
+      "weightNote": "",
       "dormitory": "Miho Dormitory",
       "schoolDivision": "Junior Division",
       "secrets": [
@@ -10011,8 +10012,7 @@
       },
       "realHorse": {
         "record": "6-1-0-4"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -10025,7 +10025,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/titleholder.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -10063,6 +10063,7 @@
       },
       "birthday": "February 10",
       "heightCm": 155,
+      "weightNote": "",
       "dormitory": "",
       "schoolDivision": "",
       "secrets": [
@@ -10076,8 +10077,7 @@
       },
       "realHorse": {
         "record": "7-3-1-8"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -10090,7 +10090,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/win-marilyn.webp",
     "casualImage": null,
     "costumes": [
       "Upcoming"
@@ -10128,13 +10128,13 @@
       },
       "birthday": "May 23",
       "heightCm": 158,
+      "weightNote": "",
       "dormitory": "",
       "schoolDivision": "",
       "secrets": [],
       "realHorse": {
         "record": "6-2-1-13"
-      },
-      "weightNote": ""
+      }
     }
   },
   {
@@ -10147,7 +10147,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/happy-meek.webp",
     "casualImage": null,
     "costumes": [
       "Story NPC"
@@ -10185,12 +10185,12 @@
       },
       "birthday": "March 20",
       "heightCm": 163,
+      "weightNote": "",
       "dormitory": "",
       "schoolDivision": "",
       "secrets": [
         "Did you know? She's really good at tongue twisters."
-      ],
-      "weightNote": ""
+      ]
     }
   },
   {
@@ -10203,7 +10203,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/bitter-glasse.webp",
     "casualImage": null,
     "costumes": [
       "Story NPC"
@@ -10241,12 +10241,12 @@
       },
       "birthday": "April 1",
       "heightCm": 160,
+      "weightNote": "",
       "dormitory": "",
       "schoolDivision": "",
       "secrets": [
         "Did you know? She's popular among foodies for her soba noodle blog."
-      ],
-      "weightNote": ""
+      ]
     }
   },
   {
@@ -10259,7 +10259,7 @@
     "baseRarity": 3,
     "isPlayable": false,
     "isReleasedGlobal": false,
-    "raceImage": "",
+    "raceImage": "/trainees/race/little-cocon.webp",
     "casualImage": null,
     "costumes": [
       "Story NPC"
@@ -10297,12 +10297,12 @@
       },
       "birthday": "March 14",
       "heightCm": 154,
+      "weightNote": "",
       "dormitory": "",
       "schoolDivision": "",
       "secrets": [
         "Did you know? On social media she only posts pics of clothes she's bought or her nails after she's done them."
-      ],
-      "weightNote": ""
+      ]
     }
   }
 ]
