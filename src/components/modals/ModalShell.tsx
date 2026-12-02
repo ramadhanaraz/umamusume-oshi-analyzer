@@ -27,7 +27,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
   onClose,
   children,
   zIndexClass = 'z-[90]',
-  backdropClassName = 'bg-slate-950/60 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-4',
+  backdropClassName = 'bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-2.5 sm:p-4',
   panelClassName = '',
   panelStyle,
   panelRef,
@@ -52,6 +52,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
       {isOpen && (
         <motion.div
           key="modal-backdrop"
+          data-modal-backdrop="true"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.18, ease: 'easeOut' } }}
           exit={{ opacity: 0, transition: { duration: 0.16, ease: 'easeIn' } }}

@@ -116,11 +116,11 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       ariaLabelledBy="oshi-wrapped-modal-title"
-      backdropClassName="bg-slate-950/70 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-4 select-none"
-      panelClassName="relative w-full max-w-5xl bg-[#070b16]/95 light:bg-white/95 backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_28px_90px_rgba(0,0,0,0.85)] light:shadow-2xl flex flex-col max-h-[95vh] my-auto text-slate-100 light:text-slate-900"
+      backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-2.5 sm:p-4 select-none"
+      panelClassName="glass-modal relative w-full max-w-5xl border rounded-3xl overflow-hidden flex flex-col max-h-[95vh] my-auto text-slate-100 light:text-slate-900"
     >
       {/* Top Modal Control Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-slate-50/90 shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-white/60 shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500/25 via-pink-500/25 to-cyan-500/25 light:from-amber-100 light:via-pink-100 light:to-cyan-100 border border-pink-400/40 light:border-pink-200 flex items-center justify-center text-amber-300 light:text-pink-600">
             <Sparkles className="w-4 h-4" />
@@ -132,7 +132,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
             >
               My Oshi Wrapped
             </h2>
-            <p className="text-[11px] text-slate-400 light:text-slate-600">
+            <p className="text-[11px] text-slate-300/80 light:text-slate-600">
               Your Top {wrapped.rankedCount} aura, extremes, era affinity &amp; collector stamp
             </p>
           </div>
@@ -141,7 +141,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           {/* Landscape (900x540) vs Vertical Story (540x900) Toggle */}
           <div
-            className="inline-flex items-center bg-slate-900 light:bg-slate-100 p-1 rounded-xl border border-white/10 light:border-slate-200 text-[11px]"
+            className="inline-flex items-center bg-slate-950/45 light:bg-slate-100 p-1 rounded-xl border border-white/10 light:border-slate-200 text-[11px]"
             role="group"
             aria-label="Wrapped card layout format"
           >
@@ -152,12 +152,12 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
               className={`relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 format === 'landscape'
                   ? 'text-white'
-                  : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                  : 'text-slate-300 light:text-slate-600 hover:text-white light:hover:text-slate-900'
               }`}
             >
               {format === 'landscape' && (
                 <motion.span
-                  layoutId="wrappedFormatPill"
+                  layoutId="wrapped-format-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                   className="absolute inset-0 rounded-lg bg-pink-600 shadow-sm"
                 />
@@ -172,12 +172,12 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
               className={`relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 format === 'story'
                   ? 'text-white'
-                  : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                  : 'text-slate-300 light:text-slate-600 hover:text-white light:hover:text-slate-900'
               }`}
             >
               {format === 'story' && (
                 <motion.span
-                  layoutId="wrappedFormatPill"
+                  layoutId="wrapped-format-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                   className="absolute inset-0 rounded-lg bg-cyan-600 shadow-sm"
                 />

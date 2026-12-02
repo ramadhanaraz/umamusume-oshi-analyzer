@@ -232,15 +232,15 @@ export const ScratchSecretCard: React.FC<ScratchSecretCardProps> = ({
   return (
     <li
       ref={containerRef}
-      className="relative flex items-center rounded-2xl bg-white/[0.04] backdrop-blur-md border border-amber-400/25 overflow-hidden select-none min-h-[56px]"
+      className="relative flex items-center rounded-2xl bg-white/[0.04] light:bg-white/85 backdrop-blur-md border border-amber-400/25 light:border-amber-300/80 overflow-hidden select-none min-h-[56px]"
     >
       {/* Revealed Secret Layer (Y-axis centered) */}
       <div
-        className={`w-full px-3.5 py-3 text-xs text-slate-100 leading-relaxed flex items-center gap-3 transition-opacity duration-300 ${
+        className={`w-full px-3.5 py-3 text-xs text-slate-100 light:text-slate-800 leading-relaxed flex items-center gap-3 transition-opacity duration-300 ${
           isRevealed ? 'opacity-100' : 'opacity-90'
         }`}
       >
-        <span className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-black flex items-center justify-center shrink-0">
+        <span className="w-6 h-6 rounded-lg bg-amber-500/20 light:bg-amber-100 border border-amber-400/40 light:border-amber-300 text-amber-300 light:text-amber-800 text-[11px] font-black flex items-center justify-center shrink-0">
           {index + 1}
         </span>
         <span className={`leading-snug ${isRevealed ? '' : 'select-none'}`}>{secret}</span>

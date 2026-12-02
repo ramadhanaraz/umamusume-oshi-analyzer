@@ -138,17 +138,18 @@ export function getUmaBioBannerStyle(primary?: string, secondary?: string): CSSP
 
 /**
  * Luminous Tracen Daylight two-color frosted glass wash for Light Mode OshiBioModal.
+ * Mirrors the translucent character-tinted glassmorphism of Dark Mode instead of washing out to solid white.
  */
 export function getUmaBioLightGlassStyle(primary?: string, secondary?: string): CSSProperties {
   const p = primary || '#EC4899';
   const s = secondary || '#6366F1';
 
   return {
-    backgroundColor: 'rgba(255, 255, 255, 0.96)',
+    backgroundColor: 'rgba(248, 250, 252, 0.64)',
     backgroundImage: [
-      `radial-gradient(ellipse 68% 36% at 10% 0%, ${hexToRgba(p, 0.14, '#EC4899')} 0%, transparent 62%)`,
-      `radial-gradient(ellipse 65% 40% at 92% 100%, ${hexToRgba(s, 0.13, '#6366F1')} 0%, transparent 66%)`,
-      `linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, rgba(255, 255, 255, 0.98) 42%, rgba(248, 250, 252, 0.96) 100%)`,
+      `radial-gradient(ellipse 75% 50% at 12% 4%, ${hexToRgba(p, 0.28, '#EC4899')} 0%, transparent 66%)`,
+      `radial-gradient(ellipse 70% 50% at 92% 96%, ${hexToRgba(s, 0.24, '#6366F1')} 0%, transparent 68%)`,
+      `linear-gradient(135deg, ${hexToRgba(p, 0.14, '#EC4899')} 0%, rgba(255, 255, 255, 0.44) 52%, ${hexToRgba(s, 0.13, '#6366F1')} 100%)`,
     ].join(', '),
   };
 }
@@ -161,7 +162,7 @@ export function getUmaBioLightBannerStyle(primary?: string, secondary?: string):
   const s = secondary || '#6366F1';
 
   return {
-    backgroundImage: `linear-gradient(120deg, ${hexToRgba(p, 0.14, '#EC4899')} 0%, rgba(248, 250, 252, 0.9) 55%, ${hexToRgba(s, 0.14, '#6366F1')} 100%)`,
+    backgroundImage: `linear-gradient(120deg, ${hexToRgba(p, 0.20, '#EC4899')} 0%, rgba(248, 250, 252, 0.55) 55%, ${hexToRgba(s, 0.18, '#6366F1')} 100%)`,
   };
 }
 

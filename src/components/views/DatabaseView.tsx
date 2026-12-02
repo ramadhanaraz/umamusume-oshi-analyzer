@@ -288,9 +288,10 @@ const DatabaseTraineeCard = React.memo<DatabaseTraineeCardProps>(function Databa
                 aAptitudeTags.map((tag) => (
                   <span
                     key={tag.label}
-                    className="px-1.5 py-0.5 rounded-md bg-orange-500/20 light:bg-orange-100 border border-orange-400/40 light:border-orange-300 text-orange-200 light:text-orange-800 text-[9.5px] font-black leading-none whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-orange-500/20 light:bg-orange-100 border border-orange-400/40 light:border-orange-300 text-orange-200 light:text-orange-800 text-[9.5px] font-black leading-none whitespace-nowrap"
                   >
-                    {tag.label}
+                    <span>{tag.label}</span>
+                    <span className="text-[8.5px] font-mono opacity-85">{tag.grade}</span>
                   </span>
                 ))
               ) : (

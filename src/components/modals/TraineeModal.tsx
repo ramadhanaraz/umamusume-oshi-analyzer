@@ -175,8 +175,8 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
       isOpen={effectiveOpen}
       onClose={onClose}
       ariaLabelledBy="select-oshi-modal-title"
-      backdropClassName="bg-slate-950/55 light:bg-slate-900/35 backdrop-blur-sm p-3 sm:p-4"
-      panelClassName="bg-slate-950/95 light:bg-white/95 backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl overflow-hidden text-slate-100 light:text-slate-900 select-none"
+      backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-3 sm:p-4"
+      panelClassName="glass-modal border rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden text-slate-100 light:text-slate-900 select-none"
     >
       {/* Header with Back & Close */}
       <div className="px-4 sm:px-5 py-3.5 border-b border-white/10 light:border-slate-200 flex justify-between items-center bg-white/[0.03] light:bg-slate-50/90 shrink-0">

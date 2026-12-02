@@ -288,7 +288,7 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
               >
                 {active && (
                   <motion.span
-                    layoutId={`presetsApplyModePill-${layoutSuffix}`}
+                    layoutId={`presets-apply-mode-pill-${layoutSuffix}`}
                     transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                     className={`absolute inset-0 rounded-lg shadow-sm ${opt.activeBg}`}
                   />
@@ -670,7 +670,7 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
                     >
                       {active && (
                         <motion.span
-                          layoutId="presetsCopyFormatPill"
+                          layoutId="presets-copy-format-pill"
                           transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                           className="absolute inset-0 rounded-lg bg-cyan-600 shadow-sm"
                         />

@@ -84,8 +84,8 @@ export const CardActionModal: React.FC<CardActionModalProps> = ({
       isOpen={effectiveOpen && Boolean(displayTrainee)}
       onClose={onClose}
       ariaLabelledBy="card-action-modal-title"
-      backdropClassName="bg-slate-950/55 light:bg-slate-900/35 backdrop-blur-sm p-4"
-      panelClassName="bg-slate-950/92 light:bg-white/95 backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl w-full max-w-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl overflow-hidden select-none"
+      backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-4"
+      panelClassName="glass-modal border rounded-3xl w-full max-w-md overflow-hidden select-none"
     >
       {displayTrainee && (
         <>

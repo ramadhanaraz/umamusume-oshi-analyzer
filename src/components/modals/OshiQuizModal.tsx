@@ -313,8 +313,8 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       ariaLabelledBy="oshi-quiz-modal-title"
-      backdropClassName="bg-slate-950/70 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-4 select-none"
-      panelClassName="relative w-full max-w-2xl bg-[#070b16]/95 light:bg-white/95 backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_28px_90px_rgba(0,0,0,0.85)] light:shadow-2xl flex flex-col max-h-[94vh] my-auto text-slate-100 light:text-slate-900"
+      backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-2.5 sm:p-4 select-none"
+      panelClassName="glass-modal relative w-full max-w-2xl border rounded-3xl overflow-hidden flex flex-col max-h-[94vh] my-auto text-slate-100 light:text-slate-900"
     >
       {/* Top Modal Header + Precision Stopwatch HUD */}
       <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-slate-50/90 flex flex-wrap items-center justify-between gap-2.5 shrink-0">

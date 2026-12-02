@@ -112,11 +112,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       ariaLabelledBy="settings-modal-title"
-      backdropClassName="bg-slate-950/60 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-4 select-none"
-      panelClassName="w-full max-w-5xl max-h-[92vh] bg-[#090e1c]/95 light:bg-white/95 backdrop-blur-2xl border border-slate-700/80 light:border-slate-200 rounded-3xl shadow-[0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl overflow-hidden flex flex-col text-slate-100 light:text-slate-900"
+      backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-2.5 sm:p-4 select-none"
+      panelClassName="glass-modal w-full max-w-5xl max-h-[92vh] border rounded-3xl overflow-hidden flex flex-col text-slate-100 light:text-slate-900"
     >
       {/* Modal Header */}
-      <div className="px-4 sm:px-6 py-4 border-b border-slate-800/90 light:border-slate-200 bg-slate-950/50 light:bg-[#f8fafc] flex items-center justify-between gap-3 shrink-0">
+      <div className="px-4 sm:px-6 py-4 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-white/60 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-9 h-9 rounded-2xl bg-pink-500/15 light:bg-pink-100 border border-pink-500/30 light:border-pink-200 flex items-center justify-center text-pink-400 light:text-pink-600 shrink-0">
             <SlidersHorizontal className="w-4 h-4" />
@@ -128,7 +128,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             >
               {isReadOnly ? 'Scoring & Formula Sandbox' : 'Settings & Roster Tools'}
             </h2>
-            <p className="text-[11px] text-slate-400 light:text-slate-600 truncate">
+            <p className="text-[11px] text-slate-300/80 light:text-slate-600 truncate">
               {isReadOnly
                 ? 'Explore different curves & aptitude matrices on this shared roster without saving to your browser'
                 : 'Tune your Fandom Profile formula, paste text lists, or export shareable backups'}
@@ -140,18 +140,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close settings modal"
-          className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 light:bg-white light:hover:bg-slate-100 border border-slate-700/80 light:border-slate-200 text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer shrink-0"
+          className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] light:bg-white light:hover:bg-slate-100 border border-white/15 light:border-slate-200 text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer shrink-0"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
       {/* 2-Tab Navigation Bar with Spring-Morphing Indicator (Second tab hidden in Read-Only mode) */}
-      <div className="px-4 sm:px-6 pt-3 pb-3 border-b border-slate-800/80 light:border-slate-200 bg-slate-950/30 light:bg-[#f4f7fb] shrink-0">
+      <div className="px-4 sm:px-6 pt-3 pb-3 border-b border-white/[0.08] light:border-slate-200 bg-white/[0.02] light:bg-slate-50/70 shrink-0">
         <div
           role="tablist"
           aria-label="Settings sections"
-          className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-slate-950/90 light:bg-slate-200/75 border border-slate-800 light:border-slate-200 w-full sm:w-auto"
+          className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-slate-950/45 light:bg-slate-200/75 border border-white/10 light:border-slate-200 w-full sm:w-auto"
         >
           <button
             type="button"
@@ -161,12 +161,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             className={`relative flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-colors cursor-pointer ${
               resolvedTab === 'scoring'
                 ? 'text-white light:text-slate-900'
-                : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                : 'text-slate-300 light:text-slate-600 hover:text-white light:hover:text-slate-900'
             }`}
           >
             {resolvedTab === 'scoring' && (
               <motion.span
-                layoutId="settingsModalTabPill"
+                layoutId="settings-tab-pill"
                 transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                 className="absolute inset-0 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 light:from-white light:to-white shadow-md light:shadow-sm border border-pink-400/30 light:border-slate-200"
               />
@@ -184,12 +184,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               className={`relative flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                 resolvedTab === 'roster-tools'
                   ? 'text-white light:text-slate-900'
-                  : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                  : 'text-slate-300 light:text-slate-600 hover:text-white light:hover:text-slate-900'
               }`}
             >
               {resolvedTab === 'roster-tools' && (
                 <motion.span
-                  layoutId="settingsModalTabPill"
+                  layoutId="settings-tab-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                   className="absolute inset-0 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 light:from-white light:to-white shadow-md light:shadow-sm border border-pink-400/30 light:border-slate-200"
                 />
@@ -217,7 +217,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {/* Row 1: Distribution Basis + 4-Tier Analysis Scope */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Basis Card */}
-                <div className="p-4 rounded-2xl bg-slate-900/70 light:bg-[#eef2f7] border border-slate-800/90 light:border-slate-200 space-y-3">
+                <div className="glass-card p-4 rounded-2xl border space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-black uppercase tracking-wider text-slate-200 light:text-slate-800 flex items-center gap-1.5">
                       <BarChart3 className="w-4 h-4 text-cyan-400 light:text-cyan-600" />
@@ -236,13 +236,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setDistributionBasis('equalized')}
-                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`relative p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         distributionBasis === 'equalized'
-                          ? 'bg-cyan-500/15 light:bg-white border-cyan-400/70 light:border-cyan-500 shadow-sm'
-                          : 'bg-slate-950/60 light:bg-white/60 border-slate-800 light:border-slate-200 hover:border-slate-700'
+                          ? 'border-cyan-400/70 light:border-cyan-500 shadow-sm'
+                          : 'bg-slate-950/35 light:bg-white/60 border-white/10 light:border-slate-200 hover:border-white/20'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
+                      {distributionBasis === 'equalized' && (
+                        <motion.span
+                          layoutId="dashboard-basis-pill"
+                          transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                          className="absolute inset-0 rounded-xl bg-cyan-500/15 light:bg-white"
+                        />
+                      )}
+                      <div className="relative z-10 flex items-center justify-between">
                         <span className="text-xs font-black text-white light:text-slate-900">
                           Roster-Equalized
                         </span>
@@ -250,7 +257,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           <CheckCircle2 className="w-4 h-4 text-cyan-400 light:text-cyan-600 shrink-0" />
                         )}
                       </div>
-                      <p className="text-[10px] text-slate-400 light:text-slate-600 mt-1 leading-relaxed">
+                      <p className="relative z-10 text-[10px] text-slate-300/80 light:text-slate-600 mt-1 leading-relaxed">
                         Divides your share by the playable roster&apos;s natural baseline to expose true niche taste.
                       </p>
                     </button>
@@ -258,13 +265,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setDistributionBasis('raw')}
-                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`relative p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         distributionBasis === 'raw'
-                          ? 'bg-slate-800/90 light:bg-white border-slate-500 light:border-slate-500 shadow-sm'
-                          : 'bg-slate-950/60 light:bg-white/60 border-slate-800 light:border-slate-200 hover:border-slate-700'
+                          ? 'border-slate-400/70 light:border-slate-500 shadow-sm'
+                          : 'bg-slate-950/35 light:bg-white/60 border-white/10 light:border-slate-200 hover:border-white/20'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
+                      {distributionBasis === 'raw' && (
+                        <motion.span
+                          layoutId="dashboard-basis-pill"
+                          transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                          className="absolute inset-0 rounded-xl bg-white/[0.12] light:bg-white"
+                        />
+                      )}
+                      <div className="relative z-10 flex items-center justify-between">
                         <span className="text-xs font-black text-white light:text-slate-900">
                           Raw Share
                         </span>
@@ -272,7 +286,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           <CheckCircle2 className="w-4 h-4 text-slate-200 light:text-slate-700 shrink-0" />
                         )}
                       </div>
-                      <p className="text-[10px] text-slate-400 light:text-slate-600 mt-1 leading-relaxed">
+                      <p className="relative z-10 text-[10px] text-slate-300/80 light:text-slate-600 mt-1 leading-relaxed">
                         Direct unweighted percentage of your ranked Oshis across styles and distances.
                       </p>
                     </button>
@@ -280,7 +294,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {/* Scope Card */}
-                <div className="p-4 rounded-2xl bg-slate-900/70 light:bg-[#eef2f7] border border-slate-800/90 light:border-slate-200 space-y-3">
+                <div className="glass-card p-4 rounded-2xl border space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-black uppercase tracking-wider text-slate-200 light:text-slate-800 flex items-center gap-1.5">
                       <Target className="w-4 h-4 text-amber-400 light:text-amber-600" />
@@ -292,7 +306,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </div>
 
                   <div
-                    className="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-950/70 light:bg-white/80 border border-slate-800/80 light:border-slate-200"
+                    className="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-950/45 light:bg-white/80 border border-white/10 light:border-slate-200"
                     role="group"
                     aria-label="Dashboard analysis scope"
                   >
@@ -312,7 +326,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         >
                           {isActive && (
                             <motion.span
-                              layoutId="settingsScopePill"
+                              layoutId="dashboard-scope-pill"
                               transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                               className="absolute inset-0 rounded-lg bg-gradient-to-r from-amber-500 to-pink-500 border border-amber-400/50 shadow-md"
                             />
@@ -323,7 +337,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     })}
                   </div>
 
-                  <p className="text-[11px] text-slate-400 light:text-slate-600">
+                  <p className="text-[11px] text-slate-300/80 light:text-slate-600">
                     {activeScopeMeta.shortTier}
                   </p>
                 </div>
@@ -332,7 +346,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {/* Row 2: Aptitude Scoring Matrix + Rank Multiplier Curve */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {/* 1. Aptitude Grade Inclusion Selector */}
-                <div className="p-4 rounded-2xl bg-slate-900/70 light:bg-[#eef2f7] border border-slate-800/90 light:border-slate-200 space-y-3">
+                <div className="glass-card p-4 rounded-2xl border space-y-3">
                   <div className="text-xs font-bold text-slate-200 light:text-slate-800 uppercase tracking-wider flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5 text-indigo-400 light:text-indigo-600" />
@@ -452,7 +466,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
                 {/* 2. Rank Multiplier Curve Selector */}
                 <div
-                  className={`p-4 rounded-2xl bg-slate-900/70 light:bg-[#eef2f7] border border-slate-800/90 light:border-slate-200 space-y-3 ${
+                  className={`glass-card p-4 rounded-2xl border space-y-3 ${
                     isCurveDisabled ? 'opacity-60' : ''
                   }`}
                 >

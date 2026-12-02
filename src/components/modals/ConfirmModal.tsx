@@ -67,8 +67,8 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
       zIndexClass="z-[100]"
       role="alertdialog"
       ariaLabelledBy="confirm-modal-title"
-      backdropClassName="bg-slate-950/60 light:bg-slate-900/40 backdrop-blur-sm p-4"
-      panelClassName={`bg-slate-950/92 light:bg-white/95 backdrop-blur-2xl border ${border} rounded-3xl w-full max-w-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl space-y-5 relative select-none`}
+      backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-4"
+      panelClassName={`glass-modal border ${border} rounded-3xl w-full max-w-md p-6 space-y-5 relative select-none`}
     >
       {/* Close Button */}
       <button

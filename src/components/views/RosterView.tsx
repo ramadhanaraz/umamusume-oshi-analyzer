@@ -469,7 +469,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
             >
               {viewStyle === 'tiered' && (
                 <motion.span
-                  layoutId="rosterViewStylePill"
+                  layoutId="roster-view-mode-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                   className="absolute inset-0 rounded-lg bg-pink-600 shadow-sm"
                 />
@@ -490,7 +490,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
             >
               {viewStyle === 'continuous' && (
                 <motion.span
-                  layoutId="rosterViewStylePill"
+                  layoutId="roster-view-mode-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                   className="absolute inset-0 rounded-lg bg-pink-600 shadow-sm"
                 />
@@ -515,7 +515,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
             >
               {!isCompact && (
                 <motion.span
-                  layoutId="rosterDensityPill"
+                  layoutId="roster-density-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                   className="absolute inset-0 rounded-lg bg-indigo-600 shadow-sm"
                 />
@@ -535,7 +535,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
             >
               {isCompact && (
                 <motion.span
-                  layoutId="rosterDensityPill"
+                  layoutId="roster-density-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                   className="absolute inset-0 rounded-lg bg-indigo-600 shadow-sm"
                 />

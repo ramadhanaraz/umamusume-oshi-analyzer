@@ -9,14 +9,17 @@ interface PortraitLookToggleProps {
   lookMode: PortraitLookMode;
   onChange: (mode: PortraitLookMode) => void;
   compact?: boolean;
+  layoutId?: string;
 }
 
 export const PortraitLookToggle: React.FC<PortraitLookToggleProps> = ({
   lookMode,
   onChange,
   compact = false,
+  layoutId: customLayoutId,
 }) => {
-  const layoutId = `portraitLookTogglePill-${useId()}`;
+  const generatedId = useId();
+  const layoutId = customLayoutId || `portrait-outfit-pill-${generatedId}`;
 
   return (
     <div

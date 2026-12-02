@@ -310,11 +310,11 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       ariaLabelledBy="compatibility-modal-title"
-      backdropClassName="bg-slate-950/65 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-5 select-none"
-      panelClassName="relative w-full max-w-4xl bg-[#070b16]/95 light:bg-white/95 backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_90px_rgba(0,0,0,0.8)] light:shadow-2xl flex flex-col max-h-[94vh] my-auto text-slate-100 light:text-slate-900"
+      backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-2.5 sm:p-5 select-none"
+      panelClassName="glass-modal relative w-full max-w-4xl border rounded-3xl overflow-hidden flex flex-col max-h-[94vh] my-auto text-slate-100 light:text-slate-900"
     >
       {/* Top Modal Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-slate-50/90 shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-white/60 shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500/25 to-fuchsia-500/25 light:from-pink-100 light:to-fuchsia-100 border border-pink-400/40 light:border-pink-200 flex items-center justify-center text-pink-300 light:text-pink-600">
             <HeartHandshake className="w-4 h-4" />
@@ -326,7 +326,7 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
             >
               Oshi Compatibility Sync
             </h2>
-            <p className="text-[11px] text-slate-400 light:text-slate-600">
+            <p className="text-[11px] text-slate-300/80 light:text-slate-600">
               Weighted Top 50 overlap, Twin Oshis &amp; Courtroom Hot Takes
             </p>
           </div>
@@ -369,11 +369,11 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
       </div>
 
       {/* Segmented Mode Switcher: Verdict Card vs Side-by-Side Diff (#1-#50) */}
-      <div className="px-4 sm:px-6 pt-3 pb-2 border-b border-white/[0.06] light:border-slate-200 bg-slate-950/40 light:bg-[#f4f7fb] shrink-0 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-4 sm:px-6 pt-3 pb-2 border-b border-white/[0.06] light:border-slate-200 bg-white/[0.02] light:bg-slate-50/70 shrink-0 flex flex-wrap items-center justify-between gap-2">
         <div
           role="tablist"
           aria-label="Compatibility view mode"
-          className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 light:bg-slate-200/75 border border-white/10 light:border-slate-200"
+          className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-950/45 light:bg-slate-200/75 border border-white/10 light:border-slate-200"
         >
           <button
             type="button"
@@ -383,12 +383,12 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
             className={`relative px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer ${
               modalMode === 'verdict'
                 ? 'text-white light:text-slate-900'
-                : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                : 'text-slate-300 light:text-slate-600 hover:text-white light:hover:text-slate-900'
             }`}
           >
             {modalMode === 'verdict' && (
               <motion.span
-                layoutId="compatibilityModePill"
+                layoutId="compatibility-mode-pill"
                 transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                 className="absolute inset-0 rounded-lg bg-gradient-to-r from-pink-500/30 to-fuchsia-500/30 light:from-white light:to-white border border-pink-400/50 light:border-slate-200 shadow-sm"
               />
@@ -404,12 +404,12 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
             className={`relative px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer ${
               modalMode === 'diff'
                 ? 'text-white light:text-slate-900'
-                : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                : 'text-slate-300 light:text-slate-600 hover:text-white light:hover:text-slate-900'
             }`}
           >
             {modalMode === 'diff' && (
               <motion.span
-                layoutId="compatibilityModePill"
+                layoutId="compatibility-mode-pill"
                 transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                 className="absolute inset-0 rounded-lg bg-gradient-to-r from-cyan-500/30 to-indigo-500/30 light:from-white light:to-white border border-cyan-400/50 light:border-slate-200 shadow-sm"
               />

@@ -195,8 +195,8 @@ export function getExpectedReleaseLabel(
 }
 
 /**
- * Returns compact native A/S aptitude summary tags (Surface, Distance, Style)
- * for collapsed cards & headers (e.g. ["Turf", "MD", "LG", "PC", "LS"]).
+ * Returns full human-readable native A/S aptitude summary tags (Surface, Distance, Style)
+ * shared consistently across DatabaseView cards and OshiBioModal collapsed aptitude headers.
  */
 export function getNativeAAptitudeTags(
   trainee: Pick<Trainee, 'surface' | 'distance' | 'style'>,
@@ -215,10 +215,10 @@ export function getNativeAAptitudeTags(
   }
 
   const distEntries: Array<['short' | 'mile' | 'medium' | 'long', string]> = [
-    ['short', isJp ? '短' : 'SP'],
-    ['mile', isJp ? 'マ' : 'MI'],
-    ['medium', isJp ? '中' : 'MD'],
-    ['long', isJp ? '長' : 'LG'],
+    ['short', isJp ? '短距離' : 'Sprint'],
+    ['mile', isJp ? 'マイル' : 'Mile'],
+    ['medium', isJp ? '中距離' : 'Medium'],
+    ['long', isJp ? '長距離' : 'Long'],
   ];
   for (const [key, label] of distEntries) {
     const g = trainee.distance?.[key];
@@ -226,10 +226,10 @@ export function getNativeAAptitudeTags(
   }
 
   const styleEntries: Array<['front' | 'pace' | 'late' | 'end', string]> = [
-    ['front', isJp ? '逃' : 'FR'],
-    ['pace', isJp ? '先' : 'PC'],
-    ['late', isJp ? '差' : 'LS'],
-    ['end', isJp ? '追' : 'EC'],
+    ['front', isJp ? '逃げ' : 'Front'],
+    ['pace', isJp ? '先行' : 'Pace'],
+    ['late', isJp ? '差し' : 'Late'],
+    ['end', isJp ? '追込' : 'End'],
   ];
   for (const [key, label] of styleEntries) {
     const g = trainee.style?.[key];

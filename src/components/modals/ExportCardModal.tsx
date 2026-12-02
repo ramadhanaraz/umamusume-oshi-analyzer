@@ -209,11 +209,11 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
       onClose={onClose}
       panelRef={containerRef}
       ariaLabel="Export Oshi Summary Card"
-      backdropClassName="p-2 sm:p-5 bg-slate-950/55 light:bg-slate-900/35 backdrop-blur-sm select-none"
-      panelClassName="relative w-full max-w-5xl bg-slate-950/95 light:bg-white/95 backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl flex flex-col max-h-[96vh] my-auto text-slate-100 light:text-slate-900"
+      backdropClassName="p-2 sm:p-5 bg-black/55 light:bg-slate-900/35 backdrop-blur-md select-none"
+      panelClassName="glass-modal relative w-full max-w-5xl border rounded-3xl overflow-hidden flex flex-col max-h-[96vh] my-auto text-slate-100 light:text-slate-900"
     >
       {/* Modal Window Header */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-slate-50/90 shrink-0">
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-white/60 shrink-0">
         <div className="flex items-center gap-2.5">
           <Share2 className="w-4 h-4 text-pink-400 light:text-pink-600" />
           <h2 className="text-sm font-bold text-white light:text-slate-900 tracking-tight">
@@ -234,13 +234,17 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
         <div className="p-3 sm:p-5 overflow-y-auto space-y-4 flex flex-col items-center">
 
           {/* Quick Actions Bar */}
-          <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-white/[0.04] p-3 rounded-2xl border border-white/10 shrink-0">
+          <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-white/[0.04] light:bg-white/65 p-3 rounded-2xl border border-white/10 light:border-slate-200 shrink-0">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="text-xs text-slate-300">
-                Assigned Slots: <strong className="text-white font-mono font-bold">{filledCount}/50</strong>
+              <div className="text-xs text-slate-300 light:text-slate-600">
+                Assigned Slots: <strong className="text-white light:text-slate-900 font-mono font-bold">{filledCount}/50</strong>
               </div>
               {onChangePortraitLook && (
-                <PortraitLookToggle lookMode={portraitLook} onChange={onChangePortraitLook} />
+                <PortraitLookToggle
+                  lookMode={portraitLook}
+                  onChange={onChangePortraitLook}
+                  layoutId="export-modal-outfit-pill"
+                />
               )}
             </div>
             <div className="flex items-center gap-2">

@@ -548,13 +548,13 @@ describe('Comprehensive 9-Part Polish & Standardization Pass', () => {
     expect(renderedCards).toHaveLength(24);
     expect(screen.getByRole('button', { name: /Load More Trainees/i })).toBeInTheDocument();
 
-    // A-Aptitude Summary Header on playable cards (Special Week has Turf, MD, LG, PC, LS)
+    // A-Aptitude Summary Header on playable cards uses full human-readable labels matching OshiBioModal
     const swCard = screen.getByTestId('db-card-special-week');
     expect(swCard).toHaveTextContent('Turf');
-    expect(swCard).toHaveTextContent('MD');
-    expect(swCard).toHaveTextContent('LG');
-    expect(swCard).toHaveTextContent('PC');
-    expect(swCard).toHaveTextContent('LS');
+    expect(swCard).toHaveTextContent('Medium');
+    expect(swCard).toHaveTextContent('Long');
+    expect(swCard).toHaveTextContent('Pace');
+    expect(swCard).toHaveTextContent('Late');
 
     // Switch DatabaseView to Upcoming pool and confirm Expected Release replaces 3-sizes
     fireEvent.click(screen.getByRole('button', { name: /Upcoming/i }));
@@ -564,6 +564,23 @@ describe('Comprehensive 9-Part Polish & Standardization Pass', () => {
       expect(upCard).not.toHaveTextContent(upcomingUma.bio.measurements);
     }
     unmount();
+
+    // OshiBioModal collapsed Base Racing Aptitudes header matches DatabaseView 1:1
+    const specialWeek = TRAINEES.find((t) => t.id === 'special-week')!;
+    const bioRender = render(
+      <OshiBioModal
+        trainee={specialWeek}
+        onClose={vi.fn()}
+        mode="global"
+      />
+    );
+    const bioDialog = screen.getByRole('dialog');
+    expect(bioDialog).toHaveTextContent('Turf');
+    expect(bioDialog).toHaveTextContent('Medium');
+    expect(bioDialog).toHaveTextContent('Long');
+    expect(bioDialog).toHaveTextContent('Pace');
+    expect(bioDialog).toHaveTextContent('Late');
+    bioRender.unmount();
 
     // OshiCard for Upcoming Uma shows Expected Release and hides 3-sizes
     const oshiRender = render(
@@ -575,10 +592,10 @@ describe('Comprehensive 9-Part Polish & Standardization Pass', () => {
     }
     oshiRender.unmount();
 
-    // TopFiveOshis companion pod for Upcoming Uma shows Expected Release and hides 3-sizes
+    // TopFiveOshis shows compact Abbreviation Legend for playable Umas and Expected Release for Upcoming Umas
     render(
       <TopFiveOshis
-        slots={makeSlots([upcomingUma.id])}
+        slots={makeSlots([upcomingUma.id, 'special-week'])}
         mode="global"
         onSelectSlot={vi.fn()}
         onOpenActionMenu={vi.fn()}
@@ -591,5 +608,14 @@ describe('Comprehensive 9-Part Polish & Standardization Pass', () => {
     if (upcomingUma.bio?.measurements) {
       expect(pod).not.toHaveTextContent(upcomingUma.bio.measurements);
     }
+    const legend = screen.getByTestId('top5-aptitude-legend');
+    expect(legend).toHaveTextContent(/SP\s*Sprint/i);
+    expect(legend).toHaveTextContent(/MI\s*Mile/i);
+    expect(legend).toHaveTextContent(/MD\s*Medium/i);
+    expect(legend).toHaveTextContent(/LG\s*Long/i);
+    expect(legend).toHaveTextContent(/FR\s*Front/i);
+    expect(legend).toHaveTextContent(/PC\s*Pace/i);
+    expect(legend).toHaveTextContent(/LS\s*Late/i);
+    expect(legend).toHaveTextContent(/EC\s*End/i);
   });
 });

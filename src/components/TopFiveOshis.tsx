@@ -32,6 +32,9 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
 }) => {
   const top5 = slots.slice(0, 5);
   const isJp = mode === 'jp';
+  const hasPlayableTop5 = top5.some(
+    (s) => s.trainee && getTraineeCategory(s.trainee) === 'playable'
+  );
 
   const getHolderFrameClasses = (rank: number, hasTrainee: boolean): string => {
     if (!hasTrainee) {
@@ -69,11 +72,12 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
     return 'bg-slate-900/95 text-slate-200 border-r border-b border-white/15 backdrop-blur-md shadow-sm';
   };
 
-  const renderPodBadge = (label: string, grade?: AptitudeGrade) => {
+  const renderPodBadge = (label: string, grade?: AptitudeGrade, fullTitle?: string) => {
     const g: AptitudeGrade = grade || 'G';
     return (
       <div
         key={label}
+        title={`${fullTitle || label}: ${g}`}
         className="h-6 px-1.5 rounded-md bg-slate-950/65 light:bg-[#eef2f7] border border-white/[0.07] light:border-slate-200/90 flex items-center justify-between gap-1 min-w-0"
       >
         <span className="text-[9px] font-bold text-slate-300 light:text-slate-700 truncate leading-none">
@@ -320,22 +324,22 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
                     <div className="space-y-1">
                       {/* Band 1: Track (Turf / Dirt) */}
                       <div className="grid grid-cols-2 gap-1">
-                        {renderPodBadge(isJp ? '芝' : 'Turf', t.surface?.turf)}
-                        {renderPodBadge(isJp ? 'ダート' : 'Dirt', t.surface?.dirt)}
+                        {renderPodBadge(isJp ? '芝' : 'Turf', t.surface?.turf, isJp ? '芝 (Turf)' : 'Turf')}
+                        {renderPodBadge(isJp ? 'ダート' : 'Dirt', t.surface?.dirt, isJp ? 'ダート (Dirt)' : 'Dirt')}
                       </div>
                       {/* Band 2: Distance (SP / MI / MD / LG) */}
                       <div className="grid grid-cols-4 gap-1">
-                        {renderPodBadge(isJp ? '短' : 'SP', t.distance?.short)}
-                        {renderPodBadge(isJp ? 'マ' : 'MI', t.distance?.mile)}
-                        {renderPodBadge(isJp ? '中' : 'MD', t.distance?.medium)}
-                        {renderPodBadge(isJp ? '長' : 'LG', t.distance?.long)}
+                        {renderPodBadge(isJp ? '短' : 'SP', t.distance?.short, isJp ? '短距離' : 'Sprint')}
+                        {renderPodBadge(isJp ? 'マ' : 'MI', t.distance?.mile, isJp ? 'マイル' : 'Mile')}
+                        {renderPodBadge(isJp ? '中' : 'MD', t.distance?.medium, isJp ? '中距離' : 'Medium')}
+                        {renderPodBadge(isJp ? '長' : 'LG', t.distance?.long, isJp ? '長距離' : 'Long')}
                       </div>
                       {/* Band 3: Style (FR / PC / LS / EC) */}
                       <div className="grid grid-cols-4 gap-1">
-                        {renderPodBadge(isJp ? '逃' : 'FR', t.style?.front)}
-                        {renderPodBadge(isJp ? '先' : 'PC', t.style?.pace)}
-                        {renderPodBadge(isJp ? '差' : 'LS', t.style?.late)}
-                        {renderPodBadge(isJp ? '追' : 'EC', t.style?.end)}
+                        {renderPodBadge(isJp ? '逃' : 'FR', t.style?.front, isJp ? '逃げ' : 'Front')}
+                        {renderPodBadge(isJp ? '先' : 'PC', t.style?.pace, isJp ? '先行' : 'Pace')}
+                        {renderPodBadge(isJp ? '差' : 'LS', t.style?.late, isJp ? '差し' : 'Late')}
+                        {renderPodBadge(isJp ? '追' : 'EC', t.style?.end, isJp ? '追込' : 'End')}
                       </div>
                     </div>
                   )}
@@ -345,6 +349,55 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
           );
         })}
       </div>
+
+      {/* Compact Aptitude Abbreviation Legend */}
+      {hasPlayableTop5 && (
+        <div
+          data-testid="top5-aptitude-legend"
+          className="pt-2.5 border-t border-white/[0.06] light:border-slate-200/80 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[10px] text-slate-400 light:text-slate-600"
+        >
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-black uppercase tracking-wider text-slate-300 light:text-slate-700">
+              {isJp ? '距離:' : 'Distance:'}
+            </span>
+            {isJp ? (
+              <span>
+                <strong className="text-slate-200 light:text-slate-800">短</strong> 短距離 ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">マ</strong> マイル ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">中</strong> 中距離 ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">長</strong> 長距離
+              </span>
+            ) : (
+              <span>
+                <strong className="text-slate-200 light:text-slate-800">SP</strong> Sprint ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">MI</strong> Mile ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">MD</strong> Medium ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">LG</strong> Long
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-black uppercase tracking-wider text-slate-300 light:text-slate-700">
+              {isJp ? '脚質:' : 'Style:'}
+            </span>
+            {isJp ? (
+              <span>
+                <strong className="text-slate-200 light:text-slate-800">逃</strong> 逃げ ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">先</strong> 先行 ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">差</strong> 差し ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">追</strong> 追込
+              </span>
+            ) : (
+              <span>
+                <strong className="text-slate-200 light:text-slate-800">FR</strong> Front ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">PC</strong> Pace ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">LS</strong> Late ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">EC</strong> End
+              </span>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

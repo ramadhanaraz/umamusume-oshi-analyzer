@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                       {active && (
                         <motion.span
-                          layoutId="headerPortraitLookPill"
+                          layoutId="header-outfit-pill"
                           transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                           className={`absolute inset-0 rounded-lg shadow-sm ${opt.activeBg}`}
                         />
@@ -176,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     {active && (
                       <motion.span
-                        layoutId="headerTerminologyPill"
+                        layoutId="header-server-pill"
                         transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                         className="absolute inset-0 rounded-lg bg-pink-600 shadow-sm shadow-pink-600/25"
                       />
@@ -272,7 +272,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="activeHeaderTabPill"
+                      layoutId="header-nav-tab-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                       className="absolute inset-0 rounded-xl bg-gradient-to-r from-pink-600/90 via-rose-600/90 to-pink-500/90 light:from-white light:via-white light:to-white shadow-md shadow-pink-600/25 light:shadow-sm border border-pink-400/40 light:border-slate-200/95"
                     />
