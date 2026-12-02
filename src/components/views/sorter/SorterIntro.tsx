@@ -44,9 +44,11 @@ interface SorterIntroProps {
   };
   hasActiveSession?: boolean;
   activeSessionSummary?: string;
+  rankedCount?: number;
   onStart: () => void;
   onContinue?: () => void;
   onStartOver?: () => void;
+  onOpenQuiz?: () => void;
 }
 
 export const SorterIntro: React.FC<SorterIntroProps> = ({
@@ -60,10 +62,13 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
   poolCounts,
   hasActiveSession = false,
   activeSessionSummary = '',
+  rankedCount = 0,
   onStart,
   onContinue,
   onStartOver,
+  onOpenQuiz,
 }) => {
+  const canOpenQuiz = rankedCount >= 10;
   return (
     <div className="max-w-6xl mx-auto space-y-8 animate-fadeIn select-none">
       {/* Scoped CSS Keyframes for Interactive Chibi & 3-Phase Looped Demos */}
@@ -345,7 +350,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
           )}
 
           {/* Dynamic Start / Resume Action Row */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3.5">
+          <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
             {hasActiveSession ? (
               <>
                 <button
@@ -373,6 +378,26 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
               >
                 <span>Start Oshi Matchmaker</span>
                 <ArrowRight className="w-4 h-4 stroke-[3]" />
+              </button>
+            )}
+
+            {onOpenQuiz && (
+              <button
+                type="button"
+                disabled={!canOpenQuiz}
+                onClick={canOpenQuiz ? onOpenQuiz : undefined}
+                title={
+                  canOpenQuiz
+                    ? 'Take Agnes Digital’s 5-question speedrun quiz on your Top 20 Oshis!'
+                    : `Rank at least 10 Oshis in your Top 50 to unlock the Oshi Knowledge Quiz (${rankedCount}/10)`
+                }
+                className={`w-full sm:w-auto px-5 py-3.5 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 shrink-0 ${
+                  canOpenQuiz
+                    ? 'bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-white shadow-lg shadow-cyan-500/25 active:scale-95 cursor-pointer'
+                    : 'bg-slate-900/80 border border-slate-700/80 text-slate-400 opacity-65 cursor-not-allowed'
+                }`}
+              >
+                <span>🎯 Oshi Knowledge Quiz</span>
               </button>
             )}
 

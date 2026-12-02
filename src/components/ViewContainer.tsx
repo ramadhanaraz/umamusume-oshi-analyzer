@@ -61,6 +61,7 @@ interface ViewContainerProps {
   onAddTrainee: (trainee: Trainee) => void;
   onOpenExportCard: () => void;
   onOpenWrapped?: () => void;
+  onOpenQuiz?: () => void;
   onShare: () => void;
   onExportCSV: () => void;
   copied: boolean;
@@ -98,6 +99,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   onAddTrainee,
   onOpenExportCard,
   onOpenWrapped,
+  onOpenQuiz,
   onShare,
   onExportCSV,
   copied,
@@ -118,6 +120,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             isReadOnly={isSharedPreview}
             onFillMore={() => setActiveTab('roster')}
             onOpenWrapped={onOpenWrapped}
+            onOpenQuiz={onOpenQuiz}
           />
           <TopFiveOshis
             slots={slots}
@@ -194,6 +197,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             onReorderList(sorted50);
             setActiveTab('dashboard');
           }}
+          onOpenQuiz={onOpenQuiz}
         />
       )}
 

@@ -69,6 +69,7 @@ function HomeContent() {
     isImportConfirmOpen,
     isExportOpen,
     isWrappedOpen,
+    isQuizOpen,
     compatibilityFriendSlots,
     setActiveSlotRank,
     setActionMenuRank,
@@ -78,6 +79,7 @@ function HomeContent() {
     setIsImportConfirmOpen,
     setIsExportOpen,
     setIsWrappedOpen,
+    setIsQuizOpen,
     setCompatibilityFriendSlots,
   } = useUIStore();
 
@@ -225,6 +227,7 @@ function HomeContent() {
         onAddTrainee={addFirstEmpty}
         onOpenExportCard={() => setIsExportOpen(true)}
         onOpenWrapped={() => setIsWrappedOpen(true)}
+        onOpenQuiz={() => setIsQuizOpen(true)}
         onShare={() => handleShare(weightMode, filterMode, analysisScope, distributionBasis)}
         onExportCSV={exportCSV}
         copied={copied}
@@ -251,6 +254,8 @@ function HomeContent() {
         onCloseExport={() => setIsExportOpen(false)}
         isWrappedOpen={isWrappedOpen}
         onCloseWrapped={() => setIsWrappedOpen(false)}
+        isQuizOpen={isQuizOpen}
+        onCloseQuiz={() => setIsQuizOpen(false)}
         compatibilityFriendSlots={compatibilityFriendSlots}
         onOpenCompatibility={setCompatibilityFriendSlots}
         onCloseCompatibility={() => setCompatibilityFriendSlots(null)}

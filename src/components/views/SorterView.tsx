@@ -29,6 +29,7 @@ interface SorterViewProps {
   portraitLook?: PortraitLookMode;
   activeCount?: number;
   onApplyRoster: (sortedTrainees: Trainee[]) => void;
+  onOpenQuiz?: () => void;
 }
 
 const createDefaultState = (trainees: Trainee[]): SorterState => {
@@ -74,6 +75,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
   portraitLook = 'race',
   activeCount = 0,
   onApplyRoster,
+  onOpenQuiz,
 }) => {
   const [poolFilter, setPoolFilter] = useState<SorterPoolOption>('all');
   const [includeNpcs, setIncludeNpcs] = useState<boolean>(true);
@@ -573,9 +575,11 @@ export const SorterView: React.FC<SorterViewProps> = ({
           poolCounts={poolCounts}
           hasActiveSession={hasSavedSession}
           activeSessionSummary={getSessionSummaryText()}
+          rankedCount={activeCount}
           onStart={handleStartFresh}
           onContinue={handleContinueSession}
           onStartOver={handleRequestReset}
+          onOpenQuiz={onOpenQuiz}
         />
       )}
 

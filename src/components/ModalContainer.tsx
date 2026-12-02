@@ -19,6 +19,7 @@ import { ConfirmModal } from './modals/ConfirmModal';
 import { OshiBioModal } from './modals/OshiBioModal';
 import { CompatibilityModal } from './modals/CompatibilityModal';
 import { OshiWrappedModal } from './modals/OshiWrappedModal';
+import { OshiQuizModal } from './modals/OshiQuizModal';
 
 interface ModalContainerProps {
   trainees: Trainee[];
@@ -41,6 +42,9 @@ interface ModalContainerProps {
 
   isWrappedOpen: boolean;
   onCloseWrapped: () => void;
+
+  isQuizOpen: boolean;
+  onCloseQuiz: () => void;
 
   compatibilityFriendSlots: OshiSlot[] | null;
   onOpenCompatibility: (friendSlots: OshiSlot[]) => void;
@@ -91,6 +95,8 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   onCloseExport,
   isWrappedOpen,
   onCloseWrapped,
+  isQuizOpen,
+  onCloseQuiz,
   compatibilityFriendSlots,
   onOpenCompatibility,
   onCloseCompatibility,
@@ -145,6 +151,15 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
         onClose={onCloseWrapped}
         slots={slots}
         analysis={analysis}
+        mode={mode}
+        portraitLook={portraitLook}
+      />
+
+      <OshiQuizModal
+        isOpen={isQuizOpen}
+        onClose={onCloseQuiz}
+        slots={slots}
+        trainees={trainees}
         mode={mode}
         portraitLook={portraitLook}
       />
