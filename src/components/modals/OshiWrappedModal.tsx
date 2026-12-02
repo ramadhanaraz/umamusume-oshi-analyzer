@@ -28,7 +28,13 @@ import {
   Palette,
   Stamp,
 } from 'lucide-react';
-import { Trainee, TerminologyMode, PortraitLookMode } from '../../types/trainee';
+import {
+  Trainee,
+  TerminologyMode,
+  PortraitLookMode,
+  AptitudeGrade,
+  TERMINOLOGY,
+} from '../../types/trainee';
 import { OshiSlot, AnalysisResult } from '../../utils/calculator';
 import { getTraineePortrait } from '../../utils/traineeHelpers';
 import {
@@ -90,8 +96,35 @@ const SPECIALTY_JP_LABELS: Record<AptitudeSpecialtyKey, string> = {
   Dirt: 'ダート (Dirt)',
 };
 
+const APTITUDE_GRADE_ORDER: Record<AptitudeGrade, number> = {
+  S: 8,
+  A: 7,
+  B: 6,
+  C: 5,
+  D: 4,
+  E: 3,
+  F: 2,
+  G: 1,
+};
+
+function getSignatureStyleLabel(trainee: Trainee, mode: TerminologyMode): string {
+  const dict = TERMINOLOGY[mode];
+  const styleEntries = [
+    { label: dict.style.front, score: APTITUDE_GRADE_ORDER[trainee.style.front] || 0 },
+    { label: dict.style.pace, score: APTITUDE_GRADE_ORDER[trainee.style.pace] || 0 },
+    { label: dict.style.late, score: APTITUDE_GRADE_ORDER[trainee.style.late] || 0 },
+    { label: dict.style.end, score: APTITUDE_GRADE_ORDER[trainee.style.end] || 0 },
+  ].sort((a, b) => b.score - a.score);
+
+  const turfScore = APTITUDE_GRADE_ORDER[trainee.surface.turf] || 0;
+  const dirtScore = APTITUDE_GRADE_ORDER[trainee.surface.dirt] || 0;
+  const bestSurface = dirtScore > turfScore ? dict.surface.dirt : dict.surface.turf;
+
+  return `${bestSurface} · ${styleEntries[0].label}`;
+}
+
 /**
- * Shared Y coordinate helper for the 18cm–29cm Shoe Size Chart.
+ * Shared Y coordinate helper for the Shoe Size Chart.
  * Used identically for both horizontal dashed ruler lines and the top-of-toe sole apex.
  */
 function shoeCmToY(cm: number): number {
@@ -183,112 +216,62 @@ export function buildParametricUmaSvg(bust: number, waist: number, hip: number) 
 }
 
 /**
- * Gracefully proportioned Umamusume full-body line-art silhouette standing at Ground (y = 0).
- * Ear tips / crown reach y = -175 so scaling by (heightCm / 175) maps directly to heightCm!
+ * Pure outer-perimeter Umamusume silhouette standing flush at Ground (y = 0).
+ * Gently rounded horse ears peak at y = -175 so scaling by (heightCm / 175) maps directly to heightCm.
  */
-function UmaFullBodyLineArtSvg({
-  primaryColor,
-  secondaryColor,
-}: {
-  primaryColor: string;
-  secondaryColor: string;
-}) {
+function UmaFullBodyLineArtSvg({ primaryColor }: { primaryColor: string }) {
   return (
-    <g>
-      {/* Side-swept flowing hair behind shoulders */}
-      <path
-        d="M -11 -150 C -21 -140, -23 -118, -16 -104 C -11 -102, -8 -108, -7 -116 L 11 -106 C 19 -114, 21 -136, 12 -150 Z"
-        fill={primaryColor}
-        fillOpacity={0.22}
-        stroke={primaryColor}
-        strokeWidth={1.3}
-        strokeLinejoin="round"
-      />
-      {/* Sweeping horse tail */}
-      <path
-        d="M 8 -90 C 23 -84, 30 -60, 23 -32 C 19 -44, 17 -66, 9 -78 Z"
-        fill={primaryColor}
-        fillOpacity={0.42}
-        stroke={primaryColor}
-        strokeWidth={1.4}
-        strokeLinejoin="round"
-      />
-      {/* Twin pointed horse ears */}
-      <path
-        d="M -7 -156 L -13 -175 L -2 -159 Z M 7 -156 L 13 -175 L 2 -159 Z"
-        fill={primaryColor}
-        fillOpacity={0.55}
-        stroke={primaryColor}
-        strokeWidth={1.4}
-        strokeLinejoin="round"
-      />
-      {/* Signature ear-cover ribbon on right ear */}
-      <path
-        d="M 10 -167 L 17 -171 L 14.5 -164 L 18 -161 L 10 -162 Z"
-        fill={secondaryColor}
-        stroke={primaryColor}
-        strokeWidth={1}
-        strokeLinejoin="round"
-      />
-      {/* Head + Slender Neck + Tracen Sailor Blazer + Pleated Skirt + Slender Legs planted at Ground (y=0) */}
-      <path
-        d="M 0 -160
-           C 10 -160, 11.5 -144, 4 -138
-           L 14 -132
-           C 17 -122, 16 -108, 11 -102
-           L 9 -94
-           L 19 -62
-           L 8.5 -62
-           C 8 -40, 7.5 -18, 8 0
-           L 2.2 0
-           C 2 -18, 1.8 -42, 1.5 -62
-           L -1.5 -62
-           C -1.8 -42, -2 -18, -2.2 0
-           L -8 0
-           C -7.5 -18, -8 -40, -8.5 -62
-           L -19 -62
-           L -9 -94
-           L -11 -102
-           C -16 -108, -17 -122, -14 -132
-           L -4 -138
-           C -11.5 -144, -10 -160, 0 -160 Z"
-        fill={primaryColor}
-        fillOpacity={0.28}
-        stroke={primaryColor}
-        strokeWidth={1.6}
-        strokeLinejoin="round"
-      />
-      {/* Tracen Sailor Collar + Chest Ribbon */}
-      <path
-        d="M -8 -134 L 0 -122 L 8 -134 M -3.5 -122 L 3.5 -122 L 0 -115 Z"
-        fill={secondaryColor}
-        fillOpacity={0.85}
-        stroke={primaryColor}
-        strokeWidth={1}
-        strokeLinejoin="round"
-      />
-      {/* Skirt pleats */}
-      <path
-        d="M -9 -88 L -13 -63 M -3 -88 L -4 -63 M 3 -88 L 4 -63 M 9 -88 L 13 -63"
-        stroke={primaryColor}
-        strokeOpacity={0.6}
-        strokeWidth={0.9}
-      />
-    </g>
+    <path
+      d="M -3.5 -160
+         Q 0 -161.2 3.5 -160
+         C 4.8 -166, 6.4 -172.2, 8.3 -174.1
+         Q 9.8 -176.1, 11.1 -173.7
+         C 12.6 -170.5, 12.8 -163.5, 11.8 -155.5
+         C 15.8 -150, 16.5 -137.5, 11.2 -131
+         Q 8.5 -128.8, 13.8 -124
+         C 15 -118, 13.4 -105.5, 8.2 -95
+         C 15.2 -92, 22 -84, 24.2 -69
+         C 26.2 -55, 25.5 -41, 20.6 -29.5
+         Q 19.3 -27.8, 18.7 -30.5
+         C 19.8 -43, 18.8 -53.5, 15.6 -59.5
+         Q 11.8 -58.2, 8.5 -58
+         C 8.2 -46, 7 -36, 6.4 -29
+         C 6.8 -20, 5.4 -9.5, 4.9 -3.8
+         L 7.2 0
+         L 2.2 0
+         C 2.2 -14, 2.1 -34, 1.4 -54.5
+         Q 0 -57.2, -1.4 -54.5
+         C -2.1 -34, -2.2 -14, -2.2 0
+         L -7.2 0
+         L -4.9 -3.8
+         C -5.4 -9.5, -6.8 -20, -6.4 -29
+         C -7 -36, -8.2 -46, -8.5 -58
+         Q -12.8 -57.5, -16.8 -59.8
+         C -14.8 -72, -11.8 -84.5, -8.2 -95
+         C -13.4 -105.5, -15 -118, -13.8 -124
+         Q -8.5 -128.8, -11.2 -131
+         C -16.5 -137.5, -15.8 -150, -11.8 -155.5
+         C -12.8 -163.5, -12.6 -170.5, -11.1 -173.7
+         Q -9.8 -176.1, -8.3 -174.1
+         C -6.4 -172.2, -4.8 -166, -3.5 -160 Z"
+      fill="none"
+      stroke={primaryColor}
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   );
 }
 
 /**
- * Anatomically mirrored Left (L) & Right (R) shoe sole vector (toe at y = -100, heel at y = 0).
- * Inner/medial big toe & arch indentation curve inward toward the center gap for both feet.
+ * Pure outer-perimeter Left (L) & Right (R) shoe sole outline (toe at y = -100, heel at y = 0).
+ * Renders only the clean exterior outline and centered L / R letter.
  */
 function UmaFootprintSvg({
   side,
-  fillColor,
   strokeColor,
 }: {
   side: 'left' | 'right';
-  fillColor: string;
   strokeColor: string;
 }) {
   const scaleX = side === 'left' ? 1 : -1;
@@ -304,42 +287,15 @@ function UmaFootprintSvg({
            C -13 -32, -16 -46, -16 -64
            C -16 -77, -13 -88, -6 -95
            C -2 -98, 2 -100, 6 -100 Z"
-        fill={fillColor}
-        fillOpacity={0.3}
+        fill="none"
         stroke={strokeColor}
-        strokeWidth={1.8}
+        strokeWidth={2}
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path
-        d="M 10 -64 C 6 -52, 6 -36, 9 -24"
-        fill="none"
-        stroke={strokeColor}
-        strokeOpacity={0.75}
-        strokeWidth={1.3}
-        strokeLinecap="round"
-      />
-      <path
-        d="M -9 -78 C -2 -85, 6 -85, 11 -77"
-        fill="none"
-        stroke={strokeColor}
-        strokeOpacity={0.65}
-        strokeWidth={1.3}
-        strokeLinecap="round"
-      />
-      <ellipse
-        cx={-1}
-        cy={-14}
-        rx={6}
-        ry={9}
-        fill={fillColor}
-        fillOpacity={0.22}
-        stroke={strokeColor}
-        strokeOpacity={0.55}
-        strokeWidth={1.1}
-      />
       <text
-        x={-1}
-        y={-48}
+        x={side === 'right' ? 4 : -4}
+        y={-46}
         textAnchor="middle"
         transform={side === 'right' ? 'scale(-1, 1)' : undefined}
         className="text-[11px] font-black"
@@ -648,8 +604,8 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     );
   };
 
-  // Proportional height mapping: Ground at y=226, 175cm figure = 178px tall
-  const heightCmToTopY = (cm: number) => 226 - (cm / 175) * 178;
+  // Exact height mapping: Ground at y=226, UmaFullBodyLineArtSvg ear crest at y=-175 scaled by (cm/175)
+  const heightCmToTopY = (cm: number) => 226 - cm;
 
   return (
     <ModalShell
@@ -1284,7 +1240,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                               <>
                                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                                   <span className="font-black text-cyan-200 light:text-cyan-900">
-                                    TRACEN INFIRMARY • Height Lineup (130cm–185cm)
+                                    TRACEN INFIRMARY • Height Lineup
                                   </span>
                                   <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 light:bg-cyan-100 border border-cyan-400/40 light:border-cyan-300 text-cyan-200 light:text-cyan-800 font-mono text-[11px] font-black">
                                     Height Diff: +{wrapped.heightExtremes.deltaCm} cm
@@ -1312,8 +1268,25 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                       cx: 396,
                                     },
                                   ];
-                                  const ticks = [130, 140, 150, 160, 170, 180, 185];
                                   const groundY = 226;
+                                  const axisX = 56;
+                                  const sortedLabels = lineup
+                                    .map((item) => ({
+                                      key: item.key,
+                                      hCm: item.trainee.bio.heightCm,
+                                      topY: heightCmToTopY(item.trainee.bio.heightCm),
+                                      labelY: heightCmToTopY(item.trainee.bio.heightCm),
+                                      primary: item.trainee.colors?.primary || '#38BDF8',
+                                    }))
+                                    .sort((a, b) => a.topY - b.topY);
+                                  for (let i = 1; i < sortedLabels.length; i += 1) {
+                                    if (sortedLabels[i].labelY - sortedLabels[i - 1].labelY < 10) {
+                                      sortedLabels[i].labelY = Math.min(
+                                        groundY - 9,
+                                        sortedLabels[i - 1].labelY + 10
+                                      );
+                                    }
+                                  }
 
                                   return (
                                     <div className="space-y-2">
@@ -1321,7 +1294,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                         viewBox="0 0 480 242"
                                         className="w-full h-56 rounded-xl bg-[#050c1b] light:bg-white border border-cyan-500/20 light:border-cyan-200 select-none"
                                         role="img"
-                                        aria-label="Tracen Infirmary 130cm to 185cm Umamusume height lineup"
+                                        aria-label="Tracen Infirmary Umamusume height lineup"
                                       >
                                         <defs>
                                           {lineup.map((item) => (
@@ -1336,7 +1309,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
 
                                         {/* Ground baseline */}
                                         <line
-                                          x1="48"
+                                          x1={axisX}
                                           y1={groundY}
                                           x2="465"
                                           y2={groundY}
@@ -1345,7 +1318,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           strokeWidth={1.6}
                                         />
                                         <text
-                                          x="44"
+                                          x={axisX - 5}
                                           y={groundY + 3}
                                           textAnchor="end"
                                           className="text-[8.5px] font-bold fill-cyan-300 light:fill-cyan-700"
@@ -1353,50 +1326,36 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           Ground
                                         </text>
 
-                                        {/* 130–185 cm horizontal ruler scale */}
+                                        {/* Left vertical ruler axis */}
                                         <line
-                                          x1="50"
-                                          y1="34"
-                                          x2="50"
+                                          x1={axisX}
+                                          y1="38"
+                                          x2={axisX}
                                           y2={groundY}
                                           stroke="#38BDF8"
                                           strokeOpacity={0.5}
                                           strokeWidth={1.2}
                                         />
-                                        {ticks.map((cm) => {
-                                          const y = heightCmToTopY(cm);
-                                          return (
-                                            <g key={cm}>
-                                              <line
-                                                x1="46"
-                                                y1={y}
-                                                x2="465"
-                                                y2={y}
-                                                stroke="#38BDF8"
-                                                strokeOpacity={cm === 185 || cm === 130 ? 0.28 : 0.14}
-                                                strokeDasharray="3 4"
-                                                strokeWidth={0.9}
-                                              />
-                                              <text
-                                                x="43"
-                                                y={y + 3}
-                                                textAnchor="end"
-                                                className="text-[8.5px] font-mono font-bold fill-cyan-300 light:fill-cyan-800"
-                                              >
-                                                {cm}
-                                              </text>
-                                            </g>
-                                          );
-                                        })}
 
-                                        {/* 3 Proportionally Scaled Umamusume Silhouettes (heightCm / 175) */}
+                                        {/* Representative-only left-axis cm labels (Shortest, Midfield, Tallest) */}
+                                        {sortedLabels.map((lbl) => (
+                                          <text
+                                            key={`hlbl-${lbl.key}`}
+                                            x={axisX - 5}
+                                            y={lbl.labelY + 3}
+                                            textAnchor="end"
+                                            className="text-[8.5px] font-mono font-bold fill-cyan-300 light:fill-cyan-800"
+                                          >
+                                            {lbl.hCm} cm
+                                          </text>
+                                        ))}
+
+                                        {/* 3 Proportionally Scaled Pure Outer-Perimeter Umamusume Outlines */}
                                         {lineup.map((item) => {
                                           const hCm = item.trainee.bio.heightCm;
                                           const figScale = hCm / 175;
                                           const topY = heightCmToTopY(hCm);
                                           const primary = item.trainee.colors?.primary || '#38BDF8';
-                                          const secondary =
-                                            item.trainee.colors?.secondary || '#FDE68A';
                                           const portraitUrl = getTraineePortrait(
                                             item.trainee,
                                             portraitLook
@@ -1444,23 +1403,20 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                                 {hCm} cm
                                               </text>
 
-                                              {/* Horizontal dashed height marker line to 130–185 cm ruler */}
+                                              {/* Representative-only horizontal dashed height line to top of figure */}
                                               <line
-                                                x1="50"
+                                                x1={axisX}
                                                 y1={topY}
                                                 x2={item.cx}
                                                 y2={topY}
                                                 stroke={primary}
-                                                strokeWidth={active ? 1.5 : 1}
+                                                strokeWidth={active ? 1.5 : 1.1}
                                                 strokeDasharray="4 3"
                                               />
 
-                                              {/* Gracefully proportioned Umamusume standing silhouette */}
+                                              {/* Pure outer-perimeter Umamusume standing silhouette */}
                                               <g transform={`translate(${item.cx}, ${groundY}) scale(${figScale})`}>
-                                                <UmaFullBodyLineArtSvg
-                                                  primaryColor={primary}
-                                                  secondaryColor={secondary}
-                                                />
+                                                <UmaFullBodyLineArtSvg primaryColor={primary} />
                                               </g>
 
                                               <text
@@ -1833,11 +1789,11 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                           <div>
                             {wrapped.shoeCabinet.smallest && wrapped.shoeCabinet.largest ? (
                               <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-                                {/* Smallest vs Largest on Unified 18cm–29cm Ruler */}
+                                {/* Smallest vs Largest on Representative-Only Ruler */}
                                 <div className="lg:col-span-6 p-3.5 rounded-2xl bg-[#090d1f] light:bg-violet-50/75 border border-violet-500/30 light:border-violet-200 space-y-2.5">
                                   <div className="flex items-center justify-between gap-2">
                                     <span className="text-xs font-black text-violet-200 light:text-violet-900">
-                                      Tracen Shoe Size Chart (18cm–29cm)
+                                      Tracen Shoe Size Chart
                                     </span>
                                     <span className="text-[10px] font-mono text-slate-300 light:text-slate-600">
                                       Smallest vs Largest
@@ -1847,9 +1803,17 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                   {(() => {
                                     const sm = wrapped.shoeCabinet.smallest!;
                                     const lg = wrapped.shoeCabinet.largest!;
-                                    const ticks = [18, 20, 22, 24, 26, 28, 29];
-                                    const smScale = (156 - shoeCmToY(sm.maxCm)) / 100;
-                                    const lgScale = (156 - shoeCmToY(lg.maxCm)) / 100;
+                                    const smY = shoeCmToY(sm.maxCm);
+                                    const lgY = shoeCmToY(lg.maxCm);
+                                    const smScale = (156 - smY) / 100;
+                                    const lgScale = (156 - lgY) / 100;
+                                    const smStroke = sm.trainee.colors?.primary || '#A78BFA';
+                                    const lgStroke = lg.trainee.colors?.primary || '#F59E0B';
+                                    const isSameSize = sm.maxCm === lg.maxCm;
+                                    const isClose = !isSameSize && Math.abs(smY - lgY) < 10;
+                                    const smLabelY = isClose ? Math.min(148, smY + 4.5) : smY;
+                                    const lgLabelY = isClose ? Math.max(16, lgY - 4.5) : lgY;
+
                                     return (
                                       <>
                                         <div className="grid grid-cols-2 gap-2">
@@ -1895,54 +1859,85 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           viewBox="0 0 300 174"
                                           className="w-full h-44 rounded-xl bg-[#050816] light:bg-white border border-white/10 light:border-slate-200"
                                           role="img"
-                                          aria-label="Tracen Shoe Size Chart 18cm to 29cm"
+                                          aria-label="Tracen Shoe Size Chart Smallest vs Largest"
                                         >
+                                          {/* Bottom floor baseline */}
                                           <line
-                                            x1="36"
+                                            x1="48"
                                             y1="156"
                                             x2="286"
                                             y2="156"
                                             stroke="#A78BFA"
-                                            strokeOpacity={0.55}
+                                            strokeOpacity={0.6}
                                             strokeWidth={1.3}
                                           />
-                                          {ticks.map((cm) => {
-                                            const y = shoeCmToY(cm);
-                                            return (
-                                              <g key={cm}>
-                                                <line
-                                                  x1="36"
-                                                  y1={y}
-                                                  x2="286"
-                                                  y2={y}
-                                                  stroke="#A78BFA"
-                                                  strokeOpacity={0.18}
-                                                  strokeDasharray="3 3"
-                                                />
-                                                <text
-                                                  x="32"
-                                                  y={y + 3}
-                                                  textAnchor="end"
-                                                  className="text-[8px] font-mono fill-violet-300 light:fill-violet-800"
-                                                >
-                                                  {cm}
-                                                </text>
-                                              </g>
-                                            );
-                                          })}
+                                          <text
+                                            x="44"
+                                            y="159"
+                                            textAnchor="end"
+                                            className="text-[8px] font-bold fill-violet-300 light:fill-violet-800"
+                                          >
+                                            Floor
+                                          </text>
+
+                                          {/* Left vertical ruler axis */}
+                                          <line
+                                            x1="48"
+                                            y1="22"
+                                            x2="48"
+                                            y2="156"
+                                            stroke="#A78BFA"
+                                            strokeOpacity={0.45}
+                                            strokeWidth={1.1}
+                                          />
+
+                                          {/* Smallest representative dashed line & cm label */}
+                                          <line
+                                            x1="48"
+                                            y1={smY}
+                                            x2={105 + 6 * smScale}
+                                            y2={smY}
+                                            stroke={smStroke}
+                                            strokeOpacity={0.85}
+                                            strokeWidth={1.2}
+                                            strokeDasharray="3 3"
+                                          />
+                                          <text
+                                            x="44"
+                                            y={smLabelY + 3}
+                                            textAnchor="end"
+                                            className="text-[8px] font-mono font-bold fill-violet-300 light:fill-violet-800"
+                                          >
+                                            {sm.maxCm} cm
+                                          </text>
+
+                                          {/* Largest representative dashed line & cm label */}
+                                          <line
+                                            x1="48"
+                                            y1={lgY}
+                                            x2={215 - 6 * lgScale}
+                                            y2={lgY}
+                                            stroke={lgStroke}
+                                            strokeOpacity={0.85}
+                                            strokeWidth={1.2}
+                                            strokeDasharray="3 3"
+                                          />
+                                          {!isSameSize && (
+                                            <text
+                                              x="44"
+                                              y={lgLabelY + 3}
+                                              textAnchor="end"
+                                              className="text-[8px] font-mono font-bold fill-amber-300 light:fill-amber-700"
+                                            >
+                                              {lg.maxCm} cm
+                                            </text>
+                                          )}
+
                                           <g transform={`translate(105, 156) scale(${smScale})`}>
-                                            <UmaFootprintSvg
-                                              side="left"
-                                              fillColor={sm.trainee.colors?.primary || '#A78BFA'}
-                                              strokeColor={sm.trainee.colors?.primary || '#A78BFA'}
-                                            />
+                                            <UmaFootprintSvg side="left" strokeColor={smStroke} />
                                           </g>
                                           <g transform={`translate(215, 156) scale(${lgScale})`}>
-                                            <UmaFootprintSvg
-                                              side="right"
-                                              fillColor={lg.trainee.colors?.primary || '#F59E0B'}
-                                              strokeColor={lg.trainee.colors?.primary || '#F59E0B'}
-                                            />
+                                            <UmaFootprintSvg side="right" strokeColor={lgStroke} />
                                           </g>
                                         </svg>
                                       </>
@@ -2001,8 +1996,6 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           (156 - shoeCmToY(activeAsymEntry.leftCm)) / 100;
                                         const rightScale =
                                           (156 - shoeCmToY(activeAsymEntry.rightCm)) / 100;
-                                        const accent =
-                                          activeAsymEntry.trainee.colors?.primary || '#F59E0B';
                                         return (
                                           <div className="space-y-2">
                                             <div className="flex items-center justify-between text-xs bg-white/[0.04] light:bg-white p-2 rounded-xl border border-white/10 light:border-slate-200">
@@ -2047,14 +2040,12 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                               <g transform={`translate(95, 156) scale(${leftScale})`}>
                                                 <UmaFootprintSvg
                                                   side="left"
-                                                  fillColor={accent}
                                                   strokeColor="#38BDF8"
                                                 />
                                               </g>
                                               <g transform={`translate(180, 156) scale(${rightScale})`}>
                                                 <UmaFootprintSvg
                                                   side="right"
-                                                  fillColor={accent}
                                                   strokeColor="#F472B6"
                                                 />
                                               </g>
@@ -2726,57 +2717,159 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                   >
                     {/* COLUMN A: #1 Crowned Oshi Spotlight + Trainer Stamp */}
                     <div className={`${isPortraitFormat ? '' : 'col-span-5'} flex flex-col gap-3`}>
-                      {crowned && (
-                        <div
-                          className="p-3.5 rounded-2xl bg-slate-950/75 backdrop-blur-md relative overflow-hidden flex-1 flex flex-col justify-between gap-2.5"
-                          style={{
-                            border: `2px solid ${crownedPrimary}`,
-                            boxShadow: `0 0 28px -8px ${crownedPrimary}99, inset 0 0 20px -10px ${crownedSecondary}88`,
-                          }}
-                        >
-                          <div
-                            className="absolute -top-10 -right-10 w-36 h-36 rounded-full blur-2xl opacity-35 pointer-events-none"
-                            style={{
-                              background: `radial-gradient(circle, ${crownedPrimary}, ${crownedSecondary})`,
-                            }}
-                          />
-                          <div className="relative z-10 flex items-center gap-3">
-                            <div
-                              className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border-2 shadow-xl"
-                              style={{ borderColor: crownedSecondary }}
-                            >
-                              <TraineePortrait
-                                trainee={crowned}
-                                lookMode={portraitLook}
-                                priority
-                                themeIntensity="rich"
-                                alt={getName(crowned)}
-                                className="w-full h-full"
-                                imgClassName="w-full h-full object-cover object-top"
-                                emojiClassName="text-4xl"
-                              />
-                            </div>
-                            <div className="min-w-0 space-y-1">
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[9px] font-black uppercase tracking-wider">
-                                <Crown className="w-2.5 h-2.5" />
-                                <span>#1 Crowned Oshi</span>
-                              </span>
-                              <h4 className="text-base font-black text-white truncate">
-                                {getName(crowned)}
-                              </h4>
-                              <p className="text-[10px] font-mono text-slate-300">
-                                {crownedPrimary} · {crownedSecondary}
-                              </p>
-                            </div>
-                          </div>
+                      {crowned && (() => {
+                        const podiumRunners = wrapped.top5.filter(
+                          (entry) => entry.rank === 2 || entry.rank === 3
+                        );
+                        const dormLabel = crowned.bio?.dormitory || 'Tracen Campus';
+                        const threeSizesStr = crowned.bio?.threeSizes
+                          ? `${crowned.bio.threeSizes.bust}-${crowned.bio.threeSizes.waist}-${crowned.bio.threeSizes.hip}`
+                          : null;
+                        const heightAndSizes = crowned.bio?.heightCm
+                          ? `${crowned.bio.heightCm}cm${threeSizesStr ? ` · ${threeSizesStr}` : ''}`
+                          : threeSizesStr || '—';
+                        const signatureStyle = getSignatureStyleLabel(crowned, mode);
+                        const birthdayLabel = crowned.bio?.birthday || 'Secret';
 
-                          {crowned.bio?.introQuote && (
-                            <p className="relative z-10 text-[11px] text-slate-200/95 italic leading-snug line-clamp-3 pl-2.5 border-l-2 border-white/30">
-                              &ldquo;{crowned.bio.introQuote}&rdquo;
-                            </p>
-                          )}
-                        </div>
-                      )}
+                        return (
+                          <div
+                            className="p-3.5 rounded-2xl bg-slate-950/75 backdrop-blur-md relative overflow-hidden flex-1 flex flex-col justify-between gap-2"
+                            style={{
+                              border: `2px solid ${crownedPrimary}`,
+                              boxShadow: `0 0 28px -8px ${crownedPrimary}99, inset 0 0 20px -10px ${crownedSecondary}88`,
+                            }}
+                          >
+                            <div
+                              className="absolute -top-10 -right-10 w-36 h-36 rounded-full blur-2xl opacity-35 pointer-events-none"
+                              style={{
+                                background: `radial-gradient(circle, ${crownedPrimary}, ${crownedSecondary})`,
+                              }}
+                            />
+
+                            {/* Top Portrait & Crowned Name Header */}
+                            <div className="relative z-10 flex items-center gap-3">
+                              <div
+                                className="w-16 h-16 rounded-2xl overflow-hidden shrink-0 border-2 shadow-xl"
+                                style={{ borderColor: crownedSecondary }}
+                              >
+                                <TraineePortrait
+                                  trainee={crowned}
+                                  lookMode={portraitLook}
+                                  priority
+                                  themeIntensity="rich"
+                                  alt={getName(crowned)}
+                                  className="w-full h-full"
+                                  imgClassName="w-full h-full object-cover object-top"
+                                  emojiClassName="text-3xl"
+                                />
+                              </div>
+                              <div className="min-w-0 space-y-0.5">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[9px] font-black uppercase tracking-wider">
+                                  <Crown className="w-2.5 h-2.5" />
+                                  <span>#1 Crowned Oshi</span>
+                                </span>
+                                <h4 className="text-base font-black text-white truncate">
+                                  {getName(crowned)}
+                                </h4>
+                                <p className="text-[10px] font-mono text-slate-300">
+                                  {crownedPrimary} · {crownedSecondary}
+                                </p>
+                              </div>
+                            </div>
+
+                            {/* Middle Zone: 2x2 Vital Specs Pill Grid + TOP 3 PODIUM Strip */}
+                            <div className="relative z-10 space-y-2">
+                              <div className="grid grid-cols-2 gap-1.5">
+                                <div className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 min-w-0">
+                                  <span className="text-[8px] font-black uppercase tracking-wider text-emerald-300/90 block leading-none mb-0.5">
+                                    Dormitory
+                                  </span>
+                                  <span className="text-[10px] font-bold text-slate-100 truncate block leading-tight">
+                                    {dormLabel}
+                                  </span>
+                                </div>
+                                <div className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 min-w-0">
+                                  <span className="text-[8px] font-black uppercase tracking-wider text-pink-300/90 block leading-none mb-0.5">
+                                    Height &amp; 3-Sizes
+                                  </span>
+                                  <span className="text-[10px] font-bold font-mono text-slate-100 truncate block leading-tight">
+                                    {heightAndSizes}
+                                  </span>
+                                </div>
+                                <div className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 min-w-0">
+                                  <span className="text-[8px] font-black uppercase tracking-wider text-cyan-300/90 block leading-none mb-0.5">
+                                    Signature Style
+                                  </span>
+                                  <span className="text-[10px] font-bold text-slate-100 truncate block leading-tight">
+                                    {signatureStyle}
+                                  </span>
+                                </div>
+                                <div className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 min-w-0">
+                                  <span className="text-[8px] font-black uppercase tracking-wider text-amber-300/90 block leading-none mb-0.5">
+                                    Birthday
+                                  </span>
+                                  <span className="text-[10px] font-bold text-slate-100 truncate block leading-tight">
+                                    {birthdayLabel}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* TOP 3 PODIUM Strip (#2 & #3) */}
+                              <div className="space-y-1">
+                                <span className="text-[8px] font-black uppercase tracking-widest text-amber-300/90 block leading-none">
+                                  TOP 3 PODIUM
+                                </span>
+                                {podiumRunners.length > 0 ? (
+                                  <div className="grid grid-cols-2 gap-1.5">
+                                    {podiumRunners.map((runner) => {
+                                      const rColor = runner.trainee.colors?.primary || '#A78BFA';
+                                      return (
+                                        <div
+                                          key={`podium-${runner.rank}-${runner.trainee.id}`}
+                                          className="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-white/[0.04] border border-white/10 min-w-0"
+                                        >
+                                          <div
+                                            className="w-6 h-6 rounded-full overflow-hidden shrink-0 border"
+                                            style={{ borderColor: rColor }}
+                                          >
+                                            <TraineePortrait
+                                              trainee={runner.trainee}
+                                              lookMode={portraitLook}
+                                              alt={getName(runner.trainee)}
+                                              className="w-full h-full"
+                                              imgClassName="w-full h-full object-cover object-top"
+                                              emojiClassName="text-xs"
+                                            />
+                                          </div>
+                                          <div className="min-w-0 flex items-center gap-1">
+                                            <span className="text-[9px] font-mono font-black text-amber-300 shrink-0">
+                                              #{runner.rank}
+                                            </span>
+                                            <span className="text-[10px] font-bold text-slate-100 truncate">
+                                              {getName(runner.trainee)}
+                                            </span>
+                                          </div>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                ) : (
+                                  <div className="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-[9px] text-slate-400 italic">
+                                    Assign #2 &amp; #3 Oshis to complete your podium
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Bottom Intro Quote */}
+                            {crowned.bio?.introQuote && (
+                              <p className="relative z-10 text-[10.5px] text-slate-200/95 italic leading-snug line-clamp-2 pl-2.5 border-l-2 border-white/30">
+                                &ldquo;{crowned.bio.introQuote}&rdquo;
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })()}
 
                       {/* Trainer Fandom Stamp */}
                       <div className="p-3.5 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-950/90 to-pink-950/40 border border-pink-400/35 space-y-1.5">
