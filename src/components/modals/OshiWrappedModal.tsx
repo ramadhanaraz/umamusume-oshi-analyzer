@@ -27,11 +27,10 @@ import {
   Lock,
   Palette,
   Stamp,
-  Layers,
-  Columns,
 } from 'lucide-react';
 import { Trainee, TerminologyMode, PortraitLookMode } from '../../types/trainee';
 import { OshiSlot, AnalysisResult } from '../../utils/calculator';
+import { getTraineePortrait } from '../../utils/traineeHelpers';
 import {
   buildOshiWrapped,
   AptitudeSpecialtyKey,
@@ -50,7 +49,7 @@ interface OshiWrappedModalProps {
   portraitLook?: PortraitLookMode;
 }
 
-type WrappedFormat = 'landscape' | 'story';
+type WrappedFormat = 'landscape' | 'portrait';
 type LockerTab = 'height' | 'threeSizes' | 'shoes' | 'weight';
 type HeightBracketKey = 'short' | 'midfield' | 'tall';
 type ThreeSizesBracketKey = 'petite' | 'midfield' | 'grand';
@@ -91,174 +90,71 @@ const SPECIALTY_JP_LABELS: Record<AptitudeSpecialtyKey, string> = {
 };
 
 /**
- * Computes exact parametric Umamusume SVG silhouette geometry from Bust, Waist, and Hip (cm).
+ * Computes parametric CAD coordinates across 3 orthographic projections
+ * (Side Elevation Bust, Top Cross-Section Waist, Front Elevation Hip).
  */
 export function buildParametricUmaSvg(bust: number, waist: number, hip: number) {
-  const cx = 70;
-  const halfBust = 13.5 + Math.max(0, bust - 64) * 0.56;
-  const halfWaist = 9 + Math.max(0, waist - 45) * 0.48;
-  const halfHip = 14.5 + Math.max(0, hip - 65) * 0.56;
-  const halfShoulder = halfBust * 0.85 + 2.2;
-  const halfSkirtHem = halfHip + 6;
-
-  const bustY = 66;
-  const waistY = 90;
-  const hipY = 114;
-  const hemY = 136;
-
-  // Standing figure silhouette (ears + hair + sailor blazer + pleated skirt + legs)
-  const silhouettePath = [
-    // Right-facing sweep from crown around shoulders, bust, waist, hip, skirt, legs, left side
-    `M ${cx} 22`,
-    // Right head/cheek & shoulder
-    `C ${cx + 12} 22, ${cx + 14} 38, ${cx + 5} 43`,
-    `L ${cx + halfShoulder} 48`,
-    // Outer arm & bust contour
-    `C ${cx + halfBust + 2} 55, ${cx + halfBust} 61, ${cx + halfBust} ${bustY}`,
-    // Taper to waist pinch
-    `C ${cx + halfBust * 0.94} 75, ${cx + halfWaist} 83, ${cx + halfWaist} ${waistY}`,
-    // Flare over hips into pleated skirt
-    `C ${cx + halfWaist} 98, ${cx + halfHip} 106, ${cx + halfHip} ${hipY}`,
-    `L ${cx + halfSkirtHem} ${hemY}`,
-    `L ${cx + 10.5} ${hemY}`,
-    // Right leg & Tracen boot
-    `L ${cx + 9.5} 166 L ${cx + 2.5} 166 L ${cx + 2} ${hemY}`,
-    `L ${cx - 2} ${hemY}`,
-    // Left leg & Tracen boot
-    `L ${cx - 2.5} 166 L ${cx - 9.5} 166 L ${cx - 10.5} ${hemY}`,
-    `L ${cx - halfSkirtHem} ${hemY}`,
-    // Left hip, waist, bust, shoulder
-    `L ${cx - halfHip} ${hipY}`,
-    `C ${cx - halfHip} 106, ${cx - halfWaist} 98, ${cx - halfWaist} ${waistY}`,
-    `C ${cx - halfWaist} 83, ${cx - halfBust * 0.94} 75, ${cx - halfBust} ${bustY}`,
-    `C ${cx - halfBust} 61, ${cx - halfBust - 2} 55, ${cx - halfShoulder} 48`,
-    `L ${cx - 5} 43`,
-    `C ${cx - 14} 38, ${cx - 12} 22, ${cx} 22 Z`,
+  // 1. Side Elevation (Bust forward projection along +X from spine x=54)
+  const spineX = 54;
+  const bustApexX = spineX + 26 + Math.max(0, bust - 62) * 1.45;
+  const sideWaistX = spineX + 18 + Math.max(0, waist - 44) * 0.72;
+  const sideProfilePath = [
+    `M ${spineX} 26`,
+    // Back of neck & upper spine
+    `C ${spineX - 4} 38, ${spineX - 6} 62, ${spineX - 4} 96`,
+    `L ${spineX - 3} 142`,
+    // Front lower torso to side waist pinch to forward bust projection curve to neck
+    `L ${sideWaistX} 142`,
+    `C ${sideWaistX + 2} 122, ${sideWaistX} 112, ${sideWaistX} 102`,
+    `C ${bustApexX * 0.94} 92, ${bustApexX + 4} 78, ${bustApexX} 68`,
+    `C ${bustApexX - 6} 55, ${spineX + 22} 44, ${spineX + 14} 32`,
+    `L ${spineX + 12} 26 Z`,
   ].join(' ');
 
-  // Twin pointed horse ears + sweeping tail
-  const earsAndTailPath = [
-    // Left horse ear
-    `M ${cx - 8} 25 L ${cx - 13.5} 5 L ${cx - 2.5} 21 Z`,
-    // Right horse ear
-    `M ${cx + 8} 25 L ${cx + 13.5} 5 L ${cx + 2.5} 21 Z`,
-    // Sweeping horse tail
-    `M ${cx + halfWaist * 0.7} 98 C ${cx + halfHip + 14} 104, ${cx + halfSkirtHem + 16} 126, ${cx + halfSkirtHem + 8} 148 C ${cx + halfSkirtHem + 5} 134, ${cx + halfHip + 7} 118, ${cx + halfWaist * 0.6} 106 Z`,
-  ].join(' ');
+  // 2. Top Cross-Section (Waist concentric ellipse around center 90, 96)
+  const waistRx = 20 + Math.max(0, waist - 42) * 1.48;
+  const waistRy = waistRx * 0.66;
 
-  // Signature right ear-cover ribbon
-  const earRibbonPath = `M ${cx + 11} 12 L ${cx + 18} 9 L ${cx + 15.5} 16 L ${cx + 19} 19 L ${cx + 11.5} 17 Z`;
+  // 3. Front Elevation (Hip lateral flare around centerline cx=90)
+  const frontCx = 90;
+  const frontWaistHalf = 14 + Math.max(0, waist - 44) * 0.72;
+  const frontHipHalf = 22 + Math.max(0, hip - 64) * 1.38;
+  const frontThighHalf = Math.max(12, frontHipHalf * 0.56);
+  const hipLineY = 96;
+  const frontProfilePath = [
+    `M ${frontCx - frontWaistHalf * 0.9} 36`,
+    // Left waist pinch -> smooth lateral hip curve -> upper thigh
+    `C ${frontCx - frontWaistHalf} 50, ${frontCx - frontWaistHalf} 58, ${frontCx - frontWaistHalf} 64`,
+    `C ${frontCx - frontHipHalf * 0.88} 74, ${frontCx - frontHipHalf} 86, ${frontCx - frontHipHalf} ${hipLineY}`,
+    `C ${frontCx - frontHipHalf} 112, ${frontCx - frontThighHalf} 130, ${frontCx - frontThighHalf} 148`,
+    `L ${frontCx - 4} 148 L ${frontCx - 3} 118 L ${frontCx + 3} 118 L ${frontCx + 4} 148`,
+    `L ${frontCx + frontThighHalf} 148`,
+    // Right thigh -> right lateral hip flare -> right waist pinch
+    `C ${frontCx + frontThighHalf} 130, ${frontCx + frontHipHalf} 112, ${frontCx + frontHipHalf} ${hipLineY}`,
+    `C ${frontCx + frontHipHalf} 86, ${frontCx + frontHipHalf * 0.88} 74, ${frontCx + frontWaistHalf} 64`,
+    `C ${frontCx + frontWaistHalf} 58, ${frontCx + frontWaistHalf} 50, ${frontCx + frontWaistHalf * 0.9} 36 Z`,
+  ].join(' ');
 
   return {
-    cx,
-    bustY,
-    waistY,
-    hipY,
-    hemY,
-    halfBust,
-    halfWaist,
-    halfHip,
-    silhouettePath,
-    earsAndTailPath,
-    earRibbonPath,
+    spineX,
+    bustApexX,
+    sideWaistX,
+    sideProfilePath,
+    waistRx,
+    waistRy,
+    frontCx,
+    frontWaistHalf,
+    frontHipHalf,
+    hipLineY,
+    frontProfilePath,
   };
 }
 
 /**
- * Full-body vector silhouette for Height Lineup (feet planted at y = 0, ear tips at y = -200).
- */
-function UmaFullBodyStandingSvg({
-  primaryColor,
-  secondaryColor,
-}: {
-  primaryColor: string;
-  secondaryColor: string;
-}) {
-  return (
-    <g>
-      {/* Flowing back hair */}
-      <path
-        d="M -14 -168 C -23 -154, -24 -128, -17 -114 L 17 -114 C 24 -128, 23 -154, 14 -168 Z"
-        fill={primaryColor}
-        fillOpacity={0.28}
-        stroke={primaryColor}
-        strokeWidth={1.5}
-      />
-      {/* Sweeping horse tail */}
-      <path
-        d="M 7 -104 C 22 -98, 29 -72, 24 -44 C 20 -58, 17 -78, 8 -92 Z"
-        fill={primaryColor}
-        fillOpacity={0.5}
-        stroke={primaryColor}
-        strokeWidth={1.6}
-      />
-      {/* Twin pointed horse ears */}
-      <path
-        d="M -9 -176 L -15 -200 L -3 -180 Z M 9 -176 L 15 -200 L 3 -180 Z"
-        fill={primaryColor}
-        fillOpacity={0.62}
-        stroke={primaryColor}
-        strokeWidth={1.6}
-        strokeLinejoin="round"
-      />
-      {/* Signature ear-cover ribbon on right ear */}
-      <path
-        d="M 11.5 -191 L 19 -195 L 16 -187 L 20 -183 L 11 -185 Z"
-        fill={secondaryColor}
-        stroke={primaryColor}
-        strokeWidth={1.1}
-        strokeLinejoin="round"
-      />
-      {/* Head + Sailor Blazer + Pleated Skirt + Legs planted at y=0 */}
-      <path
-        d="M 0 -180
-           C 11 -180, 12.5 -162, 4.5 -157
-           L 17 -151
-           C 21 -140, 20 -122, 14 -116
-           L 11 -110
-           L 22 -72
-           L 10.5 -72
-           L 9.5 0
-           L 2.5 0
-           L 1.8 -72
-           L -1.8 -72
-           L -2.5 0
-           L -9.5 0
-           L -10.5 -72
-           L -22 -72
-           L -11 -110
-           L -14 -116
-           C -20 -122, -21 -140, -17 -151
-           L -4.5 -157
-           C -12.5 -162, -11 -180, 0 -180 Z"
-        fill={primaryColor}
-        fillOpacity={0.36}
-        stroke={primaryColor}
-        strokeWidth={1.8}
-        strokeLinejoin="round"
-      />
-      {/* Tracen Sailor Collar + Chest Ribbon */}
-      <path
-        d="M -9 -153 L 0 -139 L 9 -153 M -4 -140 L 4 -140 L 0 -132 Z"
-        fill={secondaryColor}
-        fillOpacity={0.85}
-        stroke={primaryColor}
-        strokeWidth={1.1}
-        strokeLinejoin="round"
-      />
-      {/* Pleat accents on skirt */}
-      <path
-        d="M -11 -102 L -15 -73 M -4 -102 L -5 -73 M 4 -102 L 5 -73 M 11 -102 L 15 -73"
-        stroke={primaryColor}
-        strokeOpacity={0.65}
-        strokeWidth={1}
-      />
-    </g>
-  );
-}
-
-/**
- * Vectorized Left or Right shoe sole / footprint silhouette (toe at y = -100, heel at y = 0).
+ * Anatomically mirrored Left (L) & Right (R) shoe sole vector (toe at y = -100, heel at y = 0).
+ * Canonical Left foot: inner/medial BIG TOE & deep ARCH indentation face +X (inward toward center gap),
+ * while lateral pinky slope & smooth outer edge face -X (away from center).
+ * Right foot uses scale(-1, 1) so its medial big toe & arch face -X (inward toward center gap).
  */
 function UmaFootprintSvg({
   side,
@@ -272,34 +168,47 @@ function UmaFootprintSvg({
   const scaleX = side === 'left' ? 1 : -1;
   return (
     <g transform={`scale(${scaleX}, 1)`}>
-      {/* Main sole forefoot + arch + heel */}
+      {/* Anatomical sole contour: medial (+X) big toe + inward arch pinch; lateral (-X) pinky slope + full outer wall */}
       <path
-        d="M -2 -100
-           C 11 -100, 17 -86, 15 -68
-           C 13 -54, 9 -44, 10 -31
-           C 11 -16, 12 -3, 0 0
-           C -11 0, -13 -14, -10 -30
-           C -7 -45, -13 -56, -15 -71
-           C -16 -87, -11 -100, -2 -100 Z"
+        d="M 6 -100
+           C 14 -100, 18 -88, 16 -74
+           C 14 -63, 4 -54, 4 -41
+           C 4 -30, 12 -22, 11 -10
+           C 10 -2, 5 0, 0 0
+           C -8 0, -13 -6, -13 -18
+           C -13 -32, -16 -46, -16 -64
+           C -16 -77, -13 -88, -6 -95
+           C -2 -98, 2 -100, 6 -100 Z"
         fill={fillColor}
-        fillOpacity={0.32}
+        fillOpacity={0.3}
         stroke={strokeColor}
         strokeWidth={1.8}
+        strokeLinejoin="round"
       />
-      {/* Arch & horseshoe cleat ring accent */}
+      {/* Medial arch anatomical contour guide on inner (+X) instep */}
       <path
-        d="M -7 -76 C -2 -82, 5 -82, 9 -75"
+        d="M 10 -64 C 6 -52, 6 -36, 9 -24"
         fill="none"
         stroke={strokeColor}
-        strokeOpacity={0.7}
-        strokeWidth={1.5}
+        strokeOpacity={0.75}
+        strokeWidth={1.3}
         strokeLinecap="round"
       />
+      {/* Forefoot ball & toe cleat arc */}
+      <path
+        d="M -9 -78 C -2 -85, 6 -85, 11 -77"
+        fill="none"
+        stroke={strokeColor}
+        strokeOpacity={0.65}
+        strokeWidth={1.3}
+        strokeLinecap="round"
+      />
+      {/* Heel pad */}
       <ellipse
-        cx={0}
-        cy={-16}
-        rx={6.5}
-        ry={10}
+        cx={-1}
+        cy={-14}
+        rx={6}
+        ry={9}
         fill={fillColor}
         fillOpacity={0.22}
         stroke={strokeColor}
@@ -307,8 +216,8 @@ function UmaFootprintSvg({
         strokeWidth={1.1}
       />
       <text
-        x={0}
-        y={-52}
+        x={-1}
+        y={-48}
         textAnchor="middle"
         transform={side === 'right' ? 'scale(-1, 1)' : undefined}
         className="text-[11px] font-black"
@@ -342,7 +251,6 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
   const [selectedDorm, setSelectedDorm] = useState<'ritto' | 'miho' | 'offCampus'>('ritto');
   const [lockerTab, setLockerTab] = useState<LockerTab>('height');
   const [selectedHeightBracket, setSelectedHeightBracket] = useState<HeightBracketKey>('short');
-  const [threeSizesMode, setThreeSizesMode] = useState<'sideBySide' | 'overlay'>('sideBySide');
   const [selectedThreeSizesBracket, setSelectedThreeSizesBracket] =
     useState<ThreeSizesBracketKey>('petite');
   const [selectedAsymTraineeId, setSelectedAsymTraineeId] = useState<string | null>(null);
@@ -436,7 +344,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
   const crowned = wrapped.crownedOshi;
   const crownedPrimary = crowned?.colors?.primary || '#EC4899';
   const crownedSecondary = crowned?.colors?.secondary || '#6366F1';
-  const isStory = format === 'story';
+  const isPortraitFormat = format === 'portrait';
 
   const handleCopyHex = async (hex: string) => {
     try {
@@ -536,8 +444,11 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     );
   };
 
-  // Helper to compute calibrated Y coordinate on 130–185cm standing ruler (floor at y=224)
-  const heightCmToCrownY = (cm: number) => 224 - (cm / 185) * 194;
+  // Helper to compute calibrated Y coordinate on 130–185cm CAD stator ruler (floor baseline at y=246, 130cm at y=210, 185cm at y=55)
+  const heightCmToCrownY = (cm: number) => {
+    const clamped = Math.max(125, Math.min(188, cm));
+    return 210 - ((clamped - 130) / 55) * 155;
+  };
   // Helper to compute calibrated Y coordinate on 18–29cm cobbler ruler (heel at y=156)
   const shoeCmToToeY = (cm: number) => 156 - (cm / 29) * 136;
 
@@ -547,7 +458,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
       onClose={onClose}
       ariaLabelledBy="oshi-wrapped-modal-title"
       backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-2.5 sm:p-4 select-none"
-      panelClassName="glass-modal relative w-full max-w-5xl border rounded-3xl overflow-hidden flex flex-col max-h-[95vh] my-auto text-slate-100 light:text-slate-900"
+      panelClassName="glass-modal relative w-full max-w-5xl h-[700px] max-h-[92vh] border rounded-3xl overflow-hidden flex flex-col my-auto text-slate-100 light:text-slate-900"
     >
       {/* Top Modal Control Header */}
       <div className="px-4 sm:px-6 pt-3.5 pb-3 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-white/70 shrink-0 space-y-3">
@@ -570,7 +481,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Landscape (900x540) vs Vertical Story (540x900) Format Toggle */}
+            {/* Landscape (900x540) vs Portrait (540x900) Format Toggle */}
             <div
               className="inline-flex items-center bg-slate-950/45 light:bg-slate-100 p-1 rounded-xl border border-white/10 light:border-slate-200 text-[11px]"
               role="group"
@@ -594,19 +505,19 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                   />
                 )}
                 <Monitor className="w-3.5 h-3.5 relative z-10" />
-                <span className="relative z-10">Discord (900×540)</span>
+                <span className="relative z-10">Landscape (900×540)</span>
               </button>
               <button
                 type="button"
-                onClick={() => setFormat('story')}
-                data-keep-white={format === 'story' ? 'true' : undefined}
+                onClick={() => setFormat('portrait')}
+                data-keep-white={format === 'portrait' ? 'true' : undefined}
                 className={`relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                  format === 'story'
+                  format === 'portrait'
                     ? 'text-white'
                     : 'text-slate-300 light:text-slate-600 hover:text-white light:hover:text-slate-900'
                 }`}
               >
-                {format === 'story' && (
+                {format === 'portrait' && (
                   <motion.span
                     layoutId="wrapped-format-pill"
                     transition={{ type: 'spring', stiffness: 450, damping: 34 }}
@@ -614,7 +525,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                   />
                 )}
                 <Smartphone className="w-3.5 h-3.5 relative z-10" />
-                <span className="relative z-10">Story (540×900)</span>
+                <span className="relative z-10">Portrait (540×900)</span>
               </button>
             </div>
 
@@ -750,7 +661,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
       </div>
 
       {/* Interactive Story Body OR Final Exportable Bento Card */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar bg-[#040711]/70 light:bg-[#eef2f7]/80">
+      <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar bg-[#040711]/70 light:bg-[#eef2f7]/80">
         {wrapped.rankedCount === 0 ? (
           <div className="p-10 text-center space-y-3">
             <Sparkles className="w-10 h-10 text-pink-400 mx-auto" />
@@ -814,11 +725,43 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                               </span>
                             )}
                           </div>
-                          <div className="grid grid-cols-4 gap-1 text-[10px] font-mono text-slate-300 light:text-slate-600">
-                            <span>FR {wrapped.aptitudeDNA.stylePct.front}%</span>
-                            <span>PC {wrapped.aptitudeDNA.stylePct.pace}%</span>
-                            <span>LS {wrapped.aptitudeDNA.stylePct.late}%</span>
-                            <span>EC {wrapped.aptitudeDNA.stylePct.end}%</span>
+                          <div className="space-y-1.5">
+                            <div className="h-2 rounded-full overflow-hidden flex bg-slate-800 light:bg-slate-200">
+                              <div
+                                style={{ width: `${wrapped.aptitudeDNA.stylePct.front}%` }}
+                                className="bg-emerald-400 h-full"
+                              />
+                              <div
+                                style={{ width: `${wrapped.aptitudeDNA.stylePct.pace}%` }}
+                                className="bg-amber-400 h-full"
+                              />
+                              <div
+                                style={{ width: `${wrapped.aptitudeDNA.stylePct.late}%` }}
+                                className="bg-purple-400 h-full"
+                              />
+                              <div
+                                style={{ width: `${wrapped.aptitudeDNA.stylePct.end}%` }}
+                                className="bg-rose-400 h-full"
+                              />
+                            </div>
+                            <div className="grid grid-cols-4 gap-1 text-[10px] font-mono">
+                              <span className="flex items-center gap-1 text-emerald-300 light:text-emerald-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                                FR {wrapped.aptitudeDNA.stylePct.front}%
+                              </span>
+                              <span className="flex items-center gap-1 text-amber-300 light:text-amber-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                                PC {wrapped.aptitudeDNA.stylePct.pace}%
+                              </span>
+                              <span className="flex items-center gap-1 text-purple-300 light:text-purple-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+                                LS {wrapped.aptitudeDNA.stylePct.late}%
+                              </span>
+                              <span className="flex items-center gap-1 text-rose-300 light:text-rose-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />
+                                EC {wrapped.aptitudeDNA.stylePct.end}%
+                              </span>
+                            </div>
                           </div>
                         </div>
 
@@ -836,11 +779,43 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                               </span>
                             )}
                           </div>
-                          <div className="grid grid-cols-4 gap-1 text-[10px] font-mono text-slate-300 light:text-slate-600">
-                            <span>SP {wrapped.aptitudeDNA.distPct.short}%</span>
-                            <span>MI {wrapped.aptitudeDNA.distPct.mile}%</span>
-                            <span>MD {wrapped.aptitudeDNA.distPct.medium}%</span>
-                            <span>LG {wrapped.aptitudeDNA.distPct.long}%</span>
+                          <div className="space-y-1.5">
+                            <div className="h-2 rounded-full overflow-hidden flex bg-slate-800 light:bg-slate-200">
+                              <div
+                                style={{ width: `${wrapped.aptitudeDNA.distPct.short}%` }}
+                                className="bg-pink-400 h-full"
+                              />
+                              <div
+                                style={{ width: `${wrapped.aptitudeDNA.distPct.mile}%` }}
+                                className="bg-sky-400 h-full"
+                              />
+                              <div
+                                style={{ width: `${wrapped.aptitudeDNA.distPct.medium}%` }}
+                                className="bg-indigo-400 h-full"
+                              />
+                              <div
+                                style={{ width: `${wrapped.aptitudeDNA.distPct.long}%` }}
+                                className="bg-amber-400 h-full"
+                              />
+                            </div>
+                            <div className="grid grid-cols-4 gap-1 text-[10px] font-mono">
+                              <span className="flex items-center gap-1 text-pink-300 light:text-pink-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-pink-400 shrink-0" />
+                                SP {wrapped.aptitudeDNA.distPct.short}%
+                              </span>
+                              <span className="flex items-center gap-1 text-sky-300 light:text-sky-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
+                                MI {wrapped.aptitudeDNA.distPct.mile}%
+                              </span>
+                              <span className="flex items-center gap-1 text-indigo-300 light:text-indigo-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
+                                MD {wrapped.aptitudeDNA.distPct.medium}%
+                              </span>
+                              <span className="flex items-center gap-1 text-amber-300 light:text-amber-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                                LG {wrapped.aptitudeDNA.distPct.long}%
+                              </span>
+                            </div>
                           </div>
                         </div>
 
@@ -858,7 +833,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                               </span>
                             )}
                           </div>
-                          <div className="space-y-1">
+                          <div className="space-y-1.5">
                             <div className="h-2 rounded-full overflow-hidden flex bg-slate-800 light:bg-slate-200">
                               <div
                                 style={{ width: `${wrapped.aptitudeDNA.surfPct.turf}%` }}
@@ -869,9 +844,15 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                 className="bg-amber-400 h-full"
                               />
                             </div>
-                            <div className="flex justify-between text-[10px] font-mono text-slate-300 light:text-slate-600">
-                              <span>Turf {wrapped.aptitudeDNA.surfPct.turf}%</span>
-                              <span>Dirt {wrapped.aptitudeDNA.surfPct.dirt}%</span>
+                            <div className="flex justify-between text-[10px] font-mono">
+                              <span className="flex items-center gap-1 text-emerald-300 light:text-emerald-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                                Turf {wrapped.aptitudeDNA.surfPct.turf}%
+                              </span>
+                              <span className="flex items-center gap-1 text-amber-300 light:text-amber-700">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                                Dirt {wrapped.aptitudeDNA.surfPct.dirt}%
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -1093,18 +1074,23 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                           </div>
                         </div>
 
-                        {/* LOCKER TAB 1: Height Lineup (Shortest • Midfield • Tallest) */}
+                        {/* LOCKER TAB 1: Height Lineup (130cm–185cm CAD Engineering Stature Blueprint) */}
                         {lockerTab === 'height' && (
                           <div className="space-y-4">
                             {wrapped.heightExtremes ? (
                               <>
-                                <div className="rounded-2xl border border-cyan-500/25 light:border-cyan-200 bg-[#071124] light:bg-sky-50/70 p-3 sm:p-4 space-y-3 overflow-x-auto">
+                                <div className="rounded-2xl border border-cyan-500/30 light:border-cyan-200 bg-[#050c1d] light:bg-sky-50/90 p-3 sm:p-4 space-y-3 overflow-x-auto">
                                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                    <span className="font-bold text-cyan-200 light:text-cyan-800">
-                                      130cm–185cm Calibrated Standing Blueprint
-                                    </span>
-                                    <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 light:bg-cyan-100 border border-cyan-400/40 light:border-cyan-300 text-cyan-200 light:text-cyan-800 font-mono text-[11px] font-black">
-                                      Span: +{wrapped.heightExtremes.deltaCm} cm
+                                    <div className="flex items-center gap-2">
+                                      <span className="px-2 py-0.5 rounded bg-cyan-500/15 light:bg-cyan-100 border border-cyan-400/35 light:border-cyan-300 text-[10px] font-mono font-black text-cyan-300 light:text-cyan-800 uppercase">
+                                        CAD · ELEV-Z
+                                      </span>
+                                      <span className="font-bold text-cyan-100 light:text-cyan-900">
+                                        130cm–185cm Stature Engineering Blueprint
+                                      </span>
+                                    </div>
+                                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 light:bg-cyan-100 border border-cyan-400/40 light:border-cyan-300 text-cyan-200 light:text-cyan-800 font-mono text-[11px] font-black">
+                                      Δ Span: +{wrapped.heightExtremes.deltaCm} cm
                                     </span>
                                   </div>
 
@@ -1112,28 +1098,30 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                     const lineup = [
                                       {
                                         key: 'short' as const,
-                                        role: 'Shortest',
+                                        role: 'SHORTEST',
                                         trainee: wrapped.heightExtremes.shortest,
-                                        cx: 120,
+                                        cx: 138,
                                       },
                                       {
                                         key: 'midfield' as const,
-                                        role: 'Midfield',
+                                        role: 'MIDFIELD',
                                         trainee: wrapped.heightExtremes.midfield,
-                                        cx: 235,
+                                        cx: 268,
                                       },
                                       {
                                         key: 'tall' as const,
-                                        role: 'Tallest',
+                                        role: 'TALLEST',
                                         trainee: wrapped.heightExtremes.tallest,
-                                        cx: 350,
+                                        cx: 398,
                                       },
                                     ];
                                     const ticks = [130, 140, 150, 160, 170, 180, 185];
+                                    const colHalfW = 24;
+                                    const floorY = 246;
                                     return (
-                                      <div className="min-w-[420px]">
-                                        {/* Portrait Pins + cm Badges Row */}
-                                        <div className="grid grid-cols-3 gap-2 mb-2 pl-12">
+                                      <div className="min-w-[460px] space-y-2">
+                                        {/* Selectable Contender Readout Strip */}
+                                        <div className="grid grid-cols-3 gap-2 pl-12">
                                           {lineup.map((item) => {
                                             const active = selectedHeightBracket === item.key;
                                             const pCol = item.trainee.colors?.primary || '#38BDF8';
@@ -1145,7 +1133,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                                 className={`p-2 rounded-xl border text-left flex items-center gap-2 transition-all cursor-pointer ${
                                                   active
                                                     ? 'bg-cyan-500/20 light:bg-white border-cyan-400 shadow-sm'
-                                                    : 'bg-white/[0.04] light:bg-white/70 border-white/10 light:border-slate-200 hover:border-cyan-400/60'
+                                                    : 'bg-white/[0.04] light:bg-white/75 border-white/10 light:border-slate-200 hover:border-cyan-400/60'
                                                 }`}
                                               >
                                                 <div
@@ -1162,7 +1150,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                                   />
                                                 </div>
                                                 <div className="min-w-0">
-                                                  <span className="text-[9px] font-black uppercase tracking-wider text-cyan-300 light:text-cyan-700 block">
+                                                  <span className="text-[9px] font-mono font-black uppercase tracking-wider text-cyan-300 light:text-cyan-700 block">
                                                     {item.role}
                                                   </span>
                                                   <span className="text-[11px] font-bold text-white light:text-slate-900 truncate block">
@@ -1177,60 +1165,139 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           })}
                                         </div>
 
-                                        {/* Calibrated 130cm–185cm SVG Ruler + 3 Standing Silhouettes */}
+                                        {/* Calibrated 130cm–185cm CAD Engineering Stature Blueprint Canvas */}
                                         <svg
-                                          viewBox="0 0 420 242"
-                                          className="w-full h-56 select-none"
+                                          viewBox="0 0 490 270"
+                                          className="w-full h-64 select-none rounded-xl border border-cyan-500/20 light:border-cyan-200 bg-[#040a18] light:bg-white/90"
                                           role="img"
-                                          aria-label="Calibrated 130cm to 185cm Umamusume height lineup"
+                                          aria-label="130cm to 185cm CAD Engineering Stature Blueprint"
                                         >
-                                          {/* Floor baseline */}
+                                          <defs>
+                                            <pattern
+                                              id="cad-minor-grid-h"
+                                              width="8"
+                                              height="8"
+                                              patternUnits="userSpaceOnUse"
+                                            >
+                                              <path
+                                                d="M 8 0 L 0 0 0 8"
+                                                fill="none"
+                                                stroke="#38BDF8"
+                                                strokeOpacity="0.08"
+                                                strokeWidth="0.6"
+                                              />
+                                            </pattern>
+                                            <pattern
+                                              id="cad-major-grid-h"
+                                              width="40"
+                                              height="40"
+                                              patternUnits="userSpaceOnUse"
+                                            >
+                                              <rect
+                                                width="40"
+                                                height="40"
+                                                fill="url(#cad-minor-grid-h)"
+                                              />
+                                              <path
+                                                d="M 40 0 L 0 0 0 40"
+                                                fill="none"
+                                                stroke="#38BDF8"
+                                                strokeOpacity="0.18"
+                                                strokeWidth="0.8"
+                                              />
+                                            </pattern>
+                                            {lineup.map((item) => {
+                                              const pCol = item.trainee.colors?.primary || '#38BDF8';
+                                              return (
+                                                <React.Fragment key={`defs-${item.key}`}>
+                                                  <pattern
+                                                    id={`cad-hatch-${item.key}`}
+                                                    width="7"
+                                                    height="7"
+                                                    patternTransform="rotate(45)"
+                                                    patternUnits="userSpaceOnUse"
+                                                  >
+                                                    <line
+                                                      x1="0"
+                                                      y1="0"
+                                                      x2="0"
+                                                      y2="7"
+                                                      stroke={pCol}
+                                                      strokeOpacity="0.28"
+                                                      strokeWidth="1.2"
+                                                    />
+                                                  </pattern>
+                                                  <clipPath id={`cad-pin-clip-${item.key}`}>
+                                                    <circle cx={item.cx} cy={0} r={13} />
+                                                  </clipPath>
+                                                </React.Fragment>
+                                              );
+                                            })}
+                                          </defs>
+
+                                          {/* Millimeter Engineering Grid Fill */}
+                                          <rect
+                                            x="54"
+                                            y="10"
+                                            width="426"
+                                            height="236"
+                                            fill="url(#cad-major-grid-h)"
+                                          />
+
+                                          {/* Bold FLOOR 0.0 Baseline & Scale Break Indicator */}
                                           <line
-                                            x1="46"
-                                            y1="224"
-                                            x2="405"
-                                            y2="224"
-                                            stroke="#38BDF8"
-                                            strokeOpacity={0.55}
-                                            strokeWidth={1.5}
+                                            x1="48"
+                                            y1={floorY}
+                                            x2="480"
+                                            y2={floorY}
+                                            stroke="#22D3EE"
+                                            strokeOpacity={0.85}
+                                            strokeWidth={2}
                                           />
                                           <text
-                                            x="10"
-                                            y="227"
-                                            className="text-[9px] font-mono font-bold fill-cyan-400 light:fill-cyan-700"
+                                            x="46"
+                                            y={floorY + 3}
+                                            textAnchor="end"
+                                            className="text-[8.5px] font-mono font-black fill-cyan-300 light:fill-cyan-700"
                                           >
-                                            FLOOR
+                                            FLOOR 0.0
                                           </text>
-
-                                          {/* Ruler axis + calibrated 130cm–185cm ticks */}
-                                          <line
-                                            x1="46"
-                                            y1="24"
-                                            x2="46"
-                                            y2="224"
+                                          <path
+                                            d="M 50 230 L 58 226 M 50 225 L 58 221"
                                             stroke="#38BDF8"
-                                            strokeOpacity={0.45}
+                                            strokeOpacity={0.75}
                                             strokeWidth={1.2}
+                                          />
+
+                                          {/* Left Centimeter Axis & 130–185cm Horizontal Datum Lines */}
+                                          <line
+                                            x1="54"
+                                            y1="14"
+                                            x2="54"
+                                            y2={floorY}
+                                            stroke="#38BDF8"
+                                            strokeOpacity={0.65}
+                                            strokeWidth={1.3}
                                           />
                                           {ticks.map((cm) => {
                                             const y = heightCmToCrownY(cm);
                                             return (
                                               <g key={cm}>
                                                 <line
-                                                  x1="41"
+                                                  x1="49"
                                                   y1={y}
-                                                  x2="405"
+                                                  x2="480"
                                                   y2={y}
                                                   stroke="#38BDF8"
-                                                  strokeOpacity={cm === 185 || cm === 130 ? 0.28 : 0.14}
+                                                  strokeOpacity={cm === 185 || cm === 130 ? 0.34 : 0.16}
                                                   strokeDasharray="3 4"
                                                   strokeWidth={0.9}
                                                 />
                                                 <text
-                                                  x="38"
+                                                  x="46"
                                                   y={y + 3}
                                                   textAnchor="end"
-                                                  className="text-[8.5px] font-mono fill-cyan-300 light:fill-cyan-800"
+                                                  className="text-[8.5px] font-mono font-bold fill-cyan-300 light:fill-cyan-800"
                                                 >
                                                   {cm}
                                                 </text>
@@ -1238,51 +1305,206 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                             );
                                           })}
 
-                                          {/* 3 Standing Umamusume Silhouettes Scaled Proportionally */}
+                                          {/* 3 Vertical CAD Stature Columns with Wireframe Borders, Dimension Arrows & Portrait Ear-Crest Pins */}
                                           {lineup.map((item) => {
                                             const hCm = item.trainee.bio.heightCm;
                                             const crownY = heightCmToCrownY(hCm);
-                                            const heightPx = 224 - crownY;
-                                            const figScale = heightPx / 200;
-                                            const primary = item.trainee.colors?.primary || '#EC4899';
-                                            const secondary = item.trainee.colors?.secondary || '#FDE68A';
+                                            const primary = item.trainee.colors?.primary || '#38BDF8';
+                                            const secondary =
+                                              item.trainee.colors?.secondary || '#FDE68A';
+                                            const portraitUrl = getTraineePortrait(
+                                              item.trainee,
+                                              portraitLook
+                                            );
+                                            const colTop = crownY;
+                                            const colH = floorY - colTop;
+                                            const dimX = item.cx + colHalfW + 11;
+                                            const pinCenterY = Math.max(24, crownY - 22);
+                                            const active = selectedHeightBracket === item.key;
+
                                             return (
                                               <g
                                                 key={item.key}
                                                 onClick={() => setSelectedHeightBracket(item.key)}
                                                 className="cursor-pointer"
                                               >
-                                                {/* Horizontal crown height callout line */}
+                                                {/* Horizontal dashed leader line to left cm axis */}
                                                 <line
-                                                  x1="46"
+                                                  x1="54"
                                                   y1={crownY}
-                                                  x2={item.cx}
+                                                  x2={item.cx - colHalfW}
                                                   y2={crownY}
                                                   stroke={primary}
-                                                  strokeWidth={1.3}
+                                                  strokeWidth={active ? 1.6 : 1.1}
                                                   strokeDasharray="4 3"
                                                 />
-                                                <g transform={`translate(${item.cx}, 224) scale(${figScale})`}>
-                                                  <UmaFullBodyStandingSvg
-                                                    primaryColor={primary}
-                                                    secondaryColor={secondary}
-                                                  />
-                                                </g>
+
+                                                {/* CAD Stature Column (1px wireframe + diagonal hatch fill) */}
                                                 <rect
-                                                  x={item.cx - 24}
-                                                  y={crownY - 17}
-                                                  width={48}
+                                                  x={item.cx - colHalfW}
+                                                  y={colTop}
+                                                  width={colHalfW * 2}
+                                                  height={colH}
+                                                  fill={primary}
+                                                  fillOpacity={active ? 0.18 : 0.1}
+                                                />
+                                                <rect
+                                                  x={item.cx - colHalfW}
+                                                  y={colTop}
+                                                  width={colHalfW * 2}
+                                                  height={colH}
+                                                  fill={`url(#cad-hatch-${item.key})`}
+                                                  stroke={primary}
+                                                  strokeWidth={active ? 1.6 : 1}
+                                                />
+                                                {/* Center vertical datum axis inside column */}
+                                                <line
+                                                  x1={item.cx}
+                                                  y1={colTop}
+                                                  x2={item.cx}
+                                                  y2={floorY}
+                                                  stroke={primary}
+                                                  strokeOpacity={0.45}
+                                                  strokeDasharray="2 3"
+                                                  strokeWidth={0.9}
+                                                />
+
+                                                {/* Top Datum Horizontal Highlight Bar + Glowing Crosshair Node */}
+                                                <line
+                                                  x1={item.cx - colHalfW - 6}
+                                                  y1={crownY}
+                                                  x2={item.cx + colHalfW + 15}
+                                                  y2={crownY}
+                                                  stroke={primary}
+                                                  strokeWidth={1.6}
+                                                />
+                                                <circle
+                                                  cx={item.cx}
+                                                  cy={crownY}
+                                                  r={3.5}
+                                                  fill={primary}
+                                                  stroke="#FFFFFF"
+                                                  strokeWidth={1}
+                                                />
+                                                <path
+                                                  d={`M ${item.cx - 6} ${crownY} L ${item.cx + 6} ${crownY} M ${item.cx} ${crownY - 6} L ${item.cx} ${crownY + 6}`}
+                                                  stroke="#FFFFFF"
+                                                  strokeOpacity={0.8}
+                                                  strokeWidth={0.8}
+                                                />
+
+                                                {/* Vertical CAD Dimension Line (|<--- XXX cm --->|) with perpendicular extension ticks */}
+                                                <line
+                                                  x1={dimX}
+                                                  y1={crownY}
+                                                  x2={dimX}
+                                                  y2={floorY}
+                                                  stroke="#94A3B8"
+                                                  strokeWidth={1}
+                                                />
+                                                <line
+                                                  x1={dimX - 4}
+                                                  y1={crownY}
+                                                  x2={dimX + 4}
+                                                  y2={crownY}
+                                                  stroke="#94A3B8"
+                                                  strokeWidth={1.1}
+                                                />
+                                                <line
+                                                  x1={dimX - 4}
+                                                  y1={floorY}
+                                                  x2={dimX + 4}
+                                                  y2={floorY}
+                                                  stroke="#94A3B8"
+                                                  strokeWidth={1.1}
+                                                />
+                                                {/* Top & Bottom arrowheads */}
+                                                <path
+                                                  d={`M ${dimX - 2.5} ${crownY + 5} L ${dimX} ${crownY} L ${dimX + 2.5} ${crownY + 5}`}
+                                                  fill="none"
+                                                  stroke="#22D3EE"
+                                                  strokeWidth={1.1}
+                                                />
+                                                <path
+                                                  d={`M ${dimX - 2.5} ${floorY - 5} L ${dimX} ${floorY} L ${dimX + 2.5} ${floorY - 5}`}
+                                                  fill="none"
+                                                  stroke="#22D3EE"
+                                                  strokeWidth={1.1}
+                                                />
+                                                <text
+                                                  x={dimX + 4}
+                                                  y={(crownY + floorY) / 2}
+                                                  transform={`rotate(-90, ${dimX + 4}, ${(crownY + floorY) / 2})`}
+                                                  textAnchor="middle"
+                                                  className="text-[8px] font-mono font-bold fill-slate-300 light:fill-slate-600"
+                                                >
+                                                  {`|← ${hCm} cm →|`}
+                                                </text>
+
+                                                {/* Umamusume Twin-Ear & Ribbon Crest + Local Circular Portrait Pin */}
+                                                <g transform={`translate(0, ${pinCenterY})`}>
+                                                  {/* Twin horse ears behind portrait crest */}
+                                                  <path
+                                                    d={`M ${item.cx - 10} -8 L ${item.cx - 14} -21 L ${item.cx - 3} -11 Z M ${item.cx + 10} -8 L ${item.cx + 14} -21 L ${item.cx + 3} -11 Z`}
+                                                    fill={primary}
+                                                    fillOpacity={0.85}
+                                                    stroke="#FFFFFF"
+                                                    strokeOpacity={0.75}
+                                                    strokeWidth={0.8}
+                                                    strokeLinejoin="round"
+                                                  />
+                                                  {/* Signature right ear-cover ribbon */}
+                                                  <path
+                                                    d={`M ${item.cx + 10} -15 L ${item.cx + 17} -18 L ${item.cx + 15} -12 L ${item.cx + 18} -9 L ${item.cx + 10} -11 Z`}
+                                                    fill={secondary}
+                                                    stroke={primary}
+                                                    strokeWidth={0.8}
+                                                  />
+                                                  <circle
+                                                    cx={item.cx}
+                                                    cy={0}
+                                                    r={14}
+                                                    fill="#0F172A"
+                                                    stroke={primary}
+                                                    strokeWidth={2}
+                                                  />
+                                                  {portraitUrl && (
+                                                    <image
+                                                      href={portraitUrl}
+                                                      x={item.cx - 13}
+                                                      y={-13}
+                                                      width={26}
+                                                      height={26}
+                                                      preserveAspectRatio="xMidYMin slice"
+                                                      clipPath={`url(#cad-pin-clip-${item.key})`}
+                                                    />
+                                                  )}
+                                                </g>
+
+                                                {/* Role & Monospace XXX cm Tag Inside Column */}
+                                                <rect
+                                                  x={item.cx - 21}
+                                                  y={Math.min(floorY - 22, crownY + 8)}
+                                                  width={42}
                                                   height={14}
-                                                  rx={7}
+                                                  rx={4}
                                                   fill={primary}
                                                 />
                                                 <text
                                                   x={item.cx}
-                                                  y={crownY - 7}
+                                                  y={Math.min(floorY - 12, crownY + 18)}
                                                   textAnchor="middle"
-                                                  className="text-[8.5px] font-mono font-black fill-white"
+                                                  className="text-[8px] font-mono font-black fill-white"
                                                 >
                                                   {hCm} cm
+                                                </text>
+                                                <text
+                                                  x={item.cx}
+                                                  y={floorY + 13}
+                                                  textAnchor="middle"
+                                                  className="text-[8px] font-mono font-bold fill-slate-300 light:fill-slate-700"
+                                                >
+                                                  {item.role}
                                                 </text>
                                               </g>
                                             );
@@ -1345,384 +1567,425 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                           </div>
                         )}
 
-                        {/* LOCKER TAB 2: 3-Sizes Parametric Blueprint */}
+                        {/* LOCKER TAB 2: 3-Sizes Orthographic CAD Engineering Blueprint */}
                         {lockerTab === 'threeSizes' && (
                           <div className="space-y-4">
                             {wrapped.threeSizesExtremes ? (
                               <>
-                                <div className="rounded-2xl border border-pink-500/25 light:border-pink-200 bg-[#12081c] light:bg-pink-50/50 p-3 sm:p-4 space-y-3">
+                                <div className="rounded-2xl border border-pink-500/30 light:border-pink-200 bg-[#0b0718] light:bg-pink-50/75 p-3 sm:p-4 space-y-3.5">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <div>
-                                      <span className="text-xs font-black text-pink-200 light:text-pink-800 block">
-                                        Parametric 3-Sizes Tailor Blueprint (B · W · H)
+                                    <div className="flex items-center gap-2">
+                                      <span className="px-2 py-0.5 rounded bg-pink-500/15 light:bg-pink-100 border border-pink-400/35 light:border-pink-300 text-[10px] font-mono font-black text-pink-300 light:text-pink-800 uppercase">
+                                        CAD · 3-VIEW ORTHO
                                       </span>
-                                      <span className="text-[11px] font-mono text-slate-300 light:text-slate-600">
-                                        Span vs Petite: +{wrapped.threeSizesExtremes.deltaBust}cm B ·{' '}
-                                        {wrapped.threeSizesExtremes.deltaWaist >= 0 ? '+' : ''}
-                                        {wrapped.threeSizesExtremes.deltaWaist}cm W · +
-                                        {wrapped.threeSizesExtremes.deltaHip}cm H
+                                      <span className="text-xs font-black text-pink-100 light:text-pink-900">
+                                        Orthographic Tailor Blueprint (B · W · H)
                                       </span>
                                     </div>
-
-                                    {/* Side-by-Side vs Wireframe Overlay Toggle */}
-                                    <div className="inline-flex items-center bg-slate-950/75 light:bg-white p-1 rounded-xl border border-white/15 light:border-slate-200 text-[11px]">
-                                      <button
-                                        type="button"
-                                        onClick={() => setThreeSizesMode('sideBySide')}
-                                        data-keep-white={threeSizesMode === 'sideBySide' ? 'true' : undefined}
-                                        className={`relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 cursor-pointer ${
-                                          threeSizesMode === 'sideBySide'
-                                            ? 'text-white'
-                                            : 'text-slate-300 light:text-slate-600'
-                                        }`}
-                                      >
-                                        {threeSizesMode === 'sideBySide' && (
-                                          <motion.span
-                                            layoutId="wrapped-three-sizes-mode-pill"
-                                            className="absolute inset-0 rounded-lg bg-pink-600"
-                                          />
-                                        )}
-                                        <Columns className="w-3 h-3 relative z-10" />
-                                        <span className="relative z-10">Side-by-Side</span>
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => setThreeSizesMode('overlay')}
-                                        data-keep-white={threeSizesMode === 'overlay' ? 'true' : undefined}
-                                        className={`relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 cursor-pointer ${
-                                          threeSizesMode === 'overlay'
-                                            ? 'text-white'
-                                            : 'text-slate-300 light:text-slate-600'
-                                        }`}
-                                      >
-                                        {threeSizesMode === 'overlay' && (
-                                          <motion.span
-                                            layoutId="wrapped-three-sizes-mode-pill"
-                                            className="absolute inset-0 rounded-lg bg-violet-600"
-                                          />
-                                        )}
-                                        <Layers className="w-3 h-3 relative z-10" />
-                                        <span className="relative z-10">Wireframe Overlay</span>
-                                      </button>
-                                    </div>
+                                    <span className="text-[11px] font-mono text-slate-300 light:text-slate-600">
+                                      Petite (---) vs Midfield (- -) vs Grand (━━)
+                                    </span>
                                   </div>
 
-                                  {threeSizesMode === 'sideBySide' ? (
-                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                      {(
-                                        [
-                                          {
-                                            key: 'petite' as const,
-                                            title: 'Petite',
-                                            trainee: wrapped.threeSizesExtremes.petite,
-                                          },
-                                          {
-                                            key: 'midfield' as const,
-                                            title: 'Midfield',
-                                            trainee: wrapped.threeSizesExtremes.midfield,
-                                          },
-                                          {
-                                            key: 'grand' as const,
-                                            title: 'Grand',
-                                            trainee: wrapped.threeSizesExtremes.grand,
-                                          },
-                                        ] as const
-                                      ).map((card) => {
-                                        const ts = card.trainee.bio.threeSizes!;
-                                        const petiteTs =
-                                          wrapped.threeSizesExtremes!.petite.bio.threeSizes!;
-                                        const geom = buildParametricUmaSvg(
-                                          ts.bust,
-                                          ts.waist,
-                                          ts.hip
-                                        );
-                                        const pCol = card.trainee.colors?.primary || '#EC4899';
-                                        const sCol = card.trainee.colors?.secondary || '#FDE68A';
-                                        const dBust = ts.bust - petiteTs.bust;
-                                        return (
-                                          <div
-                                            key={`${card.key}-${card.trainee.id}`}
-                                            onClick={() => setSelectedThreeSizesBracket(card.key)}
-                                            className={`p-3 rounded-2xl border cursor-pointer transition-all space-y-2 ${
-                                              selectedThreeSizesBracket === card.key
-                                                ? 'bg-pink-500/15 light:bg-white border-pink-400 shadow-sm'
-                                                : 'bg-slate-950/60 light:bg-white/80 border-white/10 light:border-slate-200'
-                                            }`}
-                                          >
-                                            <div className="flex items-center justify-between gap-2">
-                                              <div className="flex items-center gap-2 min-w-0">
-                                                <div
-                                                  className="w-8 h-8 rounded-full overflow-hidden border-2 shrink-0"
-                                                  style={{ borderColor: pCol }}
-                                                >
-                                                  <TraineePortrait
-                                                    trainee={card.trainee}
-                                                    lookMode={portraitLook}
-                                                    alt={getName(card.trainee)}
-                                                    className="w-full h-full"
-                                                    imgClassName="w-full h-full object-cover object-top"
-                                                    emojiClassName="text-sm"
-                                                  />
-                                                </div>
-                                                <div className="min-w-0">
-                                                  <span className="text-[9px] font-black uppercase tracking-wider text-pink-300 light:text-pink-600 block">
-                                                    {card.title}
-                                                  </span>
-                                                  <span className="text-xs font-bold text-white light:text-slate-900 truncate block">
-                                                    {getName(card.trainee)}
-                                                  </span>
-                                                </div>
-                                              </div>
-                                              {dBust > 0 && (
-                                                <span className="px-1.5 py-0.5 rounded-md bg-pink-500/20 light:bg-pink-100 text-[9px] font-mono font-black text-pink-200 light:text-pink-700 shrink-0">
-                                                  +{dBust}cm B
-                                                </span>
-                                              )}
-                                            </div>
+                                  {(() => {
+                                    const { petite, midfield, grand, deltaBust, deltaWaist, deltaHip } =
+                                      wrapped.threeSizesExtremes!;
+                                    const pTs = petite.bio.threeSizes!;
+                                    const mTs = midfield.bio.threeSizes!;
+                                    const gTs = grand.bio.threeSizes!;
 
+                                    const pGeom = buildParametricUmaSvg(pTs.bust, pTs.waist, pTs.hip);
+                                    const mGeom = buildParametricUmaSvg(mTs.bust, mTs.waist, mTs.hip);
+                                    const gGeom = buildParametricUmaSvg(gTs.bust, gTs.waist, gTs.hip);
+
+                                    const contenders = [
+                                      {
+                                        key: 'petite' as const,
+                                        role: 'PETITE',
+                                        lineStyle: 'Dashed Inner',
+                                        stroke: '#22D3EE',
+                                        dash: '4 3',
+                                        trainee: petite,
+                                        ts: pTs,
+                                      },
+                                      {
+                                        key: 'midfield' as const,
+                                        role: 'MIDFIELD',
+                                        lineStyle: 'Medium Dotted',
+                                        stroke: '#A78BFA',
+                                        dash: '7 3',
+                                        trainee: midfield,
+                                        ts: mTs,
+                                      },
+                                      {
+                                        key: 'grand' as const,
+                                        role: 'GRAND',
+                                        lineStyle: 'Solid Outer',
+                                        stroke: '#F472B6',
+                                        dash: undefined,
+                                        trainee: grand,
+                                        ts: gTs,
+                                      },
+                                    ];
+
+                                    return (
+                                      <>
+                                        {/* Contender Legend Cards (Petite, Midfield, Grand) */}
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                          {contenders.map((c) => {
+                                            const active = selectedThreeSizesBracket === c.key;
+                                            return (
+                                              <button
+                                                key={`${c.key}-${c.trainee.id}`}
+                                                type="button"
+                                                onClick={() => setSelectedThreeSizesBracket(c.key)}
+                                                className={`p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                                                  active
+                                                    ? 'bg-pink-500/15 light:bg-white border-pink-400 shadow-sm'
+                                                    : 'bg-slate-950/60 light:bg-white/80 border-white/10 light:border-slate-200 hover:border-pink-400/60'
+                                                }`}
+                                              >
+                                                <div className="flex items-center gap-2 min-w-0">
+                                                  <div
+                                                    className="w-8 h-8 rounded-full overflow-hidden border-2 shrink-0"
+                                                    style={{ borderColor: c.stroke }}
+                                                  >
+                                                    <TraineePortrait
+                                                      trainee={c.trainee}
+                                                      lookMode={portraitLook}
+                                                      alt={getName(c.trainee)}
+                                                      className="w-full h-full"
+                                                      imgClassName="w-full h-full object-cover object-top"
+                                                      emojiClassName="text-sm"
+                                                    />
+                                                  </div>
+                                                  <div className="min-w-0">
+                                                    <span
+                                                      className="text-[9px] font-mono font-black uppercase tracking-wider block"
+                                                      style={{ color: c.stroke }}
+                                                    >
+                                                      {c.role} · {c.lineStyle}
+                                                    </span>
+                                                    <span className="text-xs font-bold text-white light:text-slate-900 truncate block">
+                                                      {getName(c.trainee)}
+                                                    </span>
+                                                    <span className="text-[10px] font-mono text-slate-300 light:text-slate-600">
+                                                      B{c.ts.bust} · W{c.ts.waist} · H{c.ts.hip}
+                                                    </span>
+                                                  </div>
+                                                </div>
+                                              </button>
+                                            );
+                                          })}
+                                        </div>
+
+                                        {/* 3-Column Orthographic CAD Engineering Grid */}
+                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                          {/* VIEW 1: SIDE ELEVATION · BUST (B) */}
+                                          <div className="p-3 rounded-2xl bg-[#050816] light:bg-white border border-pink-400/25 light:border-pink-200 space-y-2">
+                                            <div className="flex items-center justify-between gap-1">
+                                              <span className="text-[10px] font-mono font-black tracking-wider text-pink-300 light:text-pink-700">
+                                                SIDE ELEVATION · BUST (B)
+                                              </span>
+                                              <span className="px-1.5 py-0.5 rounded bg-pink-500/20 light:bg-pink-100 text-[9px] font-mono font-black text-pink-200 light:text-pink-800">
+                                                +{deltaBust} cm Δ
+                                              </span>
+                                            </div>
                                             <svg
-                                              viewBox="0 0 140 175"
-                                              className="w-full h-44"
+                                              viewBox="0 0 180 170"
+                                              className="w-full h-44 rounded-xl bg-[#030612] light:bg-slate-50 border border-white/10 light:border-slate-200"
                                               role="img"
-                                              aria-label={`${card.title} 3-sizes silhouette`}
+                                              aria-label="Side Elevation Bust CAD projection"
                                             >
-                                              <path
-                                                d={geom.earsAndTailPath}
-                                                fill={pCol}
-                                                fillOpacity={0.5}
-                                                stroke={pCol}
-                                                strokeWidth={1.3}
+                                              {/* Spine vertical datum axis */}
+                                              <line
+                                                x1={gGeom.spineX}
+                                                y1={16}
+                                                x2={gGeom.spineX}
+                                                y2={152}
+                                                stroke="#64748B"
+                                                strokeDasharray="3 3"
+                                                strokeWidth={0.9}
                                               />
-                                              <path
-                                                d={geom.earRibbonPath}
-                                                fill={sCol}
-                                                stroke={pCol}
-                                                strokeWidth={1}
+                                              {/* Chest apex horizontal datum line */}
+                                              <line
+                                                x1={22}
+                                                y1={68}
+                                                x2={166}
+                                                y2={68}
+                                                stroke="#F472B6"
+                                                strokeOpacity={0.35}
+                                                strokeDasharray="2 3"
                                               />
+                                              {/* Grand Outer Solid */}
                                               <path
-                                                d={geom.silhouettePath}
-                                                fill={pCol}
-                                                fillOpacity={0.34}
-                                                stroke={pCol}
+                                                d={gGeom.sideProfilePath}
+                                                fill="#F472B6"
+                                                fillOpacity={0.14}
+                                                stroke="#F472B6"
                                                 strokeWidth={1.8}
                                                 strokeLinejoin="round"
                                               />
-                                              {/* Horizontal Dashed Tailor Calipers */}
+                                              {/* Midfield Medium */}
+                                              <path
+                                                d={mGeom.sideProfilePath}
+                                                fill="none"
+                                                stroke="#A78BFA"
+                                                strokeWidth={1.4}
+                                                strokeDasharray="7 3"
+                                                strokeLinejoin="round"
+                                              />
+                                              {/* Petite Dashed Inner */}
+                                              <path
+                                                d={pGeom.sideProfilePath}
+                                                fill="#22D3EE"
+                                                fillOpacity={0.08}
+                                                stroke="#22D3EE"
+                                                strokeWidth={1.5}
+                                                strokeDasharray="4 3"
+                                                strokeLinejoin="round"
+                                              />
+                                              {/* Projection Datum Ticks at Bust Apex */}
+                                              {[
+                                                { x: pGeom.bustApexX, label: `B${pTs.bust}`, color: '#22D3EE', yOff: 54 },
+                                                { x: mGeom.bustApexX, label: `B${mTs.bust}`, color: '#A78BFA', yOff: 14 },
+                                                { x: gGeom.bustApexX, label: `B${gTs.bust}`, color: '#F472B6', yOff: 156 },
+                                              ].map((pt, i) => (
+                                                <g key={i}>
+                                                  <line
+                                                    x1={pt.x}
+                                                    y1={62}
+                                                    x2={pt.x}
+                                                    y2={74}
+                                                    stroke={pt.color}
+                                                    strokeWidth={1.4}
+                                                  />
+                                                  <circle cx={pt.x} cy={68} r={2.3} fill={pt.color} />
+                                                </g>
+                                              ))}
+                                              {/* Horizontal span arrow from spine to Grand apex */}
                                               <line
-                                                x1={8}
-                                                y1={geom.bustY}
-                                                x2={132}
-                                                y2={geom.bustY}
+                                                x1={gGeom.spineX}
+                                                y1={154}
+                                                x2={gGeom.bustApexX}
+                                                y2={154}
                                                 stroke="#F472B6"
-                                                strokeDasharray="3 3"
                                                 strokeWidth={1}
                                               />
-                                              <text
-                                                x={6}
-                                                y={geom.bustY - 3}
-                                                className="text-[8px] font-mono font-bold fill-pink-300 light:fill-pink-700"
-                                              >
-                                                B{ts.bust}
-                                              </text>
                                               <line
-                                                x1={8}
-                                                y1={geom.waistY}
-                                                x2={132}
-                                                y2={geom.waistY}
-                                                stroke="#38BDF8"
-                                                strokeDasharray="3 3"
+                                                x1={pGeom.bustApexX}
+                                                y1={149}
+                                                x2={pGeom.bustApexX}
+                                                y2={159}
+                                                stroke="#22D3EE"
                                                 strokeWidth={1}
                                               />
-                                              <text
-                                                x={6}
-                                                y={geom.waistY - 3}
-                                                className="text-[8px] font-mono font-bold fill-cyan-300 light:fill-cyan-700"
-                                              >
-                                                W{ts.waist}
-                                              </text>
                                               <line
-                                                x1={8}
-                                                y1={geom.hipY}
-                                                x2={132}
-                                                y2={geom.hipY}
-                                                stroke="#FBBF24"
-                                                strokeDasharray="3 3"
+                                                x1={gGeom.bustApexX}
+                                                y1={149}
+                                                x2={gGeom.bustApexX}
+                                                y2={159}
+                                                stroke="#F472B6"
                                                 strokeWidth={1}
                                               />
                                               <text
-                                                x={6}
-                                                y={geom.hipY - 3}
-                                                className="text-[8px] font-mono font-bold fill-amber-300 light:fill-amber-700"
+                                                x={90}
+                                                y={165}
+                                                textAnchor="middle"
+                                                className="text-[8px] font-mono fill-pink-300 light:fill-pink-700"
                                               >
-                                                H{ts.hip}
+                                                {`P:${pTs.bust} · M:${mTs.bust} · G:${gTs.bust} cm`}
                                               </text>
                                             </svg>
                                           </div>
-                                        );
-                                      })}
-                                    </div>
-                                  ) : (
-                                    /* Wireframe Overlay: Petite dashed wireframe inside Grand silhouette */
-                                    (() => {
-                                      const pUma = wrapped.threeSizesExtremes.petite;
-                                      const gUma = wrapped.threeSizesExtremes.grand;
-                                      const pTs = pUma.bio.threeSizes!;
-                                      const gTs = gUma.bio.threeSizes!;
-                                      const pGeom = buildParametricUmaSvg(
-                                        pTs.bust,
-                                        pTs.waist,
-                                        pTs.hip
-                                      );
-                                      const gGeom = buildParametricUmaSvg(
-                                        gTs.bust,
-                                        gTs.waist,
-                                        gTs.hip
-                                      );
-                                      const gPrimary = gUma.colors?.primary || '#EC4899';
-                                      return (
-                                        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                                          <div className="md:col-span-6 p-3 rounded-2xl bg-slate-950/75 light:bg-white border border-white/10 light:border-slate-200">
+
+                                          {/* VIEW 2: TOP CROSS-SECTION · WAIST (W) */}
+                                          <div className="p-3 rounded-2xl bg-[#050816] light:bg-white border border-cyan-400/25 light:border-cyan-200 space-y-2">
+                                            <div className="flex items-center justify-between gap-1">
+                                              <span className="text-[10px] font-mono font-black tracking-wider text-cyan-300 light:text-cyan-700">
+                                                TOP CROSS-SECTION · WAIST (W)
+                                              </span>
+                                              <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 light:bg-cyan-100 text-[9px] font-mono font-black text-cyan-200 light:text-cyan-800">
+                                                {deltaWaist >= 0 ? '+' : ''}
+                                                {deltaWaist} cm Δ
+                                              </span>
+                                            </div>
                                             <svg
-                                              viewBox="0 0 140 175"
-                                              className="w-full h-56"
+                                              viewBox="0 0 180 170"
+                                              className="w-full h-44 rounded-xl bg-[#030612] light:bg-slate-50 border border-white/10 light:border-slate-200"
                                               role="img"
-                                              aria-label="Petite inside Grand wireframe overlay"
+                                              aria-label="Top Cross-Section Waist CAD projection"
                                             >
-                                              {/* Grand outer silhouette */}
-                                              <path
-                                                d={gGeom.earsAndTailPath}
-                                                fill={gPrimary}
-                                                fillOpacity={0.35}
-                                                stroke={gPrimary}
-                                                strokeWidth={1.3}
+                                              {/* Orthogonal X / Y Dashed Centerlines */}
+                                              <line
+                                                x1={16}
+                                                y1={84}
+                                                x2={164}
+                                                y2={84}
+                                                stroke="#38BDF8"
+                                                strokeOpacity={0.35}
+                                                strokeDasharray="3 3"
                                               />
-                                              <path
-                                                d={gGeom.silhouettePath}
-                                                fill={gPrimary}
-                                                fillOpacity={0.28}
-                                                stroke={gPrimary}
+                                              <line
+                                                x1={90}
+                                                y1={16}
+                                                x2={90}
+                                                y2={150}
+                                                stroke="#38BDF8"
+                                                strokeOpacity={0.35}
+                                                strokeDasharray="3 3"
+                                              />
+                                              {/* Grand Outer Waist Ellipse */}
+                                              <ellipse
+                                                cx={90}
+                                                cy={84}
+                                                rx={gGeom.waistRx}
+                                                ry={gGeom.waistRy}
+                                                fill="#F472B6"
+                                                fillOpacity={0.12}
+                                                stroke="#F472B6"
                                                 strokeWidth={1.8}
                                               />
-                                              {/* Petite inner dashed wireframe */}
-                                              <path
-                                                d={pGeom.silhouettePath}
+                                              {/* Midfield Medium Waist Ellipse */}
+                                              <ellipse
+                                                cx={90}
+                                                cy={84}
+                                                rx={mGeom.waistRx}
+                                                ry={mGeom.waistRy}
+                                                fill="none"
+                                                stroke="#A78BFA"
+                                                strokeWidth={1.4}
+                                                strokeDasharray="7 3"
+                                              />
+                                              {/* Petite Inner Dashed Waist Ellipse */}
+                                              <ellipse
+                                                cx={90}
+                                                cy={84}
+                                                rx={pGeom.waistRx}
+                                                ry={pGeom.waistRy}
                                                 fill="#22D3EE"
                                                 fillOpacity={0.1}
                                                 stroke="#22D3EE"
-                                                strokeWidth={1.8}
+                                                strokeWidth={1.5}
                                                 strokeDasharray="4 3"
                                               />
+                                              {/* Radius Dimension Ticks from Center to Perimeter */}
+                                              <circle cx={90} cy={84} r={2.2} fill="#38BDF8" />
                                               <line
-                                                x1={10}
-                                                y1={gGeom.bustY}
-                                                x2={130}
-                                                y2={gGeom.bustY}
+                                                x1={90}
+                                                y1={84}
+                                                x2={90 + gGeom.waistRx}
+                                                y2={84}
                                                 stroke="#F472B6"
-                                                strokeDasharray="2 3"
+                                                strokeWidth={1.1}
                                               />
-                                              <line
-                                                x1={10}
-                                                y1={gGeom.waistY}
-                                                x2={130}
-                                                y2={gGeom.waistY}
-                                                stroke="#38BDF8"
-                                                strokeDasharray="2 3"
-                                              />
-                                              <line
-                                                x1={10}
-                                                y1={gGeom.hipY}
-                                                x2={130}
-                                                y2={gGeom.hipY}
-                                                stroke="#FBBF24"
-                                                strokeDasharray="2 3"
-                                              />
+                                              <circle cx={90 + pGeom.waistRx} cy={84} r={2} fill="#22D3EE" />
+                                              <circle cx={90 + mGeom.waistRx} cy={84} r={2} fill="#A78BFA" />
+                                              <circle cx={90 + gGeom.waistRx} cy={84} r={2} fill="#F472B6" />
+                                              <text
+                                                x={90}
+                                                y={165}
+                                                textAnchor="middle"
+                                                className="text-[8px] font-mono fill-cyan-300 light:fill-cyan-700"
+                                              >
+                                                {`P:${pTs.waist} · M:${mTs.waist} · G:${gTs.waist} cm`}
+                                              </text>
                                             </svg>
                                           </div>
-                                          <div className="md:col-span-6 space-y-3 text-xs">
-                                            <div className="p-3 rounded-xl bg-slate-950/65 light:bg-white border border-pink-400/35 light:border-pink-200 flex items-center justify-between gap-2">
-                                              <div className="flex items-center gap-2">
-                                                <div className="w-8 h-8 rounded-full overflow-hidden border border-pink-400">
-                                                  <TraineePortrait
-                                                    trainee={gUma}
-                                                    lookMode={portraitLook}
-                                                    alt={getName(gUma)}
-                                                    className="w-full h-full"
-                                                    imgClassName="w-full h-full object-cover object-top"
-                                                  />
-                                                </div>
-                                                <div>
-                                                  <span className="text-[10px] font-black uppercase text-pink-300 light:text-pink-600 block">
-                                                    Outer Frame • Grand
-                                                  </span>
-                                                  <strong className="text-white light:text-slate-900">
-                                                    {getName(gUma)}
-                                                  </strong>
-                                                </div>
-                                              </div>
-                                              <span className="font-mono font-bold text-pink-200 light:text-pink-700">
-                                                {gUma.bio.measurements}
+
+                                          {/* VIEW 3: FRONT ELEVATION · HIP (H) */}
+                                          <div className="p-3 rounded-2xl bg-[#050816] light:bg-white border border-amber-400/25 light:border-amber-200 space-y-2">
+                                            <div className="flex items-center justify-between gap-1">
+                                              <span className="text-[10px] font-mono font-black tracking-wider text-amber-300 light:text-amber-700">
+                                                FRONT ELEVATION · HIP (H)
+                                              </span>
+                                              <span className="px-1.5 py-0.5 rounded bg-amber-500/20 light:bg-amber-100 text-[9px] font-mono font-black text-amber-200 light:text-amber-800">
+                                                +{deltaHip} cm Δ
                                               </span>
                                             </div>
-
-                                            <div className="p-3 rounded-xl bg-slate-950/65 light:bg-white border border-cyan-400/35 light:border-cyan-200 flex items-center justify-between gap-2">
-                                              <div className="flex items-center gap-2">
-                                                <div className="w-8 h-8 rounded-full overflow-hidden border border-cyan-400">
-                                                  <TraineePortrait
-                                                    trainee={pUma}
-                                                    lookMode={portraitLook}
-                                                    alt={getName(pUma)}
-                                                    className="w-full h-full"
-                                                    imgClassName="w-full h-full object-cover object-top"
-                                                  />
-                                                </div>
-                                                <div>
-                                                  <span className="text-[10px] font-black uppercase text-cyan-300 light:text-cyan-700 block">
-                                                    Dashed Wireframe • Petite
-                                                  </span>
-                                                  <strong className="text-white light:text-slate-900">
-                                                    {getName(pUma)}
-                                                  </strong>
-                                                </div>
-                                              </div>
-                                              <span className="font-mono font-bold text-cyan-200 light:text-cyan-700">
-                                                {pUma.bio.measurements}
-                                              </span>
-                                            </div>
-
-                                            <div className="grid grid-cols-3 gap-2 text-center font-mono">
-                                              <div className="p-2 rounded-xl bg-white/[0.06] light:bg-white border border-white/10 light:border-slate-200">
-                                                <span className="text-[10px] text-slate-400 block">
-                                                  Bust Δ
-                                                </span>
-                                                <strong className="text-pink-300 light:text-pink-700">
-                                                  +{wrapped.threeSizesExtremes.deltaBust} cm
-                                                </strong>
-                                              </div>
-                                              <div className="p-2 rounded-xl bg-white/[0.06] light:bg-white border border-white/10 light:border-slate-200">
-                                                <span className="text-[10px] text-slate-400 block">
-                                                  Waist Δ
-                                                </span>
-                                                <strong className="text-cyan-300 light:text-cyan-700">
-                                                  {wrapped.threeSizesExtremes.deltaWaist >= 0
-                                                    ? '+'
-                                                    : ''}
-                                                  {wrapped.threeSizesExtremes.deltaWaist} cm
-                                                </strong>
-                                              </div>
-                                              <div className="p-2 rounded-xl bg-white/[0.06] light:bg-white border border-white/10 light:border-slate-200">
-                                                <span className="text-[10px] text-slate-400 block">
-                                                  Hip Δ
-                                                </span>
-                                                <strong className="text-amber-300 light:text-amber-700">
-                                                  +{wrapped.threeSizesExtremes.deltaHip} cm
-                                                </strong>
-                                              </div>
-                                            </div>
+                                            <svg
+                                              viewBox="0 0 180 170"
+                                              className="w-full h-44 rounded-xl bg-[#030612] light:bg-slate-50 border border-white/10 light:border-slate-200"
+                                              role="img"
+                                              aria-label="Front Elevation Hip CAD projection"
+                                            >
+                                              {/* Center vertical symmetry axis */}
+                                              <line
+                                                x1={90}
+                                                y1={16}
+                                                x2={90}
+                                                y2={152}
+                                                stroke="#64748B"
+                                                strokeDasharray="3 3"
+                                                strokeWidth={0.9}
+                                              />
+                                              {/* Grand Outer Solid */}
+                                              <path
+                                                d={gGeom.frontProfilePath}
+                                                fill="#F472B6"
+                                                fillOpacity={0.14}
+                                                stroke="#F472B6"
+                                                strokeWidth={1.8}
+                                                strokeLinejoin="round"
+                                              />
+                                              {/* Midfield Medium */}
+                                              <path
+                                                d={mGeom.frontProfilePath}
+                                                fill="none"
+                                                stroke="#A78BFA"
+                                                strokeWidth={1.4}
+                                                strokeDasharray="7 3"
+                                                strokeLinejoin="round"
+                                              />
+                                              {/* Petite Dashed Inner */}
+                                              <path
+                                                d={pGeom.frontProfilePath}
+                                                fill="#22D3EE"
+                                                fillOpacity={0.08}
+                                                stroke="#22D3EE"
+                                                strokeWidth={1.5}
+                                                strokeDasharray="4 3"
+                                                strokeLinejoin="round"
+                                              />
+                                              {/* Horizontal CAD Caliper Arrow at Grand Hip Span (|<--- XX cm --->|) */}
+                                              <line
+                                                x1={90 - gGeom.frontHipHalf}
+                                                y1={gGeom.hipLineY}
+                                                x2={90 + gGeom.frontHipHalf}
+                                                y2={gGeom.hipLineY}
+                                                stroke="#FBBF24"
+                                                strokeWidth={1.2}
+                                              />
+                                              <line
+                                                x1={90 - gGeom.frontHipHalf}
+                                                y1={gGeom.hipLineY - 5}
+                                                x2={90 - gGeom.frontHipHalf}
+                                                y2={gGeom.hipLineY + 5}
+                                                stroke="#FBBF24"
+                                                strokeWidth={1.2}
+                                              />
+                                              <line
+                                                x1={90 + gGeom.frontHipHalf}
+                                                y1={gGeom.hipLineY - 5}
+                                                x2={90 + gGeom.frontHipHalf}
+                                                y2={gGeom.hipLineY + 5}
+                                                stroke="#FBBF24"
+                                                strokeWidth={1.2}
+                                              />
+                                              <text
+                                                x={90}
+                                                y={165}
+                                                textAnchor="middle"
+                                                className="text-[8px] font-mono fill-amber-300 light:fill-amber-700"
+                                              >
+                                                {`|<-- P:${pTs.hip} · M:${mTs.hip} · G:${gTs.hip} cm -->|`}
+                                              </text>
+                                            </svg>
                                           </div>
                                         </div>
-                                      );
-                                    })()
-                                  )}
+                                      </>
+                                    );
+                                  })()}
                                 </div>
 
                                 {/* Petite / Midfield / Grand Bracket Pills */}
@@ -1917,7 +2180,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
 
                                   {activeAsymEntry ? (
                                     <>
-                                      <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto custom-scrollbar">
+                                      <div className="flex flex-wrap gap-1.5 max-h-[88px] overflow-y-auto pr-1 custom-scrollbar">
                                         {wrapped.shoeCabinet.asymmetricList.map((entry) => {
                                           const active =
                                             entry.trainee.id === activeAsymEntry.trainee.id;
@@ -2489,8 +2752,8 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                 data-testid="oshi-wrapped-canvas"
                 data-format={format}
                 style={{
-                  width: isStory ? '540px' : '900px',
-                  minHeight: isStory ? '900px' : '540px',
+                  width: isPortraitFormat ? '540px' : '900px',
+                  minHeight: isPortraitFormat ? '900px' : '540px',
                 }}
                 className="relative shrink-0 rounded-3xl bg-[#070b16] border border-white/15 p-5 text-white overflow-hidden flex flex-col justify-between gap-3.5 shadow-2xl"
               >
@@ -2553,14 +2816,14 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                   </div>
                 </div>
 
-                {/* Main Bento Body — Adapts Cleanly Between Landscape (900x540) and Story (540x900) */}
+                {/* Main Bento Body — Adapts Cleanly Between Landscape (900x540) and Portrait (540x900) */}
                 <div
                   className={`relative z-10 grid gap-3 flex-1 ${
-                    isStory ? 'grid-cols-1' : 'grid-cols-12'
+                    isPortraitFormat ? 'grid-cols-1' : 'grid-cols-12'
                   }`}
                 >
                   {/* COLUMN A: #1 Crowned Oshi Spotlight + Trainer Stamp */}
-                  <div className={`${isStory ? '' : 'col-span-5'} flex flex-col gap-3`}>
+                  <div className={`${isPortraitFormat ? '' : 'col-span-5'} flex flex-col gap-3`}>
                     {crowned && (
                       <div
                         className="p-3.5 rounded-2xl bg-slate-950/75 backdrop-blur-md relative overflow-hidden flex-1 flex flex-col justify-between gap-2.5"
@@ -2636,7 +2899,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                   </div>
 
                   {/* COLUMN B: Physical & Profile Extremes Bento + Era & Dormitory Tug-of-War */}
-                  <div className={`${isStory ? '' : 'col-span-7'} flex flex-col gap-3`}>
+                  <div className={`${isPortraitFormat ? '' : 'col-span-7'} flex flex-col gap-3`}>
                     <div className="grid grid-cols-2 gap-2.5">
                       {/* Height Extremes */}
                       <div className="p-3 rounded-2xl bg-slate-950/75 border border-white/12 space-y-1.5">
@@ -2869,7 +3132,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                 {/* Footer */}
                 <div className="relative z-10 pt-2 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] text-slate-400">
                   <span className="font-bold text-slate-200">
-                    Umawife Analyzer • Oshi Wrapped ({format === 'story' ? '540×900 Story' : '900×540 Discord'})
+                    Umawife Analyzer • Oshi Wrapped ({format === 'portrait' ? '540×900 Portrait' : '900×540 Landscape'})
                   </span>
                   <span className="font-mono text-pink-300">
                     Top {wrapped.rankedCount} Oshis • {analysis.archetype.title}

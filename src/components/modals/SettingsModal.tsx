@@ -113,7 +113,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       onClose={onClose}
       ariaLabelledBy="settings-modal-title"
       backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-2.5 sm:p-4 select-none"
-      panelClassName="glass-modal w-full max-w-5xl max-h-[92vh] border rounded-3xl overflow-hidden flex flex-col text-slate-100 light:text-slate-900"
+      panelClassName="glass-modal w-full max-w-5xl h-[560px] max-h-[90vh] border rounded-3xl overflow-hidden flex flex-col text-slate-100 light:text-slate-900"
     >
       {/* Modal Header */}
       <div className="px-4 sm:px-6 py-4 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-white/60 flex items-center justify-between gap-3 shrink-0">
@@ -202,7 +202,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       </div>
 
         {/* Scrollable Modal Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 space-y-6">
+        <div className="p-4 sm:p-6 flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-6">
           {resolvedTab === 'scoring' ? (
             <div className="space-y-6 animate-fadeIn">
               {isReadOnly && (
