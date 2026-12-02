@@ -133,7 +133,8 @@ export interface ChronologicalTimelineEntry {
   trainee: Trainee;
   rank: number;
   startYear: number;
-  endYear: number | null;
+  endYear: number;
+  careerYears: number;
   activeLabel: string;
   decadeLabel: '80s–90s' | '2000s' | '2010s+';
 }
@@ -305,15 +306,21 @@ function parseYearFromDob(dob?: string): number | null {
   return match ? parseInt(match[1], 10) : null;
 }
 
-function parseActiveRangeYears(active?: string): { startYear: number; endYear: number | null } | null {
+function parseActiveRangeYears(active?: string): {
+  startYear: number;
+  endYear: number;
+  careerYears: number;
+} | null {
   if (!active || !active.trim()) return null;
   const matches = Array.from(active.matchAll(/(19\d{2}|20\d{2})/g)).map((m) =>
     parseInt(m[1], 10)
   );
   if (matches.length === 0) return null;
   const startYear = matches[0];
-  const endYear = matches.length >= 2 ? matches[matches.length - 1] : null;
-  return { startYear, endYear };
+  const rawEnd = matches.length >= 2 ? matches[matches.length - 1] : startYear;
+  const endYear = Math.max(startYear, rawEnd);
+  const careerYears = Math.max(1, endYear - startYear + 1);
+  return { startYear, endYear, careerYears };
 }
 
 function normalizeThreeWayPct(a: number, b: number, c: number): [number, number, number] {
@@ -712,6 +719,7 @@ export function buildOshiWrapped(
         rank,
         startYear: range.startYear,
         endYear: range.endYear,
+        careerYears: range.careerYears,
         activeLabel: activeRaw,
         decadeLabel,
       });
@@ -729,7 +737,7 @@ export function buildOshiWrapped(
   chronologicalTimeline.sort(
     (a, b) =>
       a.startYear - b.startYear ||
-      (a.endYear ?? a.startYear) - (b.endYear ?? b.startYear) ||
+      a.endYear - b.endYear ||
       a.rank - b.rank
   );
   const earliestOshi = chronologicalTimeline[0] || null;
