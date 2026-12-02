@@ -135,3 +135,44 @@ export function getUmaBioBannerStyle(primary?: string, secondary?: string): CSSP
     backgroundImage: `linear-gradient(120deg, ${hexToRgba(safePrimary, 0.24, '#EC4899')} 0%, rgba(15, 23, 42, 0.22) 55%, ${hexToRgba(safeSecondary, 0.20, '#6366F1')} 100%)`,
   };
 }
+
+/**
+ * Luminous Tracen Daylight two-color frosted glass wash for Light Mode OshiBioModal.
+ */
+export function getUmaBioLightGlassStyle(primary?: string, secondary?: string): CSSProperties {
+  const p = primary || '#EC4899';
+  const s = secondary || '#6366F1';
+
+  return {
+    backgroundColor: 'rgba(255, 255, 255, 0.96)',
+    backgroundImage: [
+      `radial-gradient(ellipse 75% 45% at 10% 0%, ${hexToRgba(p, 0.16, '#EC4899')} 0%, transparent 65%)`,
+      `radial-gradient(ellipse 70% 45% at 92% 100%, ${hexToRgba(s, 0.14, '#6366F1')} 0%, transparent 68%)`,
+      `linear-gradient(135deg, ${hexToRgba(p, 0.06, '#EC4899')} 0%, rgba(255, 255, 255, 0.92) 50%, ${hexToRgba(s, 0.06, '#6366F1')} 100%)`,
+    ].join(', '),
+  };
+}
+
+/**
+ * Light Mode header wash for secondary Uma-scoped dialogs like CardActionModal.
+ */
+export function getUmaBioLightBannerStyle(primary?: string, secondary?: string): CSSProperties {
+  const p = primary || '#EC4899';
+  const s = secondary || '#6366F1';
+
+  return {
+    backgroundImage: `linear-gradient(120deg, ${hexToRgba(p, 0.14, '#EC4899')} 0%, rgba(248, 250, 252, 0.9) 55%, ${hexToRgba(s, 0.14, '#6366F1')} 100%)`,
+  };
+}
+
+/**
+ * Darkens very light accent colors for legible text on Tracen Daylight white cards.
+ */
+export function getReadableLightAccentTextColor(
+  primary?: string,
+  secondary?: string
+): string {
+  const chosen = primary && primary.toUpperCase() !== '#FFFFFF' ? primary : secondary || '#BE185D';
+  return darkenForGlassContrast(chosen, 0.14, '#BE185D');
+}
+

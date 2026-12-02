@@ -126,47 +126,47 @@ export const SorterResults: React.FC<SorterResultsProps> = ({
       `}</style>
 
       {/* Hero Celebration Banner with Agnes Digital Chibi */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-950/40 via-slate-900 to-indigo-950/40 border border-pink-500/25 p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-950/40 via-slate-900 to-indigo-950/40 light:from-pink-50 light:via-white light:to-indigo-50 border border-pink-500/25 light:border-pink-200/90 p-6 sm:p-10 shadow-2xl light:shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
         
         {/* Left Column: Congratulatory Dialogue, Title & CTAs */}
         <div className="space-y-4 text-center md:text-left max-w-2xl relative z-10 flex-1">
           {/* Matchmaker Completed Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-rose-500/20 text-amber-300 border border-amber-500/30 text-xs font-black uppercase tracking-widest shadow-sm">
-            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-rose-500/20 light:from-amber-100 light:via-pink-100 light:to-rose-100 text-amber-300 light:text-amber-800 border border-amber-500/30 light:border-amber-200 text-xs font-black uppercase tracking-widest shadow-sm">
+            <Trophy className="w-3.5 h-3.5 text-amber-400 light:text-amber-600" />
             <span>Tournament Complete • Oshi Hierarchy Finalized!</span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white light:text-slate-900 leading-tight">
             Your Ultimate{' '}
-            <span className="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 light:from-pink-600 light:via-rose-600 light:to-amber-600 bg-clip-text text-transparent">
               Top 50 Oshis
             </span>{' '}
             Are Crowned!
           </h1>
 
           {/* Agnes Digital Flavor Speech Bubble */}
-          <div className="relative p-4 rounded-2xl bg-slate-950/70 border border-pink-500/30 shadow-inner text-left">
+          <div className="relative p-4 rounded-2xl bg-slate-950/70 light:bg-pink-50/80 border border-pink-500/30 light:border-pink-200 shadow-inner text-left">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-2 py-0.5 rounded-md bg-pink-600 text-white font-black text-[10px] uppercase tracking-wider">
                 Agnes Digital
               </span>
-              <span className="text-[11px] text-pink-300 font-medium">
+              <span className="text-[11px] text-pink-300 light:text-pink-700 font-medium">
                 Ecstatic Oshi Connoisseur 🌸
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
+            <p className="text-xs sm:text-sm text-slate-200 light:text-slate-800 leading-relaxed italic">
               &ldquo;Kyaaaaa~! What exquisite taste, Trainer-san! Look at this absolute masterpiece of a pantheon!
               {topOshi && (
                 <>
-                  {' '}Crowing <strong className="text-amber-300 not-italic font-bold">{mode === 'jp' ? topOshi.nameJp || topOshi.nameEn : topOshi.nameEn}</strong> as your unquestioned #1 is pure genius!
+                  {' '}Crowning <strong className="text-amber-300 light:text-amber-700 not-italic font-bold">{mode === 'jp' ? topOshi.nameJp || topOshi.nameEn : topOshi.nameEn}</strong> as your unquestioned #1 is pure genius!
                 </>
               )}
               {' '}My heart is overflowing with blessed Uma energy... Thank you for walking this sacred journey with me! Arghhh!&rdquo;
             </p>
           </div>
 
-          <p className="text-xs text-slate-400 leading-relaxed font-medium">
-            Review your final oshi rankings below. Uncheck anyone if you wish to exclude them to the list, then apply directly to your main Top 50 oshis.
+          <p className="text-xs text-slate-400 light:text-slate-600 leading-relaxed font-medium">
+            Review your final Oshi rankings below. Uncheck anyone if you wish to exclude them from the list, then apply directly to your main Top 50 Oshis.
           </p>
 
           {/* Global Action Triggers */}
@@ -174,7 +174,8 @@ export const SorterResults: React.FC<SorterResultsProps> = ({
             <button
               type="button"
               onClick={handleConfirmImport}
-              className="w-full text-white sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 hover:from-pink-400 hover:to-amber-300 text-slate-950 font-black text-sm shadow-xl shadow-pink-500/25 transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer shrink-0"
+              data-keep-white="true"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 text-white font-black text-sm shadow-xl shadow-pink-500/25 transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer shrink-0"
             >
               <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
               <span>Apply Selected ({selectedIds.size}/50) to My Top 50</span>
@@ -182,7 +183,7 @@ export const SorterResults: React.FC<SorterResultsProps> = ({
             <button
               type="button"
               onClick={onRestart}
-              className="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white font-bold text-xs border border-slate-700 transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer shrink-0"
+              className="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 light:bg-white light:hover:bg-slate-50 text-slate-300 hover:text-white light:text-slate-700 light:hover:text-slate-900 font-bold text-xs border border-slate-700 light:border-slate-300 transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Run Sorter Again</span>
@@ -201,7 +202,7 @@ export const SorterResults: React.FC<SorterResultsProps> = ({
             decoding="async"
             className="chibi-avatar w-40 sm:w-52 h-auto drop-shadow-[0_8px_16px_rgba(236,72,153,0.22)] relative z-10 select-none pointer-events-auto will-change-transform"
           />
-          <span className="text-[10px] font-mono text-pink-300/90 font-bold tracking-widest mt-2 uppercase bg-black/60 px-3.5 py-1 rounded-full border border-pink-500/30 shadow-md">
+          <span className="text-[10px] font-mono text-pink-300/90 light:text-pink-700 font-bold tracking-widest mt-2 uppercase bg-black/60 light:bg-white/95 px-3.5 py-1 rounded-full border border-pink-500/30 light:border-pink-200 shadow-md light:shadow-sm">
             Your Oshis will Thank You! ✨
           </span>
         </div>
@@ -215,14 +216,14 @@ export const SorterResults: React.FC<SorterResultsProps> = ({
           return (
             <div key={tier.id} className="space-y-3.5">
               {/* Tier Subheader */}
-              <div className={`flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl border ${tier.borderAccent} ${tier.headerBg}`}>
+              <div className={`flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl border ${tier.borderAccent} ${tier.headerBg} light:bg-white light:border-slate-200/90 light:shadow-sm`}>
                 <div className="flex items-center gap-2.5">
                   <span className="text-lg">{tier.badgeEmoji}</span>
                   <div>
                     <h3 className={`text-sm font-black tracking-tight ${tier.textColor}`}>
                       {tier.name}
                     </h3>
-                    <span className="text-[11px] text-slate-400 font-medium">
+                    <span className="text-[11px] text-slate-400 light:text-slate-500 font-medium">
                       {tier.ranks}
                     </span>
                   </div>
@@ -276,28 +277,38 @@ const TraineeResultCard: React.FC<TraineeResultCardProps> = ({
   mode,
   onToggle,
 }) => {
-  // Individual Rank Colors (Gold #1, Silver #2, Bronze #3, Dark Slate for #4+)
   const getRankBadgeStyle = (r: number) => {
     if (r === 1) {
-      return 'bg-amber-400 text-slate-950 border border-amber-300 shadow-amber-500/30 font-black';
+      return 'bg-gradient-to-br from-amber-300 via-amber-400 to-rose-400 text-slate-950 shadow-amber-500/30 font-black';
     }
     if (r === 2) {
-      return 'bg-slate-200 text-slate-950 border border-white shadow-slate-200/30 font-black';
+      return 'bg-gradient-to-br from-slate-100 to-slate-300 text-slate-950 shadow-slate-200/30 font-black';
     }
     if (r === 3) {
-      return 'bg-amber-600 text-white border border-amber-500 shadow-amber-700/30 font-black';
+      return 'bg-gradient-to-br from-amber-500 to-amber-700 text-amber-50 shadow-amber-700/30 font-black';
     }
-    return 'bg-slate-900/90 text-slate-300 border border-slate-700 shadow-black/40 font-bold';
+    return 'bg-slate-900/90 text-slate-200 border-r border-b border-white/15 font-bold';
   };
+
+  const podiumBorder =
+    rank === 1
+      ? 'border-amber-400 shadow-lg shadow-amber-500/20'
+      : rank === 2
+      ? 'border-slate-200 shadow-md shadow-slate-300/15'
+      : rank === 3
+      ? 'border-amber-500 shadow-md shadow-amber-600/20'
+      : `${tierBorderClass} shadow-md`;
 
   return (
     <button
       type="button"
       onClick={onToggle}
-      className={`group relative rounded-2xl overflow-hidden border-2 text-left transition-all duration-300 flex flex-col justify-between aspect-[3/4] p-3.5 cursor-pointer bg-[#0a0f1d] ${
+      data-portrait-overlay="true"
+      style={{ WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
+      className={`group relative rounded-2xl isolate overflow-hidden [mask-image:radial-gradient(white,black)] border-[3px] text-left transition-all duration-200 flex flex-col justify-between aspect-[3/4] p-3.5 cursor-pointer bg-[#0a0f1d] active:scale-[0.97] ${
         isSelected
-          ? `${tierBorderClass} shadow-md`
-          : 'border-slate-900 bg-slate-950/60 opacity-35 grayscale scale-[0.98]'
+          ? podiumBorder
+          : 'border-slate-800 light:border-slate-300 bg-slate-950/60 opacity-35 grayscale scale-[0.98]'
       }`}
     >
       {/* Character Artwork & Soft Ambient Glow */}
@@ -306,23 +317,27 @@ const TraineeResultCard: React.FC<TraineeResultCardProps> = ({
         alt={trainee.nameEn}
         className="absolute inset-0 w-full h-full"
         auraClassName="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-125 saturate-150 brightness-110 pointer-events-none group-hover:opacity-60 transition-opacity duration-300"
-        imgClassName="absolute inset-0 w-full h-full object-cover object-top z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105"
+        imgClassName="absolute inset-0 w-full h-full object-cover object-top scale-[1.03] z-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-[1.07]"
         emojiClassName="text-4xl"
       />
 
       {/* Localized Bottom Dissolve Gradient */}
       <div className="absolute -inset-x-px -bottom-px h-24 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/75 to-transparent pointer-events-none z-[1]" />
 
-      {/* Podium-Colored Numbering Badge & Selection Checkbox Header */}
-      <div className="relative z-10 flex items-center justify-between">
-        <span
-          className={`h-7 min-w-[34px] px-2 rounded-lg flex items-center justify-center text-xs shadow-md tracking-tight transition-transform group-hover:scale-105 ${getRankBadgeStyle(
-            rank
-          )}`}
-        >
-          {rank === 1 ? '★ 1' : `#${rank}`}
-        </span>
+      {/* Inner Specular Bevel */}
+      <div className="pointer-events-none absolute inset-0 rounded-[13px] ring-1 ring-inset ring-white/25 z-30" />
 
+      {/* Flush Top-Left Rank Tab */}
+      <span
+        className={`absolute top-0 left-0 h-7 min-w-[36px] px-2.5 rounded-br-xl flex items-center justify-center text-xs shadow-md tracking-tight z-20 ${getRankBadgeStyle(
+          rank
+        )}`}
+      >
+        {rank === 1 ? '★ 1' : `#${rank}`}
+      </span>
+
+      {/* Selection Checkbox */}
+      <div className="relative z-20 flex justify-end">
         <div
           className={`w-6 h-6 rounded-lg flex items-center justify-center transition-all ${
             isSelected
@@ -335,12 +350,12 @@ const TraineeResultCard: React.FC<TraineeResultCardProps> = ({
       </div>
 
       {/* Trainee Name Vignette */}
-      <div className="relative z-10">
+      <div className="relative z-20">
         <p className="text-sm font-black text-white leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] truncate">
           {mode === 'jp' ? trainee.nameJp || trainee.nameEn : trainee.nameEn}
         </p>
         {mode !== 'jp' && trainee.nameJp && (
-          <p className="text-[11px] text-pink-300 font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mt-0.5 truncate">
+          <p className="text-[11px] text-pink-200 font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mt-0.5 truncate">
             {trainee.nameJp}
           </p>
         )}

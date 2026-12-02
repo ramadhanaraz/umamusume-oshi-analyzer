@@ -57,11 +57,16 @@ import { getTraineeCategory, parseRaceRecord } from '../../utils/traineeHelpers'
 import { getGradeBadgeStyle } from '../../utils/gradeStyles';
 import {
   getUmaBioGlassStyle,
+  getUmaBioLightGlassStyle,
   hexToRgba,
   getReadableAccentTextColor,
+  getReadableLightAccentTextColor,
 } from '../../utils/colorHelpers';
+import { useSettingsStore } from '../../stores/useSettingsStore';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { ScratchSecretCard } from '../common/ScratchSecretCard';
+import { AptitudeMatrix } from '../AptitudeMatrix';
+import { CollapsibleDrawer } from '../common/CollapsibleDrawer';
 
 interface OshiBioModalProps {
   trainee: Trainee | null;
@@ -332,7 +337,11 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
 
   const primary = currentTrainee.colors?.primary || '#EC4899';
   const secondary = currentTrainee.colors?.secondary || '#6366F1';
-  const taglineColor = getReadableAccentTextColor(secondary, primary);
+  const theme = useSettingsStore((s) => s.theme);
+  const isLight = theme === 'light';
+  const taglineColor = isLight
+    ? getReadableLightAccentTextColor(primary, secondary)
+    : getReadableAccentTextColor(secondary, primary);
   const hasCasual = Boolean(currentTrainee.casualImage);
   const activeLook: PortraitLookMode = hasCasual ? modalLook : 'race';
   const dict = TERMINOLOGY[mode] || TERMINOLOGY.global;
@@ -565,11 +574,14 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
       aria-modal="true"
       aria-labelledby="oshi-bio-modal-title"
     >
-      {/* Full-Fledged Two-Color Frosted Glassmorphic Bio Modal (luminance-guarded) */}
+      {/* Full-Fledged Two-Color Frosted Glassmorphic Bio Modal (Dark + Tracen Daylight) */}
       <div
-        data-export-theme="dark"
-        className="w-full max-w-3xl max-h-[92vh] backdrop-blur-2xl border border-white/20 rounded-3xl shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_28px_90px_rgba(0,0,0,0.75)] overflow-hidden flex flex-col animate-scaleIn relative text-slate-100"
-        style={getUmaBioGlassStyle(primary, secondary)}
+        className="w-full max-w-3xl max-h-[92vh] backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl overflow-hidden flex flex-col animate-scaleIn relative text-slate-100 light:text-slate-900"
+        style={
+          isLight
+            ? getUmaBioLightGlassStyle(primary, secondary)
+            : getUmaBioGlassStyle(primary, secondary)
+        }
         onClick={(e) => e.stopPropagation()}
       >
         {/* Seamless Floating Top Bar with Back History Button & Close Button */}
@@ -905,58 +917,18 @@ export const OshiBioModal: React.FC<OshiBioModalProps> = ({
                 </span>
               </button>
 
-              {showAptitudes && (
+              <CollapsibleDrawer isOpen={showAptitudes}>
                 <div
                   data-testid="bio-aptitude-matrix"
-                  className="px-3.5 pb-3.5 pt-2 border-t border-white/10 space-y-2 animate-fadeIn"
+                  className="px-3.5 pb-3.5 pt-2.5 border-t border-white/10 light:border-slate-200"
                 >
-                  {/* Row 1: Running Style */}
-                  <div className="space-y-1">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-300/80 block">
-                      Running Style
-                    </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono">
-                      {(['front', 'pace', 'late', 'end'] as const).map((key) => {
-                        const grade = currentTrainee.style?.[key] || 'G';
-                        return (
-                          <div
-                            key={key}
-                            className={`px-2 py-1 rounded-xl border text-[10px] font-bold flex items-center justify-between gap-1 ${getGradeBadgeStyle(
-                              grade
-                            )}`}
-                          >
-                            <span className="truncate opacity-85">{dict.style[key]}</span>
-                            <strong className="font-black shrink-0">{grade}</strong>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Row 2: Distance */}
-                  <div className="space-y-1">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-300/80 block">
-                      Distance
-                    </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono">
-                      {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
-                        const grade = currentTrainee.distance?.[key] || 'G';
-                        return (
-                          <div
-                            key={key}
-                            className={`px-2 py-1 rounded-xl border text-[10px] font-bold flex items-center justify-between gap-1 ${getGradeBadgeStyle(
-                              grade
-                            )}`}
-                          >
-                            <span className="truncate opacity-85">{dict.distance[key]}</span>
-                            <strong className="font-black shrink-0">{grade}</strong>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
+                  <AptitudeMatrix
+                    trainee={currentTrainee}
+                    mode={mode}
+                    variant="full"
+                  />
                 </div>
-              )}
+              </CollapsibleDrawer>
             </div>
           )}
 

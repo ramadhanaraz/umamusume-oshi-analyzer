@@ -198,14 +198,13 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/50 backdrop-blur-sm animate-fadeIn overflow-y-auto select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/50 light:bg-slate-900/35 backdrop-blur-sm animate-fadeIn overflow-y-auto select-none"
       onClick={onClose}
     >
       <div
         ref={containerRef}
-        data-export-theme="dark"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl bg-slate-950/90 backdrop-blur-2xl border border-white/20 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] flex flex-col max-h-[96vh] my-auto text-slate-100"
+        className="relative w-full max-w-5xl bg-slate-950/95 light:bg-white backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl flex flex-col max-h-[96vh] my-auto animate-scaleIn text-slate-100 light:text-slate-900"
       >
         {/* Modal Window Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">
@@ -272,6 +271,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
               {/* ---------------------------------------------------------------- */}
               <div
                 ref={cardRef}
+                data-export-theme="dark"
                 style={{
                   transform: `scale(${scale})`,
                   transformOrigin: 'top left',

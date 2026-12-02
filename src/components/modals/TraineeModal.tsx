@@ -118,12 +118,11 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
+      className="fixed inset-0 bg-slate-950/50 light:bg-slate-900/35 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
       onClick={onClose}
     >
       <div
-        data-export-theme="dark"
-        className="bg-slate-950/90 backdrop-blur-2xl border border-white/20 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] overflow-hidden animate-scaleIn text-slate-100"
+        className="bg-slate-950/95 light:bg-white backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl overflow-hidden animate-scaleIn text-slate-100 light:text-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Back & Close */}
@@ -419,17 +418,17 @@ export const TraineeModal: React.FC<TraineeModalProps> = ({
                           <span
                             className={`text-[9px] px-1.5 py-0.2 rounded font-bold shrink-0 border ${
                               category === 'human'
-                                ? 'bg-sky-500/20 border-sky-400/40 text-sky-200'
+                                ? 'bg-sky-500/20 light:bg-sky-100 border-sky-400/40 light:border-sky-300 text-sky-200 light:text-sky-800'
                                 : category === 'npc'
-                                ? 'bg-violet-500/20 border-violet-400/40 text-violet-200'
-                                : 'bg-fuchsia-500/20 border-fuchsia-400/40 text-fuchsia-200'
+                                ? 'bg-violet-500/20 light:bg-violet-100 border-violet-400/40 light:border-violet-300 text-violet-200 light:text-violet-800'
+                                : 'bg-fuchsia-500/20 light:bg-fuchsia-100 border-fuchsia-400/40 light:border-fuchsia-300 text-fuchsia-200 light:text-fuchsia-800'
                             }`}
                           >
                             {category === 'human' ? 'STAFF' : category === 'npc' ? 'NPC' : 'UPCOMING'}
                           </span>
                         )}
                         {category === 'playable' && trainee.isReleasedGlobal && (
-                          <span className="text-[8px] px-1 py-0.2 rounded bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-black shrink-0">
+                          <span className="text-[8px] px-1 py-0.2 rounded bg-emerald-500/15 light:bg-emerald-100 border border-emerald-400/35 light:border-emerald-300 text-emerald-200 light:text-emerald-800 font-black shrink-0">
                             GL
                           </span>
                         )}

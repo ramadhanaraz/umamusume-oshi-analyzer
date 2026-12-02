@@ -5,9 +5,10 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Trash2, MoreVertical, Info } from 'lucide-react';
 import { Trainee, TerminologyMode, PortraitLookMode } from '../types/trainee';
-import { getGradeBadgeStyle, getRankPillStyle } from '../utils/gradeStyles';
+import { getRankPillStyle } from '../utils/gradeStyles';
 import { getTraineeCategory } from '../utils/traineeHelpers';
 import { TraineePortrait } from './common/TraineePortrait';
+import { AptitudeMatrix } from './AptitudeMatrix';
 
 interface OshiCardProps {
   rank: number;
@@ -45,11 +46,18 @@ export const OshiCard: React.FC<OshiCardProps> = ({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: trainee.id, disabled: isReadOnly });
+  } = useSortable({
+    id: trainee.id,
+    disabled: isReadOnly,
+    transition: {
+      duration: 220,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    },
+  });
 
-  const style = {
+  const style: React.CSSProperties = {
     transform: CSS.Transform.toString(transform),
-    transition,
+    transition: transition || 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
   };
 
   const [isEditingRank, setIsEditingRank] = useState(false);
@@ -72,17 +80,6 @@ export const OshiCard: React.FC<OshiCardProps> = ({
     onMoveToRank?.(rank, clampedRank);
   };
 
-  const labels = {
-    front: mode === 'jp' ? '逃' : 'FR',
-    pace: mode === 'jp' ? '先' : 'PC',
-    late: mode === 'jp' ? '差' : 'LS',
-    end: mode === 'jp' ? '追' : 'EC',
-    short: mode === 'jp' ? '短' : 'SP',
-    mile: mode === 'jp' ? 'マ' : 'MI',
-    medium: mode === 'jp' ? '中' : 'MD',
-    long: mode === 'jp' ? '長' : 'LG',
-  };
-
   const displayName = mode === 'jp' ? trainee.nameJp || trainee.nameEn : trainee.nameEn;
   const subName = mode === 'jp' ? trainee.nameEn : trainee.nameJp;
   const category = getTraineeCategory(trainee);
@@ -98,12 +95,14 @@ export const OshiCard: React.FC<OshiCardProps> = ({
         style={style}
         {...(!isReadOnly ? attributes : {})}
         {...(!isReadOnly ? listeners : {})}
-        className={`group flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl bg-[#0b101e]/80 border border-slate-800/80 transition-all select-none ${
+        className={`group flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl bg-[#0b101e]/80 light:bg-white border border-slate-800/80 light:border-slate-200/90 transition-colors select-none ${
           isReadOnly
             ? 'cursor-default'
-            : 'cursor-grab active:cursor-grabbing hover:border-slate-700 hover:bg-[#0e1424]'
+            : 'cursor-grab active:cursor-grabbing hover:border-slate-700 light:hover:border-pink-300 hover:bg-[#0e1424] light:hover:bg-slate-50/80'
         } ${isDragging ? 'opacity-30' : 'opacity-100'} ${
-          isOverlay ? 'shadow-2xl ring-2 ring-pink-500 bg-[#0d1426] z-50' : ''
+          isOverlay
+            ? 'scale-[1.02] shadow-2xl ring-2 ring-pink-500 bg-[#0d1426] light:bg-white z-50'
+            : ''
         }`}
       >
         {/* Left: Dedicated Numbering Pill + Emoji + Name */}
@@ -121,9 +120,11 @@ export const OshiCard: React.FC<OshiCardProps> = ({
           </span>
 
           <div className="flex items-center gap-2 truncate">
-            <span className="text-xs font-bold text-white truncate">{displayName}</span>
+            <span className="text-xs font-bold text-white light:text-slate-900 truncate">
+              {displayName}
+            </span>
             {subName && (
-              <span className="text-[10px] text-slate-400 truncate hidden sm:inline">
+              <span className="text-[10px] text-slate-400 light:text-slate-500 truncate hidden sm:inline">
                 ({subName})
               </span>
             )}
@@ -131,10 +132,10 @@ export const OshiCard: React.FC<OshiCardProps> = ({
               <span
                 className={`px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 border ${
                   category === 'human'
-                    ? 'bg-sky-500/15 border-sky-500/30 text-sky-300'
+                    ? 'bg-sky-500/15 light:bg-sky-100 border-sky-500/30 light:border-sky-300 text-sky-300 light:text-sky-800'
                     : category === 'npc'
-                    ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
-                    : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
+                    ? 'bg-violet-500/15 light:bg-violet-100 border-violet-500/30 light:border-violet-300 text-violet-300 light:text-violet-800'
+                    : 'bg-fuchsia-500/15 light:bg-fuchsia-100 border-fuchsia-500/30 light:border-fuchsia-300 text-fuchsia-300 light:text-fuchsia-800'
                 }`}
               >
                 {category === 'human' ? 'STAFF' : category === 'npc' ? 'NPC' : 'UPCOMING'}
@@ -158,7 +159,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
               }}
               aria-label={`View ${displayName} bio and secrets`}
               title="Bio & Secrets"
-              className="p-1.5 rounded-lg text-amber-400/80 hover:text-amber-300 hover:bg-amber-500/10 transition-colors disabled:opacity-60"
+              className="p-1.5 rounded-lg text-amber-400/80 light:text-amber-600 hover:text-amber-300 hover:bg-amber-500/10 transition-colors disabled:opacity-60 cursor-pointer"
             >
               <Info className="w-3.5 h-3.5" />
             </button>
@@ -173,7 +174,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
                   onOpenActionMenu?.(rank);
                 }}
                 aria-label="Card Actions"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors disabled:opacity-60"
+                className="p-1.5 rounded-lg text-slate-400 light:text-slate-500 hover:text-white light:hover:text-slate-900 hover:bg-slate-800 light:hover:bg-slate-100 transition-colors disabled:opacity-60 cursor-pointer"
               >
                 <MoreVertical className="w-3.5 h-3.5" />
               </button>
@@ -185,7 +186,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
                   onRemove?.(rank);
                 }}
                 aria-label="Remove Trainee"
-                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors disabled:opacity-60"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 light:hover:text-rose-600 hover:bg-rose-500/10 transition-colors disabled:opacity-60 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -197,7 +198,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
   }
 
   // ----------------------------------------------------
-  // B. EXPANDED VIEW: Rich Character Card with Interactive Rank Box
+  // B. EXPANDED VIEW: Rich Character Card with Standardized AptitudeMatrix
   // ----------------------------------------------------
   return (
     <div
@@ -205,16 +206,18 @@ export const OshiCard: React.FC<OshiCardProps> = ({
       style={style}
       {...(!isReadOnly ? attributes : {})}
       {...(!isReadOnly ? listeners : {})}
-      className={`group relative flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-3xl bg-[#0b101e]/90 border border-slate-800/90 transition-all select-none ${
+      className={`group relative flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-3xl bg-[#0b101e]/90 light:bg-white border border-slate-800/90 light:border-slate-200/90 transition-colors select-none ${
         isReadOnly
           ? 'cursor-default'
-          : 'cursor-grab active:cursor-grabbing hover:border-slate-700 hover:bg-[#0e1424]'
+          : 'cursor-grab active:cursor-grabbing hover:border-slate-700 light:hover:border-pink-300 hover:bg-[#0e1424] light:hover:bg-slate-50/70'
       } ${isDragging ? 'opacity-30' : 'opacity-100'} ${
-        isOverlay ? 'shadow-2xl ring-2 ring-pink-500 bg-[#0d1426] z-50' : ''
+        isOverlay
+          ? 'scale-[1.02] shadow-2xl ring-2 ring-pink-500 bg-[#0d1426] light:bg-white z-50'
+          : ''
       }`}
     >
       {/* Left: Rank Box + Portrait Avatar + Name */}
-      <div className="flex items-center gap-3.5 min-w-0">
+      <div className="flex items-center gap-3.5 min-w-0 flex-1">
         {isReadOnly ? (
           <div
             className={`h-8 min-w-[34px] px-2 rounded-xl flex items-center justify-center text-xs font-black shrink-0 shadow-md ${getRankPillStyle(
@@ -246,7 +249,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
                     setIsEditingRank(false);
                   }
                 }}
-                className="h-8 w-12 rounded-xl text-center text-xs font-black bg-slate-950 text-amber-300 border-2 border-pink-500 shadow-xl outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="h-8 w-12 rounded-xl text-center text-xs font-black bg-slate-950 light:bg-white text-amber-300 light:text-pink-700 border-2 border-pink-500 shadow-xl outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
             ) : (
               <button
@@ -276,7 +279,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
             onOpenBio?.(trainee);
           }}
           title={onOpenBio ? `Inspect ${displayName} bio & secrets` : undefined}
-          className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shrink-0 shadow-md ${
+          className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden bg-slate-900 light:bg-slate-100 border border-slate-700/80 light:border-slate-200 shrink-0 shadow-md ${
             onOpenBio ? 'cursor-pointer hover:ring-2 hover:ring-amber-400/60 transition-all' : ''
           }`}
         >
@@ -288,116 +291,67 @@ export const OshiCard: React.FC<OshiCardProps> = ({
           />
         </button>
 
-        {/* Character Info & Track Surface Capsules */}
+        {/* Character Name & Non-Playable Badge (No redundant Turf/Dirt subline) */}
         <div className="flex flex-col min-w-0 space-y-1">
-          <div className="flex items-center gap-2">
-            <h4 className="text-sm sm:text-base font-black text-white truncate tracking-tight">
+          <div className="flex items-center gap-2 min-w-0">
+            <h4 className="text-sm sm:text-base font-black text-white light:text-slate-900 truncate tracking-tight">
               {displayName}
             </h4>
-            {subName && (
-              <span className="text-[11px] text-slate-400 font-medium truncate hidden md:inline">
-                ({subName})
-              </span>
-            )}
+            <span
+              className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25 light:border-slate-300"
+              style={{
+                background: `linear-gradient(90deg, ${
+                  trainee.colors?.primary || '#EC4899'
+                } 50%, ${trainee.colors?.secondary || '#6366F1'} 50%)`,
+              }}
+              title="Signature colors"
+            />
           </div>
 
-          {isNonPlayable ? (
+          {subName && (
+            <span className="text-[11px] text-slate-400 light:text-slate-500 font-medium truncate">
+              {subName}
+            </span>
+          )}
+
+          {isNonPlayable && (
             <div className="flex items-center gap-1.5 text-[10px]">
               <span
                 className={`px-2 py-0.5 rounded-md font-bold border ${
                   category === 'human'
-                    ? 'bg-sky-500/15 border-sky-500/30 text-sky-300'
+                    ? 'bg-sky-500/15 light:bg-sky-100 border-sky-500/30 light:border-sky-300 text-sky-300 light:text-sky-800'
                     : category === 'npc'
-                    ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
-                    : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
+                    ? 'bg-violet-500/15 light:bg-violet-100 border-violet-500/30 light:border-violet-300 text-violet-300 light:text-violet-800'
+                    : 'bg-fuchsia-500/15 light:bg-fuchsia-100 border-fuchsia-500/30 light:border-fuchsia-300 text-fuchsia-300 light:text-fuchsia-800'
                 }`}
               >
                 {category === 'human' ? 'Staff / Human' : category === 'npc' ? 'Story NPC' : 'Upcoming Uma'}
               </span>
               {category !== 'human' && trainee.bio?.measurements && (
-                <span className="font-mono text-pink-200/90 hidden sm:inline">
+                <span className="font-mono text-pink-200/90 light:text-pink-700 hidden sm:inline">
                   {trainee.bio.measurements}
                 </span>
               )}
-            </div>
-          ) : (
-            /* Surface Aptitude Pills */
-            <div className="flex items-center gap-2 font-mono text-[10px]">
-              <div className="flex items-center gap-1 text-slate-400">
-                <span>Turf:</span>
-                <span
-                  className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
-                    trainee.surface?.turf
-                  )}`}
-                >
-                  {trainee.surface?.turf || 'G'}
-                </span>
-              </div>
-              <div className="flex items-center gap-1 text-slate-400">
-                <span>Dirt:</span>
-                <span
-                  className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
-                    trainee.surface?.dirt
-                  )}`}
-                >
-                  {trainee.surface?.dirt || 'G'}
-                </span>
-              </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Right: 2x4 Aptitude Grid (or NPC note) & Action Buttons */}
-      <div className="flex items-center gap-3 self-end sm:self-auto w-full sm:w-auto justify-between sm:justify-end">
+      {/* Right: Standardized In-Game 3-Row <AptitudeMatrix variant="compact" /> & Action Buttons */}
+      <div className="flex items-center gap-3 self-stretch md:self-auto w-full md:w-auto justify-between md:justify-end">
         {isNonPlayable ? (
-          <div className="px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800/80 text-[10px] text-slate-400 italic">
+          <div className="px-3 py-1.5 rounded-xl bg-slate-950/70 light:bg-[#eef2f7] border border-slate-800/80 light:border-slate-200 text-[10px] text-slate-400 light:text-slate-600 italic">
             Excluded from aptitude math until playable debut
           </div>
         ) : (
-          /* 2x4 Aptitude Matrix */
-          <div className="space-y-1 font-mono text-center">
-            {/* Row 1: Running Styles */}
-            <div className="grid grid-cols-4 gap-1">
-              {(['front', 'pace', 'late', 'end'] as const).map((key) => {
-                const grade = trainee.style?.[key] || 'G';
-                return (
-                  <div
-                    key={key}
-                    className={`px-2 py-0.5 rounded border text-[9px] font-bold flex items-center gap-1 ${getGradeBadgeStyle(
-                      grade
-                    )}`}
-                  >
-                    <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                    <span>{grade}</span>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Row 2: Distances */}
-            <div className="grid grid-cols-4 gap-1">
-              {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
-                const grade = trainee.distance?.[key] || 'G';
-                return (
-                  <div
-                    key={key}
-                    className={`px-2 py-0.5 rounded border text-[9px] font-bold flex items-center gap-1 ${getGradeBadgeStyle(
-                      grade
-                    )}`}
-                  >
-                    <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                    <span>{grade}</span>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="w-full md:w-[340px] lg:w-[370px] shrink-0">
+            <AptitudeMatrix trainee={trainee} mode={mode} variant="compact" />
           </div>
         )}
 
         {/* Action Buttons */}
         <div
-          className="flex items-center gap-1 pl-2 border-l border-slate-800"
+          className="flex items-center gap-1 pl-2 border-l border-slate-800 light:border-slate-200 shrink-0"
           onPointerDown={(e) => e.stopPropagation()}
         >
           {onOpenBio && (
@@ -410,7 +364,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
               }}
               aria-label={`View ${displayName} bio and secrets`}
               title="Bio & Secrets"
-              className="p-1.5 rounded-xl text-amber-400/80 hover:text-amber-300 hover:bg-amber-500/10 transition-colors disabled:opacity-60"
+              className="p-1.5 rounded-xl text-amber-400/80 light:text-amber-600 hover:text-amber-300 hover:bg-amber-500/10 transition-colors disabled:opacity-60 cursor-pointer"
             >
               <Info className="w-4 h-4" />
             </button>
@@ -425,7 +379,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
                   onOpenActionMenu?.(rank);
                 }}
                 aria-label="Card Actions"
-                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors disabled:opacity-60"
+                className="p-1.5 rounded-xl text-slate-400 light:text-slate-500 hover:text-white light:hover:text-slate-900 hover:bg-slate-800 light:hover:bg-slate-100 transition-colors disabled:opacity-60 cursor-pointer"
               >
                 <MoreVertical className="w-4 h-4" />
               </button>
@@ -437,7 +391,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
                   onRemove?.(rank);
                 }}
                 aria-label="Remove Trainee"
-                className="p-1.5 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors disabled:opacity-60"
+                className="p-1.5 rounded-xl text-slate-500 hover:text-rose-400 light:hover:text-rose-600 hover:bg-rose-500/10 transition-colors disabled:opacity-60 cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
               </button>

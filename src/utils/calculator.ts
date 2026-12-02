@@ -289,7 +289,7 @@ export function calculateAnalysis(
       description:
         'Choose your favorite Umamusume trainees to uncover your running style affinity, distance taste profile, and personalized Trainer archetype.',
       strategy: 'Use the Oshi Sorter or Uma Database to rank your Top 50 favorites and unlock your fandom profile.',
-      gradient: 'from-slate-850 via-slate-900 to-[#0e1424]',
+      gradient: 'from-slate-900 via-[#0f172a] to-slate-950',
       border: 'border-slate-800',
       accent: 'text-slate-400',
     };

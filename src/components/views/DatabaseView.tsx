@@ -41,6 +41,8 @@ import {
 import { TraineePortrait } from '../common/TraineePortrait';
 import { CustomSortDropdown } from '../common/CustomSortDropdown';
 import { AdvancedBioFiltersPanel } from '../common/AdvancedBioFiltersPanel';
+import { AptitudeMatrix } from '../AptitudeMatrix';
+import { CollapsibleDrawer } from '../common/CollapsibleDrawer';
 
 export type { AptitudeFilterTag, SortDirection };
 export type DatabaseSortKey = TraineeSortKey;
@@ -62,21 +64,21 @@ interface DatabaseViewProps {
 const getRarityTheme = (rarity: 1 | 2 | 3 = 3) => {
   if (rarity === 1) {
     return {
-      badge: 'bg-amber-950/40 border-amber-700/60 text-amber-500',
-      star: 'fill-amber-500 text-amber-500',
+      badge: 'bg-amber-950/40 border-amber-700/60 text-amber-500 light:bg-amber-50 light:border-amber-300 light:text-amber-800',
+      star: 'fill-amber-500 text-amber-500 light:fill-amber-600 light:text-amber-600',
       label: '1★',
     };
   }
   if (rarity === 2) {
     return {
-      badge: 'bg-slate-400/15 border-slate-400/40 text-slate-200',
-      star: 'fill-slate-300 text-slate-300',
+      badge: 'bg-slate-400/15 border-slate-400/40 text-slate-200 light:bg-slate-100 light:border-slate-300 light:text-slate-700',
+      star: 'fill-slate-300 text-slate-300 light:fill-slate-500 light:text-slate-500',
       label: '2★',
     };
   }
   return {
-    badge: 'bg-amber-400/10 border-amber-400/40 text-amber-300',
-    star: 'fill-amber-300 text-amber-300',
+    badge: 'bg-amber-400/10 border-amber-400/40 text-amber-300 light:bg-amber-100 light:border-amber-300 light:text-amber-800',
+    star: 'fill-amber-300 text-amber-300 light:fill-amber-500 light:text-amber-500',
     label: '3★',
   };
 };
@@ -179,17 +181,6 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
     [trainees, poolFilter, searchQuery, selectedFilters, advancedFilters, sortBy, sortDir, mode]
   );
 
-  const labels = {
-    front: mode === 'jp' ? '逃' : 'FR',
-    pace: mode === 'jp' ? '先' : 'PC',
-    late: mode === 'jp' ? '差' : 'LS',
-    end: mode === 'jp' ? '追' : 'EC',
-    short: mode === 'jp' ? '短' : 'SP',
-    mile: mode === 'jp' ? 'マ' : 'MI',
-    medium: mode === 'jp' ? '中' : 'MD',
-    long: mode === 'jp' ? '長' : 'LG',
-  };
-
   return (
     <div className="space-y-4 w-full animate-fadeIn select-none">
       {/* 1. Header Toolbar */}
@@ -244,7 +235,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
       </div>
 
       {/* Sticky Database Filter Header */}
-      <div className="sticky top-[185px] sm:top-[116px] md:top-[120px] z-30 py-1.5 sm:py-3 pb-2 sm:pb-5 bg-[#070b16]/95 backdrop-blur-md shadow-[0_12px_24px_-10px_rgba(7,11,22,0.95)] transition-all">
+      <div className="sticky top-[185px] sm:top-[116px] md:top-[120px] z-30 py-1.5 sm:py-3 pb-2 sm:pb-5 bg-[#070b16]/95 light:bg-[#f4f7fb]/95 backdrop-blur-md shadow-[0_12px_24px_-10px_rgba(7,11,22,0.95)] light:shadow-none transition-all">
         <div className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-[#0e1424] border border-slate-800/90 shadow-xl space-y-2.5 sm:space-y-3">
           {/* Server & Pool Filter Pills Row */}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -528,7 +519,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-3.5 sm:gap-4">
           {filteredAndSortedTrainees.map((trainee) => {
             const isInRoster = activeTraineeIds.includes(trainee.id);
             const assignedRank = activeTraineeRanks[trainee.id];
@@ -557,18 +548,18 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                   }
                 }}
                 aria-label={onOpenBio ? `Open ${displayName} profile and bio` : undefined}
-                className={`p-3.5 rounded-3xl bg-[#0b101e]/90 border transition-all flex flex-col justify-between space-y-3 ${
+                className={`p-3.5 rounded-3xl bg-[#0b101e]/90 light:bg-white border transition-all flex flex-col justify-between space-y-3 ${
                   onOpenBio ? 'cursor-pointer' : ''
                 } ${
                   isInRoster
-                    ? 'border-emerald-500/40 bg-[#0c1626]/80 shadow-md ring-1 ring-emerald-500/10 hover:border-emerald-400/60'
-                    : 'border-slate-800/90 hover:border-pink-500/40 hover:bg-[#0e1424]'
+                    ? 'border-emerald-500/40 light:border-emerald-300 bg-[#0c1626]/80 light:bg-emerald-50/35 shadow-md light:shadow-sm ring-1 ring-emerald-500/10 hover:border-emerald-400/60'
+                    : 'border-slate-800/90 light:border-slate-200/90 hover:border-pink-500/40 light:hover:border-pink-300 hover:bg-[#0e1424] light:hover:bg-slate-50/60'
                 }`}
               >
-                {/* Card Top: Portrait, Name, Status Badge (No redundant (i) button) */}
+                {/* Card Top: Portrait, Name, Status Badge */}
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shrink-0 shadow-md">
+                    <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-slate-900 light:bg-slate-100 border border-slate-700/80 light:border-slate-200 shrink-0 shadow-md">
                       <TraineePortrait
                         trainee={trainee}
                         lookMode={portraitLook}
@@ -579,11 +570,11 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <h4 className="text-sm font-black text-white truncate tracking-tight">
+                        <h4 className="text-sm font-black text-white light:text-slate-900 truncate tracking-tight">
                           {displayName}
                         </h4>
                         <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25"
+                          className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25 light:border-slate-300"
                           style={{
                             background: `linear-gradient(90deg, ${
                               trainee.colors?.primary || '#EC4899'
@@ -594,12 +585,12 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                       </div>
                       <div className="flex items-center gap-1.5 min-w-0">
                         {subName && (
-                          <p className="text-[11px] text-slate-400 font-medium truncate">
+                          <p className="text-[11px] text-slate-400 light:text-slate-500 font-medium truncate">
                             {subName}
                           </p>
                         )}
                         {sortBadge && (
-                          <span className="px-1.5 py-0.2 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-200 font-mono text-[9px] font-bold shrink-0">
+                          <span className="px-1.5 py-0.2 rounded bg-cyan-500/15 light:bg-cyan-100 border border-cyan-500/30 light:border-cyan-300 text-cyan-200 light:text-cyan-800 font-mono text-[9px] font-bold shrink-0">
                             {sortBadge}
                           </span>
                         )}
@@ -609,15 +600,15 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
 
                   <div className="flex items-center gap-1 shrink-0">
                     {category === 'upcoming' ? (
-                      <span className="px-2 py-0.5 rounded-lg border border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-300 text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-lg border border-fuchsia-500/40 light:border-fuchsia-300 bg-fuchsia-500/15 light:bg-fuchsia-100 text-fuchsia-300 light:text-fuchsia-800 text-[10px] font-black">
                         UPCOMING
                       </span>
                     ) : category === 'npc' ? (
-                      <span className="px-2 py-0.5 rounded-lg border border-violet-500/40 bg-violet-500/15 text-violet-300 text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-lg border border-violet-500/40 light:border-violet-300 bg-violet-500/15 light:bg-violet-100 text-violet-300 light:text-violet-800 text-[10px] font-black">
                         NPC
                       </span>
                     ) : category === 'human' ? (
-                      <span className="px-2 py-0.5 rounded-lg border border-sky-500/40 bg-sky-500/15 text-sky-300 text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-lg border border-sky-500/40 light:border-sky-300 bg-sky-500/15 light:bg-sky-100 text-sky-300 light:text-sky-800 text-[10px] font-black">
                         STAFF
                       </span>
                     ) : (
@@ -625,7 +616,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                         {trainee.isReleasedGlobal && (
                           <span
                             title="Available on Global server"
-                            className="px-1.5 py-0.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-300 text-[9px] font-black"
+                            className="px-1.5 py-0.5 rounded-lg border border-emerald-500/35 light:border-emerald-300 bg-emerald-500/10 light:bg-emerald-100 text-emerald-300 light:text-emerald-800 text-[9px] font-black"
                           >
                             GL
                           </span>
@@ -641,25 +632,25 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                   </div>
                 </div>
 
-                {/* Card Middle: Collapsible Aptitude Drawer (Playable) OR Compact Lore Preview (Upcoming / NPC / Human) */}
+                {/* Card Middle: Collapsible Standardized 3-Row AptitudeMatrix (Playable) OR Compact Lore Preview */}
                 {isNonPlayable ? (
                   <div
-                    className={`flex-1 flex flex-col justify-between space-y-1.5 bg-slate-950/60 p-2.5 rounded-2xl border ${
+                    className={`flex-1 flex flex-col justify-between space-y-1.5 bg-slate-950/60 light:bg-[#eef2f7] p-2.5 rounded-2xl border ${
                       category === 'human'
-                        ? 'border-sky-500/25'
+                        ? 'border-sky-500/25 light:border-sky-200'
                         : category === 'npc'
-                        ? 'border-violet-500/25'
-                        : 'border-fuchsia-500/25'
+                        ? 'border-violet-500/25 light:border-violet-200'
+                        : 'border-fuchsia-500/25 light:border-fuchsia-200'
                     }`}
                   >
                     <div className="flex items-center justify-between text-[10px]">
                       <span
                         className={`font-bold uppercase tracking-wider ${
                           category === 'human'
-                            ? 'text-sky-300'
+                            ? 'text-sky-300 light:text-sky-700'
                             : category === 'npc'
-                            ? 'text-violet-300'
-                            : 'text-fuchsia-300'
+                            ? 'text-violet-300 light:text-violet-700'
+                            : 'text-fuchsia-300 light:text-fuchsia-700'
                         }`}
                       >
                         {category === 'human'
@@ -669,12 +660,12 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                           : 'Upcoming Playable Uma'}
                       </span>
                       {category !== 'human' && trainee.bio?.measurements && (
-                        <span className="font-mono text-pink-200 font-bold">
+                        <span className="font-mono text-pink-200 light:text-pink-700 font-bold">
                           {trainee.bio.measurements}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-300 italic line-clamp-1 leading-relaxed">
+                    <p className="text-[11px] text-slate-300 light:text-slate-600 italic line-clamp-1 leading-relaxed">
                       {trainee.bio?.tagline
                         ? `"${trainee.bio.tagline}"`
                         : category === 'human'
@@ -686,7 +677,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                   </div>
                 ) : (
                   <div
-                    className="bg-slate-950/60 rounded-2xl border border-slate-800/80 overflow-hidden"
+                    className="bg-slate-950/60 light:bg-[#eef2f7] rounded-2xl border border-slate-800/80 light:border-slate-200 overflow-hidden"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <button
@@ -694,11 +685,11 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                       onClick={(e) => handleToggleCardAptitudes(trainee.id, e)}
                       aria-expanded={isCardAptitudeOpen}
                       aria-label={`Toggle ${displayName} aptitudes`}
-                      className="w-full px-2.5 py-2 flex items-center justify-between gap-2 font-mono text-[10px] hover:bg-slate-900/70 transition-colors cursor-pointer"
+                      className="w-full px-2.5 py-2 flex items-center justify-between gap-2 font-mono text-[10px] hover:bg-slate-900/70 light:hover:bg-slate-200/60 transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="flex items-center gap-1 text-slate-400">
-                          <span>Turf:</span>
+                        <span className="flex items-center gap-1 text-slate-400 light:text-slate-600">
+                          <span>{mode === 'jp' ? '芝:' : 'Turf:'}</span>
                           <span
                             className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
                               trainee.surface?.turf
@@ -707,8 +698,8 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                             {trainee.surface?.turf || 'G'}
                           </span>
                         </span>
-                        <span className="flex items-center gap-1 text-slate-400">
-                          <span>Dirt:</span>
+                        <span className="flex items-center gap-1 text-slate-400 light:text-slate-600">
+                          <span>{mode === 'jp' ? 'ダ:' : 'Dirt:'}</span>
                           <span
                             className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
                               trainee.surface?.dirt
@@ -719,55 +710,21 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                         </span>
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-[10px] font-sans font-bold text-slate-300">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-sans font-bold text-slate-300 light:text-slate-700">
                         <span>Aptitudes</span>
                         {isCardAptitudeOpen ? (
-                          <ChevronUp className="w-3 h-3 text-cyan-300" />
+                          <ChevronUp className="w-3 h-3 text-cyan-300 light:text-cyan-700" />
                         ) : (
-                          <ChevronDown className="w-3 h-3 text-slate-400" />
+                          <ChevronDown className="w-3 h-3 text-slate-400 light:text-slate-500" />
                         )}
                       </span>
                     </button>
 
-                    {isCardAptitudeOpen && (
-                      <div className="px-2.5 pb-2.5 pt-1.5 border-t border-slate-800/70 space-y-1 font-mono text-center animate-fadeIn">
-                        {/* Row 1: Running Styles */}
-                        <div className="grid grid-cols-4 gap-1">
-                          {(['front', 'pace', 'late', 'end'] as const).map((key) => {
-                            const grade = trainee.style?.[key] || 'G';
-                            return (
-                              <div
-                                key={key}
-                                className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
-                                  grade
-                                )}`}
-                              >
-                                <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                                <span>{grade}</span>
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {/* Row 2: Distances */}
-                        <div className="grid grid-cols-4 gap-1">
-                          {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
-                            const grade = trainee.distance?.[key] || 'G';
-                            return (
-                              <div
-                                key={key}
-                                className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
-                                  grade
-                                )}`}
-                              >
-                                <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                                <span>{grade}</span>
-                              </div>
-                            );
-                          })}
-                        </div>
+                    <CollapsibleDrawer isOpen={isCardAptitudeOpen}>
+                      <div className="px-2.5 pb-2.5 pt-2 border-t border-slate-800/70 light:border-slate-200/90">
+                        <AptitudeMatrix trainee={trainee} mode={mode} variant="compact" />
                       </div>
-                    )}
+                    </CollapsibleDrawer>
                   </div>
                 )}
 
@@ -775,8 +732,8 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                 <div onClick={(e) => e.stopPropagation()}>
                   {isInRoster ? (
                     <div className="flex items-center gap-1.5">
-                      <div className="flex-1 py-2 px-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <div className="flex-1 py-2 px-3 rounded-xl bg-emerald-950/40 light:bg-emerald-100 border border-emerald-500/30 light:border-emerald-300 text-emerald-300 light:text-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                        <Check className="w-3.5 h-3.5 text-emerald-400 light:text-emerald-700" />
                         <span>In Top 50 {assignedRank ? `(#${assignedRank})` : ''}</span>
                       </div>
 
@@ -789,7 +746,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                           }}
                           title={`Remove ${displayName} (#${assignedRank}) from Top 50`}
                           aria-label={`Remove ${displayName} from Top 50`}
-                          className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 hover:text-rose-300 transition-all active:scale-90 shrink-0 cursor-pointer"
+                          className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 light:bg-rose-50 light:hover:bg-rose-100 border border-rose-500/30 light:border-rose-200 text-rose-400 hover:text-rose-300 light:text-rose-600 transition-all active:scale-90 shrink-0 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -803,11 +760,12 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                         e.stopPropagation();
                         if (!isReadOnly) onAddTrainee(trainee);
                       }}
+                      data-keep-white={!isReadOnly && !isRosterFull ? 'true' : undefined}
                       className={`w-full py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-md ${
                         isReadOnly
-                          ? 'bg-slate-900/60 border border-slate-800 text-slate-500 cursor-not-allowed'
+                          ? 'bg-slate-900/60 light:bg-slate-100 border border-slate-800 light:border-slate-200 text-slate-500 cursor-not-allowed'
                           : isRosterFull
-                          ? 'bg-slate-900 border border-slate-800 text-slate-500 cursor-not-allowed'
+                          ? 'bg-slate-900 light:bg-slate-100 border border-slate-800 light:border-slate-200 text-slate-500 cursor-not-allowed'
                           : 'bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white shadow-pink-500/25 active:scale-95 cursor-pointer'
                       }`}
                     >

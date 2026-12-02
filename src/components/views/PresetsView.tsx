@@ -46,6 +46,7 @@ interface PresetsViewProps {
   onShare: () => void;
   onExportCSV: () => void;
   copied: boolean;
+  onTriggerUndo?: (label: string, previousSlots: OshiSlot[]) => void;
 }
 
 type CopyTextFormat = 'numbered' | 'tiered';
@@ -109,6 +110,7 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
   onShare,
   onExportCSV,
   copied,
+  onTriggerUndo,
 }) => {
   const [applyMode, setApplyMode] = useState<PresetApplyMode>('replace');
   const [activeCategory, setActiveCategory] = useState<PresetCategory | 'all'>('all');
@@ -159,6 +161,10 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
   }, []);
 
   const triggerUndoToast = (label: string, previousSlots: OshiSlot[]) => {
+    if (onTriggerUndo) {
+      onTriggerUndo(label, previousSlots);
+      return;
+    }
     if (undoTimerRef.current) clearTimeout(undoTimerRef.current);
     setUndoToast({ label, previousSlots, createdAt: Date.now() });
     undoTimerRef.current = setTimeout(() => {

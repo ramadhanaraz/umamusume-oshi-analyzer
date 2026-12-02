@@ -172,31 +172,31 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
       `}</style>
 
       {/* Hero Welcome Banner with Agnes Digital Chibi */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-950/40 via-slate-900 to-indigo-950/40 border border-pink-500/25 p-6 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-950/40 via-slate-900 to-indigo-950/40 light:from-pink-50 light:via-white light:to-indigo-50 border border-pink-500/25 light:border-pink-200/90 p-6 sm:p-10 shadow-2xl light:shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
         
         {/* Left Column: Text, Pool Filter, Warning & CTA */}
         <div className="space-y-4 text-center md:text-left max-w-2xl relative z-10 flex-1">
           {/* Umander Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-500/20 to-pink-500/20 text-rose-300 border border-rose-500/30 text-xs font-black uppercase tracking-widest shadow-sm">
-            <Flame className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-500/20 to-pink-500/20 light:from-rose-100 light:to-pink-100 text-rose-300 light:text-rose-700 border border-rose-500/30 light:border-rose-200 text-xs font-black uppercase tracking-widest shadow-sm">
+            <Flame className="w-3.5 h-3.5 text-rose-400 light:text-rose-600 fill-rose-400 light:fill-rose-500" />
             <span>Umander: The Ultimate Oshi Matchmaker</span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white light:text-slate-900 leading-tight">
             Can’t Decide on Your{' '}
-            <span className="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 light:from-pink-600 light:via-rose-600 light:to-amber-600 bg-clip-text text-transparent">
               Top 50 Oshis?
             </span>
           </h1>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-            Stuck with an empty list or torn between endless faves among <strong className="text-white font-bold">{totalTrainees}</strong> trainees? Let Agnes Digital guide you through this interactive Oshi matchmaker to seamlessly sort and rank your ultimate Oshi roster!
+          <p className="text-xs sm:text-sm text-slate-300 light:text-slate-600 leading-relaxed font-medium">
+            Stuck with an empty list or torn between endless faves among <strong className="text-white light:text-slate-900 font-bold">{totalTrainees}</strong> trainees? Let Agnes Digital guide you through this interactive Oshi matchmaker to seamlessly sort and rank your ultimate Oshi roster!
           </p>
 
           {/* Server & Pool Filter Pills + Story NPC & Staff / Human Toggles */}
           {onChangePoolFilter && (
             <div className="space-y-1.5 pt-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 light:text-slate-500 block">
                 Oshi Matchmaker Pool
               </span>
               <div
@@ -235,7 +235,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                       className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                         isSelected
                           ? pill.activeClass
-                          : 'bg-slate-950/80 text-slate-300 border border-slate-800 hover:text-white hover:border-slate-700'
+                          : 'bg-slate-950/80 light:bg-white text-slate-300 light:text-slate-700 border border-slate-800 light:border-slate-200 hover:text-white light:hover:text-slate-900 hover:border-slate-700 light:hover:border-slate-300'
                       }`}
                     >
                       {pill.id === 'all' && <Sparkles className="w-3 h-3 shrink-0" />}
@@ -244,7 +244,9 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                       {pill.count !== undefined && (
                         <span
                           className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
-                            isSelected ? 'bg-black/25 text-white' : 'bg-slate-900 text-slate-500'
+                            isSelected
+                              ? 'bg-black/25 text-white'
+                              : 'bg-slate-900 light:bg-slate-100 text-slate-400 light:text-slate-600'
                           }`}
                         >
                           {pill.count}
@@ -255,7 +257,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                 })}
 
                 {(onToggleIncludeNpcs || onToggleIncludeHumans) && (
-                  <div className="hidden sm:block h-5 w-px bg-slate-800 mx-0.5" aria-hidden="true" />
+                  <div className="hidden sm:block h-5 w-px bg-slate-800 light:bg-slate-300 mx-0.5" aria-hidden="true" />
                 )}
 
                 {onToggleIncludeNpcs && (
@@ -265,12 +267,12 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                     aria-pressed={includeNpcs}
                     className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 border cursor-pointer ${
                       includeNpcs
-                        ? 'bg-violet-600/25 border-violet-400/70 text-violet-200 shadow-sm shadow-violet-600/20'
-                        : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+                        ? 'bg-violet-600/25 light:bg-violet-100 border-violet-400/70 light:border-violet-300 text-violet-200 light:text-violet-800 shadow-sm shadow-violet-600/20'
+                        : 'bg-slate-950/70 light:bg-white border-slate-800 light:border-slate-200 text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900 hover:border-slate-700'
                     }`}
                   >
                     {includeNpcs ? (
-                      <Check className="w-3 h-3 shrink-0 text-violet-300" />
+                      <Check className="w-3 h-3 shrink-0 text-violet-300 light:text-violet-700" />
                     ) : (
                       <Plus className="w-3 h-3 shrink-0" />
                     )}
@@ -279,7 +281,9 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                     {poolCounts?.npc !== undefined && (
                       <span
                         className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
-                          includeNpcs ? 'bg-violet-950/70 text-violet-200' : 'bg-slate-900 text-slate-500'
+                          includeNpcs
+                            ? 'bg-violet-950/70 light:bg-violet-200/80 text-violet-200 light:text-violet-900'
+                            : 'bg-slate-900 light:bg-slate-100 text-slate-500 light:text-slate-600'
                         }`}
                       >
                         {poolCounts.npc}
@@ -295,12 +299,12 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                     aria-pressed={includeHumans}
                     className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 border cursor-pointer ${
                       includeHumans
-                        ? 'bg-sky-600/25 border-sky-400/70 text-sky-200 shadow-sm shadow-sky-600/20'
-                        : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+                        ? 'bg-sky-600/25 light:bg-sky-100 border-sky-400/70 light:border-sky-300 text-sky-200 light:text-sky-800 shadow-sm shadow-sky-600/20'
+                        : 'bg-slate-950/70 light:bg-white border-slate-800 light:border-slate-200 text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900 hover:border-slate-700'
                     }`}
                   >
                     {includeHumans ? (
-                      <Check className="w-3 h-3 shrink-0 text-sky-300" />
+                      <Check className="w-3 h-3 shrink-0 text-sky-300 light:text-sky-700" />
                     ) : (
                       <Plus className="w-3 h-3 shrink-0" />
                     )}
@@ -309,7 +313,9 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                     {poolCounts?.human !== undefined && (
                       <span
                         className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
-                          includeHumans ? 'bg-sky-950/70 text-sky-200' : 'bg-slate-900 text-slate-500'
+                          includeHumans
+                            ? 'bg-sky-950/70 light:bg-sky-200/80 text-sky-200 light:text-sky-900'
+                            : 'bg-slate-900 light:bg-slate-100 text-slate-500 light:text-slate-600'
                         }`}
                       >
                         {poolCounts.human}
@@ -322,28 +328,31 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
           )}
 
           {/* Quick Highlights */}
-          <div className="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3 text-xs font-medium text-slate-300">
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800">
-              <Clock className="w-3.5 h-3.5 text-amber-400" />
-              <span><strong>~10 Mins</strong> Take Your Time</span>
+          <div className="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3 text-xs font-medium text-slate-300 light:text-slate-700">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200 light:shadow-sm">
+              <Clock className="w-3.5 h-3.5 text-amber-400 light:text-amber-600" />
+              <span><strong className="light:text-slate-900">~10 Mins</strong> Take Your Time</span>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800">
-              <HeartHandshake className="w-3.5 h-3.5 text-pink-400" />
-              <span><strong>Zero Stress</strong> • Pure Fave Vibes</span>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200 light:shadow-sm">
+              <HeartHandshake className="w-3.5 h-3.5 text-pink-400 light:text-pink-600" />
+              <span><strong className="light:text-slate-900">Zero Stress</strong> • Pure Fave Vibes</span>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              <span><strong>Review Anytime</strong> Before Applying</span>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200 light:shadow-sm">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 light:text-emerald-600" />
+              <span><strong className="light:text-slate-900">Review Anytime</strong> Before Applying</span>
             </div>
           </div>
 
           {/* Ongoing Session Detection Banner */}
           {hasActiveSession && (
-            <div className="p-3 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 flex items-center justify-between gap-3 text-xs text-indigo-200">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div
+              data-testid="sorter-continue-banner"
+              className="p-3.5 rounded-2xl bg-indigo-950/40 light:bg-indigo-50/95 border border-indigo-500/35 light:border-indigo-200 flex items-center justify-between gap-3 text-xs text-indigo-200 light:text-indigo-900 shadow-sm"
+            >
+              <div className="flex items-center gap-2.5 text-left">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 light:bg-emerald-500 animate-pulse shrink-0" />
                 <span>
-                  <strong>Ongoing Session Detected:</strong> {activeSessionSummary}
+                  <strong className="light:text-indigo-950">Ongoing Session Saved:</strong> {activeSessionSummary}
                 </span>
               </div>
             </div>
@@ -356,15 +365,16 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                 <button
                   type="button"
                   onClick={onContinue}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 text-slate-950 font-black text-sm transition-all shadow-xl shadow-pink-500/25 flex items-center justify-center gap-2 active:scale-95 shrink-0 cursor-pointer"
+                  data-keep-white="true"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 text-white font-black text-sm transition-all shadow-xl shadow-pink-500/25 flex items-center justify-center gap-2 active:scale-95 shrink-0 cursor-pointer"
                 >
-                  <Play className="w-4 h-4 fill-slate-950" />
+                  <Play className="w-4 h-4 fill-white" />
                   <span>Continue Session</span>
                 </button>
                 <button
                   type="button"
                   onClick={onStartOver}
-                  className="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-2 active:scale-95 shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 light:bg-white light:hover:bg-slate-50 border border-slate-700 light:border-slate-300 text-slate-300 hover:text-white light:text-slate-700 light:hover:text-slate-900 font-bold text-xs transition-all flex items-center justify-center gap-2 active:scale-95 shrink-0 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Start Over</span>
@@ -374,7 +384,8 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
               <button
                 type="button"
                 onClick={onStart}
-                className="w-full sm:w-auto text-white px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 text-slate-950 font-black text-sm transition-all shadow-xl shadow-pink-500/25 flex items-center justify-center gap-2.5 active:scale-95 shrink-0 cursor-pointer"
+                data-keep-white="true"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 text-white font-black text-sm transition-all shadow-xl shadow-pink-500/25 flex items-center justify-center gap-2.5 active:scale-95 shrink-0 cursor-pointer"
               >
                 <span>Start Oshi Matchmaker</span>
                 <ArrowRight className="w-4 h-4 stroke-[3]" />
@@ -391,10 +402,11 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                     ? 'Take Agnes Digital’s 5-question speedrun quiz on your Top 20 Oshis!'
                     : `Rank at least 10 Oshis in your Top 50 to unlock the Oshi Knowledge Quiz (${rankedCount}/10)`
                 }
+                data-keep-white={canOpenQuiz ? 'true' : undefined}
                 className={`w-full sm:w-auto px-5 py-3.5 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 shrink-0 ${
                   canOpenQuiz
-                    ? 'bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-white shadow-lg shadow-cyan-500/25 active:scale-95 cursor-pointer'
-                    : 'bg-slate-900/80 border border-slate-700/80 text-slate-400 opacity-65 cursor-not-allowed'
+                    ? 'bg-slate-950/90 hover:bg-slate-900 text-white border border-white/25 light:border-slate-800 shadow-lg active:scale-95 cursor-pointer'
+                    : 'bg-slate-900/80 light:bg-slate-200/80 border border-slate-700/80 light:border-slate-300 text-slate-400 light:text-slate-500 opacity-75 cursor-not-allowed'
                 }`}
               >
                 <span>🎯 Oshi Knowledge Quiz</span>
@@ -402,8 +414,8 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
             )}
 
             {/* Agnes Digital Explodes Warning Badge */}
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-300 text-[11px] font-semibold leading-tight shadow-sm">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-rose-950/40 light:bg-rose-50 border border-rose-500/30 light:border-rose-200 text-rose-300 light:text-rose-800 text-[11px] font-semibold leading-tight shadow-sm">
+              <AlertTriangle className="w-4 h-4 text-rose-400 light:text-rose-600 shrink-0" />
               <span>
                 <strong>Warning:</strong> Agnes Digital <em>WILL</em> explode from critical Oshi overload!
               </span>
@@ -422,7 +434,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
             decoding="async"
             className="chibi-avatar w-40 sm:w-52 h-auto drop-shadow-[0_8px_16px_rgba(236,72,153,0.18)] relative z-10 select-none pointer-events-auto will-change-transform"
           />
-          <span className="text-[10px] font-mono text-pink-300/90 font-bold tracking-widest mt-2 uppercase bg-black/50 px-3.5 py-1 rounded-full border border-pink-500/30 shadow-md">
+          <span className="text-[10px] font-mono text-pink-300/90 light:text-pink-700 font-bold tracking-widest mt-2 uppercase bg-black/50 light:bg-white/95 px-3.5 py-1 rounded-full border border-pink-500/30 light:border-pink-200 shadow-md light:shadow-sm">
             Certified Oshi Connoisseur 🌸
           </span>
         </div>
@@ -430,33 +442,33 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
 
       {/* 3 Interactive Animated Tournament Phase Cards */}
       <div className="space-y-4">
-        <h2 className="text-xs font-black uppercase tracking-wider text-slate-400 text-center sm:text-left pl-1">
+        <h2 className="text-xs font-black uppercase tracking-wider text-slate-400 light:text-slate-600 text-center sm:text-left pl-1">
           How The Tournament Works
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           
           {/* Card 1: Phase 1 Quick Instinct Picks with Multi-Select Animation */}
-          <div className="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4 flex flex-col justify-between hover:border-slate-700 transition-colors shadow-lg">
+          <div className="p-6 rounded-3xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200/90 space-y-4 flex flex-col justify-between hover:border-slate-700 light:hover:border-pink-300 transition-colors shadow-lg light:shadow-sm">
             <div className="space-y-3.5">
               {/* Header */}
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400 font-bold text-xs">
+                <div className="w-9 h-9 rounded-xl bg-pink-500/20 light:bg-pink-100 border border-pink-500/30 light:border-pink-200 flex items-center justify-center text-pink-400 light:text-pink-600 font-bold text-xs">
                   <Compass className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm font-bold text-white">1. Quick Instinct Picks</h3>
+                <h3 className="text-sm font-bold text-white light:text-slate-900">1. Quick Instinct Picks</h3>
               </div>
 
               {/* Looped Interactive Animated Canvas */}
-              <div className="h-28 rounded-2xl bg-[#080d1a] border border-slate-800/80 p-3 flex items-center justify-center gap-2 overflow-hidden relative shadow-inner">
+              <div className="h-28 rounded-2xl bg-[#080d1a] light:bg-[#eef2f7] border border-slate-800/80 light:border-slate-200 p-3 flex items-center justify-center gap-2 overflow-hidden relative shadow-inner">
                 {/* 5 Mini Simulated Trainee Cards */}
-                <div className="w-10 h-16 rounded-lg bg-slate-800/60 border border-slate-700/60 flex flex-col justify-between p-1 opacity-40">
-                  <div className="w-3 h-3 rounded-full bg-slate-700 mx-auto" />
-                  <div className="w-full h-1.5 rounded bg-slate-700" />
+                <div className="w-10 h-16 rounded-lg bg-slate-800/60 light:bg-white border border-slate-700/60 light:border-slate-300 flex flex-col justify-between p-1 opacity-45">
+                  <div className="w-3 h-3 rounded-full bg-slate-700 light:bg-slate-300 mx-auto" />
+                  <div className="w-full h-1.5 rounded bg-slate-700 light:bg-slate-300" />
                 </div>
 
                 {/* Animated Pick #1 */}
-                <div className="anim-p1-card-1 w-11 h-18 rounded-lg bg-pink-950/30 border border-slate-700/60 flex flex-col justify-between p-1 relative">
+                <div className="anim-p1-card-1 w-11 h-18 rounded-lg bg-pink-950/30 light:bg-pink-50 border border-slate-700/60 light:border-pink-200 flex flex-col justify-between p-1 relative">
                   <div className="anim-p1-badge-1 absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-pink-500 text-white text-[8px] font-black flex items-center justify-center shadow-md">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </div>
@@ -464,13 +476,13 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                   <div className="w-full h-1.5 rounded bg-pink-400/40" />
                 </div>
 
-                <div className="w-10 h-16 rounded-lg bg-slate-800/60 border border-slate-700/60 flex flex-col justify-between p-1 opacity-40">
-                  <div className="w-3 h-3 rounded-full bg-slate-700 mx-auto" />
-                  <div className="w-full h-1.5 rounded bg-slate-700" />
+                <div className="w-10 h-16 rounded-lg bg-slate-800/60 light:bg-white border border-slate-700/60 light:border-slate-300 flex flex-col justify-between p-1 opacity-45">
+                  <div className="w-3 h-3 rounded-full bg-slate-700 light:bg-slate-300 mx-auto" />
+                  <div className="w-full h-1.5 rounded bg-slate-700 light:bg-slate-300" />
                 </div>
 
                 {/* Animated Pick #2 */}
-                <div className="anim-p1-card-2 w-11 h-18 rounded-lg bg-pink-950/30 border border-slate-700/60 flex flex-col justify-between p-1 relative">
+                <div className="anim-p1-card-2 w-11 h-18 rounded-lg bg-pink-950/30 light:bg-pink-50 border border-slate-700/60 light:border-pink-200 flex flex-col justify-between p-1 relative">
                   <div className="anim-p1-badge-2 absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-pink-500 text-white text-[8px] font-black flex items-center justify-center shadow-md">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </div>
@@ -478,117 +490,117 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
                   <div className="w-full h-1.5 rounded bg-pink-400/40" />
                 </div>
 
-                <div className="w-10 h-16 rounded-lg bg-slate-800/60 border border-slate-700/60 flex flex-col justify-between p-1 opacity-40">
-                  <div className="w-3 h-3 rounded-full bg-slate-700 mx-auto" />
-                  <div className="w-full h-1.5 rounded bg-slate-700" />
+                <div className="w-10 h-16 rounded-lg bg-slate-800/60 light:bg-white border border-slate-700/60 light:border-slate-300 flex flex-col justify-between p-1 opacity-45">
+                  <div className="w-3 h-3 rounded-full bg-slate-700 light:bg-slate-300 mx-auto" />
+                  <div className="w-full h-1.5 rounded bg-slate-700 light:bg-slate-300" />
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-xs text-slate-400 leading-relaxed font-normal">
+              <p className="text-xs text-slate-400 light:text-slate-600 leading-relaxed font-normal">
                 Browse casual groups of your faves. Simply tap whoever catches your eye, or skip freely without overthinking.
               </p>
             </div>
 
-            <span className="text-[10px] font-mono text-pink-400 font-bold uppercase tracking-wider">
+            <span className="text-[10px] font-mono text-pink-400 light:text-pink-700 font-bold uppercase tracking-wider">
               Filter Down Your Faves
             </span>
           </div>
 
           {/* Card 2: Phase 2 Group Showdowns with Gold/Silver Award Animation */}
-          <div className="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4 flex flex-col justify-between hover:border-slate-700 transition-colors shadow-lg">
+          <div className="p-6 rounded-3xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200/90 space-y-4 flex flex-col justify-between hover:border-slate-700 light:hover:border-indigo-300 transition-colors shadow-lg light:shadow-sm">
             <div className="space-y-3.5">
               {/* Header */}
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-bold text-xs">
+                <div className="w-9 h-9 rounded-xl bg-indigo-500/20 light:bg-indigo-100 border border-indigo-500/30 light:border-indigo-200 flex items-center justify-center text-indigo-400 light:text-indigo-600 font-bold text-xs">
                   <Trophy className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm font-bold text-white">2. Group Showdowns</h3>
+                <h3 className="text-sm font-bold text-white light:text-slate-900">2. Group Showdowns</h3>
               </div>
 
               {/* Looped Interactive Animated Canvas */}
-              <div className="h-28 rounded-2xl bg-[#080d1a] border border-slate-800/80 p-3 flex items-center justify-center gap-3 overflow-hidden relative shadow-inner">
+              <div className="h-28 rounded-2xl bg-[#080d1a] light:bg-[#eef2f7] border border-slate-800/80 light:border-slate-200 p-3 flex items-center justify-center gap-3 overflow-hidden relative shadow-inner">
                 {/* 1st Favorite (Gold) Card */}
-                <div className="anim-p2-gold w-16 h-20 rounded-xl bg-amber-950/20 border border-slate-700/60 flex flex-col justify-between p-1.5 relative">
+                <div className="anim-p2-gold w-16 h-20 rounded-xl bg-amber-950/20 light:bg-amber-50 border border-slate-700/60 light:border-amber-200 flex flex-col justify-between p-1.5 relative">
                   <div className="anim-p2-gold-badge absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[8px] font-black flex items-center gap-0.5 shadow-md">
                     <Crown className="w-2.5 h-2.5 fill-slate-950" /> 1st
                   </div>
-                  <div className="w-5 h-5 rounded-full bg-amber-400/40 mx-auto mt-2" />
-                  <div className="w-full h-2 rounded bg-amber-400/30" />
+                  <div className="w-5 h-5 rounded-full bg-amber-400/50 mx-auto mt-2" />
+                  <div className="w-full h-2 rounded bg-amber-400/40" />
                 </div>
 
                 {/* Unselected Neutral Card */}
-                <div className="w-14 h-18 rounded-xl bg-slate-800/40 border border-slate-700/50 flex flex-col justify-between p-1.5 opacity-35">
-                  <div className="w-4 h-4 rounded-full bg-slate-700 mx-auto mt-1" />
-                  <div className="w-full h-1.5 rounded bg-slate-700" />
+                <div className="w-14 h-18 rounded-xl bg-slate-800/40 light:bg-white border border-slate-700/50 light:border-slate-300 flex flex-col justify-between p-1.5 opacity-45">
+                  <div className="w-4 h-4 rounded-full bg-slate-700 light:bg-slate-300 mx-auto mt-1" />
+                  <div className="w-full h-1.5 rounded bg-slate-700 light:bg-slate-300" />
                 </div>
 
                 {/* 2nd Favorite (Silver) Card */}
-                <div className="anim-p2-silver w-16 h-20 rounded-xl bg-slate-800/60 border border-slate-700/60 flex flex-col justify-between p-1.5 relative">
+                <div className="anim-p2-silver w-16 h-20 rounded-xl bg-slate-800/60 light:bg-white border border-slate-700/60 light:border-slate-300 flex flex-col justify-between p-1.5 relative">
                   <div className="anim-p2-silver-badge absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-950 text-[8px] font-black flex items-center gap-0.5 shadow-md">
                     <Star className="w-2.5 h-2.5 fill-slate-950" /> 2nd
                   </div>
-                  <div className="w-5 h-5 rounded-full bg-slate-300/40 mx-auto mt-2" />
-                  <div className="w-full h-2 rounded bg-slate-300/30" />
+                  <div className="w-5 h-5 rounded-full bg-slate-300/60 light:bg-slate-300 mx-auto mt-2" />
+                  <div className="w-full h-2 rounded bg-slate-300/40 light:bg-slate-200" />
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-xs text-slate-400 leading-relaxed font-normal">
-                Watch your selected faves face off in mini-brackets. Award Gold & Silver stars to separate your true Oshis from the pack.
+              <p className="text-xs text-slate-400 light:text-slate-600 leading-relaxed font-normal">
+                Watch your selected faves face off in mini-brackets. Award Gold &amp; Silver stars to separate your true Oshis from the pack.
               </p>
             </div>
 
-            <span className="text-[10px] font-mono text-indigo-400 font-bold uppercase tracking-wider">
+            <span className="text-[10px] font-mono text-indigo-400 light:text-indigo-700 font-bold uppercase tracking-wider">
               Sort Top Contenders
             </span>
           </div>
 
           {/* Card 3: Phase 3 Championship Duels with 1v1 Crown Animation */}
-          <div className="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4 flex flex-col justify-between hover:border-slate-700 transition-colors shadow-lg">
+          <div className="p-6 rounded-3xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200/90 space-y-4 flex flex-col justify-between hover:border-slate-700 light:hover:border-amber-300 transition-colors shadow-lg light:shadow-sm">
             <div className="space-y-3.5">
               {/* Header */}
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-xs">
+                <div className="w-9 h-9 rounded-xl bg-amber-500/20 light:bg-amber-100 border border-amber-500/30 light:border-amber-200 flex items-center justify-center text-amber-400 light:text-amber-600 font-bold text-xs">
                   <Swords className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm font-bold text-white">3. Championship Duels</h3>
+                <h3 className="text-sm font-bold text-white light:text-slate-900">3. Championship Duels</h3>
               </div>
 
               {/* Looped Interactive Animated Canvas */}
-              <div className="h-28 rounded-2xl bg-[#080d1a] border border-slate-800/80 p-3 flex items-center justify-center gap-3 overflow-hidden relative shadow-inner">
-                {/* 1v1 Contender A (Winner) — elevated z-index so #1 Oshi badge never hides behind VS */}
-                <div className="anim-p3-winner w-18 h-22 rounded-xl bg-pink-950/30 border border-pink-500/40 flex flex-col justify-between p-2 relative z-20">
+              <div className="h-28 rounded-2xl bg-[#080d1a] light:bg-[#eef2f7] border border-slate-800/80 light:border-slate-200 p-3 flex items-center justify-center gap-3 overflow-hidden relative shadow-inner">
+                {/* 1v1 Contender A (Winner) */}
+                <div className="anim-p3-winner w-18 h-22 rounded-xl bg-pink-950/30 light:bg-pink-50 border border-pink-500/40 light:border-pink-300 flex flex-col justify-between p-2 relative z-20">
                   <div className="anim-p3-crown absolute -top-2.5 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[8px] font-black flex items-center gap-0.5 shadow-lg">
                     <Crown className="w-2.5 h-2.5 fill-slate-950 shrink-0" /> #1 Oshi
                   </div>
                   <div className="w-6 h-6 rounded-full bg-pink-400/50 mx-auto mt-1 flex items-center justify-center">
-                    <Heart className="w-3.5 h-3.5 fill-pink-300 text-pink-300" />
+                    <Heart className="w-3.5 h-3.5 fill-pink-300 text-pink-300 light:fill-pink-600 light:text-pink-600" />
                   </div>
                   <div className="w-full h-2 rounded bg-pink-400/40" />
                 </div>
 
                 {/* VS Badge */}
-                <div className="anim-p3-vs relative z-10 px-2 py-1 rounded-lg bg-black/70 border border-slate-700 text-[10px] font-black text-rose-400 shadow-md">
+                <div className="anim-p3-vs relative z-10 px-2 py-1 rounded-lg bg-black/70 light:bg-white border border-slate-700 light:border-slate-300 text-[10px] font-black text-rose-400 light:text-rose-600 shadow-md">
                   VS
                 </div>
 
                 {/* 1v1 Contender B */}
-                <div className="anim-p3-loser w-18 h-22 rounded-xl bg-cyan-950/20 border border-cyan-500/30 flex flex-col justify-between p-2 relative z-0">
+                <div className="anim-p3-loser w-18 h-22 rounded-xl bg-cyan-950/20 light:bg-cyan-50 border border-cyan-500/30 light:border-cyan-200 flex flex-col justify-between p-2 relative z-0">
                   <div className="w-6 h-6 rounded-full bg-cyan-400/30 mx-auto mt-1 flex items-center justify-center">
-                    <Heart className="w-3.5 h-3.5 text-cyan-300" />
+                    <Heart className="w-3.5 h-3.5 text-cyan-300 light:text-cyan-600" />
                   </div>
                   <div className="w-full h-2 rounded bg-cyan-400/30" />
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-xs text-slate-400 leading-relaxed font-normal">
+              <p className="text-xs text-slate-400 light:text-slate-600 leading-relaxed font-normal">
                 Direct 1v1 face-offs between your top contenders to crown your unquestioned #1 Ultimate Oshi and finalize your apex ranks.
               </p>
             </div>
 
-            <span className="text-[10px] font-mono text-amber-400 font-bold uppercase tracking-wider">
+            <span className="text-[10px] font-mono text-amber-400 light:text-amber-700 font-bold uppercase tracking-wider">
               Crown Your #1 Oshi
             </span>
           </div>

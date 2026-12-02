@@ -2,7 +2,11 @@
 
 import React, { useState } from 'react';
 import { Trainee } from '../../types/trainee';
-import { getUmaBioBannerStyle } from '../../utils/colorHelpers';
+import {
+  getUmaBioBannerStyle,
+  getUmaBioLightBannerStyle,
+} from '../../utils/colorHelpers';
+import { useSettingsStore } from '../../stores/useSettingsStore';
 import { X, RefreshCw, ArrowRightLeft, Trash2, BookOpen } from 'lucide-react';
 
 interface CardActionModalProps {
@@ -26,6 +30,8 @@ export const CardActionModal: React.FC<CardActionModalProps> = ({
   onMoveToRank,
   onRemove,
 }) => {
+  const theme = useSettingsStore((s) => s.theme);
+  const isLight = theme === 'light';
   const [targetRank, setTargetRank] = useState<string>(rank.toString());
 
   const parsedRank = parseInt(targetRank, 10);
@@ -41,17 +47,21 @@ export const CardActionModal: React.FC<CardActionModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn"
+      className="fixed inset-0 bg-slate-950/50 light:bg-slate-900/35 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="bg-slate-950/40 backdrop-blur-2xl border border-white/20 rounded-3xl w-full max-w-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] overflow-hidden animate-scaleIn"
+        className="bg-slate-950/90 light:bg-white backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl w-full max-w-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl overflow-hidden animate-scaleIn"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Subtle Uma Two-Color Glass Tint */}
         <div
-          className="p-4 border-b border-white/10 flex justify-between items-center"
-          style={getUmaBioBannerStyle(trainee.colors?.primary, trainee.colors?.secondary)}
+          className="p-4 border-b border-white/10 light:border-slate-200 flex justify-between items-center"
+          style={
+            isLight
+              ? getUmaBioLightBannerStyle(trainee.colors?.primary, trainee.colors?.secondary)
+              : getUmaBioBannerStyle(trainee.colors?.primary, trainee.colors?.secondary)
+          }
         >
           <div className="flex items-center gap-3">
             <span className="text-2xl select-none">{trainee.emoji}</span>

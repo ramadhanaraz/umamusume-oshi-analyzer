@@ -29,10 +29,10 @@ function getDeltaBadge(
       text: `${lift.toFixed(1)}× avg`,
       title,
       className: isHigh
-        ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+        ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300 light:bg-emerald-100 light:border-emerald-300 light:text-emerald-800'
         : isLow
-        ? 'bg-slate-800/90 border-slate-700 text-slate-400'
-        : 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300',
+        ? 'bg-slate-800/90 border-slate-700 text-slate-400 light:bg-slate-100 light:border-slate-300 light:text-slate-600'
+        : 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300 light:bg-cyan-50 light:border-cyan-200 light:text-cyan-800',
     };
   }
 
@@ -43,10 +43,10 @@ function getDeltaBadge(
     text: `${sign}${deltaPct}% vs roster`,
     title,
     className: isPositive
-      ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+      ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300 light:bg-emerald-100 light:border-emerald-300 light:text-emerald-800'
       : isNegative
-      ? 'bg-slate-800/90 border-slate-700 text-slate-400'
-      : 'bg-slate-800/60 border-slate-700/70 text-slate-300',
+      ? 'bg-slate-800/90 border-slate-700 text-slate-400 light:bg-slate-100 light:border-slate-300 light:text-slate-600'
+      : 'bg-slate-800/60 border-slate-700/70 text-slate-300 light:bg-slate-100 light:border-slate-300 light:text-slate-700',
   };
 }
 
@@ -167,12 +167,12 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                 </div>
 
                 {/* Progress Track */}
-                <div className="w-full h-2 rounded-full bg-slate-950 border border-slate-800/80 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-slate-950 light:bg-slate-200 border border-slate-800/80 light:border-slate-300/60 overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-700 ${
                       isDominant
                         ? 'bg-gradient-to-r from-cyan-500 via-sky-400 to-blue-500 shadow-sm shadow-cyan-500/25'
-                        : 'bg-slate-700'
+                        : 'bg-slate-700 light:bg-slate-400'
                     }`}
                     style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
                   />
@@ -281,12 +281,12 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                     </div>
 
                     {/* Progress Track */}
-                    <div className="w-full h-2 rounded-full bg-slate-950 border border-slate-800/80 overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-slate-950 light:bg-slate-200 border border-slate-800/80 light:border-slate-300/60 overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-700 ${
                           isDominant
                             ? 'bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 shadow-sm shadow-rose-500/25'
-                            : 'bg-slate-700'
+                            : 'bg-slate-700 light:bg-slate-400'
                         }`}
                         style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
                       />
@@ -366,7 +366,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                       <span className="font-mono font-black text-xs text-white">{pct}%</span>
                     </div>
 
-                    <div className="w-full h-2 rounded-full bg-slate-950 border border-slate-800/80 overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-slate-950 light:bg-slate-200 border border-slate-800/80 light:border-slate-300/60 overflow-hidden">
                       <div
                         className={`h-full rounded-full bg-gradient-to-r ${surf.barColor} transition-all duration-700 shadow-sm`}
                         style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}

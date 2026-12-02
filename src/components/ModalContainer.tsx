@@ -12,6 +12,8 @@ import {
   DistributionBasis,
 } from '../types/trainee';
 import { OshiSlot, AnalysisResult } from '../utils/calculator';
+import { SettingsTabType } from '../stores/useUIStore';
+import { PresetApplyMode } from '../data/presets';
 import { ExportCardModal } from './modals/ExportCardModal';
 import { TraineeModal } from './modals/TraineeModal';
 import { CardActionModal } from './modals/CardActionModal';
@@ -20,6 +22,7 @@ import { OshiBioModal } from './modals/OshiBioModal';
 import { CompatibilityModal } from './modals/CompatibilityModal';
 import { OshiWrappedModal } from './modals/OshiWrappedModal';
 import { OshiQuizModal } from './modals/OshiQuizModal';
+import { SettingsModal } from './modals/SettingsModal';
 
 interface ModalContainerProps {
   trainees: Trainee[];
@@ -32,12 +35,28 @@ interface ModalContainerProps {
   mode: TerminologyMode;
   portraitLook?: PortraitLookMode;
   onChangePortraitLook?: (look: PortraitLookMode) => void;
-  weightMode?: WeightingMode;
-  filterMode?: AptitudeFilterMode;
-  analysisScope?: AnalysisScope;
-  distributionBasis?: DistributionBasis;
+  weightMode: WeightingMode;
+  setWeightMode: (mode: WeightingMode) => void;
+  filterMode: AptitudeFilterMode;
+  setFilterMode: (mode: AptitudeFilterMode) => void;
+  analysisScope: AnalysisScope;
+  setAnalysisScope: (scope: AnalysisScope) => void;
+  distributionBasis: DistributionBasis;
+  setDistributionBasis: (basis: DistributionBasis) => void;
+
+  isSettingsOpen: boolean;
+  settingsTab: SettingsTabType;
+  onChangeSettingsTab: (tab: SettingsTabType) => void;
+  onCloseSettings: () => void;
+  onApplySlots: (slots: OshiSlot[]) => void;
+  onLoadPreset?: (presetId: string, mode?: PresetApplyMode) => void;
+  onShare: () => void;
+  onExportCSV: () => void;
+  copied: boolean;
+  onTriggerUndo?: (label: string, previousSlots: OshiSlot[]) => void;
 
   isExportOpen: boolean;
+  onOpenExport: () => void;
   onCloseExport: () => void;
 
   isWrappedOpen: boolean;
@@ -87,11 +106,26 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   mode,
   portraitLook = 'race',
   onChangePortraitLook,
-  weightMode = 'tiered',
-  filterMode = 'aOnly',
-  analysisScope = 50,
-  distributionBasis = 'equalized',
+  weightMode,
+  setWeightMode,
+  filterMode,
+  setFilterMode,
+  analysisScope,
+  setAnalysisScope,
+  distributionBasis,
+  setDistributionBasis,
+  isSettingsOpen,
+  settingsTab,
+  onChangeSettingsTab,
+  onCloseSettings,
+  onApplySlots,
+  onLoadPreset,
+  onShare,
+  onExportCSV,
+  copied,
+  onTriggerUndo,
   isExportOpen,
+  onOpenExport,
   onCloseExport,
   isWrappedOpen,
   onCloseWrapped,
@@ -123,6 +157,33 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
 }) => {
   return (
     <>
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        activeTab={settingsTab}
+        onChangeTab={onChangeSettingsTab}
+        onClose={onCloseSettings}
+        isReadOnly={isSharedPreview}
+        weightMode={weightMode}
+        setWeightMode={setWeightMode}
+        filterMode={filterMode}
+        setFilterMode={setFilterMode}
+        analysisScope={analysisScope}
+        setAnalysisScope={setAnalysisScope}
+        distributionBasis={distributionBasis}
+        setDistributionBasis={setDistributionBasis}
+        trainees={trainees}
+        slots={slots}
+        mode={mode}
+        portraitLook={portraitLook}
+        onApplySlots={onApplySlots}
+        onLoadPreset={onLoadPreset}
+        onOpenExportCard={onOpenExport}
+        onShare={onShare}
+        onExportCSV={onExportCSV}
+        copied={copied}
+        onTriggerUndo={onTriggerUndo}
+      />
+
       <ExportCardModal
         isOpen={isExportOpen}
         onClose={onCloseExport}
@@ -147,7 +208,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
       />
 
       <OshiWrappedModal
-        isOpen={isWrappedOpen}
+        isOpen={isWrappedOpen && !isSharedPreview}
         onClose={onCloseWrapped}
         slots={slots}
         analysis={analysis}
@@ -156,7 +217,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
       />
 
       <OshiQuizModal
-        isOpen={isQuizOpen}
+        isOpen={isQuizOpen && !isSharedPreview}
         onClose={onCloseQuiz}
         slots={slots}
         trainees={trainees}
@@ -215,7 +276,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
       <ConfirmModal
         isOpen={isClearModalOpen}
         title="Clear Top 50 Roster?"
-        description="Are you sure you want to remove all trainees from your Top 50 list? This action will reset all assigned slots and cannot be undone."
+        description="Are you sure you want to remove all trainees from your Top 50 list? You will have a 5-second Undo window to restore it if needed."
         confirmLabel="Clear All Slots"
         cancelLabel="Cancel"
         variant="danger"

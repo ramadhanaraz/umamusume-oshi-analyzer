@@ -505,13 +505,13 @@ export const RosterView: React.FC<RosterViewProps> = ({
       {/* 2. Seamless Sticky Filter Bar (Mobile Optimized) */}
       {activeCount > 0 && (
         <div
-          className={`sticky z-30 py-1.5 sm:py-3 pb-2 sm:pb-5 bg-[#070b16]/95 backdrop-blur-md shadow-[0_12px_24px_-10px_rgba(7,11,22,0.95)] transition-all ${
+          className={`sticky z-30 py-1.5 sm:py-3 pb-2 sm:pb-5 bg-[#070b16]/95 light:bg-[#f4f7fb]/95 backdrop-blur-md shadow-[0_12px_24px_-10px_rgba(7,11,22,0.95)] light:shadow-none transition-all ${
             isReadOnly
               ? 'top-[225px] sm:top-[168px]'
               : 'top-[185px] sm:top-[116px] md:top-[120px]'
           }`}
         >
-          <div className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-[#0e1424] border border-slate-800/90 shadow-xl space-y-2 sm:space-y-3">
+          <div className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-[#0e1424] light:bg-white border border-slate-800/90 light:border-slate-200/90 shadow-xl light:shadow-sm space-y-2 sm:space-y-3">
             {/* Search Input & Counter Row */}
             <div className="flex items-center justify-between gap-2 sm:gap-3">
               <div className="relative flex-1">
@@ -521,22 +521,22 @@ export const RosterView: React.FC<RosterViewProps> = ({
                   placeholder="Search trainees in Top 50..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 sm:pl-9 pr-7 sm:pr-8 py-1.5 sm:py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 transition-colors"
+                  className="w-full bg-slate-950 light:bg-[#eef2f7] border border-slate-800 light:border-slate-200 rounded-xl pl-8 sm:pl-9 pr-7 sm:pr-8 py-1.5 sm:py-2 text-xs text-white light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-pink-500 transition-colors"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search query"
-                    className="absolute right-2.5 top-2 sm:top-2.5 text-slate-500 hover:text-white"
+                    className="absolute right-2.5 top-2 sm:top-2.5 text-slate-500 hover:text-white light:hover:text-slate-900"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
 
-              <div className="text-[10px] sm:text-[11px] font-mono font-semibold px-1 sm:px-2 shrink-0 text-right text-slate-400">
-                <strong className={isFiltering ? 'text-pink-400 font-bold' : 'text-white'}>
+              <div className="text-[10px] sm:text-[11px] font-mono font-semibold px-1 sm:px-2 shrink-0 text-right text-slate-400 light:text-slate-600">
+                <strong className={isFiltering ? 'text-pink-400 light:text-pink-600 font-bold' : 'text-white light:text-slate-900'}>
                   {renderedItems.length}
                 </strong>
                 <span className="text-slate-500">/{activeCount}</span>
@@ -548,20 +548,20 @@ export const RosterView: React.FC<RosterViewProps> = ({
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl font-bold whitespace-nowrap transition-all shrink-0 ${
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer ${
                   selectedFilters.length === 0
                     ? 'bg-pink-600 text-white shadow-md shadow-pink-600/25'
-                    : 'bg-slate-950/80 text-slate-400 border border-slate-800 hover:text-slate-200 hover:border-slate-700'
+                    : 'bg-slate-950/80 light:bg-slate-100 text-slate-400 light:text-slate-600 border border-slate-800 light:border-slate-200 hover:text-slate-200 light:hover:text-slate-900 hover:border-slate-700'
                 }`}
               >
                 All
               </button>
 
-              <div className="h-4 sm:h-5 w-px bg-slate-800 shrink-0" />
+              <div className="h-4 sm:h-5 w-px bg-slate-800 light:bg-slate-200 shrink-0" />
 
               {/* Surface Filters */}
-              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 bg-slate-950/50 p-0.5 sm:p-1 rounded-xl sm:rounded-2xl border border-slate-800/60">
-                <span className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider px-1.5 sm:px-2">
+              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 bg-slate-950/50 light:bg-[#eef2f7] p-0.5 sm:p-1 rounded-xl sm:rounded-2xl border border-slate-800/60 light:border-slate-200">
+                <span className="text-[9px] sm:text-[10px] text-slate-400 light:text-slate-500 font-bold uppercase tracking-wider px-1.5 sm:px-2">
                   Surface:
                 </span>
                 {(
@@ -576,10 +576,10 @@ export const RosterView: React.FC<RosterViewProps> = ({
                       key={chip.id}
                       type="button"
                       onClick={() => handleToggleFilter(chip.id)}
-                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl font-bold whitespace-nowrap transition-all flex items-center gap-1 ${
+                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl font-bold whitespace-nowrap transition-all flex items-center gap-1 cursor-pointer ${
                         isSelected
                           ? 'bg-emerald-600 text-white shadow-sm'
-                          : 'bg-slate-900 text-slate-300 border border-slate-800 hover:text-white hover:border-slate-700'
+                          : 'bg-slate-900 light:bg-white text-slate-300 light:text-slate-700 border border-slate-800 light:border-slate-200 hover:text-white light:hover:text-slate-900 hover:border-slate-700'
                       }`}
                     >
                       <span>{chip.emoji}</span>
@@ -589,11 +589,11 @@ export const RosterView: React.FC<RosterViewProps> = ({
                 })}
               </div>
 
-              <div className="h-4 sm:h-5 w-px bg-slate-800 shrink-0" />
+              <div className="h-4 sm:h-5 w-px bg-slate-800 light:bg-slate-200 shrink-0" />
 
               {/* Style Filters */}
-              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 bg-slate-950/50 p-0.5 sm:p-1 rounded-xl sm:rounded-2xl border border-slate-800/60">
-                <span className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider px-1.5 sm:px-2">
+              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 bg-slate-950/50 light:bg-[#eef2f7] p-0.5 sm:p-1 rounded-xl sm:rounded-2xl border border-slate-800/60 light:border-slate-200">
+                <span className="text-[9px] sm:text-[10px] text-slate-400 light:text-slate-500 font-bold uppercase tracking-wider px-1.5 sm:px-2">
                   Style:
                 </span>
                 {(
@@ -610,10 +610,10 @@ export const RosterView: React.FC<RosterViewProps> = ({
                       key={chip.id}
                       type="button"
                       onClick={() => handleToggleFilter(chip.id)}
-                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl font-bold whitespace-nowrap transition-all ${
+                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-cyan-600 text-white shadow-sm'
-                          : 'bg-slate-900 text-slate-300 border border-slate-800 hover:text-white hover:border-slate-700'
+                          : 'bg-slate-900 light:bg-white text-slate-300 light:text-slate-700 border border-slate-800 light:border-slate-200 hover:text-white light:hover:text-slate-900 hover:border-slate-700'
                       }`}
                     >
                       {chip.label}
@@ -622,11 +622,11 @@ export const RosterView: React.FC<RosterViewProps> = ({
                 })}
               </div>
 
-              <div className="h-4 sm:h-5 w-px bg-slate-800 shrink-0" />
+              <div className="h-4 sm:h-5 w-px bg-slate-800 light:bg-slate-200 shrink-0" />
 
               {/* Distance Filters */}
-              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 bg-slate-950/50 p-0.5 sm:p-1 rounded-xl sm:rounded-2xl border border-slate-800/60">
-                <span className="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider px-1.5 sm:px-2">
+              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 bg-slate-950/50 light:bg-[#eef2f7] p-0.5 sm:p-1 rounded-xl sm:rounded-2xl border border-slate-800/60 light:border-slate-200">
+                <span className="text-[9px] sm:text-[10px] text-slate-400 light:text-slate-500 font-bold uppercase tracking-wider px-1.5 sm:px-2">
                   Dist:
                 </span>
                 {(
@@ -643,10 +643,10 @@ export const RosterView: React.FC<RosterViewProps> = ({
                       key={chip.id}
                       type="button"
                       onClick={() => handleToggleFilter(chip.id)}
-                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl font-bold whitespace-nowrap transition-all ${
+                      className={`px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-rose-600 text-white shadow-sm'
-                          : 'bg-slate-900 text-slate-300 border border-slate-800 hover:text-white hover:border-slate-700'
+                          : 'bg-slate-900 light:bg-white text-slate-300 light:text-slate-700 border border-slate-800 light:border-slate-200 hover:text-white light:hover:text-slate-900 hover:border-slate-700'
                       }`}
                     >
                       {chip.label}
@@ -661,7 +661,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
 
       {/* 3. Trainee Cards List */}
       {activeCount === 0 ? (
-        <div className="p-8 sm:p-14 rounded-3xl bg-[#0e1424] border border-slate-800/90 shadow-2xl flex flex-col items-center justify-center text-center space-y-6 animate-fadeIn">
+        <div className="p-8 sm:p-14 rounded-3xl bg-[#0e1424] light:bg-white border border-slate-800/90 light:border-slate-200/90 shadow-2xl light:shadow-sm flex flex-col items-center justify-center text-center space-y-6 animate-fadeIn">
           {/* Animated Agnes Digital Chibi Mascot */}
           <div className="chibi-interactive relative flex flex-col items-center justify-center cursor-pointer group">
             <div className="absolute inset-0 bg-pink-500/15 blur-2xl rounded-full pointer-events-none" />
@@ -675,25 +675,25 @@ export const RosterView: React.FC<RosterViewProps> = ({
           </div>
 
           {/* Heading */}
-          <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+          <h3 className="text-2xl sm:text-3xl font-black text-white light:text-slate-900 tracking-tight">
             Your Top 50 List is Empty!
           </h3>
 
           {/* Agnes Digital Stylized Dialogue Bubble */}
-          <div className="max-w-lg p-4 rounded-2xl bg-slate-950/70 border border-pink-500/30 shadow-inner text-left space-y-1.5">
+          <div className="max-w-lg p-4 rounded-2xl bg-slate-950/70 light:bg-pink-50/80 border border-pink-500/30 light:border-pink-200 shadow-inner text-left space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded-md bg-pink-600 text-white font-black text-[10px] uppercase tracking-wider">
                 Agnes Digital
               </span>
-              <span className="text-[11px] text-pink-300 font-medium">
-                Ready to simp, Trainer-san! 🌸
+              <span className="text-[11px] text-pink-300 light:text-pink-700 font-medium">
+                Ready to cheer, Trainer-san! 🌸
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-200 light:text-slate-800 leading-relaxed">
               &ldquo;The fangirling universe is full of possibilities! Let me guide you through the{' '}
-              <strong className="text-pink-400 font-bold">Oshi Matchmaker tournament</strong> to
+              <strong className="text-pink-400 light:text-pink-700 font-bold">Oshi Matchmaker tournament</strong> to
               uncover your true loves, or feel free to{' '}
-              <strong className="text-amber-300 font-bold">hand-pick them directly</strong> from
+              <strong className="text-amber-300 light:text-amber-700 font-bold">hand-pick them directly</strong> from
               the roster!&rdquo;
             </p>
           </div>
@@ -705,6 +705,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
               <button
                 type="button"
                 onClick={onGoToSorter}
+                data-keep-white="true"
                 className="w-full sm:w-auto flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-600 to-amber-500 hover:from-pink-500 hover:to-amber-400 text-white font-black text-xs sm:text-sm transition-all shadow-xl shadow-pink-600/30 flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
                 <Swords className="w-4 h-4 fill-white text-white stroke-[2.5]" />
@@ -716,9 +717,9 @@ export const RosterView: React.FC<RosterViewProps> = ({
             <button
               type="button"
               onClick={onGoToDatabase}
-              className="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-slate-600 text-slate-200 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-2 active:scale-95 shadow-md cursor-pointer"
+              className="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 light:bg-white light:hover:bg-slate-50 border border-slate-700 hover:border-slate-600 light:border-slate-300 text-slate-200 hover:text-white light:text-slate-700 light:hover:text-slate-900 font-bold text-xs transition-all flex items-center justify-center gap-2 active:scale-95 shadow-md light:shadow-sm cursor-pointer"
             >
-              <Search className="w-4 h-4 text-slate-400" />
+              <Search className="w-4 h-4 text-slate-400 light:text-slate-500" />
               <span>Browse All Playable</span>
             </button>
           </div>
@@ -852,6 +853,8 @@ export const RosterView: React.FC<RosterViewProps> = ({
           {!isReadOnly && (
             <DragOverlay
               dropAnimation={{
+                duration: 200,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                 sideEffects: defaultDropAnimationSideEffects({
                   styles: {
                     active: {

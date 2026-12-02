@@ -307,16 +307,15 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5 animate-fadeIn overflow-y-auto select-none"
+      className="fixed inset-0 z-50 bg-slate-950/65 light:bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5 animate-fadeIn overflow-y-auto select-none"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="compatibility-modal-title"
     >
       <div
-        data-export-theme="dark"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-[#070b16]/95 backdrop-blur-2xl border border-white/15 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_90px_rgba(0,0,0,0.8)] flex flex-col max-h-[94vh] my-auto animate-scaleIn text-slate-100"
+        className="relative w-full max-w-4xl bg-[#070b16]/95 light:bg-white backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_90px_rgba(0,0,0,0.8)] light:shadow-2xl flex flex-col max-h-[94vh] my-auto animate-scaleIn text-slate-100 light:text-slate-900"
       >
         {/* Top Modal Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">
@@ -427,6 +426,7 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
             /* =============================================================== */
             <div
               ref={exportRef}
+              data-export-theme="dark"
               className="relative rounded-3xl bg-[#070b16] border border-slate-800/90 p-5 sm:p-6 text-white overflow-hidden space-y-5"
             >
               {/* Ambient Gradient Glow */}

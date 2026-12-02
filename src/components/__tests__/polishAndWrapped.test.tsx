@@ -123,10 +123,10 @@ describe('Polish Pass & Feature B (Oshi Wrapped)', () => {
       />
     );
     expect(screen.queryByRole('button', { name: /bio and secrets/i })).toBeNull();
-    // Collapsed by default
-    expect(screen.queryByText('FR:')).toBeNull();
+    // Collapsed by default (no aptitude-matrix mounted yet)
+    expect(screen.queryByTestId('aptitude-matrix')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Toggle Special Week aptitudes/i }));
-    expect(screen.getByText('FR:')).toBeInTheDocument();
+    expect(screen.getByTestId('aptitude-matrix')).toBeInTheDocument();
     expect(onOpenBio).not.toHaveBeenCalled();
     unmount();
 
@@ -161,9 +161,10 @@ describe('Polish Pass & Feature B (Oshi Wrapped)', () => {
       />
     );
 
-    // Aptitudes visible immediately without hovering/clicking
+    // Aptitudes visible immediately in lower stat tray without hovering/clicking
     expect(screen.getByText('Turf')).toBeInTheDocument();
-    expect(screen.getByText('FR:')).toBeInTheDocument();
+    expect(screen.getByText('Front')).toBeInTheDocument();
+    expect(screen.getByText('Sprint')).toBeInTheDocument();
     // Clicking the filled card directly opens OshiBioModal
     fireEvent.click(screen.getByRole('button', { name: /View Special Week bio and profile/i }));
     expect(onOpenBio).toHaveBeenCalledWith(specialWeek);
