@@ -174,12 +174,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       onClose={onClose}
       ariaLabelledBy="settings-modal-title"
       backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-2.5 sm:p-4 select-none"
-      panelClassName="glass-modal w-full max-w-5xl h-[620px] max-h-[90vh] border rounded-3xl overflow-hidden flex flex-col text-slate-100 light:text-slate-900"
+      panelClassName="glass-modal w-full max-w-5xl h-[560px] max-h-[90vh] border rounded-3xl overflow-hidden flex flex-col text-slate-100 light:text-slate-900"
     >
       {/* Modal Header (Pinned) */}
-      <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-white/60 flex items-center justify-between gap-3 shrink-0">
+      <div className="px-4 sm:px-6 py-3 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-white/60 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-2xl bg-pink-500/15 light:bg-pink-100 border border-pink-500/30 light:border-pink-200 flex items-center justify-center text-pink-400 light:text-pink-600 shrink-0">
+          <div className="w-8 h-8 rounded-2xl bg-pink-500/15 light:bg-pink-100 border border-pink-500/30 light:border-pink-200 flex items-center justify-center text-pink-400 light:text-pink-600 shrink-0">
             <SlidersHorizontal className="w-4 h-4" />
           </div>
           <div className="min-w-0">
@@ -208,7 +208,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       </div>
 
       {/* 2-Tab Navigation Bar (Pinned, Second tab hidden in Read-Only mode) */}
-      <div className="px-4 sm:px-6 py-2.5 border-b border-white/[0.08] light:border-slate-200 bg-white/[0.02] light:bg-slate-50/70 shrink-0">
+      <div className="px-4 sm:px-6 py-2 border-b border-white/[0.08] light:border-slate-200 bg-white/[0.02] light:bg-slate-50/70 shrink-0">
         <div
           role="tablist"
           aria-label="Settings sections"
@@ -263,11 +263,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       </div>
 
       {/* Fixed-Height Modal Body */}
-      <div className="p-4 sm:p-5 flex-1 min-h-0 overflow-hidden flex flex-col">
+      <div className="p-4 flex-1 min-h-0 overflow-hidden flex flex-col">
         {resolvedTab === 'scoring' ? (
-          <div className="flex-1 min-h-0 flex flex-col justify-between gap-3.5 overflow-y-auto custom-scrollbar pr-0.5 animate-fadeIn">
+          <div className="flex-1 min-h-0 flex flex-col gap-3 animate-fadeIn">
             {isReadOnly && (
-              <div className="p-3 rounded-2xl bg-amber-950/35 light:bg-amber-50 border border-amber-500/35 light:border-amber-200 flex items-center gap-2.5 text-xs text-amber-200 light:text-amber-900 shrink-0">
+              <div className="p-2.5 rounded-2xl bg-amber-950/35 light:bg-amber-50 border border-amber-500/35 light:border-amber-200 flex items-center gap-2.5 text-xs text-amber-200 light:text-amber-900 shrink-0">
                 <Eye className="w-4 h-4 text-amber-400 light:text-amber-600 shrink-0" />
                 <span>
                   <strong>Sandboxed Preview Engine:</strong> Adjust curves, grades, basis, or scope freely in memory. Clicking <strong>Restore My List</strong> will immediately restore your saved personal settings.
@@ -275,11 +275,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </div>
             )}
 
-            {/* Row 1: Distribution Basis + 4-Tier Analysis Scope */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-              {/* Basis Card */}
-              <div className="glass-card p-3.5 rounded-2xl border space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
+            {/* Even Full-Height 2×2 Grid (Zero Center Gap) */}
+            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-2 gap-4">
+              {/* Card 1: Distribution Basis */}
+              <div className="glass-card p-3.5 rounded-2xl border h-full flex flex-col justify-between gap-2.5">
+                <div className="flex items-center justify-between gap-2 shrink-0">
                   <span className="text-xs font-black uppercase tracking-wider text-slate-200 light:text-slate-800 flex items-center gap-1.5">
                     <BarChart3 className="w-4 h-4 text-cyan-400 light:text-cyan-600" />
                     <span>Distribution Basis</span>
@@ -290,14 +290,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 <div
-                  className="grid grid-cols-2 gap-2"
+                  className="grid grid-cols-2 gap-2 flex-1 min-h-0"
                   role="group"
                   aria-label="Distribution basis toggle"
                 >
                   <button
                     type="button"
                     onClick={() => setDistributionBasis('equalized')}
-                    className={`relative p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`relative p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
                       distributionBasis === 'equalized'
                         ? 'border-cyan-400/70 light:border-cyan-500 shadow-sm'
                         : 'bg-slate-950/35 light:bg-white/60 border-white/10 light:border-slate-200 hover:border-white/20'
@@ -326,7 +326,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setDistributionBasis('raw')}
-                    className={`relative p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`relative p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
                       distributionBasis === 'raw'
                         ? 'border-slate-400/70 light:border-slate-500 shadow-sm'
                         : 'bg-slate-950/35 light:bg-white/60 border-white/10 light:border-slate-200 hover:border-white/20'
@@ -354,9 +354,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
               </div>
 
-              {/* Scope Card */}
-              <div className="glass-card p-3.5 rounded-2xl border space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
+              {/* Card 2: Analysis Scope */}
+              <div className="glass-card p-3.5 rounded-2xl border h-full flex flex-col justify-between gap-2.5">
+                <div className="flex items-center justify-between gap-2 shrink-0">
                   <span className="text-xs font-black uppercase tracking-wider text-slate-200 light:text-slate-800 flex items-center gap-1.5">
                     <Target className="w-4 h-4 text-amber-400 light:text-amber-600" />
                     <span>Analysis Scope</span>
@@ -379,7 +379,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         type="button"
                         onClick={() => setAnalysisScope(scope)}
                         data-keep-white={isActive ? 'true' : undefined}
-                        className={`relative py-2 px-2 rounded-lg text-xs font-black transition-colors cursor-pointer ${
+                        className={`relative py-2.5 px-2 rounded-lg text-xs font-black transition-colors cursor-pointer ${
                           isActive
                             ? 'text-white'
                             : 'text-slate-300 light:text-slate-700 hover:text-white light:hover:text-slate-900'
@@ -398,17 +398,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   })}
                 </div>
 
-                <p className="text-[11px] text-slate-300/80 light:text-slate-600">
+                <p className="text-[11px] text-slate-300/80 light:text-slate-600 shrink-0">
                   {activeScopeMeta.shortTier}
                 </p>
               </div>
-            </div>
 
-            {/* Row 2: Aptitude Scoring Matrix + Rank Multiplier Curve */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-              {/* 1. Aptitude Grade Inclusion Selector */}
-              <div className="glass-card p-3.5 rounded-2xl border space-y-2.5">
-                <div className="text-xs font-bold text-slate-200 light:text-slate-800 uppercase tracking-wider flex items-center justify-between gap-2">
+              {/* Card 3: Aptitude Scoring Matrix */}
+              <div className="glass-card p-3.5 rounded-2xl border h-full flex flex-col justify-between gap-2.5">
+                <div className="text-xs font-bold text-slate-200 light:text-slate-800 uppercase tracking-wider flex items-center justify-between gap-2 shrink-0">
                   <span className="flex items-center gap-1.5">
                     <Layers className="w-3.5 h-3.5 text-indigo-400 light:text-indigo-600" />
                     <span>Aptitude Scoring Matrix</span>
@@ -420,12 +417,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1 min-h-0">
                   {/* A Rank Only */}
                   <button
                     type="button"
                     onClick={() => setFilterMode('aOnly')}
-                    className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2.5 relative cursor-pointer ${
+                    className={`p-2.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 relative cursor-pointer ${
                       filterMode === 'aOnly'
                         ? 'bg-gradient-to-b from-indigo-950/50 to-[#0e1424] light:from-indigo-50 light:to-white border-indigo-500/70 light:border-indigo-500 shadow-md'
                         : 'bg-slate-950/60 light:bg-white border-slate-800/80 light:border-slate-200 hover:border-slate-700'
@@ -455,7 +452,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setFilterMode('acViable')}
-                    className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2.5 relative cursor-pointer ${
+                    className={`p-2.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 relative cursor-pointer ${
                       filterMode === 'acViable'
                         ? 'bg-gradient-to-b from-indigo-950/50 to-[#0e1424] light:from-indigo-50 light:to-white border-indigo-500/70 light:border-indigo-500 shadow-md'
                         : 'bg-slate-950/60 light:bg-white border-slate-800/80 light:border-slate-200 hover:border-slate-700'
@@ -488,7 +485,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setFilterMode('allGrades')}
-                    className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2.5 relative cursor-pointer ${
+                    className={`p-2.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 relative cursor-pointer ${
                       filterMode === 'allGrades'
                         ? 'bg-gradient-to-b from-indigo-950/50 to-[#0e1424] light:from-indigo-50 light:to-white border-indigo-500/70 light:border-indigo-500 shadow-md'
                         : 'bg-slate-950/60 light:bg-white border-slate-800/80 light:border-slate-200 hover:border-slate-700'
@@ -525,13 +522,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
               </div>
 
-              {/* 2. Rank Multiplier Curve Selector */}
+              {/* Card 4: Rank Multiplier Curve Selector */}
               <div
-                className={`glass-card p-3.5 rounded-2xl border space-y-2.5 ${
+                className={`glass-card p-3.5 rounded-2xl border h-full flex flex-col justify-between gap-2.5 ${
                   isCurveDisabled ? 'opacity-60' : ''
                 }`}
               >
-                <div className="text-xs font-bold text-slate-200 light:text-slate-800 uppercase tracking-wider flex items-center justify-between gap-2">
+                <div className="text-xs font-bold text-slate-200 light:text-slate-800 uppercase tracking-wider flex items-center justify-between gap-2 shrink-0">
                   <span className="flex items-center gap-1.5 whitespace-nowrap">
                     <Scale className="w-3.5 h-3.5 text-pink-400 light:text-pink-600 shrink-0" />
                     <span>Rank Multiplier Curve</span>
@@ -549,13 +546,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1 min-h-0">
                   {/* Equal Weight */}
                   <button
                     type="button"
                     disabled={isCurveDisabled}
                     onClick={() => !isCurveDisabled && setWeightMode('equal')}
-                    className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2.5 relative ${
+                    className={`p-2.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 relative ${
                       isCurveDisabled
                         ? 'cursor-not-allowed bg-slate-950/40 light:bg-white/60 border-slate-800/60 light:border-slate-200'
                         : weightMode === 'equal'
@@ -564,11 +561,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }`}
                   >
                     <div className="flex items-start justify-between">
-                      <div>
-                        <h4 className={`text-xs font-black ${!isCurveDisabled && weightMode === 'equal' ? 'text-pink-300 light:text-pink-700' : 'text-slate-200 light:text-slate-800'}`}>
+                      <div className="min-w-0">
+                        <h4 className={`text-xs font-black whitespace-nowrap ${!isCurveDisabled && weightMode === 'equal' ? 'text-pink-300 light:text-pink-700' : 'text-slate-200 light:text-slate-800'}`}>
                           Equal Weight
                         </h4>
-                        <p className="text-[10px] text-slate-400 light:text-slate-600 mt-0.5">All 50 slots = 1.0×</p>
+                        <p className="text-[10px] text-slate-400 light:text-slate-600 mt-0.5 whitespace-nowrap">
+                          All 50 slots = 1.0×
+                        </p>
                       </div>
                       {!isCurveDisabled && weightMode === 'equal' && (
                         <CheckCircle2 className="w-4 h-4 text-pink-400 light:text-pink-600 shrink-0" />
@@ -576,11 +575,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     </div>
 
                     <div className="h-8 w-full flex items-end gap-1.5 px-1.5 bg-slate-950/80 light:bg-slate-100 rounded-lg p-1 border border-slate-800/60 light:border-slate-200">
-                      <div className="flex-1 bg-pink-500/80 h-3 rounded-sm" />
-                      <div className="flex-1 bg-pink-500/80 h-3 rounded-sm" />
-                      <div className="flex-1 bg-pink-500/80 h-3 rounded-sm" />
-                      <div className="flex-1 bg-pink-500/80 h-3 rounded-sm" />
-                      <div className="flex-1 bg-pink-500/80 h-3 rounded-sm" />
+                      <div style={{ height: '12px' }} className="flex-1 bg-pink-500/80 rounded-sm" />
+                      <div style={{ height: '12px' }} className="flex-1 bg-pink-500/80 rounded-sm" />
+                      <div style={{ height: '12px' }} className="flex-1 bg-pink-500/80 rounded-sm" />
+                      <div style={{ height: '12px' }} className="flex-1 bg-pink-500/80 rounded-sm" />
+                      <div style={{ height: '12px' }} className="flex-1 bg-pink-500/80 rounded-sm" />
                     </div>
                   </button>
 
@@ -589,7 +588,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     type="button"
                     disabled={isCurveDisabled}
                     onClick={() => !isCurveDisabled && setWeightMode('tiered')}
-                    className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2.5 relative ${
+                    className={`p-2.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 relative ${
                       isCurveDisabled
                         ? 'cursor-not-allowed bg-slate-950/40 light:bg-white/60 border-slate-800/60 light:border-slate-200'
                         : weightMode === 'tiered'
@@ -598,11 +597,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }`}
                   >
                     <div className="flex items-start justify-between">
-                      <div>
-                        <h4 className={`text-xs font-black ${!isCurveDisabled && weightMode === 'tiered' ? 'text-pink-300 light:text-pink-700' : 'text-slate-200 light:text-slate-800'}`}>
+                      <div className="min-w-0">
+                        <h4 className={`text-xs font-black whitespace-nowrap ${!isCurveDisabled && weightMode === 'tiered' ? 'text-pink-300 light:text-pink-700' : 'text-slate-200 light:text-slate-800'}`}>
                           Tiered Bracket
                         </h4>
-                        <p className="text-[10px] text-slate-400 light:text-slate-600 mt-0.5">1–5, 6–15, 16–30, 31–50</p>
+                        <p className="text-[10px] text-slate-400 light:text-slate-600 mt-0.5 whitespace-nowrap">
+                          Top 5 = 4× • Tiered
+                        </p>
                       </div>
                       {!isCurveDisabled && weightMode === 'tiered' && (
                         <CheckCircle2 className="w-4 h-4 text-pink-400 light:text-pink-600 shrink-0" />
@@ -610,10 +611,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     </div>
 
                     <div className="h-8 w-full flex items-end gap-1.5 px-1.5 bg-slate-950/80 light:bg-slate-100 rounded-lg p-1 border border-slate-800/60 light:border-slate-200">
-                      <div className="flex-1 bg-amber-400 h-[24px] rounded-sm" title="Rank 1–5: 4.0x" />
-                      <div className="flex-1 bg-rose-500 h-[17px] rounded-sm" title="Rank 6–15: 2.5x" />
-                      <div className="flex-1 bg-purple-500 h-[11px] rounded-sm" title="Rank 16–30: 1.5x" />
-                      <div className="flex-1 bg-slate-500 h-[6px] rounded-sm" title="Rank 31–50: 1.0x" />
+                      <div style={{ height: '24px' }} className="flex-1 bg-amber-400 rounded-sm" title="Rank 1–5: 4.0x" />
+                      <div style={{ height: '18px' }} className="flex-1 bg-rose-500 rounded-sm" title="Rank 6–15: 2.5x" />
+                      <div style={{ height: '12px' }} className="flex-1 bg-purple-500 rounded-sm" title="Rank 16–30: 1.5x" />
+                      <div style={{ height: '7px' }} className="flex-1 bg-slate-400 light:bg-slate-500 rounded-sm" title="Rank 31–50: 1.0x" />
                     </div>
                   </button>
 
@@ -622,7 +623,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     type="button"
                     disabled={isCurveDisabled}
                     onClick={() => !isCurveDisabled && setWeightMode('linear')}
-                    className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2.5 relative ${
+                    className={`p-2.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 relative ${
                       isCurveDisabled
                         ? 'cursor-not-allowed bg-slate-950/40 light:bg-white/60 border-slate-800/60 light:border-slate-200'
                         : weightMode === 'linear'
@@ -631,11 +632,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }`}
                   >
                     <div className="flex items-start justify-between">
-                      <div>
-                        <h4 className={`text-xs font-black ${!isCurveDisabled && weightMode === 'linear' ? 'text-pink-300 light:text-pink-700' : 'text-slate-200 light:text-slate-800'}`}>
+                      <div className="min-w-0">
+                        <h4 className={`text-xs font-black whitespace-nowrap ${!isCurveDisabled && weightMode === 'linear' ? 'text-pink-300 light:text-pink-700' : 'text-slate-200 light:text-slate-800'}`}>
                           Linear Decay
                         </h4>
-                        <p className="text-[10px] text-slate-400 light:text-slate-600 mt-0.5">Rank #1 = 50×, #50 = 1×</p>
+                        <p className="text-[10px] text-slate-400 light:text-slate-600 mt-0.5 whitespace-nowrap">
+                          Rank #1 = 50×, #50 = 1×
+                        </p>
                       </div>
                       {!isCurveDisabled && weightMode === 'linear' && (
                         <CheckCircle2 className="w-4 h-4 text-pink-400 light:text-pink-600 shrink-0" />
@@ -657,8 +660,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
         ) : (
-          /* Streamlined 3-Zone Text Import & Backup Layout (Fits cleanly inside 620px without vertical scrolling) */
-          <div className="flex-1 min-h-0 flex flex-col justify-between gap-3.5 animate-fadeIn">
+          /* Streamlined 3-Zone Text Import & Backup Layout (Fits cleanly inside 560px without vertical scrolling) */
+          <div className="flex-1 min-h-0 flex flex-col justify-between gap-3 animate-fadeIn">
             {/* Zone A — Single-Row Importer Header & Compact Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 text-cyan-300 light:text-cyan-700 font-black text-sm tracking-tight">
@@ -785,10 +788,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </div>
             </div>
 
-            {/* Zone B — Side-by-Side Input & Live Match Preview (fixed h-[265px]) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 shrink-0">
+            {/* Zone B — Side-by-Side Input & Live Match Preview */}
+            <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {/* Left Column: Textarea + Compact Action Bar */}
-              <div className="h-[265px] flex flex-col gap-2">
+              <div className="h-full min-h-0 flex flex-col gap-2">
                 <textarea
                   value={pasteText}
                   onChange={(e) => setPasteText(e.target.value)}
@@ -817,9 +820,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
               </div>
 
-              {/* Right Column: Live Match Preview Card (h-[265px]) */}
-              <div className="h-[265px] rounded-2xl bg-slate-950/75 light:bg-slate-50 border border-white/10 light:border-slate-200 p-3 flex flex-col gap-2.5 overflow-hidden">
-                <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10 light:border-slate-200 shrink-0">
+              {/* Right Column: Live Match Preview Card */}
+              <div className="h-full min-h-0 rounded-2xl bg-slate-950/75 light:bg-slate-50 border border-white/10 light:border-slate-200 p-3 flex flex-col gap-2 overflow-hidden">
+                <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/10 light:border-slate-200 shrink-0">
                   <span className="text-[11px] font-black uppercase tracking-wider text-slate-200 light:text-slate-800">
                     LIVE MATCH PREVIEW
                   </span>
@@ -889,7 +892,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
             {/* Zone C — Bottom 2-Column Share & Backup Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 shrink-0">
-              <div className="glass-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border">
+              <div className="glass-card flex items-center justify-between gap-3 p-3 rounded-2xl border">
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex items-center gap-1.5 text-cyan-400 light:text-cyan-700 font-bold text-xs">
                     <Share2 className="w-3.5 h-3.5 shrink-0" />
@@ -909,7 +912,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </button>
               </div>
 
-              <div className="glass-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border">
+              <div className="glass-card flex items-center justify-between gap-3 p-3 rounded-2xl border">
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex items-center gap-1.5 text-emerald-400 light:text-emerald-700 font-bold text-xs">
                     <Download className="w-3.5 h-3.5 shrink-0" />
