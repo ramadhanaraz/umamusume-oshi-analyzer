@@ -13,6 +13,7 @@ interface Phase1TriageProps {
   groupIdx: number;
   totalGroups: number;
   totalQualified: number;
+  targetThreshold?: number;
   mode: TerminologyMode;
   portraitLook?: PortraitLookMode;
   onTogglePick: (id: string) => void;
@@ -26,14 +27,15 @@ export const Phase1Triage: React.FC<Phase1TriageProps> = ({
   groupIdx,
   totalGroups,
   totalQualified,
+  targetThreshold = 60,
   mode,
   portraitLook = 'race',
   onTogglePick,
   onConfirmGroup,
 }) => {
-  const maxPicks = group.length === 5 ? 3 : 2;
+  const maxPicks = group.length >= 5 ? 3 : Math.max(1, Math.min(2, group.length));
   const gridLayoutClass =
-    group.length === 4
+    group.length <= 4
       ? 'grid-cols-2 sm:grid-cols-4'
       : 'grid-cols-3 sm:grid-cols-3 lg:grid-cols-5';
 
@@ -63,7 +65,7 @@ export const Phase1Triage: React.FC<Phase1TriageProps> = ({
             Shortlisted
           </span>
           <span className="text-xs sm:text-sm font-mono font-black text-amber-400">
-            {totalQualified} <span className="text-slate-500 text-[10px] sm:text-xs">/ 60</span>
+            {totalQualified} <span className="text-slate-500 text-[10px] sm:text-xs">/ {targetThreshold}</span>
           </span>
         </div>
       </div>

@@ -3,8 +3,19 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { toPng } from 'html-to-image';
-import { Download, Share2, Copy, Check, X, Sparkles, Crown } from 'lucide-react';
 import {
+  Download,
+  Share2,
+  Copy,
+  Check,
+  X,
+  Sparkles,
+  Crown,
+  HeartHandshake,
+  Link2,
+} from 'lucide-react';
+import {
+  Trainee,
   TerminologyMode,
   TERMINOLOGY,
   WeightingMode,
@@ -16,6 +27,7 @@ import {
 import { ArchetypeDetails, OshiSlot } from '../../utils/calculator';
 import { getRankPillStyle } from '../../utils/gradeStyles';
 import { encodeRosterToUrl } from '../../utils/urlSerializer';
+import { decodeFriendLinkToSlots } from '../../utils/rosterComparison';
 import { AppLogo } from '../AppLogo';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { PortraitLookToggle } from '../common/PortraitLookToggle';
@@ -24,6 +36,8 @@ interface ExportCardModalProps {
   isOpen: boolean;
   onClose: () => void;
   slots: OshiSlot[];
+  trainees?: Trainee[];
+  onCompareWithFriend?: (friendSlots: OshiSlot[]) => void;
   mode?: TerminologyMode;
   weightMode?: WeightingMode;
   filterMode?: AptitudeFilterMode;
@@ -42,6 +56,8 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
   isOpen,
   onClose,
   slots = [],
+  trainees = [],
+  onCompareWithFriend,
   mode = 'global',
   weightMode = 'tiered',
   filterMode = 'aOnly',
@@ -50,7 +66,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
   portraitLook = 'race',
   onChangePortraitLook,
   archetype = {
-    badge: '🏇 Stable Archetype',
+    badge: '✨ Trainer Archetype',
     title: 'The Leader (先行) Tactician',
     description: 'Evenly distributed styles',
     strategy: '',
@@ -68,6 +84,8 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
   const [isExporting, setIsExporting] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [scale, setScale] = useState(1);
+  const [friendLinkInput, setFriendLinkInput] = useState('');
+  const [friendLinkError, setFriendLinkError] = useState<string | null>(null);
 
   const CANVAS_WIDTH = 900;
   const CANVAS_HEIGHT = 510;
@@ -75,6 +93,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
   // Responsive scale preview calculator for mobile screens
   useEffect(() => {
     if (!isOpen) return;
+    setFriendLinkError(null);
 
     const handleResize = () => {
       if (containerRef.current) {
@@ -184,8 +203,9 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
     >
       <div
         ref={containerRef}
+        data-export-theme="dark"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl bg-slate-950/40 backdrop-blur-2xl border border-white/20 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] flex flex-col max-h-[96vh] my-auto"
+        className="relative w-full max-w-5xl bg-slate-950/90 backdrop-blur-2xl border border-white/20 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] flex flex-col max-h-[96vh] my-auto text-slate-100"
       >
         {/* Modal Window Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">
@@ -538,6 +558,79 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Compare With a Friend's Link URL Paste Input */}
+          {onCompareWithFriend && trainees.length > 0 && (
+            <div className="w-full p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-pink-950/35 via-slate-900/80 to-cyan-950/35 border border-pink-500/25 space-y-2.5 shrink-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-black text-pink-200">
+                  <HeartHandshake className="w-4 h-4 text-pink-400 shrink-0" />
+                  <span>Compare With a Friend&apos;s Link</span>
+                </div>
+                <span className="text-[10px] text-slate-400">
+                  Paste any shared <code className="text-pink-300">?roster=</code> or{' '}
+                  <code className="text-cyan-300">?share=</code> URL to launch Oshi Compatibility Sync
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <div className="relative flex-1 min-w-0">
+                  <Link2 className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={friendLinkInput}
+                    onChange={(e) => {
+                      setFriendLinkInput(e.target.value);
+                      if (friendLinkError) setFriendLinkError(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const decoded = decodeFriendLinkToSlots(friendLinkInput, trainees);
+                        if (!decoded) {
+                          setFriendLinkError(
+                            'Could not decode a valid roster from that link. Paste a full ?roster= / ?share= URL.'
+                          );
+                          return;
+                        }
+                        setFriendLinkError(null);
+                        setFriendLinkInput('');
+                        onCompareWithFriend(decoded.slots);
+                      }
+                    }}
+                    placeholder="https://.../?roster=... (or paste compressed roster code)"
+                    aria-label="Friend's shared roster URL"
+                    className="w-full bg-slate-950/90 border border-slate-800 focus:border-pink-500 rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const decoded = decodeFriendLinkToSlots(friendLinkInput, trainees);
+                    if (!decoded) {
+                      setFriendLinkError(
+                        'Could not decode a valid roster from that link. Paste a full ?roster= / ?share= URL.'
+                      );
+                      return;
+                    }
+                    setFriendLinkError(null);
+                    setFriendLinkInput('');
+                    onCompareWithFriend(decoded.slots);
+                  }}
+                  disabled={!friendLinkInput.trim()}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 hover:from-pink-400 hover:to-fuchsia-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-md shadow-pink-500/20 transition-all active:scale-95 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <span>💞 Compare Rosters</span>
+                </button>
+              </div>
+
+              {friendLinkError && (
+                <p role="alert" className="text-[11px] text-amber-300 font-medium">
+                  {friendLinkError}
+                </p>
+              )}
+            </div>
+          )}
 
         </div>
       </div>

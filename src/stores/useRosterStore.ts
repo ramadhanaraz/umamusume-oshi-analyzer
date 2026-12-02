@@ -11,6 +11,11 @@ import { encodeRosterToUrl, decodeRosterFromUrl } from '../utils/urlSerializer';
 import { traineeRepository } from '../repositories/traineeRepository';
 import { useSettingsStore } from './useSettingsStore';
 import { normalizeTraineeId } from '../utils/traineeHelpers';
+import {
+  PresetApplyMode,
+  resolvePresetTrainees,
+  applyTraineesToSlots,
+} from '../data/presets';
 
 const TOTAL_SLOTS = 50;
 const ROSTER_STORAGE_KEY = 'umamusume-top50-roster';
@@ -21,8 +26,38 @@ const createEmptySlots = (): OshiSlot[] =>
     trainee: null,
   }));
 
+function readNormalizedLocalSlots(): { slots: OshiSlot[]; didMigrate: boolean } {
+  if (typeof window === 'undefined') return { slots: createEmptySlots(), didMigrate: false };
+  try {
+    const savedRoster = localStorage.getItem(ROSTER_STORAGE_KEY);
+    if (!savedRoster) return { slots: createEmptySlots(), didMigrate: false };
+    const allTrainees = traineeRepository.getAllTraineesSync();
+    const map = new Map(allTrainees.map((t) => [t.id, t]));
+    const parsedRaw: unknown = JSON.parse(savedRoster);
+    const parsedIds = Array.isArray(parsedRaw) ? parsedRaw : [];
+    let didMigrate = false;
+    const normalizedIds = parsedIds.map((rawId) => {
+      if (typeof rawId !== 'string' || !rawId.trim()) return '';
+      const normalized = normalizeTraineeId(rawId);
+      if (normalized !== rawId) didMigrate = true;
+      return normalized;
+    });
+    const loadedSlots = Array.from({ length: TOTAL_SLOTS }, (_, i) => {
+      const id = normalizedIds[i];
+      return {
+        rank: i + 1,
+        trainee: id ? map.get(id) || null : null,
+      };
+    });
+    return { slots: loadedSlots, didMigrate };
+  } catch {
+    return { slots: createEmptySlots(), didMigrate: false };
+  }
+}
+
 interface RosterState {
   slots: OshiSlot[];
+  localSavedSlots: OshiSlot[];
   isSharedPreview: boolean;
   isLoaded: boolean;
   copied: boolean;
@@ -35,7 +70,7 @@ interface RosterState {
   reorderList: (trainees: Trainee[]) => void;
   clearRoster: () => void;
   autoFillRemaining: () => void;
-  loadPreset: (type: 'spica' | 'newEra' | 'new-era' | 'random') => void;
+  loadPreset: (type: string, mode?: PresetApplyMode) => void;
 
   loadRosterFromStorage: () => void;
   loadRosterFromUrlParam: (param: string) => {
@@ -57,20 +92,25 @@ interface RosterState {
 
 export const useRosterStore = create<RosterState>((set, get) => ({
   slots: createEmptySlots(),
+  localSavedSlots: createEmptySlots(),
   isSharedPreview: false,
   isLoaded: false,
   copied: false,
 
   setSlots: (slots) => {
-    set({ slots });
     const { isLoaded, isSharedPreview } = get();
-    if (isLoaded && !isSharedPreview && typeof window !== 'undefined') {
-      try {
-        const ids = slots.map((s) => s.trainee?.id || '');
-        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(ids));
-      } catch (e) {
-        console.error('Failed to save roster to LocalStorage', e);
+    if (isLoaded && !isSharedPreview) {
+      set({ slots, localSavedSlots: slots });
+      if (typeof window !== 'undefined') {
+        try {
+          const ids = slots.map((s) => s.trainee?.id || '');
+          localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(ids));
+        } catch (e) {
+          console.error('Failed to save roster to LocalStorage', e);
+        }
       }
+    } else {
+      set({ slots });
     }
   },
 
@@ -162,79 +202,42 @@ export const useRosterStore = create<RosterState>((set, get) => ({
     setSlots(Array.from({ length: TOTAL_SLOTS }, (_, i) => ({ rank: i + 1, trainee: fullList[i] || null })));
   },
 
-  loadPreset: (type) => {
-    const { setSlots } = get();
+  loadPreset: (type, mode = 'replace') => {
+    const { slots, setSlots } = get();
     const allTrainees = traineeRepository.getAllTraineesSync();
-    let selected: Trainee[] = [];
-
-    if (type === 'newEra' || type === 'new-era') {
-      const ids = [
-        'epiphaneia', 'fusaichi-pandora', 'rulership', 'curren-bouquetdor', 'gentildonna',
-        'red-desire', 'daring-heart', 'admire-groove', 'lucky-lilac', 'north-flight',
-        'victoire-pisa', 'loves-only-you', 'almond-eye', 'sounds-of-earth', 'kiseki',
-        'bubble-gum-fellow', 'stay-gold', 'nakayama-festa', 'dream-journey', 'buena-vista',
-      ];
-      selected = allTrainees.filter((t) => ids.includes(t.id));
-    } else if (type === 'spica') {
-      const ids = [
-        'special-week', 'silence-suzuka', 'tokai-teio', 'vodka', 'daiwa-scarlet',
-        'gold-ship', 'mejiro-mcqueen', 'symboli-rudolf', 'air-groove', 'narita-brian',
-        'rice-shower', 'grass-wonder', 'el-condor-pasa', 'taiki-shuttle', 'oguri-cap',
-        'twin-turbo', 'nice-nature', 'king-halo', 'winning-ticket', 'agnes-tachyon',
-      ];
-      selected = allTrainees.filter((t) => ids.includes(t.id));
-    } else {
-      selected = [...allTrainees].sort(() => 0.5 - Math.random()).slice(0, TOTAL_SLOTS);
-    }
-    setSlots(Array.from({ length: TOTAL_SLOTS }, (_, i) => ({ rank: i + 1, trainee: selected[i] || null })));
+    const { trainees: selected } = resolvePresetTrainees(type, allTrainees);
+    setSlots(applyTraineesToSlots(slots, selected, mode));
   },
 
   loadRosterFromStorage: () => {
     if (typeof window === 'undefined') return;
     try {
-      const savedRoster = localStorage.getItem(ROSTER_STORAGE_KEY);
-      const allTrainees = traineeRepository.getAllTraineesSync();
-      const map = new Map(allTrainees.map((t) => [t.id, t]));
+      const { slots: loadedSlots, didMigrate } = readNormalizedLocalSlots();
 
-      if (savedRoster) {
-        const parsedRaw: unknown = JSON.parse(savedRoster);
-        const parsedIds = Array.isArray(parsedRaw) ? parsedRaw : [];
-        let didMigrate = false;
-        const normalizedIds = parsedIds.map((rawId) => {
-          if (typeof rawId !== 'string' || !rawId.trim()) return '';
-          const normalized = normalizeTraineeId(rawId);
-          if (normalized !== rawId) didMigrate = true;
-          return normalized;
-        });
-
-        const loadedSlots = Array.from({ length: TOTAL_SLOTS }, (_, i) => {
-          const id = normalizedIds[i];
-          return {
-            rank: i + 1,
-            trainee: id ? map.get(id) || null : null,
-          };
-        });
-
-        if (didMigrate) {
-          localStorage.setItem(
-            ROSTER_STORAGE_KEY,
-            JSON.stringify(loadedSlots.map((s) => s.trainee?.id || ''))
-          );
-        }
-
-        set({ slots: loadedSlots, isSharedPreview: false, isLoaded: true });
-      } else {
-        set({ slots: createEmptySlots(), isSharedPreview: false, isLoaded: true });
+      if (didMigrate) {
+        localStorage.setItem(
+          ROSTER_STORAGE_KEY,
+          JSON.stringify(loadedSlots.map((s) => s.trainee?.id || ''))
+        );
       }
+
+      set({
+        slots: loadedSlots,
+        localSavedSlots: loadedSlots,
+        isSharedPreview: false,
+        isLoaded: true,
+      });
     } catch (e) {
       console.error('Failed to load roster from LocalStorage', e);
-      set({ slots: createEmptySlots(), isSharedPreview: false, isLoaded: true });
+      const empty = createEmptySlots();
+      set({ slots: empty, localSavedSlots: empty, isSharedPreview: false, isLoaded: true });
     }
   },
 
   loadRosterFromUrlParam: (param) => {
     const allTrainees = traineeRepository.getAllTraineesSync();
     const decoded = decodeRosterFromUrl(param, allTrainees);
+    const { slots: personalSlots } = readNormalizedLocalSlots();
 
     if (decoded && decoded.trainees.length > 0) {
       const incomingSlots: OshiSlot[] = Array.from({ length: TOTAL_SLOTS }, (_, i) => ({
@@ -242,7 +245,12 @@ export const useRosterStore = create<RosterState>((set, get) => ({
         trainee: decoded.trainees[i] || null,
       }));
 
-      set({ slots: incomingSlots, isSharedPreview: true, isLoaded: true });
+      set({
+        slots: incomingSlots,
+        localSavedSlots: personalSlots,
+        isSharedPreview: true,
+        isLoaded: true,
+      });
       return {
         weightMode: decoded.weightMode,
         filterMode: decoded.filterMode,

@@ -9,13 +9,15 @@ import {
   Star,
   Users,
   Trash2,
-  Info,
   Sparkles,
   Globe,
   SlidersHorizontal,
   ChevronDown,
   ChevronUp,
   Drama,
+  UserCheck,
+  ChevronsDownUp,
+  ChevronsUpDown,
 } from 'lucide-react';
 import {
   Trainee,
@@ -24,48 +26,24 @@ import {
   PoolFilterMode,
 } from '../../types/trainee';
 import { getGradeBadgeStyle } from '../../utils/gradeStyles';
+import { getTraineeCategory } from '../../utils/traineeHelpers';
 import {
-  matchesPoolFilter,
-  getTraineeCategory,
-  parseBirthday,
-  parseActiveStartYear,
-  getActiveDecadeBucket,
-  ActiveDecadeBucket,
-} from '../../utils/traineeHelpers';
+  AptitudeFilterTag,
+  TraineeSortKey,
+  SortDirection,
+  AdvancedBioFilterState,
+  INITIAL_ADVANCED_FILTERS,
+  TRAINEE_SORT_OPTIONS,
+  countActiveAdvancedFilters,
+  filterAndSortTrainees,
+  getTraineeSortBadgeText,
+} from '../../utils/traineeFilters';
 import { TraineePortrait } from '../common/TraineePortrait';
-import { PortraitLookToggle } from '../common/PortraitLookToggle';
 import { CustomSortDropdown } from '../common/CustomSortDropdown';
-import {
-  BirthdayRangeCalendar,
-  BirthdayRange,
-  isBirthdayInRange,
-} from '../common/BirthdayRangeCalendar';
+import { AdvancedBioFiltersPanel } from '../common/AdvancedBioFiltersPanel';
 
-export type AptitudeFilterTag =
-  | 'turf'
-  | 'dirt'
-  | 'front'
-  | 'pace'
-  | 'late'
-  | 'end'
-  | 'short'
-  | 'mile'
-  | 'medium'
-  | 'long';
-
-export type DatabaseSortKey =
-  | 'catalog'
-  | 'name'
-  | 'height'
-  | 'bust'
-  | 'waist'
-  | 'hip'
-  | 'birthday'
-  | 'jpRelease'
-  | 'globalRelease'
-  | 'irlEra';
-
-export type SortDirection = 'asc' | 'desc';
+export type { AptitudeFilterTag, SortDirection };
+export type DatabaseSortKey = TraineeSortKey;
 
 interface DatabaseViewProps {
   trainees: Trainee[];
@@ -76,30 +54,9 @@ interface DatabaseViewProps {
   onOpenBio?: (trainee: Trainee) => void;
   mode?: TerminologyMode;
   portraitLook?: PortraitLookMode;
-  onChangePortraitLook?: (look: PortraitLookMode) => void;
   maxSlots?: number;
   isReadOnly?: boolean;
 }
-
-const DECADE_OPTIONS: { id: ActiveDecadeBucket; label: string }[] = [
-  { id: '1970s-80s', label: '1970s–80s' },
-  { id: '1990s', label: '1990s' },
-  { id: '2000s', label: '2000s' },
-  { id: '2010s+', label: '2010s+' },
-];
-
-const SORT_OPTIONS: { id: DatabaseSortKey; label: string }[] = [
-  { id: 'catalog', label: 'Catalog Order' },
-  { id: 'name', label: 'Name (A–Z)' },
-  { id: 'height', label: 'Height (cm)' },
-  { id: 'bust', label: 'Bust (B)' },
-  { id: 'waist', label: 'Waist (W)' },
-  { id: 'hip', label: 'Hip (H)' },
-  { id: 'birthday', label: 'Birthday (Jan–Dec)' },
-  { id: 'jpRelease', label: 'JP Release Date' },
-  { id: 'globalRelease', label: 'Global Release Date' },
-  { id: 'irlEra', label: 'IRL Active Era' },
-];
 
 // 1★ Bronze, 2★ Silver, 3★ Gold Theme Resolver
 const getRarityTheme = (rarity: 1 | 2 | 3 = 3) => {
@@ -124,70 +81,6 @@ const getRarityTheme = (rarity: 1 | 2 | 3 = 3) => {
   };
 };
 
-function parseIsoTimestamp(dateStr?: string | null): number | null {
-  if (!dateStr || !dateStr.trim()) return null;
-  const ts = Date.parse(dateStr.trim());
-  return isNaN(ts) ? null : ts;
-}
-
-function getSortMetric(trainee: Trainee, sortBy: DatabaseSortKey, mode: TerminologyMode): number | string | null {
-  switch (sortBy) {
-    case 'catalog':
-      return trainee.charaId ?? 999999;
-    case 'name':
-      return (mode === 'jp' ? trainee.nameJp || trainee.nameEn : trainee.nameEn).toLowerCase();
-    case 'height':
-      return trainee.bio?.heightCm && trainee.bio.heightCm > 0 ? trainee.bio.heightCm : null;
-    case 'bust':
-      return trainee.bio?.threeSizes?.bust && trainee.bio.threeSizes.bust > 0
-        ? trainee.bio.threeSizes.bust
-        : null;
-    case 'waist':
-      return trainee.bio?.threeSizes?.waist && trainee.bio.threeSizes.waist > 0
-        ? trainee.bio.threeSizes.waist
-        : null;
-    case 'hip':
-      return trainee.bio?.threeSizes?.hip && trainee.bio.threeSizes.hip > 0
-        ? trainee.bio.threeSizes.hip
-        : null;
-    case 'birthday': {
-      const b = parseBirthday(trainee.bio?.birthday);
-      return b ? b.sortKey : null;
-    }
-    case 'jpRelease':
-      return parseIsoTimestamp(trainee.release?.jpDate);
-    case 'globalRelease':
-      return parseIsoTimestamp(trainee.release?.globalDate);
-    case 'irlEra':
-      return parseActiveStartYear(trainee.bio?.realHorse?.active);
-    default:
-      return trainee.charaId ?? 999999;
-  }
-}
-
-function getSortBadgeText(trainee: Trainee, sortBy: DatabaseSortKey): string | null {
-  switch (sortBy) {
-    case 'height':
-      return trainee.bio?.heightCm ? `${trainee.bio.heightCm} cm` : null;
-    case 'bust':
-      return trainee.bio?.threeSizes?.bust ? `B${trainee.bio.threeSizes.bust}` : null;
-    case 'waist':
-      return trainee.bio?.threeSizes?.waist ? `W${trainee.bio.threeSizes.waist}` : null;
-    case 'hip':
-      return trainee.bio?.threeSizes?.hip ? `H${trainee.bio.threeSizes.hip}` : null;
-    case 'birthday':
-      return trainee.bio?.birthday || null;
-    case 'jpRelease':
-      return trainee.release?.jpDate ? `JP ${trainee.release.jpDate}` : null;
-    case 'globalRelease':
-      return trainee.release?.globalDate ? `GL ${trainee.release.globalDate}` : null;
-    case 'irlEra':
-      return trainee.bio?.realHorse?.active || null;
-    default:
-      return null;
-  }
-}
-
 export const DatabaseView: React.FC<DatabaseViewProps> = ({
   trainees = [],
   activeTraineeIds = [],
@@ -197,7 +90,6 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
   onOpenBio,
   mode = 'global',
   portraitLook = 'race',
-  onChangePortraitLook,
   maxSlots = 50,
   isReadOnly = false,
 }) => {
@@ -206,26 +98,23 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
   const [selectedFilters, setSelectedFilters] = useState<AptitudeFilterTag[]>([]);
 
   // Sort controls
-  const [sortBy, setSortBy] = useState<DatabaseSortKey>('catalog');
+  const [sortBy, setSortBy] = useState<TraineeSortKey>('catalog');
   const [sortDir, setSortDir] = useState<SortDirection>('asc');
 
   // Collapsible Advanced Filters
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
-  const [birthdayRange, setBirthdayRange] = useState<BirthdayRange>({ start: null, end: null });
-  const [selectedDecades, setSelectedDecades] = useState<ActiveDecadeBucket[]>([]);
-  const [dormFilter, setDormFilter] = useState<'all' | 'ritto' | 'miho'>('all');
-  const [divisionFilter, setDivisionFilter] = useState<'all' | 'junior' | 'senior'>('all');
-  const [selectedRarities, setSelectedRarities] = useState<(1 | 2 | 3)[]>([]);
+  const [advancedFilters, setAdvancedFilters] = useState<AdvancedBioFilterState>(
+    INITIAL_ADVANCED_FILTERS
+  );
 
-  const advancedFilterCount = useMemo(() => {
-    let count = 0;
-    if (birthdayRange.start) count += 1;
-    if (selectedDecades.length > 0) count += 1;
-    if (dormFilter !== 'all') count += 1;
-    if (divisionFilter !== 'all') count += 1;
-    if (selectedRarities.length > 0) count += 1;
-    return count;
-  }, [birthdayRange, selectedDecades, dormFilter, divisionFilter, selectedRarities]);
+  // Collapsible per-card aptitudes (collapsed by default) + global override
+  const [allAptitudesExpanded, setAllAptitudesExpanded] = useState(false);
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+
+  const advancedFilterCount = useMemo(
+    () => countActiveAdvancedFilters(advancedFilters),
+    [advancedFilters]
+  );
 
   const isFiltering =
     searchQuery.trim() !== '' ||
@@ -237,44 +126,17 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
 
   const poolCounts = useMemo(
     () => ({
-      all: trainees.length,
+      all: trainees.filter((t) => getTraineeCategory(t) !== 'human').length,
       jpPlayable: trainees.filter((t) => getTraineeCategory(t) === 'playable').length,
       globalOnly: trainees.filter(
         (t) => getTraineeCategory(t) === 'playable' && t.isReleasedGlobal
       ).length,
       upcoming: trainees.filter((t) => getTraineeCategory(t) === 'upcoming').length,
       npc: trainees.filter((t) => getTraineeCategory(t) === 'npc').length,
+      human: trainees.filter((t) => getTraineeCategory(t) === 'human').length,
     }),
     [trainees]
   );
-
-  const isAptitudeViable = (tag: AptitudeFilterTag, trainee: Trainee): boolean => {
-    if (!trainee.isPlayable) return false;
-    switch (tag) {
-      case 'turf':
-        return ['S', 'A'].includes(trainee.surface.turf);
-      case 'dirt':
-        return ['S', 'A', 'B'].includes(trainee.surface.dirt);
-      case 'front':
-        return ['S', 'A'].includes(trainee.style.front);
-      case 'pace':
-        return ['S', 'A'].includes(trainee.style.pace);
-      case 'late':
-        return ['S', 'A'].includes(trainee.style.late);
-      case 'end':
-        return ['S', 'A'].includes(trainee.style.end);
-      case 'short':
-        return ['S', 'A'].includes(trainee.distance.short);
-      case 'mile':
-        return ['S', 'A'].includes(trainee.distance.mile);
-      case 'medium':
-        return ['S', 'A'].includes(trainee.distance.medium);
-      case 'long':
-        return ['S', 'A'].includes(trainee.distance.long);
-      default:
-        return true;
-    }
-  };
 
   const handleToggleFilter = (tag: AptitudeFilterTag) => {
     setSelectedFilters((prev) =>
@@ -282,133 +144,40 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
     );
   };
 
-  const handleToggleDecade = (decade: ActiveDecadeBucket) => {
-    setSelectedDecades((prev) =>
-      prev.includes(decade) ? prev.filter((d) => d !== decade) : [...prev, decade]
-    );
-  };
-
-  const handleToggleRarity = (rarity: 1 | 2 | 3) => {
-    setSelectedRarities((prev) =>
-      prev.includes(rarity) ? prev.filter((r) => r !== rarity) : [...prev, rarity]
-    );
-  };
-
-  const handleClearAdvancedFilters = () => {
-    setBirthdayRange({ start: null, end: null });
-    setSelectedDecades([]);
-    setDormFilter('all');
-    setDivisionFilter('all');
-    setSelectedRarities([]);
-  };
-
   const handleClearFilters = () => {
     setSelectedFilters([]);
     setSearchQuery('');
     setPoolFilter('all');
-    handleClearAdvancedFilters();
+    setAdvancedFilters(INITIAL_ADVANCED_FILTERS);
   };
 
-  const filteredAndSortedTrainees = useMemo(() => {
-    const filtered = trainees.filter((trainee) => {
-      if (!matchesPoolFilter(trainee, poolFilter)) return false;
+  const handleToggleAllAptitudes = () => {
+    const next = !allAptitudesExpanded;
+    setAllAptitudesExpanded(next);
+    setExpandedCards({});
+  };
 
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        const matchEn = trainee.nameEn?.toLowerCase().includes(q);
-        const matchJp = trainee.nameJp?.includes(q);
-        const matchDorm = trainee.bio?.dormitory?.toLowerCase().includes(q);
-        if (!matchEn && !matchJp && !matchDorm) return false;
-      }
-
-      // Aptitude chips
-      if (selectedFilters.length > 0) {
-        const surfaceFilters = selectedFilters.filter((f) => ['turf', 'dirt'].includes(f));
-        const styleFilters = selectedFilters.filter((f) => ['front', 'pace', 'late', 'end'].includes(f));
-        const distanceFilters = selectedFilters.filter((f) => ['short', 'mile', 'medium', 'long'].includes(f));
-
-        if (surfaceFilters.length > 0) {
-          if (!surfaceFilters.some((tag) => isAptitudeViable(tag, trainee))) return false;
-        }
-        if (styleFilters.length > 0) {
-          if (!styleFilters.some((tag) => isAptitudeViable(tag, trainee))) return false;
-        }
-        if (distanceFilters.length > 0) {
-          if (!distanceFilters.some((tag) => isAptitudeViable(tag, trainee))) return false;
-        }
-      }
-
-      // Advanced Filter 1: Birthday Calendar Date Range
-      if (birthdayRange.start) {
-        const bday = parseBirthday(trainee.bio?.birthday);
-        if (!isBirthdayInRange(bday, birthdayRange)) return false;
-      }
-
-      // Advanced Filter 2: IRL Active Decade
-      if (selectedDecades.length > 0) {
-        const bucket = getActiveDecadeBucket(trainee.bio?.realHorse?.active);
-        if (!bucket || !selectedDecades.includes(bucket)) return false;
-      }
-
-      // Advanced Filter 3: Dormitory
-      if (dormFilter !== 'all') {
-        const dorm = (trainee.bio?.dormitory || '').toLowerCase();
-        if (!dorm.includes(dormFilter)) return false;
-      }
-
-      // Advanced Filter 4: Division
-      if (divisionFilter !== 'all') {
-        const div = (trainee.bio?.schoolDivision || '').toLowerCase();
-        if (!div.includes(divisionFilter)) return false;
-      }
-
-      // Advanced Filter 5: Base Rarity (Playable Umas only)
-      if (selectedRarities.length > 0) {
-        if (!trainee.isPlayable || !selectedRarities.includes(trainee.baseRarity)) {
-          return false;
-        }
-      }
-
-      return true;
+  const handleToggleCardAptitudes = (traineeId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setExpandedCards((prev) => {
+      const current = prev[traineeId] !== undefined ? prev[traineeId] : allAptitudesExpanded;
+      return { ...prev, [traineeId]: !current };
     });
+  };
 
-    // Deterministic sort with missing values always pushed to bottom
-    return [...filtered].sort((a, b) => {
-      const valA = getSortMetric(a, sortBy, mode);
-      const valB = getSortMetric(b, sortBy, mode);
-
-      const missingA = valA === null || valA === undefined || valA === '';
-      const missingB = valB === null || valB === undefined || valB === '';
-      if (missingA && missingB) return (a.charaId ?? 0) - (b.charaId ?? 0);
-      if (missingA) return 1;
-      if (missingB) return -1;
-
-      let cmp = 0;
-      if (typeof valA === 'string' && typeof valB === 'string') {
-        cmp = valA.localeCompare(valB);
-      } else {
-        cmp = Number(valA) - Number(valB);
-      }
-
-      if (cmp === 0) {
-        return (a.charaId ?? 0) - (b.charaId ?? 0);
-      }
-      return sortDir === 'asc' ? cmp : -cmp;
-    });
-  }, [
-    trainees,
-    poolFilter,
-    searchQuery,
-    selectedFilters,
-    birthdayRange,
-    selectedDecades,
-    dormFilter,
-    divisionFilter,
-    selectedRarities,
-    sortBy,
-    sortDir,
-    mode,
-  ]);
+  const filteredAndSortedTrainees = useMemo(
+    () =>
+      filterAndSortTrainees(trainees, {
+        poolFilter,
+        searchQuery,
+        selectedAptitudes: selectedFilters,
+        advanced: advancedFilters,
+        sortBy,
+        sortDir,
+        mode,
+      }),
+    [trainees, poolFilter, searchQuery, selectedFilters, advancedFilters, sortBy, sortDir, mode]
+  );
 
   const labels = {
     front: mode === 'jp' ? '逃' : 'FR',
@@ -434,15 +203,36 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
               Umamusume Character Database
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Browse {poolCounts.jpPlayable} playable JP trainees, {poolCounts.upcoming} upcoming &amp; {poolCounts.npc} story NPCs — click any card for bios &amp; secrets
+              Browse {poolCounts.jpPlayable} playable JP trainees, {poolCounts.upcoming} upcoming,{' '}
+              {poolCounts.npc} story NPCs &amp; {poolCounts.human} staff — click any card for bios
+              &amp; secrets
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {onChangePortraitLook && (
-            <PortraitLookToggle lookMode={portraitLook} onChange={onChangePortraitLook} />
-          )}
+          {/* Global Expand / Collapse All Aptitudes Toggle */}
+          <button
+            type="button"
+            onClick={handleToggleAllAptitudes}
+            className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              allAptitudesExpanded
+                ? 'bg-cyan-500/15 border-cyan-400/45 text-cyan-200 hover:bg-cyan-500/25'
+                : 'bg-slate-950/80 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+            }`}
+          >
+            {allAptitudesExpanded ? (
+              <>
+                <ChevronsDownUp className="w-3.5 h-3.5" />
+                <span>Collapse All Aptitudes</span>
+              </>
+            ) : (
+              <>
+                <ChevronsUpDown className="w-3.5 h-3.5" />
+                <span>Expand All Aptitudes</span>
+              </>
+            )}
+          </button>
 
           <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
             <span className="text-slate-400 font-medium">Top 50:</span>
@@ -496,6 +286,12 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     count: poolCounts.npc,
                     activeClass: 'bg-violet-600 text-white shadow-md shadow-violet-600/25',
                   },
+                  {
+                    id: 'human',
+                    label: 'Staff / Human',
+                    count: poolCounts.human,
+                    activeClass: 'bg-sky-600 text-white shadow-md shadow-sky-600/25',
+                  },
                 ] as const
               ).map((pill) => {
                 const isSelected = poolFilter === pill.id;
@@ -513,6 +309,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     {pill.id === 'globalOnly' && <Globe className="w-3 h-3 shrink-0" />}
                     {pill.id === 'upcoming' && <Sparkles className="w-3 h-3 shrink-0" />}
                     {pill.id === 'npc' && <Drama className="w-3 h-3 shrink-0" />}
+                    {pill.id === 'human' && <UserCheck className="w-3 h-3 shrink-0" />}
                     <span>{pill.label}</span>
                     <span
                       className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
@@ -560,9 +357,9 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
 
             {/* Custom Sort Dropdown + Direction + Advanced Filters Toggle */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
-              <CustomSortDropdown<DatabaseSortKey>
+              <CustomSortDropdown<TraineeSortKey>
                 value={sortBy}
-                options={SORT_OPTIONS}
+                options={TRAINEE_SORT_OPTIONS}
                 onChange={(next) => setSortBy(next)}
                 sortDir={sortDir}
                 onToggleDir={() => setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))}
@@ -594,147 +391,9 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
             </div>
           </div>
 
-          {/* Collapsible Advanced Filters Panel */}
+          {/* Collapsible Advanced Filters Panel (Unified with TraineeModal) */}
           {showAdvancedFilters && (
-            <div className="p-3 sm:p-4 rounded-2xl bg-slate-950/90 border border-slate-800/90 space-y-3 animate-fadeIn">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-slate-300">
-                  Advanced Bio &amp; Profile Filters
-                </span>
-                {advancedFilterCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={handleClearAdvancedFilters}
-                    className="text-[11px] font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
-                  >
-                    Clear Advanced Filters
-                  </button>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-                {/* Interactive Birthday Calendar Range Picker */}
-                <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5 lg:col-span-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-rose-300 block">
-                    Birthday Calendar Date Range
-                  </span>
-                  <BirthdayRangeCalendar
-                    value={birthdayRange}
-                    onChange={setBirthdayRange}
-                  />
-                </div>
-
-                {/* Base Rarity */}
-                <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">
-                    Base Rarity
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    {([1, 2, 3] as const).map((r) => {
-                      const active = selectedRarities.includes(r);
-                      return (
-                        <button
-                          key={r}
-                          type="button"
-                          onClick={() => handleToggleRarity(r)}
-                          className={`flex-1 py-1 rounded-lg text-[11px] font-black border transition-all cursor-pointer ${
-                            active
-                              ? 'bg-amber-500/25 border-amber-400 text-amber-200 shadow-sm'
-                              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
-                          }`}
-                        >
-                          {r}★
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* IRL Active Decade */}
-                <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">
-                    IRL Active Decade
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {DECADE_OPTIONS.map((opt) => {
-                      const active = selectedDecades.includes(opt.id);
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => handleToggleDecade(opt.id)}
-                          className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
-                            active
-                              ? 'bg-amber-500/25 border-amber-400 text-amber-200'
-                              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Dormitory */}
-                <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">
-                    Dormitory
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    {(
-                      [
-                        { id: 'all', label: 'Any' },
-                        { id: 'ritto', label: 'Ritto' },
-                        { id: 'miho', label: 'Miho' },
-                      ] as const
-                    ).map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setDormFilter(opt.id)}
-                        className={`flex-1 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
-                          dormFilter === opt.id
-                            ? 'bg-emerald-600/25 border-emerald-400 text-emerald-200'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Division */}
-                <div className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block">
-                    Division
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    {(
-                      [
-                        { id: 'all', label: 'Any' },
-                        { id: 'junior', label: 'Junior' },
-                        { id: 'senior', label: 'Senior' },
-                      ] as const
-                    ).map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setDivisionFilter(opt.id)}
-                        className={`flex-1 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
-                          divisionFilter === opt.id
-                            ? 'bg-cyan-600/25 border-cyan-400 text-cyan-200'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+            <AdvancedBioFiltersPanel value={advancedFilters} onChange={setAdvancedFilters} />
           )}
 
           {/* Horizontally Scrollable Aptitude Filter Chips */}
@@ -877,7 +536,11 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
             const subName = mode === 'jp' ? trainee.nameEn : trainee.nameJp;
             const category = getTraineeCategory(trainee);
             const isNonPlayable = category !== 'playable';
-            const sortBadge = getSortBadgeText(trainee, sortBy);
+            const sortBadge = getTraineeSortBadgeText(trainee, sortBy);
+            const isCardAptitudeOpen =
+              expandedCards[trainee.id] !== undefined
+                ? expandedCards[trainee.id]
+                : allAptitudesExpanded;
 
             const rarityTheme = getRarityTheme(trainee.baseRarity);
 
@@ -894,7 +557,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                   }
                 }}
                 aria-label={onOpenBio ? `Open ${displayName} profile and bio` : undefined}
-                className={`p-4 rounded-3xl bg-[#0b101e]/90 border transition-all flex flex-col justify-between space-y-3.5 ${
+                className={`p-3.5 rounded-3xl bg-[#0b101e]/90 border transition-all flex flex-col justify-between space-y-3 ${
                   onOpenBio ? 'cursor-pointer' : ''
                 } ${
                   isInRoster
@@ -902,7 +565,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     : 'border-slate-800/90 hover:border-pink-500/40 hover:bg-[#0e1424]'
                 }`}
               >
-                {/* Card Top: Portrait, Name, Status & Bio Button */}
+                {/* Card Top: Portrait, Name, Status Badge (No redundant (i) button) */}
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 shrink-0 shadow-md">
@@ -922,7 +585,9 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                         <span
                           className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25"
                           style={{
-                            background: `linear-gradient(90deg, ${trainee.colors?.primary || '#EC4899'} 50%, ${trainee.colors?.secondary || '#6366F1'} 50%)`,
+                            background: `linear-gradient(90deg, ${
+                              trainee.colors?.primary || '#EC4899'
+                            } 50%, ${trainee.colors?.secondary || '#6366F1'} 50%)`,
                           }}
                           title="Signature colors"
                         />
@@ -942,7 +607,7 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-1 shrink-0">
                     {category === 'upcoming' ? (
                       <span className="px-2 py-0.5 rounded-lg border border-fuchsia-500/40 bg-fuchsia-500/15 text-fuchsia-300 text-[10px] font-black">
                         UPCOMING
@@ -950,6 +615,10 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                     ) : category === 'npc' ? (
                       <span className="px-2 py-0.5 rounded-lg border border-violet-500/40 bg-violet-500/15 text-violet-300 text-[10px] font-black">
                         NPC
+                      </span>
+                    ) : category === 'human' ? (
+                      <span className="px-2 py-0.5 rounded-lg border border-sky-500/40 bg-sky-500/15 text-sky-300 text-[10px] font-black">
+                        STAFF
                       </span>
                     ) : (
                       <div className="flex items-center gap-1">
@@ -969,124 +638,140 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                         </div>
                       </div>
                     )}
-
-                    {onOpenBio && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOpenBio(trainee);
-                        }}
-                        aria-label={`View ${displayName} bio and secrets`}
-                        title="Bio & Secrets"
-                        className="p-1.5 rounded-lg bg-slate-900 hover:bg-amber-500/20 border border-slate-800 hover:border-amber-500/40 text-amber-400 transition-all active:scale-90 cursor-pointer"
-                      >
-                        <Info className="w-3.5 h-3.5" />
-                      </button>
-                    )}
                   </div>
                 </div>
 
-                {/* Card Middle: Aptitude Matrix (Playable) OR Lore Preview (Upcoming / NPC) */}
+                {/* Card Middle: Collapsible Aptitude Drawer (Playable) OR Compact Lore Preview (Upcoming / NPC / Human) */}
                 {isNonPlayable ? (
                   <div
-                    className={`flex-1 flex flex-col justify-between space-y-2 bg-slate-950/60 p-3 rounded-2xl border ${
-                      category === 'npc' ? 'border-violet-500/25' : 'border-fuchsia-500/25'
+                    className={`flex-1 flex flex-col justify-between space-y-1.5 bg-slate-950/60 p-2.5 rounded-2xl border ${
+                      category === 'human'
+                        ? 'border-sky-500/25'
+                        : category === 'npc'
+                        ? 'border-violet-500/25'
+                        : 'border-fuchsia-500/25'
                     }`}
                   >
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[10px]">
-                        <span
-                          className={`font-bold uppercase tracking-wider ${
-                            category === 'npc' ? 'text-violet-300' : 'text-fuchsia-300'
-                          }`}
-                        >
-                          {category === 'npc' ? 'Story NPC Rival' : 'Upcoming Playable Uma'}
-                        </span>
-                        {trainee.bio?.measurements && (
-                          <span className="font-mono text-pink-200 font-bold">
-                            {trainee.bio.measurements}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[11px] text-slate-300 italic line-clamp-2 leading-relaxed">
-                        {trainee.bio?.tagline
-                          ? `"${trainee.bio.tagline}"`
+                    <div className="flex items-center justify-between text-[10px]">
+                      <span
+                        className={`font-bold uppercase tracking-wider ${
+                          category === 'human'
+                            ? 'text-sky-300'
+                            : category === 'npc'
+                            ? 'text-violet-300'
+                            : 'text-fuchsia-300'
+                        }`}
+                      >
+                        {category === 'human'
+                          ? 'Tracen Staff / Human'
                           : category === 'npc'
-                          ? 'Tracen story rival — rankable in your Top 50!'
-                          : 'Announced Tracen Academy Uma — rankable in your Top 50!'}
-                      </p>
+                          ? 'Story NPC Rival'
+                          : 'Upcoming Playable Uma'}
+                      </span>
+                      {category !== 'human' && trainee.bio?.measurements && (
+                        <span className="font-mono text-pink-200 font-bold">
+                          {trainee.bio.measurements}
+                        </span>
+                      )}
                     </div>
-                    <p className="text-[10px] text-slate-500 pt-1 border-t border-slate-800/60">
-                      Rankable in Top 50 • Excluded from Dashboard aptitude math
+                    <p className="text-[11px] text-slate-300 italic line-clamp-1 leading-relaxed">
+                      {trainee.bio?.tagline
+                        ? `"${trainee.bio.tagline}"`
+                        : category === 'human'
+                        ? 'Tracen Academy staff — rankable in your Top 50!'
+                        : category === 'npc'
+                        ? 'Tracen story rival — rankable in your Top 50!'
+                        : 'Announced Tracen Academy Uma — rankable in your Top 50!'}
                     </p>
                   </div>
                 ) : (
-                  <div className="space-y-2 bg-slate-950/60 p-2.5 rounded-2xl border border-slate-800/80">
-                    <div className="flex items-center justify-between font-mono text-[10px] pb-1 border-b border-slate-800/60">
-                      <div className="flex items-center gap-1 text-slate-400">
-                        <span>Turf:</span>
-                        <span
-                          className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
-                            trainee.surface?.turf
-                          )}`}
-                        >
-                          {trainee.surface?.turf || 'G'}
+                  <div
+                    className="bg-slate-950/60 rounded-2xl border border-slate-800/80 overflow-hidden"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => handleToggleCardAptitudes(trainee.id, e)}
+                      aria-expanded={isCardAptitudeOpen}
+                      aria-label={`Toggle ${displayName} aptitudes`}
+                      className="w-full px-2.5 py-2 flex items-center justify-between gap-2 font-mono text-[10px] hover:bg-slate-900/70 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="flex items-center gap-1 text-slate-400">
+                          <span>Turf:</span>
+                          <span
+                            className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
+                              trainee.surface?.turf
+                            )}`}
+                          >
+                            {trainee.surface?.turf || 'G'}
+                          </span>
+                        </span>
+                        <span className="flex items-center gap-1 text-slate-400">
+                          <span>Dirt:</span>
+                          <span
+                            className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
+                              trainee.surface?.dirt
+                            )}`}
+                          >
+                            {trainee.surface?.dirt || 'G'}
+                          </span>
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 text-slate-400">
-                        <span>Dirt:</span>
-                        <span
-                          className={`px-1.5 py-0.2 rounded border font-bold text-[9px] ${getGradeBadgeStyle(
-                            trainee.surface?.dirt
-                          )}`}
-                        >
-                          {trainee.surface?.dirt || 'G'}
-                        </span>
-                      </div>
-                    </div>
 
-                    <div className="space-y-1 font-mono text-center">
-                      {/* Row 1: Running Styles */}
-                      <div className="grid grid-cols-4 gap-1">
-                        {(['front', 'pace', 'late', 'end'] as const).map((key) => {
-                          const grade = trainee.style?.[key] || 'G';
-                          return (
-                            <div
-                              key={key}
-                              className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
-                                grade
-                              )}`}
-                            >
-                              <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                              <span>{grade}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-sans font-bold text-slate-300">
+                        <span>Aptitudes</span>
+                        {isCardAptitudeOpen ? (
+                          <ChevronUp className="w-3 h-3 text-cyan-300" />
+                        ) : (
+                          <ChevronDown className="w-3 h-3 text-slate-400" />
+                        )}
+                      </span>
+                    </button>
 
-                      {/* Row 2: Distances */}
-                      <div className="grid grid-cols-4 gap-1">
-                        {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
-                          const grade = trainee.distance?.[key] || 'G';
-                          return (
-                            <div
-                              key={key}
-                              className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
-                                grade
-                              )}`}
-                            >
-                              <span className="opacity-70 text-[8px]">{labels[key]}:</span>
-                              <span>{grade}</span>
-                            </div>
-                          );
-                        })}
+                    {isCardAptitudeOpen && (
+                      <div className="px-2.5 pb-2.5 pt-1.5 border-t border-slate-800/70 space-y-1 font-mono text-center animate-fadeIn">
+                        {/* Row 1: Running Styles */}
+                        <div className="grid grid-cols-4 gap-1">
+                          {(['front', 'pace', 'late', 'end'] as const).map((key) => {
+                            const grade = trainee.style?.[key] || 'G';
+                            return (
+                              <div
+                                key={key}
+                                className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
+                                  grade
+                                )}`}
+                              >
+                                <span className="opacity-70 text-[8px]">{labels[key]}:</span>
+                                <span>{grade}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Row 2: Distances */}
+                        <div className="grid grid-cols-4 gap-1">
+                          {(['short', 'mile', 'medium', 'long'] as const).map((key) => {
+                            const grade = trainee.distance?.[key] || 'G';
+                            return (
+                              <div
+                                key={key}
+                                className={`py-0.5 rounded border text-[9px] font-bold flex items-center justify-center gap-0.5 ${getGradeBadgeStyle(
+                                  grade
+                                )}`}
+                              >
+                                <span className="opacity-70 text-[8px]">{labels[key]}:</span>
+                                <span>{grade}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
 
-                {/* Card Bottom: In-Roster Status & Quick Remove (stopPropagation prevents bio modal trigger) */}
+                {/* Card Bottom: In-Roster Status & Quick Remove */}
                 <div onClick={(e) => e.stopPropagation()}>
                   {isInRoster ? (
                     <div className="flex items-center gap-1.5">
@@ -1095,7 +780,6 @@ export const DatabaseView: React.FC<DatabaseViewProps> = ({
                         <span>In Top 50 {assignedRank ? `(#${assignedRank})` : ''}</span>
                       </div>
 
-                      {/* Quick Trash Button (Hidden in Read-Only Mode) */}
                       {!isReadOnly && assignedRank && onRemoveTrainee && (
                         <button
                           type="button"

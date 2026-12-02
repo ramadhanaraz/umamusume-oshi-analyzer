@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { TabType } from '../components/Header';
 import { Trainee } from '../types/trainee';
+import { OshiSlot } from '../utils/calculator';
 
 interface UIState {
   activeTab: TabType;
@@ -19,9 +20,15 @@ interface UIState {
   isClearModalOpen: boolean;
   isImportConfirmOpen: boolean;
   isExportOpen: boolean;
+  isWrappedOpen: boolean;
+  isQuizOpen: boolean;
+  compatibilityFriendSlots: OshiSlot[] | null;
   setIsClearModalOpen: (open: boolean) => void;
   setIsImportConfirmOpen: (open: boolean) => void;
   setIsExportOpen: (open: boolean) => void;
+  setIsWrappedOpen: (open: boolean) => void;
+  setIsQuizOpen: (open: boolean) => void;
+  setCompatibilityFriendSlots: (slots: OshiSlot[] | null) => void;
 
   closeAllModals: () => void;
 }
@@ -43,9 +50,15 @@ export const useUIStore = create<UIState>((set) => ({
   isClearModalOpen: false,
   isImportConfirmOpen: false,
   isExportOpen: false,
+  isWrappedOpen: false,
+  isQuizOpen: false,
+  compatibilityFriendSlots: null,
   setIsClearModalOpen: (isClearModalOpen) => set({ isClearModalOpen }),
   setIsImportConfirmOpen: (isImportConfirmOpen) => set({ isImportConfirmOpen }),
   setIsExportOpen: (isExportOpen) => set({ isExportOpen }),
+  setIsWrappedOpen: (isWrappedOpen) => set({ isWrappedOpen }),
+  setIsQuizOpen: (isQuizOpen) => set({ isQuizOpen }),
+  setCompatibilityFriendSlots: (compatibilityFriendSlots) => set({ compatibilityFriendSlots }),
 
   closeAllModals: () =>
     set({
@@ -56,5 +69,8 @@ export const useUIStore = create<UIState>((set) => ({
       isClearModalOpen: false,
       isImportConfirmOpen: false,
       isExportOpen: false,
+      isWrappedOpen: false,
+      isQuizOpen: false,
+      compatibilityFriendSlots: null,
     }),
 }));

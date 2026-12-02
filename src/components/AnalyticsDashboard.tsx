@@ -411,7 +411,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
           ) : (
             <span className="text-slate-400 text-[11px] leading-snug">
               <strong className="text-slate-300">Distance Specialty:</strong>{' '}
-              Assign playable trainees to analyze your stable’s distance and track surface affinity.
+              Assign playable trainees to analyze your roster’s distance and track surface affinity.
             </span>
           )}
         </div>

@@ -130,12 +130,14 @@ export const OshiCard: React.FC<OshiCardProps> = ({
             {isNonPlayable && (
               <span
                 className={`px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 border ${
-                  category === 'npc'
+                  category === 'human'
+                    ? 'bg-sky-500/15 border-sky-500/30 text-sky-300'
+                    : category === 'npc'
                     ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
                     : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
                 }`}
               >
-                {category === 'npc' ? 'NPC' : 'UPCOMING'}
+                {category === 'human' ? 'STAFF' : category === 'npc' ? 'NPC' : 'UPCOMING'}
               </span>
             )}
           </div>
@@ -303,14 +305,16 @@ export const OshiCard: React.FC<OshiCardProps> = ({
             <div className="flex items-center gap-1.5 text-[10px]">
               <span
                 className={`px-2 py-0.5 rounded-md font-bold border ${
-                  category === 'npc'
+                  category === 'human'
+                    ? 'bg-sky-500/15 border-sky-500/30 text-sky-300'
+                    : category === 'npc'
                     ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
                     : 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
                 }`}
               >
-                {category === 'npc' ? 'Story NPC' : 'Upcoming Uma'}
+                {category === 'human' ? 'Staff / Human' : category === 'npc' ? 'Story NPC' : 'Upcoming Uma'}
               </span>
-              {trainee.bio?.measurements && (
+              {category !== 'human' && trainee.bio?.measurements && (
                 <span className="font-mono text-pink-200/90 hidden sm:inline">
                   {trainee.bio.measurements}
                 </span>

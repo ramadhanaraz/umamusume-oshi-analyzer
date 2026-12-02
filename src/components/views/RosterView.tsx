@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Trainee, TerminologyMode, PortraitLookMode, TERMINOLOGY } from '../../types/trainee';
 import { OshiCard } from '../OshiCard';
-import { PortraitLookToggle } from '../common/PortraitLookToggle';
 import {
   DndContext,
   closestCenter,
@@ -417,11 +416,6 @@ export const RosterView: React.FC<RosterViewProps> = ({
               <span>🔒</span>
               <span>Read Only</span>
             </div>
-          )}
-
-          {/* Global Portrait Look Toggle: Race Outfit | Casual Look */}
-          {onChangePortraitLook && (
-            <PortraitLookToggle lookMode={portraitLook} onChange={onChangePortraitLook} />
           )}
 
           {/* View Mode Toggle */}

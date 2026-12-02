@@ -54,11 +54,14 @@ interface ViewContainerProps {
   onOpenBio: (trainee: Trainee) => void;
   onRemove: (rank: number) => void;
   onReorderList: (trainees: Trainee[]) => void;
-  onLoadPreset: (presetId: 'spica' | 'newEra' | 'new-era' | 'random') => void;
+  onApplySlots: (slots: OshiSlot[]) => void;
+  onLoadPreset: (presetId: string) => void;
   onAutoFillRemaining: () => void;
   onClear: () => void;
   onAddTrainee: (trainee: Trainee) => void;
   onOpenExportCard: () => void;
+  onOpenWrapped?: () => void;
+  onOpenQuiz?: () => void;
   onShare: () => void;
   onExportCSV: () => void;
   copied: boolean;
@@ -70,7 +73,6 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   setActiveTab,
   mode,
   portraitLook,
-  setPortraitLook,
   analysisScope,
   setAnalysisScope,
   distributionBasis,
@@ -90,11 +92,14 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   onOpenBio,
   onRemove,
   onReorderList,
+  onApplySlots,
   onLoadPreset,
   onAutoFillRemaining,
   onClear,
   onAddTrainee,
   onOpenExportCard,
+  onOpenWrapped,
+  onOpenQuiz,
   onShare,
   onExportCSV,
   copied,
@@ -114,12 +119,13 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             excludedNpcCount={analysis.excludedNpcCount}
             isReadOnly={isSharedPreview}
             onFillMore={() => setActiveTab('roster')}
+            onOpenWrapped={onOpenWrapped}
+            onOpenQuiz={onOpenQuiz}
           />
           <TopFiveOshis
             slots={slots}
             mode={mode}
             portraitLook={portraitLook}
-            onChangePortraitLook={setPortraitLook}
             isReadOnly={isSharedPreview}
             onSelectSlot={onSelectSlot}
             onOpenActionMenu={onOpenActionMenu}
@@ -147,7 +153,6 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
           activeCount={activeCount}
           mode={mode}
           portraitLook={portraitLook}
-          onChangePortraitLook={setPortraitLook}
           isReadOnly={isSharedPreview}
           onOpenActionMenu={onOpenActionMenu}
           onOpenModal={onOpenModal}
@@ -176,7 +181,6 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
           onOpenBio={onOpenBio}
           mode={mode}
           portraitLook={portraitLook}
-          onChangePortraitLook={setPortraitLook}
           isReadOnly={isSharedPreview}
           maxSlots={50}
         />
@@ -193,12 +197,18 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             onReorderList(sorted50);
             setActiveTab('dashboard');
           }}
+          onOpenQuiz={onOpenQuiz}
         />
       )}
 
       {/* 5. Presets & Backup View */}
       {activeTab === 'presets' && (
         <PresetsView
+          trainees={trainees}
+          slots={slots}
+          mode={mode}
+          portraitLook={portraitLook}
+          onApplySlots={onApplySlots}
           onLoadPreset={onLoadPreset}
           onOpenExportCard={onOpenExportCard}
           onShare={onShare}

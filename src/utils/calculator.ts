@@ -143,7 +143,11 @@ export function computeRosterBaseline(
 ): RosterBaseline {
   const gradeMatrix = APTITUDE_MATRICES[filterMode] || APTITUDE_MATRICES.aOnly;
   const playable = rosterPool.filter(
-    (t) => t.isPlayable !== false && t.category !== 'upcoming' && t.category !== 'npc'
+    (t) =>
+      t.isPlayable !== false &&
+      t.category !== 'upcoming' &&
+      t.category !== 'npc' &&
+      t.category !== 'human'
   );
 
   const styleRaw = { front: 0, pace: 0, late: 0, end: 0 };
@@ -193,12 +197,13 @@ export function calculateAnalysis(
   const active = scopedSlots.filter(
     (s): s is { rank: number; trainee: Trainee } => s.trainee !== null
   );
-  // Exclude both 'upcoming' and 'npc' (isPlayable !== true) from aptitude math
+  // Exclude 'upcoming', 'npc', and 'human' (isPlayable !== true) from aptitude math
   const playableActive = active.filter(
     ({ trainee }) =>
       trainee.isPlayable !== false &&
       trainee.category !== 'upcoming' &&
-      trainee.category !== 'npc'
+      trainee.category !== 'npc' &&
+      trainee.category !== 'human'
   );
   const excludedNpcCount = active.length - playableActive.length;
 
@@ -279,10 +284,10 @@ export function calculateAnalysis(
 
   if (active.length === 0) {
     archetype = {
-      badge: '🏇 Stable Initializing',
-      title: 'Awaiting Trainer Roster',
+      badge: '✨ Waiting for Your Top 50',
+      title: 'Pick Your Oshis',
       description:
-        'Select your favorite Uma Musume trainees to uncover your running style affinity, distance taste profile, and personalized trainer archetype.',
+        'Choose your favorite Umamusume trainees to uncover your running style affinity, distance taste profile, and personalized Trainer archetype.',
       strategy: 'Use the Oshi Sorter or Uma Database to rank your Top 50 favorites and unlock your fandom profile.',
       gradient: 'from-slate-850 via-slate-900 to-[#0e1424]',
       border: 'border-slate-800',

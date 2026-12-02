@@ -3,6 +3,23 @@ import { TraineeLedgerEntry, SorterState, Phase3MergeState } from '../types/sort
 
 export const P1_QUALIFIER_THRESHOLD = 60; // Target K >= 60 for clean Phase 2 trimming
 
+/**
+ * Computes a safe Phase 1 shortlist threshold for any dynamic pool size.
+ */
+export function getDynamicP1Threshold(poolSize: number): number {
+  if (poolSize <= 0) return 0;
+  return Math.min(P1_QUALIFIER_THRESHOLD, poolSize);
+}
+
+/**
+ * Estimates the expected number of pairwise merge comparisons for N Phase 3 contenders.
+ */
+export function estimatePhase3Comparisons(contenderCount: number): number {
+  if (contenderCount <= 1) return 0;
+  if (contenderCount === 2) return 1;
+  return Math.max(1, Math.round(contenderCount * Math.log2(contenderCount) * 0.72));
+}
+
 export function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -13,10 +30,11 @@ export function shuffleArray<T>(arr: T[]): T[] {
 }
 
 /**
- * Dynamically partitions candidates into clusters of primary and secondary sizes with 0 single leftovers[cite: 1].
+ * Dynamically partitions candidates into clusters of primary and secondary sizes with 0 single leftovers.
  */
 export function partitionBalanced<T>(array: T[], primarySize: number, secondarySize: number): T[][] {
   const n = array.length;
+  if (n === 0) return [];
   let countPri = 0;
   let countSec = 0;
   let solved = false;
@@ -80,7 +98,7 @@ export function createInitialLedger(trainees: Trainee[]): Record<string, Trainee
 }
 
 /**
- * Executes the 7-Layer Deterministic Cascade to rank qualifiers without interrupting the user[cite: 1].
+ * Executes the 7-Layer Deterministic Cascade to rank qualifiers without interrupting the user.
  */
 export function execute7LayerCascade(
   qualifiers: Trainee[],
@@ -105,42 +123,42 @@ export function execute7LayerCascade(
     }
   });
 
-  // 3. Multi-tier deterministic sort[cite: 1]
+  // 3. Multi-tier deterministic sort
   return [...uniqueQualifiers].sort((a, b) => {
     const da = ledger[a.id];
     const db = ledger[b.id];
 
     if (!da || !db) return 0;
 
-    // Layer 1: Phase 2 Total Points (0-6 pts)[cite: 1]
+    // Layer 1: Phase 2 Total Points (0-6 pts)
     if (db.p2_total !== da.p2_total) return db.p2_total - da.p2_total;
 
-    // Layer 2: Peak Single-Round Preference (2+0+0 beats 1+1+0)[cite: 1]
+    // Layer 2: Peak Single-Round Preference (2+0+0 beats 1+1+0)
     if (db.peak !== da.peak) return db.peak - da.peak;
 
-    // Layer 3: Primary Strength of Schedule (SOS₁)[cite: 1]
+    // Layer 3: Primary Strength of Schedule (SOS₁)
     if (db.sos1 !== da.sos1) return db.sos1 - da.sos1;
 
-    // Layer 4: Extended Strength of Schedule (SOS₂)[cite: 1]
+    // Layer 4: Extended Strength of Schedule (SOS₂)
     if (db.sos2 !== da.sos2) return db.sos2 - da.sos2;
 
-    // Layer 5: Phase 1 Cycle Weight (Cycle 1 > Cycle 2 > Cycle 3 > Auto-fill)[cite: 1]
+    // Layer 5: Phase 1 Cycle Weight (Cycle 1 > Cycle 2 > Cycle 3 > Auto-fill)
     if (da.p1_cycle !== db.p1_cycle) return da.p1_cycle - db.p1_cycle;
 
-    // Layer 6: Intra-Group Phase 1 Tap Priority[cite: 1]
+    // Layer 6: Intra-Group Phase 1 Tap Priority
     if (da.p1_local_rank !== db.p1_local_rank) return da.p1_local_rank - db.p1_local_rank;
 
-    // Layer 7: Canonical Database ID Fallback[cite: 1]
+    // Layer 7: Canonical Database ID Fallback
     return da.trainee.id.localeCompare(db.trainee.id);
   });
 }
 
 /**
- * Initializes the disjoint Phase 3 Bottom-Up Merge Sort state[cite: 1].
+ * Initializes the disjoint Phase 3 Bottom-Up Merge Sort state for up to 15 top contenders.
  */
-export function initPhase3MergeState(contenders15: Trainee[]): Phase3MergeState {
+export function initPhase3MergeState(contenders: Trainee[]): Phase3MergeState {
   const uniqueContenders = Array.from(
-    new Map(contenders15.map((t) => [t.id, t])).values()
+    new Map(contenders.map((t) => [t.id, t])).values()
   ).slice(0, 15);
 
   const listQueue = uniqueContenders.map((t) => [t]);
@@ -156,7 +174,7 @@ export function initPhase3MergeState(contenders15: Trainee[]): Phase3MergeState 
     rightIdx: 0,
     mergedAccumulator: [],
     comparisonsDone: 0,
-    totalComparisonsEstimate: 42,
+    totalComparisonsEstimate: estimatePhase3Comparisons(uniqueContenders.length),
   };
 }
 
