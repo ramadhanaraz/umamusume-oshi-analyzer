@@ -37,6 +37,7 @@ import {
   getQuizVerdict,
 } from '../../utils/quizGenerator';
 import { TraineePortrait } from '../common/TraineePortrait';
+import { ModalShell } from './ModalShell';
 
 interface OshiQuizModalProps {
   isOpen: boolean;
@@ -303,97 +304,93 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
     }
   };
 
-  if (!isOpen) return null;
-
   const currentQuestion = questions[currentIdx];
   const correctCount = answers.filter((a) => a.correct).length;
   const verdict = getQuizVerdict(correctCount, questions.length || 5);
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-950/70 light:bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 animate-fadeIn overflow-y-auto select-none"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="oshi-quiz-modal-title"
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="oshi-quiz-modal-title"
+      backdropClassName="bg-slate-950/70 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-4 select-none"
+      panelClassName="relative w-full max-w-2xl bg-[#070b16]/95 light:bg-white/95 backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_28px_90px_rgba(0,0,0,0.85)] light:shadow-2xl flex flex-col max-h-[94vh] my-auto text-slate-100 light:text-slate-900"
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-[#070b16]/95 light:bg-white backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_28px_90px_rgba(0,0,0,0.85)] light:shadow-2xl flex flex-col max-h-[94vh] my-auto animate-scaleIn text-slate-100 light:text-slate-900"
-      >
-        {/* Top Modal Header + Precision Stopwatch HUD */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 bg-white/[0.03] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500/25 via-rose-500/25 to-amber-500/25 border border-pink-400/45 flex items-center justify-center text-pink-200 text-base">
-              🎯
-            </div>
-            <div>
-              <h2
-                id="oshi-quiz-modal-title"
-                className="text-sm sm:text-base font-black text-white tracking-tight"
-              >
-                Oshi Knowledge Quiz
-              </h2>
-              <p className="text-[11px] text-slate-400">
-                Hosted by Agnes Digital • Drawn from your Top 20 Oshis
-              </p>
-            </div>
+      {/* Top Modal Header + Precision Stopwatch HUD */}
+      <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-slate-50/90 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500/25 via-rose-500/25 to-amber-500/25 light:from-pink-100 light:via-rose-100 light:to-amber-100 border border-pink-400/45 light:border-pink-200 flex items-center justify-center text-pink-200 light:text-pink-700 text-base">
+            🎯
           </div>
-
-          <div className="flex items-center gap-2">
-            {/* Live Precision Millisecond Stopwatch */}
-            {questions.length > 0 && (
-              <div
-                data-testid="quiz-stopwatch"
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border font-mono text-xs font-black transition-colors ${
-                  isTimerPaused
-                    ? 'bg-amber-500/15 border-amber-400/45 text-amber-200'
-                    : 'bg-slate-900 border-cyan-400/40 text-cyan-200'
-                }`}
-              >
-                <Timer className="w-3.5 h-3.5" />
-                <span>{formatStopwatchMs(elapsedMs)}</span>
-              </div>
-            )}
-
-            {/* Live Streak Badge */}
-            {!isFinished && streak >= 2 && (
-              <span
-                data-testid="quiz-streak-badge"
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-black animate-pulse"
-              >
-                <Flame className="w-3.5 h-3.5 text-amber-300" />
-                <span>{streak} Streak</span>
-              </span>
-            )}
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close quiz modal"
-              className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
+          <div>
+            <h2
+              id="oshi-quiz-modal-title"
+              className="text-sm sm:text-base font-black text-white light:text-slate-900 tracking-tight"
             >
-              <X className="w-4 h-4" />
-            </button>
+              Oshi Knowledge Quiz
+            </h2>
+            <p className="text-[11px] text-slate-400 light:text-slate-600">
+              Hosted by Agnes Digital • Drawn from your Top 20 Oshis
+            </p>
           </div>
         </div>
 
-        {/* Scrollable Modal Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-5">
-          {questions.length === 0 ? (
-            <div className="py-10 text-center space-y-3">
-              <img
-                src="/chibis/AgnesDigitalChibi1.png"
-                alt="Agnes Digital"
-                className="w-28 h-auto mx-auto drop-shadow-lg"
-              />
-              <h3 className="text-base font-black text-white">Not Enough Ranked Oshis Yet!</h3>
-              <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                Add at least 10 Oshis with bio details to your Top 50 roster so Agnes Digital can
-                build a personalized trivia speedrun for you.
-              </p>
+        <div className="flex items-center gap-2">
+          {/* Live Precision Millisecond Stopwatch */}
+          {questions.length > 0 && (
+            <div
+              data-testid="quiz-stopwatch"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border font-mono text-xs font-black transition-colors ${
+                isTimerPaused
+                  ? 'bg-amber-500/15 light:bg-amber-100 border-amber-400/45 light:border-amber-300 text-amber-200 light:text-amber-800'
+                  : 'bg-slate-900 light:bg-cyan-50 border-cyan-400/40 light:border-cyan-300 text-cyan-200 light:text-cyan-800'
+              }`}
+            >
+              <Timer className="w-3.5 h-3.5" />
+              <span>{formatStopwatchMs(elapsedMs)}</span>
             </div>
-          ) : !isFinished && currentQuestion ? (
+          )}
+
+          {/* Live Streak Badge */}
+          {!isFinished && streak >= 2 && (
+            <span
+              data-testid="quiz-streak-badge"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-amber-500/20 light:bg-amber-100 border border-amber-400/50 light:border-amber-300 text-amber-200 light:text-amber-800 text-[11px] font-black animate-pulse"
+            >
+              <Flame className="w-3.5 h-3.5 text-amber-300 light:text-amber-600" />
+              <span>{streak} Streak</span>
+            </span>
+          )}
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close quiz modal"
+            className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] light:bg-white light:hover:bg-slate-100 border border-white/10 light:border-slate-200 text-slate-200 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Scrollable Modal Body */}
+      <div className="p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-5">
+        {questions.length === 0 ? (
+          <div className="py-10 text-center space-y-3">
+            <img
+              src="/chibis/AgnesDigitalChibi1.png"
+              alt="Agnes Digital"
+              className="w-28 h-auto mx-auto drop-shadow-lg"
+            />
+            <h3 className="text-base font-black text-white light:text-slate-900">
+              Not Enough Ranked Oshis Yet!
+            </h3>
+            <p className="text-xs text-slate-400 light:text-slate-600 max-w-sm mx-auto">
+              Add at least 10 Oshis with bio details to your Top 50 roster so Agnes Digital can
+              build a personalized trivia speedrun for you.
+            </p>
+          </div>
+        ) : !isFinished && currentQuestion ? (
             /* =============================================================== */
             /* ACTIVE QUESTION VIEW                                            */
             /* =============================================================== */
@@ -647,7 +644,7 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
             /* =============================================================== */
             <div data-testid="quiz-results-screen" className="space-y-5 animate-fadeIn">
               {/* Hero Verdict Banner with Agnes Digital Chibi */}
-              <div className="p-5 rounded-3xl bg-gradient-to-br from-pink-950/45 via-slate-900 to-indigo-950/45 border border-pink-500/30 flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
+              <div className="p-5 rounded-3xl bg-gradient-to-br from-pink-950/45 via-slate-900 to-indigo-950/45 light:from-pink-50 light:via-white light:to-indigo-50 border border-pink-500/30 light:border-pink-200 flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
                 <div className="shrink-0 flex flex-col items-center">
                   <img
                     src={verdict.chibiSrc}
@@ -664,7 +661,7 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                       {verdict.title}
                     </span>
                     {isNewPB && (
-                      <span className="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
+                      <span className="px-2.5 py-1 rounded-full bg-amber-400/20 light:bg-amber-100 border border-amber-300/60 light:border-amber-300 text-amber-200 light:text-amber-800 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                         <Trophy className="w-3 h-3" />
                         <span>New Personal Best!</span>
                       </span>
@@ -673,33 +670,33 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
 
                   <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-4">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">
+                      <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 light:text-slate-500 block">
                         Final Score
                       </span>
                       <span
                         data-testid="quiz-final-score"
-                        className="text-3xl font-black font-mono text-white"
+                        className="text-3xl font-black font-mono text-white light:text-slate-900"
                       >
                         {correctCount} / {questions.length}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">
+                      <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 light:text-slate-500 block">
                         Speedrun Time
                       </span>
                       <span
                         data-testid="quiz-final-time"
-                        className="text-3xl font-black font-mono text-cyan-300"
+                        className="text-3xl font-black font-mono text-cyan-300 light:text-cyan-700"
                       >
                         {formatStopwatchMs(elapsedMs)}
                       </span>
                     </div>
                     {personalBest && (
                       <div>
-                        <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">
+                        <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 light:text-slate-500 block">
                           Personal Best
                         </span>
-                        <span className="text-sm font-black font-mono text-amber-200">
+                        <span className="text-sm font-black font-mono text-amber-200 light:text-amber-700">
                           {personalBest.correctCount}/{questions.length} ·{' '}
                           {formatStopwatchMs(personalBest.elapsedMs)}
                         </span>
@@ -707,19 +704,21 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                     )}
                   </div>
 
-                  <p className="text-xs text-slate-200 italic leading-relaxed">{verdict.subtitle}</p>
+                  <p className="text-xs text-slate-200 light:text-slate-700 italic leading-relaxed">
+                    {verdict.subtitle}
+                  </p>
                 </div>
               </div>
 
               {/* Run & Lifetime Category Breakdown */}
-              <div className="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+              <div className="p-4 rounded-2xl bg-slate-900/75 light:bg-slate-50 border border-slate-800 light:border-slate-200 space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-black uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                    <Award className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="font-black uppercase tracking-wider text-slate-300 light:text-slate-700 flex items-center gap-1.5">
+                    <Award className="w-3.5 h-3.5 text-amber-400 light:text-amber-600" />
                     <span>Category Breakdown</span>
                   </span>
                   {bestStreak >= 2 && (
-                    <span className="text-[11px] font-mono font-bold text-amber-300">
+                    <span className="text-[11px] font-mono font-bold text-amber-300 light:text-amber-700">
                       Best Streak: {bestStreak} 🔥
                     </span>
                   )}
@@ -734,20 +733,20 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                     return (
                       <div
                         key={ans.questionId}
-                        className="px-3 py-2 rounded-xl bg-slate-950/75 border border-white/10 flex items-center justify-between gap-2 text-xs"
+                        className="px-3 py-2 rounded-xl bg-slate-950/75 light:bg-white border border-white/10 light:border-slate-200 flex items-center justify-between gap-2 text-xs"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           {ans.correct ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-400 light:text-emerald-600 shrink-0" />
                           ) : (
-                            <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                            <XCircle className="w-4 h-4 text-rose-400 light:text-rose-600 shrink-0" />
                           )}
-                          <span className="font-bold text-slate-200 truncate">
+                          <span className="font-bold text-slate-200 light:text-slate-800 truncate">
                             Q{idx + 1}: {meta.emoji} {meta.shortLabel}
                           </span>
                         </div>
                         {lifePct !== null && (
-                          <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                          <span className="text-[10px] font-mono text-slate-400 light:text-slate-500 shrink-0">
                             All-time {lifePct}%
                           </span>
                         )}
@@ -760,14 +759,14 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
               {/* Inline Post to Global Quiz Hall of Fame Card */}
               <form
                 onSubmit={handleSubmitLeaderboard}
-                className="p-4 rounded-2xl bg-slate-900/75 border border-cyan-500/30 space-y-3"
+                className="p-4 rounded-2xl bg-slate-900/75 light:bg-cyan-50/50 border border-cyan-500/30 light:border-cyan-200 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-cyan-300">
-                    <Trophy className="w-4 h-4 text-amber-400" />
+                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-cyan-300 light:text-cyan-800">
+                    <Trophy className="w-4 h-4 text-amber-400 light:text-amber-600" />
                     <span>Post to Global Quiz Hall of Fame</span>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-[10px] font-mono text-slate-400 light:text-slate-600">
                     Ranked by Score → Fastest Time
                   </span>
                 </div>
@@ -777,7 +776,7 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                   {topOshi && (
                     <div
                       title={`#1 Oshi Badge: ${getName(topOshi)}`}
-                      className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-amber-400/35 shrink-0"
+                      className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950 light:bg-white border border-amber-400/35 light:border-amber-300 shrink-0"
                     >
                       <div className="w-7 h-7 rounded-full overflow-hidden border border-amber-300/70 shrink-0">
                         <TraineePortrait
@@ -789,7 +788,7 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                           emojiClassName="text-sm"
                         />
                       </div>
-                      <span className="text-[11px] font-bold text-amber-200 truncate max-w-[110px]">
+                      <span className="text-[11px] font-bold text-amber-200 light:text-amber-800 truncate max-w-[110px]">
                         #1 {getName(topOshi)}
                       </span>
                     </div>
@@ -803,12 +802,13 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                     aria-label="Trainer Name for Quiz Hall of Fame"
                     placeholder={defaultTag}
                     disabled={submitState === 'submitting' || submitState === 'submitted'}
-                    className="flex-1 min-w-0 bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500"
+                    className="flex-1 min-w-0 bg-slate-950 light:bg-white border border-slate-700 light:border-slate-300 focus:border-cyan-400 focus:outline-none rounded-xl px-3 py-2 text-xs text-white light:text-slate-900 placeholder-slate-500 light:placeholder-slate-400"
                   />
 
                   <button
                     type="submit"
                     disabled={submitState === 'submitting' || submitState === 'submitted'}
+                    data-keep-white="true"
                     className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-55 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-all active:scale-95 shrink-0 cursor-pointer disabled:cursor-not-allowed"
                   >
                     <Send className="w-3.5 h-3.5" />
@@ -827,8 +827,8 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                     role="status"
                     className={`text-[11px] font-semibold px-3 py-2 rounded-xl border ${
                       submitState === 'submitted'
-                        ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
-                        : 'bg-amber-500/15 border-amber-400/35 text-amber-200'
+                        ? 'bg-emerald-500/15 light:bg-emerald-100 border-emerald-400/40 light:border-emerald-300 text-emerald-200 light:text-emerald-800'
+                        : 'bg-amber-500/15 light:bg-amber-100 border-amber-400/35 light:border-amber-300 text-amber-200 light:text-amber-800'
                     }`}
                   >
                     {submitMessage}
@@ -841,6 +841,7 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                 <button
                   type="button"
                   onClick={startFreshRun}
+                  data-keep-white="true"
                   className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-400 hover:to-amber-400 text-white text-xs font-black flex items-center justify-center gap-2 shadow-lg shadow-pink-500/25 transition-all active:scale-95 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -850,16 +851,15 @@ export const OshiQuizModal: React.FC<OshiQuizModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-slate-200 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] light:bg-slate-100 light:hover:bg-slate-200 border border-white/15 light:border-slate-200 text-slate-200 hover:text-white light:text-slate-700 light:hover:text-slate-900 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-pink-300" />
+                  <Sparkles className="w-3.5 h-3.5 text-pink-300 light:text-pink-600" />
                   <span>Done</span>
                 </button>
               </div>
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

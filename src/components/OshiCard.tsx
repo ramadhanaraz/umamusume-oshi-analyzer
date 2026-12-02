@@ -6,7 +6,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { Trash2, MoreVertical, Info } from 'lucide-react';
 import { Trainee, TerminologyMode, PortraitLookMode } from '../types/trainee';
 import { getRankPillStyle } from '../utils/gradeStyles';
-import { getTraineeCategory } from '../utils/traineeHelpers';
+import { getTraineeCategory, getExpectedReleaseLabel } from '../utils/traineeHelpers';
 import { TraineePortrait } from './common/TraineePortrait';
 import { AptitudeMatrix } from './AptitudeMatrix';
 
@@ -25,7 +25,7 @@ interface OshiCardProps {
   onMoveToRank?: (sourceRank: number, targetRank: number) => void;
 }
 
-export const OshiCard: React.FC<OshiCardProps> = ({
+const OshiCardComponent: React.FC<OshiCardProps> = ({
   rank,
   trainee,
   mode,
@@ -48,22 +48,24 @@ export const OshiCard: React.FC<OshiCardProps> = ({
     isDragging,
   } = useSortable({
     id: trainee.id,
-    disabled: isReadOnly,
+    disabled: isReadOnly || isOverlay,
     transition: {
       duration: 220,
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
     },
   });
 
-  const style: React.CSSProperties = {
-    transform: CSS.Transform.toString(transform),
-    transition: transition || 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-  };
+  // Never attach useSortable transform/transition styles when rendering inside <DragOverlay>
+  const sortableStyle: React.CSSProperties | undefined = isOverlay
+    ? undefined
+    : {
+        transform: CSS.Transform.toString(transform),
+        transition: transition || 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+      };
 
   const [isEditingRank, setIsEditingRank] = useState(false);
   const [inputRank, setInputRank] = useState<string>(rank.toString());
 
-  // Keep synced with live rank adjustments
   useEffect(() => {
     setInputRank(rank.toString());
   }, [rank]);
@@ -91,17 +93,17 @@ export const OshiCard: React.FC<OshiCardProps> = ({
   if (isCompact) {
     return (
       <div
-        ref={setNodeRef}
-        style={style}
-        {...(!isReadOnly ? attributes : {})}
-        {...(!isReadOnly ? listeners : {})}
-        className={`group flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl bg-[#0b101e]/80 light:bg-white border border-slate-800/80 light:border-slate-200/90 transition-colors select-none ${
+        ref={isOverlay ? undefined : setNodeRef}
+        style={sortableStyle}
+        {...(!isReadOnly && !isOverlay ? attributes : {})}
+        {...(!isReadOnly && !isOverlay ? listeners : {})}
+        className={`glass-card group flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl border transition-colors select-none ${
           isReadOnly
             ? 'cursor-default'
-            : 'cursor-grab active:cursor-grabbing hover:border-slate-700 light:hover:border-pink-300 hover:bg-[#0e1424] light:hover:bg-slate-50/80'
-        } ${isDragging ? 'opacity-30' : 'opacity-100'} ${
+            : 'cursor-grab active:cursor-grabbing hover:border-slate-600/80 light:hover:border-pink-300'
+        } ${isDragging && !isOverlay ? 'opacity-30' : 'opacity-100'} ${
           isOverlay
-            ? 'scale-[1.02] shadow-2xl ring-2 ring-pink-500 bg-[#0d1426] light:bg-white z-50'
+            ? 'shadow-2xl ring-2 ring-pink-500 bg-[#0d1426] light:bg-white'
             : ''
         }`}
       >
@@ -202,17 +204,17 @@ export const OshiCard: React.FC<OshiCardProps> = ({
   // ----------------------------------------------------
   return (
     <div
-      ref={setNodeRef}
-      style={style}
-      {...(!isReadOnly ? attributes : {})}
-      {...(!isReadOnly ? listeners : {})}
-      className={`group relative flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-3xl bg-[#0b101e]/90 light:bg-white border border-slate-800/90 light:border-slate-200/90 transition-colors select-none ${
+      ref={isOverlay ? undefined : setNodeRef}
+      style={sortableStyle}
+      {...(!isReadOnly && !isOverlay ? attributes : {})}
+      {...(!isReadOnly && !isOverlay ? listeners : {})}
+      className={`glass-card group relative flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-3xl border transition-colors select-none ${
         isReadOnly
           ? 'cursor-default'
-          : 'cursor-grab active:cursor-grabbing hover:border-slate-700 light:hover:border-pink-300 hover:bg-[#0e1424] light:hover:bg-slate-50/70'
-      } ${isDragging ? 'opacity-30' : 'opacity-100'} ${
+          : 'cursor-grab active:cursor-grabbing hover:border-slate-600/80 light:hover:border-pink-300'
+      } ${isDragging && !isOverlay ? 'opacity-30' : 'opacity-100'} ${
         isOverlay
-          ? 'scale-[1.02] shadow-2xl ring-2 ring-pink-500 bg-[#0d1426] light:bg-white z-50'
+          ? 'shadow-2xl ring-2 ring-pink-500 bg-[#0d1426] light:bg-white'
           : ''
       }`}
     >
@@ -291,7 +293,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
           />
         </button>
 
-        {/* Character Name & Non-Playable Badge (No redundant Turf/Dirt subline) */}
+        {/* Character Name & Non-Playable Badge (Upcoming shows Expected Release instead of 3-sizes) */}
         <div className="flex flex-col min-w-0 space-y-1">
           <div className="flex items-center gap-2 min-w-0">
             <h4 className="text-sm sm:text-base font-black text-white light:text-slate-900 truncate tracking-tight">
@@ -315,7 +317,7 @@ export const OshiCard: React.FC<OshiCardProps> = ({
           )}
 
           {isNonPlayable && (
-            <div className="flex items-center gap-1.5 text-[10px]">
+            <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
               <span
                 className={`px-2 py-0.5 rounded-md font-bold border ${
                   category === 'human'
@@ -327,9 +329,9 @@ export const OshiCard: React.FC<OshiCardProps> = ({
               >
                 {category === 'human' ? 'Staff / Human' : category === 'npc' ? 'Story NPC' : 'Upcoming Uma'}
               </span>
-              {category !== 'human' && trainee.bio?.measurements && (
-                <span className="font-mono text-pink-200/90 light:text-pink-700 hidden sm:inline">
-                  {trainee.bio.measurements}
+              {category === 'upcoming' && (
+                <span className="font-mono text-slate-300 light:text-slate-600 font-semibold">
+                  {getExpectedReleaseLabel(trainee)}
                 </span>
               )}
             </div>
@@ -402,3 +404,5 @@ export const OshiCard: React.FC<OshiCardProps> = ({
     </div>
   );
 };
+
+export const OshiCard = React.memo(OshiCardComponent);

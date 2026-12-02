@@ -449,7 +449,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           
           {/* Card 1: Phase 1 Quick Instinct Picks with Multi-Select Animation */}
-          <div className="p-6 rounded-3xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200/90 space-y-4 flex flex-col justify-between hover:border-slate-700 light:hover:border-pink-300 transition-colors shadow-lg light:shadow-sm">
+          <div className="glass-section p-6 rounded-3xl border space-y-4 flex flex-col justify-between hover:border-pink-500/40 light:hover:border-pink-300 transition-colors">
             <div className="space-y-3.5">
               {/* Header */}
               <div className="flex items-center gap-3">
@@ -508,7 +508,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
           </div>
 
           {/* Card 2: Phase 2 Group Showdowns with Gold/Silver Award Animation */}
-          <div className="p-6 rounded-3xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200/90 space-y-4 flex flex-col justify-between hover:border-slate-700 light:hover:border-indigo-300 transition-colors shadow-lg light:shadow-sm">
+          <div className="glass-section p-6 rounded-3xl border space-y-4 flex flex-col justify-between hover:border-indigo-500/40 light:hover:border-indigo-300 transition-colors">
             <div className="space-y-3.5">
               {/* Header */}
               <div className="flex items-center gap-3">
@@ -557,7 +557,7 @@ export const SorterIntro: React.FC<SorterIntroProps> = ({
           </div>
 
           {/* Card 3: Phase 3 Championship Duels with 1v1 Crown Animation */}
-          <div className="p-6 rounded-3xl bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200/90 space-y-4 flex flex-col justify-between hover:border-slate-700 light:hover:border-amber-300 transition-colors shadow-lg light:shadow-sm">
+          <div className="glass-section p-6 rounded-3xl border space-y-4 flex flex-col justify-between hover:border-amber-500/40 light:hover:border-amber-300 transition-colors">
             <div className="space-y-3.5">
               {/* Header */}
               <div className="flex items-center gap-3">

@@ -145,7 +145,7 @@ describe('Polish Pass & Feature B (Oshi Wrapped)', () => {
     expect(screen.getByText('Alive IRL')).toBeInTheDocument();
   });
 
-  it('renders always-visible TopFiveOshis aptitudes and opens OshiBioModal directly on card click', () => {
+  it('renders docked TopFiveOshis companion aptitude pods and opens OshiBioModal directly on card click', () => {
     const specialWeek = TRAINEES.find((t) => t.id === 'special-week')!;
     const slots = makeSlots(['special-week']);
     const onOpenBio = vi.fn();
@@ -161,10 +161,11 @@ describe('Polish Pass & Feature B (Oshi Wrapped)', () => {
       />
     );
 
-    // Aptitudes visible immediately in lower stat tray without hovering/clicking
-    expect(screen.getByText('Turf')).toBeInTheDocument();
-    expect(screen.getByText('Front')).toBeInTheDocument();
-    expect(screen.getByText('Sprint')).toBeInTheDocument();
+    // Aptitudes visible immediately in docked external companion pod beneath pure portrait card
+    const pod = screen.getByTestId('top5-companion-pod-1');
+    expect(pod).toHaveTextContent('Turf');
+    expect(pod).toHaveTextContent('SP');
+    expect(pod).toHaveTextContent('FR');
     // Clicking the filled card directly opens OshiBioModal
     fireEvent.click(screen.getByRole('button', { name: /View Special Week bio and profile/i }));
     expect(onOpenBio).toHaveBeenCalledWith(specialWeek);

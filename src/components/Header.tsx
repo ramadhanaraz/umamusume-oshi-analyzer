@@ -56,7 +56,10 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'roster', label: `My Top 50 Oshis (${activeCount})`, icon: ListOrdered },
     { id: 'database', label: totalCount > 0 ? `Uma Database (${totalCount})` : 'Uma Database', icon: Database },
     ...(!isReadOnly
-      ? [{ id: 'sorter' as TabType, label: '🏆 Oshi Sorter', icon: Swords }]
+      ? [
+          { id: 'sorter' as TabType, label: '🏆 Oshi Sorter', icon: Swords },
+          { id: 'presets' as TabType, label: '✨ Starter Rosters', icon: Sparkles },
+        ]
       : []),
   ];
 
@@ -69,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#070b16]/90 light:bg-white/92 backdrop-blur-xl border-b border-slate-800/80 light:border-slate-200/95 shadow-lg light:shadow-sm">
+    <header className="sticky top-0 z-40 w-full bg-[#070b16]/85 light:bg-white/86 backdrop-blur-xl border-b border-slate-800/80 light:border-slate-200/95 shadow-lg light:shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-3 space-y-3">
         {/* Top Branding & Action Row */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -98,66 +101,90 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Global Race | Casual Portrait Toggle */}
             {setPortraitLook && (
               <div
-                className="inline-flex items-center bg-slate-900 light:bg-slate-100 border border-slate-800 light:border-slate-200 rounded-xl p-1 text-xs shrink-0 whitespace-nowrap"
+                className="inline-flex items-center bg-slate-900/90 light:bg-slate-100 border border-slate-800 light:border-slate-200 rounded-xl p-1 text-xs shrink-0 whitespace-nowrap"
                 role="group"
                 aria-label="Global portrait look mode"
               >
-                <button
-                  type="button"
-                  onClick={() => setPortraitLook('race')}
-                  className={`px-2 py-1 rounded-lg font-bold text-[11px] transition-all whitespace-nowrap cursor-pointer ${
-                    portraitLook === 'race'
-                      ? 'bg-pink-600 text-white shadow-sm'
-                      : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
-                  }`}
-                >
-                  🏁 Race
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPortraitLook('casual')}
-                  className={`px-2 py-1 rounded-lg font-bold text-[11px] transition-all whitespace-nowrap cursor-pointer ${
-                    portraitLook === 'casual'
-                      ? 'bg-cyan-600 text-white shadow-sm'
-                      : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
-                  }`}
-                >
-                  👕 Casual
-                </button>
+                {(
+                  [
+                    {
+                      id: 'race' as PortraitLookMode,
+                      label: '🏁 Race',
+                      activeBg: 'bg-pink-600 shadow-pink-600/25',
+                    },
+                    {
+                      id: 'casual' as PortraitLookMode,
+                      label: '👕 Casual',
+                      activeBg: 'bg-cyan-600 shadow-cyan-600/25',
+                    },
+                  ] as const
+                ).map((opt) => {
+                  const active = portraitLook === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setPortraitLook(opt.id)}
+                      data-keep-white={active ? 'true' : undefined}
+                      className={`relative px-2 py-1 rounded-lg font-bold text-[11px] transition-colors whitespace-nowrap cursor-pointer ${
+                        active
+                          ? 'text-white'
+                          : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="headerPortraitLookPill"
+                          transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                          className={`absolute inset-0 rounded-lg shadow-sm ${opt.activeBg}`}
+                        />
+                      )}
+                      <span className="relative z-10">{opt.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             )}
 
             {/* Terminology Toggle */}
             <div
-              className="flex items-center bg-slate-900 light:bg-slate-100 border border-slate-800 light:border-slate-200 rounded-xl p-1 text-xs shrink-0 whitespace-nowrap"
+              className="flex items-center bg-slate-900/90 light:bg-slate-100 border border-slate-800 light:border-slate-200 rounded-xl p-1 text-xs shrink-0 whitespace-nowrap"
               role="group"
               aria-label="Terminology mode"
             >
               <span className="px-1.5 text-slate-400 light:text-slate-500 text-[11px] hidden sm:flex items-center gap-1 font-medium whitespace-nowrap">
                 <Globe className="w-3 h-3 shrink-0" />
               </span>
-              <button
-                type="button"
-                onClick={() => setMode('global')}
-                className={`px-2 py-1 rounded-lg font-bold text-[11px] transition-all whitespace-nowrap cursor-pointer ${
-                  mode === 'global'
-                    ? 'bg-pink-600 text-white shadow-sm'
-                    : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
-                }`}
-              >
-                Global
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode('jp')}
-                className={`px-2 py-1 rounded-lg font-bold text-[11px] transition-all whitespace-nowrap cursor-pointer ${
-                  mode === 'jp'
-                    ? 'bg-pink-600 text-white shadow-sm'
-                    : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
-                }`}
-              >
-                JP
-              </button>
+              {(
+                [
+                  { id: 'global' as const, label: 'Global' },
+                  { id: 'jp' as const, label: 'JP' },
+                ] as const
+              ).map((opt) => {
+                const active = mode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setMode(opt.id)}
+                    data-keep-white={active ? 'true' : undefined}
+                    className={`relative px-2 py-1 rounded-lg font-bold text-[11px] transition-colors whitespace-nowrap cursor-pointer ${
+                      active
+                        ? 'text-white'
+                        : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="headerTerminologyPill"
+                        transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                        className="absolute inset-0 rounded-lg bg-pink-600 shadow-sm shadow-pink-600/25"
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Dark / Light Mode Toggle */}

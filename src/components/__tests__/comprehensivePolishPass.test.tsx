@@ -18,6 +18,14 @@ import { HeroArchetype } from '../HeroArchetype';
 import { SettingsBar } from '../SettingsBar';
 import { SettingsModal } from '../modals/SettingsModal';
 import { SorterView, SORTER_STORAGE_KEY } from '../views/SorterView';
+import { DatabaseView } from '../views/DatabaseView';
+import { TopFiveOshis } from '../TopFiveOshis';
+import { ConfirmModal } from '../modals/ConfirmModal';
+import { OshiBioModal } from '../modals/OshiBioModal';
+import { CardActionModal } from '../modals/CardActionModal';
+import { TraineeModal } from '../modals/TraineeModal';
+import { ExportCardModal } from '../modals/ExportCardModal';
+import { PresetsView } from '../views/PresetsView';
 
 function makeSlots(ids: string[]): OshiSlot[] {
   const byId = new Map(TRAINEES.map((t) => [t.id, t]));
@@ -198,12 +206,13 @@ describe('Comprehensive 9-Part Polish & Standardization Pass', () => {
       />
     );
 
-    // Share & Export removed from primary pill-rail
+    // Share & Export removed from primary pill-rail; dedicated Starter Rosters tab restored next to Oshi Sorter
     expect(screen.queryByRole('button', { name: /Share & Export/i })).toBeNull();
     expect(screen.getByRole('button', { name: /Dashboard & Profile/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /My Top 50 Oshis/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Uma Database/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Oshi Sorter/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Starter Rosters/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Open Settings & Roster Tools/i }));
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
@@ -259,15 +268,15 @@ describe('Comprehensive 9-Part Polish & Standardization Pass', () => {
     expect(screen.queryByRole('button', { name: /Oshi Knowledge Quiz/i })).toBeNull();
   });
 
-  it('Part 5, 6 & 7: SettingsModal exposes both tabs normally, hides Starter Rosters in Read-Only mode, and delegates batch Undo snapshots', () => {
+  it('Part 5, 6, 7 & 9: SettingsModal exposes Scoring (single-line 4× → 2.5× → 1.5× → 1×) & Text Import/Backup, hides Text Import in Read-Only, and Starter Rosters preset tab delegates Undo', () => {
     const slots = makeSlots(['special-week', 'gold-ship']);
     const onTriggerUndo = vi.fn();
     const onApplySlots = vi.fn();
 
-    const { rerender } = render(
+    const { rerender, unmount } = render(
       <SettingsModal
         isOpen
-        activeTab="roster-tools"
+        activeTab="scoring"
         onChangeTab={vi.fn()}
         onClose={vi.fn()}
         isReadOnly={false}
@@ -293,15 +302,11 @@ describe('Comprehensive 9-Part Polish & Standardization Pass', () => {
     );
 
     expect(screen.getByRole('tab', { name: /Scoring & Formula Engine/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Starter Rosters, Text Import & Backup/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Text Import & Backup/i })).toBeInTheDocument();
+    // Single-line compact rank multiplier header
+    expect(screen.getByText('4× → 2.5× → 1.5× → 1×')).toBeInTheDocument();
 
-    // Applying a preset triggers the global Undo snapshot callback
-    fireEvent.click(screen.getByRole('button', { name: /Off-Campus & Independent Aces/i }));
-    expect(onApplySlots).toHaveBeenCalledTimes(1);
-    expect(onTriggerUndo).toHaveBeenCalledTimes(1);
-    expect(onTriggerUndo.mock.calls[0][1][0].trainee?.id).toBe('special-week');
-
-    // Read-Only mode hides Starter Rosters tab and shows sandboxed Scoring Engine only
+    // Read-Only mode hides Text Import & Backup tab and shows sandboxed Scoring Engine only
     rerender(
       <SettingsModal
         isOpen
@@ -331,7 +336,260 @@ describe('Comprehensive 9-Part Polish & Standardization Pass', () => {
     );
 
     expect(screen.getByRole('tab', { name: /Scoring & Formula Engine/i })).toBeInTheDocument();
-    expect(screen.queryByRole('tab', { name: /Starter Rosters, Text Import & Backup/i })).toBeNull();
+    expect(screen.queryByRole('tab', { name: /Text Import & Backup/i })).toBeNull();
     expect(screen.getByText(/Sandboxed Preview Engine/i)).toBeInTheDocument();
+    unmount();
+
+    // Dedicated Starter Rosters tab renders presets-only and triggers global Undo snapshot callback
+    render(
+      <PresetsView
+        trainees={TRAINEES}
+        slots={slots}
+        mode="global"
+        section="presets-only"
+        onApplySlots={onApplySlots}
+        onOpenExportCard={vi.fn()}
+        onShare={vi.fn()}
+        onExportCSV={vi.fn()}
+        copied={false}
+        onTriggerUndo={onTriggerUndo}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Off-Campus & Independent Aces/i }));
+    expect(onApplySlots).toHaveBeenCalledTimes(1);
+    expect(onTriggerUndo).toHaveBeenCalledTimes(1);
+    expect(onTriggerUndo.mock.calls[0][1][0].trainee?.id).toBe('special-week');
+    expect(screen.queryByLabelText(/Paste trainee names list/i)).toBeNull();
+  });
+
+  it('11-Part Pass (Parts 1 & 3): ConfirmModal portals to document.body at z-[100] and repeated modal open/close toggles throw zero Hook errors (#310/#300)', () => {
+    const specialWeek = TRAINEES.find((t) => t.id === 'special-week')!;
+    const slots = makeSlots(['special-week', 'gold-ship']);
+    const analysis = calculateAnalysis(slots, 'global', 'tiered', 'aOnly', 50, 'equalized', TRAINEES);
+
+    // ConfirmModal portals to document.body at z-[100]
+    const confirmWrap = document.createElement('div');
+    document.body.appendChild(confirmWrap);
+    const { rerender: rerenderConfirm, unmount: unmountConfirm } = render(
+      <ConfirmModal
+        isOpen={false}
+        title="Confirm Portal Test"
+        description="Checks body portal."
+        onConfirm={vi.fn()}
+        onClose={vi.fn()}
+      />,
+      { container: confirmWrap }
+    );
+    rerenderConfirm(
+      <ConfirmModal
+        isOpen={true}
+        title="Confirm Portal Test"
+        description="Checks body portal."
+        onConfirm={vi.fn()}
+        onClose={vi.fn()}
+      />
+    );
+    const dialog = screen.getByRole('alertdialog');
+    expect(confirmWrap.contains(dialog)).toBe(false);
+    expect(document.body.contains(dialog)).toBe(true);
+    expect(dialog.className).toContain('z-[100]');
+    rerenderConfirm(
+      <ConfirmModal
+        isOpen={false}
+        title="Confirm Portal Test"
+        description="Checks body portal."
+        onConfirm={vi.fn()}
+        onClose={vi.fn()}
+      />
+    );
+    unmountConfirm();
+    confirmWrap.remove();
+
+    // Repeated open -> close -> open toggling across OshiBioModal, TraineeModal, CardActionModal, ExportCardModal
+    const bioRender = render(
+      <OshiBioModal trainee={null} allTrainees={TRAINEES} onClose={vi.fn()} />
+    );
+    expect(() => {
+      bioRender.rerender(<OshiBioModal trainee={specialWeek} allTrainees={TRAINEES} onClose={vi.fn()} />);
+      bioRender.rerender(<OshiBioModal trainee={null} allTrainees={TRAINEES} onClose={vi.fn()} />);
+      bioRender.rerender(<OshiBioModal trainee={specialWeek} allTrainees={TRAINEES} onClose={vi.fn()} />);
+    }).not.toThrow();
+    bioRender.unmount();
+
+    const traineeRender = render(
+      <TraineeModal
+        isOpen={false}
+        rank={null}
+        trainees={TRAINEES.slice(0, 10)}
+        activeTraineeRanks={{}}
+        onSelect={vi.fn()}
+        onClose={vi.fn()}
+      />
+    );
+    expect(() => {
+      traineeRender.rerender(
+        <TraineeModal
+          isOpen={true}
+          rank={1}
+          trainees={TRAINEES.slice(0, 10)}
+          activeTraineeRanks={{}}
+          onSelect={vi.fn()}
+          onClose={vi.fn()}
+        />
+      );
+      traineeRender.rerender(
+        <TraineeModal
+          isOpen={false}
+          rank={null}
+          trainees={TRAINEES.slice(0, 10)}
+          activeTraineeRanks={{}}
+          onSelect={vi.fn()}
+          onClose={vi.fn()}
+        />
+      );
+    }).not.toThrow();
+    traineeRender.unmount();
+
+    const actionRender = render(
+      <CardActionModal
+        isOpen={false}
+        rank={1}
+        trainee={specialWeek}
+        totalCount={2}
+        onChangeTrainee={vi.fn()}
+        onMoveToRank={vi.fn()}
+        onRemove={vi.fn()}
+        onClose={vi.fn()}
+      />
+    );
+    expect(() => {
+      actionRender.rerender(
+        <CardActionModal
+          isOpen={true}
+          rank={1}
+          trainee={specialWeek}
+          totalCount={2}
+          onChangeTrainee={vi.fn()}
+          onMoveToRank={vi.fn()}
+          onRemove={vi.fn()}
+          onClose={vi.fn()}
+        />
+      );
+      actionRender.rerender(
+        <CardActionModal
+          isOpen={false}
+          rank={1}
+          trainee={specialWeek}
+          totalCount={2}
+          onChangeTrainee={vi.fn()}
+          onMoveToRank={vi.fn()}
+          onRemove={vi.fn()}
+          onClose={vi.fn()}
+        />
+      );
+    }).not.toThrow();
+    actionRender.unmount();
+
+    const exportRender = render(
+      <ExportCardModal
+        isOpen={false}
+        onClose={vi.fn()}
+        slots={slots}
+        trainees={TRAINEES}
+        archetype={analysis.archetype}
+        stylePct={analysis.displayStylePct}
+        distPct={analysis.displayDistPct}
+        mode="global"
+      />
+    );
+    expect(() => {
+      exportRender.rerender(
+        <ExportCardModal
+          isOpen={true}
+          onClose={vi.fn()}
+          slots={slots}
+          trainees={TRAINEES}
+          archetype={analysis.archetype}
+          stylePct={analysis.displayStylePct}
+          distPct={analysis.displayDistPct}
+          mode="global"
+        />
+      );
+      exportRender.rerender(
+        <ExportCardModal
+          isOpen={false}
+          onClose={vi.fn()}
+          slots={slots}
+          trainees={TRAINEES}
+          archetype={analysis.archetype}
+          stylePct={analysis.displayStylePct}
+          distPct={analysis.displayDistPct}
+          mode="global"
+        />
+      );
+    }).not.toThrow();
+    exportRender.unmount();
+  });
+
+  it('11-Part Pass (Parts 4, 6, 7 & 8): DatabaseView renders 24 cards initially with A-aptitude pills, and Upcoming Umas show Expected Release instead of 3-sizes across cards', () => {
+    const upcomingUma = TRAINEES.find((t) => t.category === 'upcoming')!;
+    expect(upcomingUma).toBeDefined();
+
+    // Progressive rendering: initial 24 cards out of full catalog
+    const { unmount } = render(
+      <DatabaseView
+        trainees={TRAINEES}
+        activeTraineeIds={[]}
+        onAddTrainee={vi.fn()}
+        mode="global"
+      />
+    );
+    const renderedCards = screen.getAllByTestId(/^db-card-/);
+    expect(renderedCards).toHaveLength(24);
+    expect(screen.getByRole('button', { name: /Load More Trainees/i })).toBeInTheDocument();
+
+    // A-Aptitude Summary Header on playable cards (Special Week has Turf, MD, LG, PC, LS)
+    const swCard = screen.getByTestId('db-card-special-week');
+    expect(swCard).toHaveTextContent('Turf');
+    expect(swCard).toHaveTextContent('MD');
+    expect(swCard).toHaveTextContent('LG');
+    expect(swCard).toHaveTextContent('PC');
+    expect(swCard).toHaveTextContent('LS');
+
+    // Switch DatabaseView to Upcoming pool and confirm Expected Release replaces 3-sizes
+    fireEvent.click(screen.getByRole('button', { name: /Upcoming/i }));
+    const upCard = screen.getByTestId(`db-card-${upcomingUma.id}`);
+    expect(upCard).toHaveTextContent(/Expected Release:/i);
+    if (upcomingUma.bio?.measurements) {
+      expect(upCard).not.toHaveTextContent(upcomingUma.bio.measurements);
+    }
+    unmount();
+
+    // OshiCard for Upcoming Uma shows Expected Release and hides 3-sizes
+    const oshiRender = render(
+      <OshiCard rank={1} trainee={upcomingUma} mode="global" totalCount={5} />
+    );
+    expect(screen.getByText(/Expected Release:/i)).toBeInTheDocument();
+    if (upcomingUma.bio?.measurements) {
+      expect(screen.queryByText(upcomingUma.bio.measurements)).toBeNull();
+    }
+    oshiRender.unmount();
+
+    // TopFiveOshis companion pod for Upcoming Uma shows Expected Release and hides 3-sizes
+    render(
+      <TopFiveOshis
+        slots={makeSlots([upcomingUma.id])}
+        mode="global"
+        onSelectSlot={vi.fn()}
+        onOpenActionMenu={vi.fn()}
+        onOpenBio={vi.fn()}
+        onManageTop50={vi.fn()}
+      />
+    );
+    const pod = screen.getByTestId('top5-companion-pod-1');
+    expect(pod).toHaveTextContent(/Expected Release:/i);
+    if (upcomingUma.bio?.measurements) {
+      expect(pod).not.toHaveTextContent(upcomingUma.bio.measurements);
+    }
   });
 });

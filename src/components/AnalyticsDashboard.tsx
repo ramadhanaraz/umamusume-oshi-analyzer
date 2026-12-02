@@ -86,19 +86,19 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch animate-fadeIn">
       
       {/* 1. Running Style Distribution Card */}
-      <div className="bg-[#0b101e]/90 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden flex flex-col justify-between">
+      <div className="glass-section border rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between">
         
         {/* Card Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-3.5 mb-4">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 light:border-slate-200 pb-3.5 mb-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-inner shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-cyan-500/15 light:bg-cyan-100 border border-cyan-500/30 light:border-cyan-200 flex items-center justify-center text-cyan-400 light:text-cyan-700 shadow-inner shrink-0">
               <Flame className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
+              <h3 className="text-sm sm:text-base font-bold text-white light:text-slate-900 tracking-tight">
                 Running Style Share
               </h3>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-slate-400 light:text-slate-600 truncate">
                 {isEqualized
                   ? `Roster-equalized lift across Top ${scope || 50}`
                   : `Raw weighted affinity across Top ${scope || 50}`}
@@ -108,11 +108,11 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
 
           <div className="flex items-center gap-1.5 shrink-0">
             {isEqualized && (
-              <span className="px-2 py-1 rounded-lg bg-teal-500/15 border border-teal-500/30 text-teal-300 text-[10px] font-mono font-bold">
+              <span className="px-2 py-1 rounded-lg bg-teal-500/15 light:bg-teal-100 border border-teal-500/30 light:border-teal-200 text-teal-300 light:text-teal-800 text-[10px] font-mono font-bold">
                 Equalized
               </span>
             )}
-            <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-mono font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 light:bg-cyan-50 border border-cyan-500/20 light:border-cyan-200 text-cyan-400 light:text-cyan-800 text-[10px] font-mono font-bold">
               Top {scope || 50}
             </span>
           </div>
@@ -136,17 +136,19 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
             return (
               <div
                 key={key}
-                className={`px-3.5 py-2.5 rounded-2xl border transition-all ${
+                className={`glass-card px-3.5 py-2.5 rounded-2xl border transition-all ${
                   isDominant
-                    ? 'bg-slate-900/95 border-slate-700/80 shadow-md ring-1 ring-cyan-500/10'
-                    : 'bg-slate-900/60 border-slate-800/80'
+                    ? 'border-cyan-500/35 light:border-cyan-300 shadow-md light:shadow-sm ring-1 ring-cyan-500/15'
+                    : 'border-white/[0.07] light:border-slate-200/80'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
                       className={`text-xs font-semibold truncate ${
-                        isDominant ? 'text-cyan-300 font-bold' : 'text-slate-300'
+                        isDominant
+                          ? 'text-cyan-300 light:text-cyan-700 font-bold'
+                          : 'text-slate-300 light:text-slate-700'
                       }`}
                     >
                       {label}
@@ -161,7 +163,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                     )}
                   </div>
                   <div className="flex items-center gap-1.5 font-mono shrink-0">
-                    <span className="text-xs font-black text-white">{pct}%</span>
+                    <span className="text-xs font-black text-white light:text-slate-900">{pct}%</span>
                     <span className="text-[11px] text-slate-500">({pts.toFixed(1)} pts)</span>
                   </div>
                 </div>
@@ -183,19 +185,19 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
         </div>
 
         {/* Bottom Style Insight */}
-        <div className="min-h-[50px] bg-slate-950/60 border border-slate-800/80 rounded-2xl px-4 py-2.5 flex items-center gap-3 text-xs">
-          <Sparkles className={`w-4 h-4 shrink-0 ${hasTrainees ? 'text-amber-400' : 'text-slate-500'}`} />
+        <div className="min-h-[50px] bg-slate-950/60 light:bg-[#eef2f7] border border-slate-800/80 light:border-slate-200 rounded-2xl px-4 py-2.5 flex items-center gap-3 text-xs">
+          <Sparkles className={`w-4 h-4 shrink-0 ${hasTrainees ? 'text-amber-400 light:text-amber-600' : 'text-slate-500'}`} />
           {hasTrainees && dominantStyleKey ? (
-            <span className="text-slate-300 text-[11px] leading-snug">
-              <strong className="text-amber-300">Insight:</strong>{' '}
+            <span className="text-slate-300 light:text-slate-700 text-[11px] leading-snug">
+              <strong className="text-amber-300 light:text-amber-700">Insight:</strong>{' '}
               {dict.style[dominantStyleKey as keyof typeof dict.style]} leads your{' '}
               {isEqualized ? 'roster-equalized' : 'weighted'} Top {scope} profile (
               {displayStylePct[dominantStyleKey as keyof typeof displayStylePct]}% •{' '}
               {(styleLift[dominantStyleKey as keyof typeof styleLift] || 0).toFixed(1)}× roster avg).
             </span>
           ) : (
-            <span className="text-slate-400 text-[11px] leading-snug">
-              <strong className="text-slate-300">Insight:</strong>{' '}
+            <span className="text-slate-400 light:text-slate-600 text-[11px] leading-snug">
+              <strong className="text-slate-300 light:text-slate-800">Insight:</strong>{' '}
               Assign playable trainees to your Top 50 list to calculate your running style profile.
             </span>
           )}
@@ -204,19 +206,19 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
       </div>
 
       {/* 2. Distance & Surface Distribution Card */}
-      <div className="bg-[#0b101e]/90 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden flex flex-col justify-between">
+      <div className="glass-section border rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between">
         
         {/* Card Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-3.5 mb-4">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 light:border-slate-200 pb-3.5 mb-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shadow-inner shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-rose-500/15 light:bg-rose-100 border border-rose-500/30 light:border-rose-200 flex items-center justify-center text-rose-400 light:text-rose-600 shadow-inner shrink-0">
               <Compass className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
+              <h3 className="text-sm sm:text-base font-bold text-white light:text-slate-900 tracking-tight">
                 Distance &amp; Track Affinity
               </h3>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-slate-400 light:text-slate-600 truncate">
                 {isEqualized
                   ? `Roster-equalized track bias across Top ${scope || 50}`
                   : `Track range & surface affinity across Top ${scope || 50}`}
@@ -226,11 +228,11 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
 
           <div className="flex items-center gap-1.5 shrink-0">
             {isEqualized && (
-              <span className="px-2 py-1 rounded-lg bg-teal-500/15 border border-teal-500/30 text-teal-300 text-[10px] font-mono font-bold">
+              <span className="px-2 py-1 rounded-lg bg-teal-500/15 light:bg-teal-100 border border-teal-500/30 light:border-teal-200 text-teal-300 light:text-teal-800 text-[10px] font-mono font-bold">
                 Equalized
               </span>
             )}
-            <span className="px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 text-[10px] font-mono font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-rose-500/10 light:bg-rose-50 border border-rose-500/20 light:border-rose-200 text-rose-400 light:text-rose-700 text-[10px] font-mono font-bold">
               Top {scope || 50}
             </span>
           </div>
@@ -241,8 +243,8 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
           
           {/* Section A: Distance Affinity */}
           <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-300">
-              <Route className="w-3.5 h-3.5 text-rose-400" />
+            <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-300 light:text-slate-700">
+              <Route className="w-3.5 h-3.5 text-rose-400 light:text-rose-600" />
               <span>Distance Range</span>
             </div>
 
@@ -263,21 +265,23 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                 return (
                   <div
                     key={key}
-                    className={`p-2.5 rounded-2xl border transition-all flex flex-col justify-between space-y-1.5 ${
+                    className={`glass-card p-2.5 rounded-2xl border transition-all flex flex-col justify-between space-y-1.5 ${
                       isDominant
-                        ? 'bg-slate-900/95 border-slate-700/80 shadow-md ring-1 ring-rose-500/10'
-                        : 'bg-slate-900/60 border-slate-800/80'
+                        ? 'border-rose-500/35 light:border-rose-300 shadow-md light:shadow-sm ring-1 ring-rose-500/15'
+                        : 'border-white/[0.07] light:border-slate-200/80'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1 text-xs">
                       <span
                         className={`text-[11px] truncate font-semibold ${
-                          isDominant ? 'text-rose-300 font-bold' : 'text-slate-300'
+                          isDominant
+                            ? 'text-rose-300 light:text-rose-700 font-bold'
+                            : 'text-slate-300 light:text-slate-700'
                         }`}
                       >
                         {label}
                       </span>
-                      <span className="font-mono font-black text-xs text-white shrink-0">{pct}%</span>
+                      <span className="font-mono font-black text-xs text-white light:text-slate-900 shrink-0">{pct}%</span>
                     </div>
 
                     {/* Progress Track */}
@@ -314,13 +318,13 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
           </div>
 
           {/* Section B: Surface Affinity */}
-          <div className="space-y-1.5 pt-1.5 border-t border-slate-800/60">
-            <div className="flex items-center justify-between text-[11px] font-bold text-slate-300">
+          <div className="space-y-1.5 pt-1.5 border-t border-slate-800/60 light:border-slate-200">
+            <div className="flex items-center justify-between text-[11px] font-bold text-slate-300 light:text-slate-700">
               <div className="flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-emerald-400" />
+                <Layers className="w-3.5 h-3.5 text-emerald-400 light:text-emerald-600" />
                 <span>Track Surface</span>
               </div>
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-[10px] font-mono text-slate-400 light:text-slate-600">
                 Turf {turfCount} / Dirt {dirtCount} Viable
               </span>
             </div>
@@ -332,14 +336,14 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                     key: 'turf' as const,
                     emoji: '🌿',
                     label: dict.surface.turf,
-                    labelColor: 'text-emerald-300',
+                    labelColor: 'text-emerald-300 light:text-emerald-700',
                     barColor: 'from-emerald-500 to-teal-400 shadow-emerald-500/20',
                   },
                   {
                     key: 'dirt' as const,
                     emoji: '🏜️',
                     label: dict.surface.dirt,
-                    labelColor: 'text-amber-300',
+                    labelColor: 'text-amber-300 light:text-amber-700',
                     barColor: 'from-amber-500 to-yellow-500 shadow-amber-500/20',
                   },
                 ]
@@ -357,13 +361,13 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
                 return (
                   <div
                     key={surf.key}
-                    className="p-2.5 rounded-2xl bg-slate-900/70 border border-slate-800/80 flex flex-col justify-between space-y-1.5"
+                    className="glass-card p-2.5 rounded-2xl border flex flex-col justify-between space-y-1.5"
                   >
                     <div className="flex items-center justify-between text-xs">
                       <span className={`text-[11px] font-bold ${surf.labelColor} flex items-center gap-1`}>
                         {surf.emoji} {surf.label}
                       </span>
-                      <span className="font-mono font-black text-xs text-white">{pct}%</span>
+                      <span className="font-mono font-black text-xs text-white light:text-slate-900">{pct}%</span>
                     </div>
 
                     <div className="w-full h-2 rounded-full bg-slate-950 light:bg-slate-200 border border-slate-800/80 light:border-slate-300/60 overflow-hidden">
@@ -397,20 +401,20 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ mode, an
         </div>
 
         {/* Bottom Distance & Surface Insight */}
-        <div className="min-h-[50px] bg-slate-950/60 border border-slate-800/80 rounded-2xl px-4 py-2.5 flex items-center gap-3 text-xs">
-          <Sparkles className={`w-4 h-4 shrink-0 ${hasTrainees ? 'text-rose-400' : 'text-slate-500'}`} />
+        <div className="min-h-[50px] bg-slate-950/60 light:bg-[#eef2f7] border border-slate-800/80 light:border-slate-200 rounded-2xl px-4 py-2.5 flex items-center gap-3 text-xs">
+          <Sparkles className={`w-4 h-4 shrink-0 ${hasTrainees ? 'text-rose-400 light:text-rose-600' : 'text-slate-500'}`} />
           {hasTrainees && dominantDistName ? (
-            <span className="text-slate-300 text-[11px] leading-snug">
-              <strong className="text-rose-300">Distance Specialty:</strong>{' '}
+            <span className="text-slate-300 light:text-slate-700 text-[11px] leading-snug">
+              <strong className="text-rose-300 light:text-rose-700">Distance Specialty:</strong>{' '}
               Peak {isEqualized ? 'equalized ' : ''}focus in{' '}
-              <strong className="text-white">{dominantDistName}</strong> races with{' '}
-              <strong className="text-emerald-300">{turfCount} Turf</strong> &amp;{' '}
-              <strong className="text-amber-300">{dirtCount} Dirt</strong> runners (baseline:{' '}
+              <strong className="text-white light:text-slate-900">{dominantDistName}</strong> races with{' '}
+              <strong className="text-emerald-300 light:text-emerald-700">{turfCount} Turf</strong> &amp;{' '}
+              <strong className="text-amber-300 light:text-amber-700">{dirtCount} Dirt</strong> runners (baseline:{' '}
               {baseline.playableCount} playable Umas).
             </span>
           ) : (
-            <span className="text-slate-400 text-[11px] leading-snug">
-              <strong className="text-slate-300">Distance Specialty:</strong>{' '}
+            <span className="text-slate-400 light:text-slate-600 text-[11px] leading-snug">
+              <strong className="text-slate-300 light:text-slate-800">Distance Specialty:</strong>{' '}
               Assign playable trainees to analyze your roster’s distance and track surface affinity.
             </span>
           )}

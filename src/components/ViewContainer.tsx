@@ -215,13 +215,14 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
           />
         )}
 
-        {/* 5. Presets Fallback View (kept for safety if navigated programmatically) */}
-        {activeTab === 'presets' && (
+        {/* 5. Dedicated Starter Rosters Tab (Curated & Dynamic Preset Packs) */}
+        {activeTab === 'presets' && !isSharedPreview && (
           <PresetsView
             trainees={trainees}
             slots={slots}
             mode={mode}
             portraitLook={portraitLook}
+            section="presets-only"
             onApplySlots={onApplySlots}
             onLoadPreset={onLoadPreset}
             onOpenExportCard={onOpenExportCard}

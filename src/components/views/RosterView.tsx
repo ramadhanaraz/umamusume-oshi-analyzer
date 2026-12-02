@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
+import { motion } from 'framer-motion';
 import { Trainee, TerminologyMode, PortraitLookMode, TERMINOLOGY } from '../../types/trainee';
 import { OshiCard } from '../OshiCard';
 import {
@@ -127,7 +129,7 @@ const TIERS: TierDefinition[] = [
     multiplier: '1.0× Multiplier',
     badgeEmoji: '✨',
     accentBorder: 'border-slate-700/60',
-    headerBg: 'bg-gradient-to-r from-slate-800/40 via-slate-900/30 to-transparent',
+    headerBg: 'bg-gradient-to-r from-slate-800/40 via-slate-900/30 to-transparent light:from-slate-100/90 light:via-slate-50/60 light:to-transparent',
     textColor: 'text-slate-300',
     pillBg: 'bg-slate-800 text-slate-300 border-slate-700',
   },
@@ -160,6 +162,29 @@ export const RosterView: React.FC<RosterViewProps> = ({
     activeTrainees.map((s) => s.trainee)
   );
   const [activeDragId, setActiveDragId] = useState<string | null>(null);
+  const [activeDragWidth, setActiveDragWidth] = useState<number | null>(null);
+  const [isFullyMounted, setIsFullyMounted] = useState<boolean>(
+    () => activeTrainees.length <= 20
+  );
+  const [isClient, setIsClient] = useState(
+    () => typeof document !== 'undefined' && process.env.NODE_ENV === 'test'
+  );
+
+  useEffect(() => {
+    setIsClient(true);
+    if (activeTrainees.length <= 20) {
+      setIsFullyMounted(true);
+      return;
+    }
+    if (typeof requestAnimationFrame !== 'function') {
+      setIsFullyMounted(true);
+      return;
+    }
+    const rafId = requestAnimationFrame(() => {
+      setIsFullyMounted(true);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [activeTrainees.length]);
 
   const isFiltering = searchQuery.trim() !== '' || selectedFilters.length > 0;
   const dict = TERMINOLOGY[mode] || TERMINOLOGY.global;
@@ -277,7 +302,9 @@ export const RosterView: React.FC<RosterViewProps> = ({
 
   const handleDragStart = (event: DragStartEvent) => {
     if (isReadOnly) return;
+    setIsFullyMounted(true);
     setActiveDragId(event.active.id as string);
+    setActiveDragWidth(event.active.rect.current.initial?.width ?? null);
   };
 
   const handleDragOver = (event: DragOverEvent) => {
@@ -300,6 +327,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
     if (isReadOnly) return;
     const { active, over } = event;
     setActiveDragId(null);
+    setActiveDragWidth(null);
 
     let finalOrder = orderedTrainees;
     if (over && active.id !== over.id) {
@@ -325,6 +353,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
 
   const handleDragCancel = () => {
     setActiveDragId(null);
+    setActiveDragWidth(null);
     setOrderedTrainees(baseFilteredTrainees.map((item) => item.trainee));
   };
 
@@ -341,6 +370,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
         return;
       }
 
+      setIsFullyMounted(true);
       const sourceIndex = sourceRank - 1;
       const targetIndex = targetRank - 1;
 
@@ -373,6 +403,12 @@ export const RosterView: React.FC<RosterViewProps> = ({
     });
   }, [orderedTrainees, baseFilteredTrainees, isFiltering, filteredMasterIndices]);
 
+  // Stage-mount Ranks #21-#50 one rAF after #1-#20 while backed by the full 50-item array
+  const visibleItems = useMemo(
+    () => (isFullyMounted || isFiltering ? renderedItems : renderedItems.slice(0, 20)),
+    [isFullyMounted, isFiltering, renderedItems]
+  );
+
   const activeOverlayData = useMemo(() => {
     if (!activeDragId) return null;
     const currentIndex = orderedTrainees.findIndex((t) => t.id === activeDragId);
@@ -389,16 +425,16 @@ export const RosterView: React.FC<RosterViewProps> = ({
   return (
     <div className="space-y-4 w-full select-none">
       {/* 1. Header Toolbar */}
-      <div className="flex flex-wrap justify-between items-center gap-3 bg-[#0e1424] p-4 sm:p-5 rounded-3xl border border-slate-800/90 shadow-xl">
+      <div className="glass-section flex flex-wrap justify-between items-center gap-3 p-4 sm:p-5 rounded-3xl border">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400 shadow-inner shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-pink-500/15 light:bg-pink-100 border border-pink-500/30 light:border-pink-200 flex items-center justify-center text-pink-400 light:text-pink-600 shadow-inner shrink-0">
             <Trophy className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-black text-white tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-white light:text-slate-900 tracking-tight">
               Top 50 Oshi Ranking List
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 light:text-slate-600 mt-0.5">
               {isReadOnly
                 ? 'Viewing shared roster in read-only mode • Save to personalize'
                 : isFiltering
@@ -412,59 +448,99 @@ export const RosterView: React.FC<RosterViewProps> = ({
 
         <div className="flex flex-wrap items-center gap-2">
           {isReadOnly && (
-            <div className="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 font-bold text-xs flex items-center gap-1.5 shadow-sm">
+            <div className="px-3 py-1.5 rounded-xl bg-amber-500/10 light:bg-amber-50 border border-amber-500/30 light:border-amber-200 text-amber-300 light:text-amber-800 font-bold text-xs flex items-center gap-1.5 shadow-sm">
               <span>🔒</span>
               <span>Read Only</span>
             </div>
           )}
 
-          {/* View Mode Toggle */}
-          <div className="flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs">
+          {/* View Mode Toggle with Spring Indicator */}
+          <div className="flex items-center bg-slate-950/80 light:bg-slate-100 p-1 rounded-xl border border-slate-800 light:border-slate-200 text-xs">
             <button
+              type="button"
               onClick={() => setViewStyle('tiered')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold transition-all text-xs ${
+              data-keep-white={viewStyle === 'tiered' ? 'true' : undefined}
+              className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold transition-colors text-xs cursor-pointer ${
                 viewStyle === 'tiered'
-                  ? 'bg-pink-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'text-white'
+                  : 'text-slate-400 light:text-slate-600 hover:text-slate-200 light:hover:text-slate-900'
               }`}
               title="Tiered View"
             >
-              <Layers className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Tiered</span>
+              {viewStyle === 'tiered' && (
+                <motion.span
+                  layoutId="rosterViewStylePill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                  className="absolute inset-0 rounded-lg bg-pink-600 shadow-sm"
+                />
+              )}
+              <Layers className="w-3.5 h-3.5 relative z-10" />
+              <span className="hidden sm:inline relative z-10">Tiered</span>
             </button>
             <button
+              type="button"
               onClick={() => setViewStyle('continuous')}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold transition-all text-xs ${
+              data-keep-white={viewStyle === 'continuous' ? 'true' : undefined}
+              className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-bold transition-colors text-xs cursor-pointer ${
                 viewStyle === 'continuous'
-                  ? 'bg-pink-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'text-white'
+                  : 'text-slate-400 light:text-slate-600 hover:text-slate-200 light:hover:text-slate-900'
               }`}
               title="Continuous View"
             >
-              <List className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Continuous</span>
+              {viewStyle === 'continuous' && (
+                <motion.span
+                  layoutId="rosterViewStylePill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                  className="absolute inset-0 rounded-lg bg-pink-600 shadow-sm"
+                />
+              )}
+              <List className="w-3.5 h-3.5 relative z-10" />
+              <span className="hidden sm:inline relative z-10">Continuous</span>
             </button>
           </div>
 
-          {/* Density Toggle */}
-          <div className="flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs">
+          {/* Density Toggle with Spring Indicator */}
+          <div className="flex items-center bg-slate-950/80 light:bg-slate-100 p-1 rounded-xl border border-slate-800 light:border-slate-200 text-xs">
             <button
+              type="button"
               onClick={() => setIsCompact(false)}
-              className={`p-1.5 rounded-lg font-bold transition-all ${
-                !isCompact ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              data-keep-white={!isCompact ? 'true' : undefined}
+              className={`relative p-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
+                !isCompact
+                  ? 'text-white'
+                  : 'text-slate-400 light:text-slate-600 hover:text-slate-200 light:hover:text-slate-900'
               }`}
               title="Expanded Detailed View"
             >
-              <Maximize2 className="w-3.5 h-3.5" />
+              {!isCompact && (
+                <motion.span
+                  layoutId="rosterDensityPill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                  className="absolute inset-0 rounded-lg bg-indigo-600 shadow-sm"
+                />
+              )}
+              <Maximize2 className="w-3.5 h-3.5 relative z-10" />
             </button>
             <button
+              type="button"
               onClick={() => setIsCompact(true)}
-              className={`p-1.5 rounded-lg font-bold transition-all ${
-                isCompact ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              data-keep-white={isCompact ? 'true' : undefined}
+              className={`relative p-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
+                isCompact
+                  ? 'text-white'
+                  : 'text-slate-400 light:text-slate-600 hover:text-slate-200 light:hover:text-slate-900'
               }`}
               title="Compact View"
             >
-              <Minimize2 className="w-3.5 h-3.5" />
+              {isCompact && (
+                <motion.span
+                  layoutId="rosterDensityPill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                  className="absolute inset-0 rounded-lg bg-indigo-600 shadow-sm"
+                />
+              )}
+              <Minimize2 className="w-3.5 h-3.5 relative z-10" />
             </button>
           </div>
 
@@ -473,26 +549,29 @@ export const RosterView: React.FC<RosterViewProps> = ({
             <>
               {activeCount > 0 && activeCount < 50 && (
                 <button
+                  type="button"
                   onClick={onAutoFillRemaining}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/80 border border-cyan-500/30 text-cyan-300 text-xs font-bold transition-all"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/80 light:bg-cyan-50 light:hover:bg-cyan-100 border border-cyan-500/30 light:border-cyan-300 text-cyan-300 light:text-cyan-800 text-xs font-bold transition-all cursor-pointer"
                 >
-                  <Wand2 className="w-3.5 h-3.5 text-cyan-400" />
+                  <Wand2 className="w-3.5 h-3.5 text-cyan-400 light:text-cyan-700" />
                   <span>Fill Rest ({50 - activeCount})</span>
                 </button>
               )}
 
               <button
+                type="button"
                 onClick={() => onLoadPreset('random')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 light:bg-white light:hover:bg-slate-100 border border-slate-700 light:border-slate-200 text-slate-200 light:text-slate-700 text-xs font-bold transition-all cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <Sparkles className="w-3.5 h-3.5 text-amber-400 light:text-amber-600" />
                 <span className="hidden md:inline">Random 50</span>
               </button>
 
               <button
+                type="button"
                 onClick={onClear}
                 disabled={activeCount === 0}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-bold transition-all disabled:opacity-30"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 light:bg-rose-50 light:hover:bg-rose-100 text-rose-400 light:text-rose-700 border border-rose-500/20 light:border-rose-200 text-xs font-bold transition-all disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Clear</span>
@@ -505,13 +584,13 @@ export const RosterView: React.FC<RosterViewProps> = ({
       {/* 2. Seamless Sticky Filter Bar (Mobile Optimized) */}
       {activeCount > 0 && (
         <div
-          className={`sticky z-30 py-1.5 sm:py-3 pb-2 sm:pb-5 bg-[#070b16]/95 light:bg-[#f4f7fb]/95 backdrop-blur-md shadow-[0_12px_24px_-10px_rgba(7,11,22,0.95)] light:shadow-none transition-all ${
+          className={`sticky z-30 py-1.5 sm:py-3 pb-2 sm:pb-5 transition-all ${
             isReadOnly
               ? 'top-[225px] sm:top-[168px]'
               : 'top-[185px] sm:top-[116px] md:top-[120px]'
           }`}
         >
-          <div className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-[#0e1424] light:bg-white border border-slate-800/90 light:border-slate-200/90 shadow-xl light:shadow-sm space-y-2 sm:space-y-3">
+          <div className="glass-section p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border space-y-2 sm:space-y-3">
             {/* Search Input & Counter Row */}
             <div className="flex items-center justify-between gap-2 sm:gap-3">
               <div className="relative flex-1">
@@ -730,7 +809,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
           collisionDetection={collisionDetectionStrategy}
           measuring={{
             droppable: {
-              strategy: MeasuringStrategy.Always,
+              strategy: MeasuringStrategy.WhileDragging,
             },
           }}
           onDragStart={handleDragStart}
@@ -745,9 +824,12 @@ export const RosterView: React.FC<RosterViewProps> = ({
             {viewStyle === 'tiered' ? (
               <div className="space-y-6">
                 {TIERS.map((tier) => {
-                  const tierTrainees = renderedItems.filter(
+                  const tierTrainees = visibleItems.filter(
                     (t) => t.rank >= tier.minRank && t.rank <= tier.maxRank
                   );
+                  const totalInTier = renderedItems.filter(
+                    (t) => t.rank >= tier.minRank && t.rank <= tier.maxRank
+                  ).length;
                   const isCurrentFillingTier =
                     activeCount + 1 >= tier.minRank && activeCount + 1 <= tier.maxRank;
 
@@ -760,14 +842,14 @@ export const RosterView: React.FC<RosterViewProps> = ({
                   return (
                     <div
                       key={tier.id}
-                      className={`p-4 sm:p-5 rounded-3xl bg-[#0e1424] border ${tier.accentBorder} shadow-xl space-y-3.5`}
+                      className={`glass-section p-4 sm:p-5 rounded-3xl border ${tier.accentBorder} space-y-3.5`}
                     >
-                      <div className={`p-3 sm:px-4 rounded-2xl ${tier.headerBg} border border-slate-800/60 flex flex-wrap items-center justify-between gap-2 shadow-sm`}>
+                      <div className={`p-3 sm:px-4 rounded-2xl ${tier.headerBg} border border-slate-800/60 light:border-slate-200/80 flex flex-wrap items-center justify-between gap-2 shadow-sm`}>
                         <div className="flex items-center gap-2.5">
                           <span className="text-xl select-none">{tier.badgeEmoji}</span>
                           <h3 className={`text-sm font-black ${tier.textColor}`}>
                             {tier.name}
-                            <span className="text-xs font-semibold text-slate-400 ml-2">
+                            <span className="text-xs font-semibold text-slate-400 light:text-slate-600 ml-2">
                               (Rank {tier.minRank}–{tier.maxRank})
                             </span>
                           </h3>
@@ -777,8 +859,8 @@ export const RosterView: React.FC<RosterViewProps> = ({
                           <span className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-bold ${tier.pillBg}`}>
                             {tier.multiplier}
                           </span>
-                          <span className="text-xs text-slate-400 font-semibold">
-                            {isFiltering ? `${tierTrainees.length} matches` : `${tierTrainees.length} / ${maxInTier}`}
+                          <span className="text-xs text-slate-400 light:text-slate-600 font-semibold">
+                            {isFiltering ? `${totalInTier} matches` : `${totalInTier} / ${maxInTier}`}
                           </span>
                         </div>
                       </div>
@@ -804,8 +886,9 @@ export const RosterView: React.FC<RosterViewProps> = ({
                         {/* Completely hidden in Read-Only mode */}
                         {!isReadOnly && isCurrentFillingTier && activeCount < 50 && !isFiltering && (
                           <button
+                            type="button"
                             onClick={() => onOpenModal(activeCount + 1)}
-                            className="w-full flex items-center justify-center gap-2 p-3 rounded-2xl bg-slate-950/60 border border-dashed border-slate-800 hover:border-pink-500/60 hover:bg-slate-900/50 transition-all text-xs font-bold text-slate-400 hover:text-pink-300 group"
+                            className="w-full flex items-center justify-center gap-2 p-3 rounded-2xl bg-slate-950/60 light:bg-slate-50 border border-dashed border-slate-800 light:border-slate-300 hover:border-pink-500/60 hover:bg-slate-900/50 light:hover:bg-pink-50/60 transition-all text-xs font-bold text-slate-400 light:text-slate-600 hover:text-pink-300 light:hover:text-pink-700 group cursor-pointer"
                           >
                             <Plus className="w-4 h-4 text-slate-500 group-hover:text-pink-400 transition-colors" />
                             <span>Add Rank #{activeCount + 1} Oshi</span>
@@ -818,7 +901,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {renderedItems.map(({ rank, trainee }) => (
+                {visibleItems.map(({ rank, trainee }) => (
                   <OshiCard
                     key={trainee.id}
                     rank={rank}
@@ -838,8 +921,9 @@ export const RosterView: React.FC<RosterViewProps> = ({
                 {/* Completely hidden in Read-Only mode */}
                 {!isReadOnly && activeCount < 50 && !isFiltering && (
                   <button
+                    type="button"
                     onClick={() => onOpenModal(activeCount + 1)}
-                    className="w-full mt-2.5 flex items-center justify-center gap-2 p-3.5 rounded-2xl bg-[#0e1424]/60 border border-dashed border-slate-800 hover:border-pink-500/60 hover:bg-slate-900/50 transition-all text-xs font-bold text-slate-400 hover:text-pink-300 group"
+                    className="w-full mt-2.5 flex items-center justify-center gap-2 p-3.5 rounded-2xl bg-[#0e1424]/60 light:bg-white/75 border border-dashed border-slate-800 light:border-slate-300 hover:border-pink-500/60 hover:bg-slate-900/50 light:hover:bg-pink-50/60 transition-all text-xs font-bold text-slate-400 light:text-slate-600 hover:text-pink-300 light:hover:text-pink-700 group cursor-pointer"
                   >
                     <Plus className="w-4 h-4 text-slate-500 group-hover:text-pink-400 transition-colors" />
                     <span>Add Rank #{activeCount + 1} Oshi</span>
@@ -849,38 +933,43 @@ export const RosterView: React.FC<RosterViewProps> = ({
             )}
           </SortableContext>
 
-          {/* Floating Drag Overlay */}
-          {!isReadOnly && (
-            <DragOverlay
-              dropAnimation={{
-                duration: 200,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                sideEffects: defaultDropAnimationSideEffects({
-                  styles: {
-                    active: {
-                      opacity: '0.3',
+          {/* 1:1 Cursor-Pinned Portaled Drag Overlay (Escapes transformed tab ancestors) */}
+          {!isReadOnly &&
+            isClient &&
+            typeof document !== 'undefined' &&
+            createPortal(
+              <DragOverlay
+                style={activeDragWidth ? { width: activeDragWidth } : undefined}
+                dropAnimation={{
+                  duration: 200,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  sideEffects: defaultDropAnimationSideEffects({
+                    styles: {
+                      active: {
+                        opacity: '0.3',
+                      },
                     },
-                  },
-                }),
-              }}
-            >
-              {activeOverlayData ? (
-                <OshiCard
-                  rank={activeOverlayData.rank}
-                  trainee={activeOverlayData.trainee}
-                  mode={mode}
-                  portraitLook={portraitLook}
-                  totalCount={activeCount}
-                  isCompact={isCompact}
-                  isOverlay
-                  onOpenActionMenu={onOpenActionMenu}
-                  onOpenBio={onOpenBio}
-                  onRemove={onRemove}
-                  onMoveToRank={handleMoveToRank}
-                />
-              ) : null}
-            </DragOverlay>
-          )}
+                  }),
+                }}
+              >
+                {activeOverlayData ? (
+                  <OshiCard
+                    rank={activeOverlayData.rank}
+                    trainee={activeOverlayData.trainee}
+                    mode={mode}
+                    portraitLook={portraitLook}
+                    totalCount={activeCount}
+                    isCompact={isCompact}
+                    isOverlay
+                    onOpenActionMenu={onOpenActionMenu}
+                    onOpenBio={onOpenBio}
+                    onRemove={onRemove}
+                    onMoveToRank={handleMoveToRank}
+                  />
+                ) : null}
+              </DragOverlay>,
+              document.body
+            )}
         </DndContext>
       )}
     </div>

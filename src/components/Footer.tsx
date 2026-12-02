@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
   const lastUpdated = 'December 2026';
 
   return (
-    <footer className="w-full bg-[#080c18] border-t border-slate-800/80 text-slate-400 text-xs mt-16">
+    <footer className="w-full bg-[#080c18]/85 light:bg-white/82 backdrop-blur-xl border-t border-slate-800/80 light:border-slate-200/90 text-slate-400 light:text-slate-600 text-xs mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         
         {/* Main 4-Column Grid */}
@@ -25,34 +25,34 @@ export const Footer: React.FC = () => {
           {/* 1. Brand Logo, Title & Disclaimer */}
           <div className="space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-slate-200 font-bold">
+              <div className="flex items-center gap-2 text-slate-200 light:text-slate-900 font-bold">
                 <AppLogo size="xs" />
-                <span className="text-sm font-black text-white tracking-tight leading-snug">
+                <span className="text-sm font-black text-white light:text-slate-900 tracking-tight leading-snug">
                   Umawife Analyzer
                 </span>
               </div>
-              <p className="text-[11px] leading-relaxed text-slate-400">
+              <p className="text-[11px] leading-relaxed text-slate-400 light:text-slate-600">
                 An open-source Umamusume Oshi Matchmaker &amp; Fandom Profile toolkit to rank your Top 50 favorites, explore Tracen bios &amp; secrets, and discover your trainer archetype.
               </p>
             </div>
-            <p className="text-[10px] text-slate-400 leading-normal pt-2 border-t border-slate-900">
-              Not affiliated with, endorsed by, or sponsored by <strong>Cygames, Inc.</strong> All in-game assets and trademarks belong to their respective owners.
+            <p className="text-[10px] text-slate-400 light:text-slate-500 leading-normal pt-2 border-t border-slate-900 light:border-slate-200">
+              Not affiliated with, endorsed by, or sponsored by <strong className="light:text-slate-700">Cygames, Inc.</strong> All in-game assets and trademarks belong to their respective owners.
             </p>
           </div>
 
           {/* 2. Data Credits */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-slate-200 font-bold">
-              <Database className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="text-sm font-black text-white tracking-tight">Data & Asset Credits</span>
+            <div className="flex items-center gap-2 text-slate-200 light:text-slate-900 font-bold">
+              <Database className="w-4 h-4 text-amber-400 light:text-amber-600 shrink-0" />
+              <span className="text-sm font-black text-white light:text-slate-900 tracking-tight">Data &amp; Asset Credits</span>
             </div>
-            <p className="text-[11px] leading-relaxed text-slate-400">
+            <p className="text-[11px] leading-relaxed text-slate-400 light:text-slate-600">
               Database stats, trainee base aptitudes, bios, and official character portrait assets are referenced from{' '}
               <a
                 href="https://gametora.com/umamusume"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pink-400 hover:text-pink-300 font-semibold inline-flex items-center gap-1 transition-colors underline underline-offset-2"
+                className="text-pink-400 hover:text-pink-300 light:text-pink-600 light:hover:text-pink-700 font-semibold inline-flex items-center gap-1 transition-colors underline underline-offset-2"
               >
                 GameTora
                 <ExternalLink className="w-3 h-3 inline" />
@@ -63,9 +63,9 @@ export const Footer: React.FC = () => {
 
           {/* 3. Repository & Support */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-slate-200 font-bold">
-              <Code2 className="w-4 h-4 text-cyan-400 shrink-0" />
-              <span className="text-sm font-black text-white tracking-tight">Repository & Support</span>
+            <div className="flex items-center gap-2 text-slate-200 light:text-slate-900 font-bold">
+              <Code2 className="w-4 h-4 text-cyan-400 light:text-cyan-600 shrink-0" />
+              <span className="text-sm font-black text-white light:text-slate-900 tracking-tight">Repository &amp; Support</span>
             </div>
             <ul className="space-y-2.5 text-[11px]">
               <li>
@@ -73,11 +73,11 @@ export const Footer: React.FC = () => {
                   href="https://github.com/ramadhanaraz/umamusume-oshi-analyzer"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors group"
+                  className="flex items-center gap-2 text-slate-300 hover:text-white light:text-slate-700 light:hover:text-slate-950 transition-colors group"
                 >
-                  <Github className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors shrink-0" />
+                  <Github className="w-4 h-4 text-slate-400 group-hover:text-white light:text-slate-500 light:group-hover:text-slate-950 transition-colors shrink-0" />
                   <span className="font-semibold">GitHub Repository</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-white transition-colors ml-auto" />
+                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-white light:text-slate-500 light:group-hover:text-slate-950 transition-colors ml-auto" />
                 </a>
               </li>
               <li>
@@ -85,18 +85,18 @@ export const Footer: React.FC = () => {
                   href="https://discordapp.com/users/anmi_"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors group"
+                  className="flex items-center gap-2 text-slate-300 hover:text-white light:text-slate-700 light:hover:text-slate-950 transition-colors group"
                 >
                   <div className="text-[#5865F2] group-hover:text-[#7983f5] transition-colors shrink-0">
                     <DiscordIcon className="w-4 h-4" />
                   </div>
                   <span>
-                    Discord: <strong className="text-indigo-300 font-mono font-bold">@anmi_</strong>
+                    Discord: <strong className="text-indigo-300 light:text-indigo-700 font-mono font-bold">@anmi_</strong>
                   </span>
-                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-white transition-colors ml-auto" />
+                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-white light:text-slate-500 light:group-hover:text-slate-950 transition-colors ml-auto" />
                 </a>
               </li>
-              <li className="text-slate-400 text-[10px] pt-1">
+              <li className="text-slate-400 light:text-slate-500 text-[10px] pt-1">
                 Contributions, feedback, and issue submissions are always welcome.
               </li>
             </ul>
@@ -104,30 +104,30 @@ export const Footer: React.FC = () => {
 
           {/* 4. License & Version */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-slate-200 font-bold">
-              <Scale className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span className="text-sm font-black text-white tracking-tight">License & Version</span>
+            <div className="flex items-center gap-2 text-slate-200 light:text-slate-900 font-bold">
+              <Scale className="w-4 h-4 text-emerald-400 light:text-emerald-600 shrink-0" />
+              <span className="text-sm font-black text-white light:text-slate-900 tracking-tight">License &amp; Version</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-2.5 text-[11px]">
+            <div className="p-3.5 rounded-2xl bg-slate-950/60 light:bg-[#eef2f7] border border-slate-800/80 light:border-slate-200 space-y-2.5 text-[11px]">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">License:</span>
+                <span className="text-slate-400 light:text-slate-600">License:</span>
                 <a
                   href="https://www.gnu.org/licenses/gpl-3.0.en.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-400 hover:text-emerald-300 font-mono font-bold transition-colors inline-flex items-center gap-1"
+                  className="text-emerald-400 hover:text-emerald-300 light:text-emerald-700 light:hover:text-emerald-800 font-mono font-bold transition-colors inline-flex items-center gap-1"
                 >
                   GNU GPL v3.0
                   <ExternalLink className="w-2.5 h-2.5" />
                 </a>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Build:</span>
-                <span className="font-mono text-slate-300 font-bold">{appVersion}</span>
+                <span className="text-slate-400 light:text-slate-600">Build:</span>
+                <span className="font-mono text-slate-300 light:text-slate-800 font-bold">{appVersion}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Updated:</span>
-                <span className="text-slate-300">{lastUpdated}</span>
+                <span className="text-slate-400 light:text-slate-600">Updated:</span>
+                <span className="text-slate-300 light:text-slate-700">{lastUpdated}</span>
               </div>
             </div>
           </div>
@@ -135,7 +135,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
+        <div className="pt-6 border-t border-slate-800/60 light:border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400 light:text-slate-600">
           <p>© {currentYear} Umawife Analyzer (Umamusume Oshi Matchmaker &amp; Fandom Profile). Open source under GNU GPL-3.0.</p>
           <div className="flex items-center gap-1.5">
             <span>Built with</span>

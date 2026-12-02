@@ -149,3 +149,93 @@ export function parseRaceRecord(record?: string): {
     totalStarts: first + second + third + unplaced,
   };
 }
+
+const MONTHS_SHORT_LIST = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/**
+ * Formats an ISO date string like "2026-08-24" into "Aug 24, 2026".
+ */
+export function formatReleaseDateShort(iso?: string | null): string {
+  if (!iso || !iso.trim()) return '';
+  const parts = iso.trim().split('-');
+  if (parts.length !== 3) return iso.trim();
+  const [y, m, d] = parts.map((p) => parseInt(p, 10));
+  if (isNaN(y) || isNaN(m) || isNaN(d)) return iso.trim();
+  const monthLabel = MONTHS_SHORT_LIST[m - 1];
+  return monthLabel ? `${monthLabel} ${d}, ${y}` : iso.trim();
+}
+
+/**
+ * Resolves a human-friendly expected release label for Upcoming Umas,
+ * falling back to "Expected Release: TBA" when no date is announced.
+ */
+export function getExpectedReleaseLabel(
+  trainee: Pick<Trainee, 'release'>
+): string {
+  const jp = formatReleaseDateShort(trainee.release?.jpDate);
+  if (jp) return `Expected Release: ${jp}`;
+  const est = formatReleaseDateShort(trainee.release?.globalEstimatedDate);
+  if (est) return `Expected Release: Est. ${est}`;
+  const gl = formatReleaseDateShort(trainee.release?.globalDate);
+  if (gl) return `Expected Release: ${gl}`;
+  return 'Expected Release: TBA';
+}
+
+/**
+ * Returns compact native A/S aptitude summary tags (Surface, Distance, Style)
+ * for collapsed cards & headers (e.g. ["Turf", "MD", "LG", "PC", "LS"]).
+ */
+export function getNativeAAptitudeTags(
+  trainee: Pick<Trainee, 'surface' | 'distance' | 'style'>,
+  mode: 'global' | 'jp' = 'global'
+): { label: string; grade: 'S' | 'A' }[] {
+  const isJp = mode === 'jp';
+  const tags: { label: string; grade: 'S' | 'A' }[] = [];
+
+  const surfaceEntries: Array<['turf' | 'dirt', string]> = [
+    ['turf', isJp ? '芝' : 'Turf'],
+    ['dirt', isJp ? 'ダート' : 'Dirt'],
+  ];
+  for (const [key, label] of surfaceEntries) {
+    const g = trainee.surface?.[key];
+    if (g === 'S' || g === 'A') tags.push({ label, grade: g });
+  }
+
+  const distEntries: Array<['short' | 'mile' | 'medium' | 'long', string]> = [
+    ['short', isJp ? '短' : 'SP'],
+    ['mile', isJp ? 'マ' : 'MI'],
+    ['medium', isJp ? '中' : 'MD'],
+    ['long', isJp ? '長' : 'LG'],
+  ];
+  for (const [key, label] of distEntries) {
+    const g = trainee.distance?.[key];
+    if (g === 'S' || g === 'A') tags.push({ label, grade: g });
+  }
+
+  const styleEntries: Array<['front' | 'pace' | 'late' | 'end', string]> = [
+    ['front', isJp ? '逃' : 'FR'],
+    ['pace', isJp ? '先' : 'PC'],
+    ['late', isJp ? '差' : 'LS'],
+    ['end', isJp ? '追' : 'EC'],
+  ];
+  for (const [key, label] of styleEntries) {
+    const g = trainee.style?.[key];
+    if (g === 'S' || g === 'A') tags.push({ label, grade: g });
+  }
+
+  return tags;
+}
+

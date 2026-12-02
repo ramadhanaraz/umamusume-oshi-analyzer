@@ -2,7 +2,7 @@
 'use client';
 
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Eye, ArrowLeft, ArrowLeftRight, Save, Check, Undo2 } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { traineeRepository } from '../repositories/traineeRepository';
@@ -218,8 +218,13 @@ function HomeContent() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="min-h-screen bg-[#070b14] light:bg-[#f4f7fb] text-slate-100 light:text-slate-900 flex flex-col font-sans">
-        <div className="sticky top-0 z-40 w-full flex flex-col shadow-xl light:shadow-sm bg-[#070b16]/95 light:bg-white/94 backdrop-blur-xl border-b border-slate-800/80 light:border-slate-200/95">
+      {/* Fixed GPU-Composited Ambient Aurora Workspace Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 tracen-aurora-backdrop"
+      />
+      <main className="relative min-h-screen bg-transparent text-slate-100 light:text-slate-900 flex flex-col font-sans">
+        <div className="sticky top-0 z-40 w-full flex flex-col shadow-xl light:shadow-sm bg-[#070b16]/85 light:bg-white/85 backdrop-blur-xl border-b border-slate-800/80 light:border-slate-200/90">
           {isSharedPreview && (
             <div className="w-full bg-gradient-to-r from-amber-950/90 via-slate-900 to-amber-950/90 light:from-amber-50 light:via-white light:to-amber-50 border-b border-amber-500/30 light:border-amber-200 px-4 py-2.5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-xs animate-fadeIn select-none">
               <div className="flex items-center gap-2.5 text-amber-300 light:text-amber-900">
@@ -409,43 +414,61 @@ function HomeContent() {
           }}
         />
 
-        {/* Global 5-Second Timed Undo Toast floating cleanly above every tab and modal */}
-        {undoToast && (
-          <div
-            role="status"
-            aria-live="polite"
-            data-testid="global-undo-toast"
-            data-export-theme="dark"
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-[#0b1224]/95 backdrop-blur-xl border border-emerald-400/45 shadow-[0_20px_60px_rgba(0,0,0,0.65)] overflow-hidden animate-scaleIn text-slate-100 select-none"
-          >
-            <div className="px-4 py-3 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
-                  <Check className="w-4 h-4" />
-                </div>
-                <p className="text-xs text-slate-100 font-semibold truncate">
-                  Roster updated — {undoToast.label}.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleGlobalUndo}
-                className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center gap-1.5 transition-all active:scale-95 shrink-0 cursor-pointer shadow-sm"
-              >
-                <Undo2 className="w-3.5 h-3.5" />
-                <span>Undo</span>
-              </button>
-            </div>
-            {/* 5-second shrinking countdown progress bar */}
-            <div className="h-1 w-full bg-slate-800 overflow-hidden">
-              <div
+        {/* Global 5-Second Timed Undo Toast centered in a full-width flex rail above modals */}
+        <div className="fixed inset-x-0 bottom-5 z-[110] flex justify-center px-4 pointer-events-none">
+          <AnimatePresence>
+            {undoToast && (
+              <motion.div
                 key={undoToast.createdAt}
-                className="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400 origin-left"
-                style={{ animation: 'undoCountdown 5s linear forwards' }}
-              />
-            </div>
-          </div>
-        )}
+                role="status"
+                aria-live="polite"
+                data-testid="global-undo-toast"
+                data-export-theme="dark"
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  transition: { type: 'spring', stiffness: 460, damping: 32 },
+                }}
+                exit={{
+                  opacity: 0,
+                  y: 16,
+                  scale: 0.96,
+                  transition: { duration: 0.16, ease: 'easeIn' },
+                }}
+                className="pointer-events-auto w-full max-w-lg rounded-2xl bg-[#0b1224]/95 backdrop-blur-xl border border-emerald-400/45 shadow-[0_20px_60px_rgba(0,0,0,0.65)] overflow-hidden text-slate-100 select-none"
+              >
+                <div className="px-4 py-3 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
+                      <Check className="w-4 h-4" />
+                    </div>
+                    <p className="text-xs text-slate-100 font-semibold truncate">
+                      Roster updated — {undoToast.label}.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleGlobalUndo}
+                    className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center gap-1.5 transition-all active:scale-95 shrink-0 cursor-pointer shadow-sm"
+                  >
+                    <Undo2 className="w-3.5 h-3.5" />
+                    <span>Undo</span>
+                  </button>
+                </div>
+                {/* 5-second shrinking countdown progress bar */}
+                <div className="h-1 w-full bg-slate-800 overflow-hidden">
+                  <div
+                    key={undoToast.createdAt}
+                    className="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400 origin-left"
+                    style={{ animation: 'undoCountdown 5s linear forwards' }}
+                  />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </main>
     </MotionConfig>
   );
@@ -453,7 +476,7 @@ function HomeContent() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#070b14] light:bg-[#f4f7fb]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#060913] light:bg-[#f3f6fc]" />}>
       <HomeContent />
     </Suspense>
   );

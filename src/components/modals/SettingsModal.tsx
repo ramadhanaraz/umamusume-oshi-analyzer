@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import {
   X,
   SlidersHorizontal,
-  Package,
+  ClipboardList,
   Scale,
   Layers,
   CheckCircle2,
@@ -26,6 +27,7 @@ import { OshiSlot } from '../../utils/calculator';
 import { PresetApplyMode } from '../../data/presets';
 import { SettingsTabType } from '../../stores/useUIStore';
 import { PresetsView } from '../views/PresetsView';
+import { ModalShell } from './ModalShell';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -44,7 +46,7 @@ interface SettingsModalProps {
   distributionBasis: DistributionBasis;
   setDistributionBasis: (basis: DistributionBasis) => void;
 
-  // Starter Rosters, Text Import & Backup
+  // Text Import & Backup
   trainees: Trainee[];
   slots: OshiSlot[];
   mode: TerminologyMode;
@@ -100,96 +102,104 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const resolvedTab: SettingsTabType = isReadOnly ? 'scoring' : activeTab;
   const isCurveDisabled = analysisScope !== 50;
   const activeScopeMeta =
     SCOPE_OPTIONS.find((opt) => opt.scope === analysisScope) || SCOPE_OPTIONS[3];
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-950/60 light:bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 animate-fadeIn select-none"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="settings-modal-title"
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="settings-modal-title"
+      backdropClassName="bg-slate-950/60 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-4 select-none"
+      panelClassName="w-full max-w-5xl max-h-[92vh] bg-[#090e1c]/95 light:bg-white/95 backdrop-blur-2xl border border-slate-700/80 light:border-slate-200 rounded-3xl shadow-[0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl overflow-hidden flex flex-col text-slate-100 light:text-slate-900"
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-5xl max-h-[92vh] bg-[#090e1c]/95 light:bg-white backdrop-blur-2xl border border-slate-700/80 light:border-slate-200 rounded-3xl shadow-[0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl overflow-hidden flex flex-col animate-scaleIn text-slate-100 light:text-slate-900"
-      >
-        {/* Modal Header */}
-        <div className="px-4 sm:px-6 py-4 border-b border-slate-800/90 light:border-slate-200 bg-slate-950/50 light:bg-[#f8fafc] flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-2xl bg-pink-500/15 light:bg-pink-100 border border-pink-500/30 light:border-pink-200 flex items-center justify-center text-pink-400 light:text-pink-600 shrink-0">
-              <SlidersHorizontal className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <h2
-                id="settings-modal-title"
-                className="text-sm sm:text-base font-black text-white light:text-slate-900 tracking-tight truncate"
-              >
-                {isReadOnly ? 'Scoring & Formula Sandbox' : 'Settings & Roster Tools'}
-              </h2>
-              <p className="text-[11px] text-slate-400 light:text-slate-600 truncate">
-                {isReadOnly
-                  ? 'Explore different curves & aptitude matrices on this shared roster without saving to your browser'
-                  : 'Tune your Fandom Profile formula, apply Starter Rosters, import text lists, or export backups'}
-              </p>
-            </div>
+      {/* Modal Header */}
+      <div className="px-4 sm:px-6 py-4 border-b border-slate-800/90 light:border-slate-200 bg-slate-950/50 light:bg-[#f8fafc] flex items-center justify-between gap-3 shrink-0">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-2xl bg-pink-500/15 light:bg-pink-100 border border-pink-500/30 light:border-pink-200 flex items-center justify-center text-pink-400 light:text-pink-600 shrink-0">
+            <SlidersHorizontal className="w-4 h-4" />
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close settings modal"
-            className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 light:bg-white light:hover:bg-slate-100 border border-slate-700/80 light:border-slate-200 text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="min-w-0">
+            <h2
+              id="settings-modal-title"
+              className="text-sm sm:text-base font-black text-white light:text-slate-900 tracking-tight truncate"
+            >
+              {isReadOnly ? 'Scoring & Formula Sandbox' : 'Settings & Roster Tools'}
+            </h2>
+            <p className="text-[11px] text-slate-400 light:text-slate-600 truncate">
+              {isReadOnly
+                ? 'Explore different curves & aptitude matrices on this shared roster without saving to your browser'
+                : 'Tune your Fandom Profile formula, paste text lists, or export shareable backups'}
+            </p>
+          </div>
         </div>
 
-        {/* 2-Tab Navigation Bar (Second tab hidden in Read-Only mode) */}
-        <div className="px-4 sm:px-6 pt-3 pb-3 border-b border-slate-800/80 light:border-slate-200 bg-slate-950/30 light:bg-[#f4f7fb] shrink-0">
-          <div
-            role="tablist"
-            aria-label="Settings sections"
-            className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-slate-950/90 light:bg-slate-200/75 border border-slate-800 light:border-slate-200 w-full sm:w-auto"
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close settings modal"
+          className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 light:bg-white light:hover:bg-slate-100 border border-slate-700/80 light:border-slate-200 text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer shrink-0"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* 2-Tab Navigation Bar with Spring-Morphing Indicator (Second tab hidden in Read-Only mode) */}
+      <div className="px-4 sm:px-6 pt-3 pb-3 border-b border-slate-800/80 light:border-slate-200 bg-slate-950/30 light:bg-[#f4f7fb] shrink-0">
+        <div
+          role="tablist"
+          aria-label="Settings sections"
+          className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-slate-950/90 light:bg-slate-200/75 border border-slate-800 light:border-slate-200 w-full sm:w-auto"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={resolvedTab === 'scoring'}
+            onClick={() => onChangeTab('scoring')}
+            className={`relative flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+              resolvedTab === 'scoring'
+                ? 'text-white light:text-slate-900'
+                : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+            }`}
           >
+            {resolvedTab === 'scoring' && (
+              <motion.span
+                layoutId="settingsModalTabPill"
+                transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                className="absolute inset-0 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 light:from-white light:to-white shadow-md light:shadow-sm border border-pink-400/30 light:border-slate-200"
+              />
+            )}
+            <SlidersHorizontal className="w-3.5 h-3.5 relative z-10" />
+            <span className="relative z-10">🎛️ Scoring &amp; Formula Engine</span>
+          </button>
+
+          {!isReadOnly && (
             <button
               type="button"
               role="tab"
-              aria-selected={resolvedTab === 'scoring'}
-              onClick={() => onChangeTab('scoring')}
-              className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                resolvedTab === 'scoring'
-                  ? 'bg-gradient-to-r from-pink-600 to-rose-600 light:from-white light:to-white text-white light:text-slate-900 shadow-md light:shadow-sm border border-pink-400/30 light:border-slate-200'
+              aria-selected={resolvedTab === 'roster-tools'}
+              onClick={() => onChangeTab('roster-tools')}
+              className={`relative flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                resolvedTab === 'roster-tools'
+                  ? 'text-white light:text-slate-900'
                   : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
               }`}
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>🎛️ Scoring &amp; Formula Engine</span>
+              {resolvedTab === 'roster-tools' && (
+                <motion.span
+                  layoutId="settingsModalTabPill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 light:from-white light:to-white shadow-md light:shadow-sm border border-pink-400/30 light:border-slate-200"
+                />
+              )}
+              <ClipboardList className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">📋 Text Import &amp; Backup</span>
             </button>
-
-            {!isReadOnly && (
-              <button
-                type="button"
-                role="tab"
-                aria-selected={resolvedTab === 'roster-tools'}
-                onClick={() => onChangeTab('roster-tools')}
-                className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  resolvedTab === 'roster-tools'
-                    ? 'bg-gradient-to-r from-pink-600 to-rose-600 light:from-white light:to-white text-white light:text-slate-900 shadow-md light:shadow-sm border border-pink-400/30 light:border-slate-200'
-                    : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
-                }`}
-              >
-                <Package className="w-3.5 h-3.5" />
-                <span>📦 Starter Rosters, Text Import &amp; Backup</span>
-              </button>
-            )}
-          </div>
+          )}
         </div>
+      </div>
 
         {/* Scrollable Modal Body */}
         <div className="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 space-y-6">
@@ -282,7 +292,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </div>
 
                   <div
-                    className="grid grid-cols-4 gap-2"
+                    className="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-950/70 light:bg-white/80 border border-slate-800/80 light:border-slate-200"
                     role="group"
                     aria-label="Dashboard analysis scope"
                   >
@@ -294,13 +304,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           type="button"
                           onClick={() => setAnalysisScope(scope)}
                           data-keep-white={isActive ? 'true' : undefined}
-                          className={`py-2.5 px-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${
+                          className={`relative py-2 px-2 rounded-lg text-xs font-black transition-colors cursor-pointer ${
                             isActive
-                              ? 'bg-gradient-to-r from-amber-500 to-pink-500 text-white border-amber-400/50 shadow-md'
-                              : 'bg-slate-950/60 light:bg-white border-slate-800 light:border-slate-200 text-slate-300 light:text-slate-700 hover:border-slate-600'
+                              ? 'text-white'
+                              : 'text-slate-300 light:text-slate-700 hover:text-white light:hover:text-slate-900'
                           }`}
                         >
-                          {label}
+                          {isActive && (
+                            <motion.span
+                              layoutId="settingsScopePill"
+                              transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                              className="absolute inset-0 rounded-lg bg-gradient-to-r from-amber-500 to-pink-500 border border-amber-400/50 shadow-md"
+                            />
+                          )}
+                          <span className="relative z-10">{label}</span>
                         </button>
                       );
                     })}
@@ -440,18 +457,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }`}
                 >
                   <div className="text-xs font-bold text-slate-200 light:text-slate-800 uppercase tracking-wider flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5">
-                      <Scale className="w-3.5 h-3.5 text-pink-400 light:text-pink-600" />
+                    <span className="flex items-center gap-1.5 whitespace-nowrap">
+                      <Scale className="w-3.5 h-3.5 text-pink-400 light:text-pink-600 shrink-0" />
                       <span>Rank Multiplier Curve</span>
                     </span>
                     {isCurveDisabled ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] text-amber-300 light:text-amber-700 font-mono font-semibold normal-case">
-                        <Lock className="w-3 h-3" /> Select Top 50 to enable
+                      <span className="inline-flex items-center gap-1 text-[10px] text-amber-300 light:text-amber-700 font-mono font-semibold normal-case whitespace-nowrap shrink-0">
+                        <Lock className="w-3 h-3 shrink-0" /> Select Top 50 to enable
                       </span>
                     ) : (
-                      <span className="text-[10px] text-pink-300 light:text-pink-700 font-mono font-normal normal-case">
+                      <span className="text-[10px] text-pink-300 light:text-pink-700 font-mono font-normal normal-case whitespace-nowrap shrink-0">
                         {weightMode === 'equal' && '1.0× flat multiplier'}
-                        {weightMode === 'tiered' && '1–5 (4×) • 6–15 (2.5×) • 16–30 (1.5×) • 31–50 (1×)'}
+                        {weightMode === 'tiered' && '4× → 2.5× → 1.5× → 1×'}
                         {weightMode === 'linear' && '50× → 1× continuous drop'}
                       </span>
                     )}
@@ -567,6 +584,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           ) : (
             <div className="animate-fadeIn">
               <PresetsView
+                section="import-backup-only"
                 trainees={trainees}
                 slots={slots}
                 mode={mode}
@@ -585,7 +603,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

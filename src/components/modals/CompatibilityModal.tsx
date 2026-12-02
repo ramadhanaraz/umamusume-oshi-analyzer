@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { toPng } from 'html-to-image';
 import {
   X,
@@ -25,6 +26,7 @@ import {
 } from '../../utils/rosterComparison';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { AppLogo } from '../AppLogo';
+import { ModalShell } from './ModalShell';
 
 interface CompatibilityModalProps {
   isOpen: boolean;
@@ -44,17 +46,17 @@ type DiffFilterMode = 'all' | 'shared' | 'only-you' | 'only-friend' | 'biggest-g
 function getBadgeStyle(badge: SideBySideEntryBadge): string {
   switch (badge.kind) {
     case 'exact':
-      return 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50';
+      return 'bg-emerald-500/20 light:bg-emerald-100 text-emerald-200 light:text-emerald-800 border-emerald-400/50 light:border-emerald-300';
     case 'higher':
-      return 'bg-sky-500/20 text-sky-200 border-sky-400/45';
+      return 'bg-sky-500/20 light:bg-sky-100 text-sky-200 light:text-sky-800 border-sky-400/45 light:border-sky-300';
     case 'lower':
-      return 'bg-amber-500/20 text-amber-200 border-amber-400/45';
+      return 'bg-amber-500/20 light:bg-amber-100 text-amber-200 light:text-amber-800 border-amber-400/45 light:border-amber-300';
     case 'only-you':
-      return 'bg-pink-500/20 text-pink-200 border-pink-400/45';
+      return 'bg-pink-500/20 light:bg-pink-100 text-pink-200 light:text-pink-800 border-pink-400/45 light:border-pink-300';
     case 'only-friend':
-      return 'bg-cyan-500/20 text-cyan-200 border-cyan-400/45';
+      return 'bg-cyan-500/20 light:bg-cyan-100 text-cyan-200 light:text-cyan-800 border-cyan-400/45 light:border-cyan-300';
     default:
-      return 'bg-slate-800/60 text-slate-400 border-slate-700/60';
+      return 'bg-slate-800/60 light:bg-slate-100 text-slate-400 light:text-slate-600 border-slate-700/60 light:border-slate-300';
   }
 }
 
@@ -153,8 +155,6 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
     }
   }, [diffData.rows, diffFilter]);
 
-  if (!isOpen) return null;
-
   const displayScore = isExporting ? result.score : animatedScore;
   const ringRadius = 52;
   const ringCircumference = 2 * Math.PI * ringRadius;
@@ -197,7 +197,7 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
     if (!trainee) {
       return (
         <div
-          className={`flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-950/35 border border-dashed border-slate-800/80 text-[11px] text-slate-500 italic ${
+          className={`flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-950/35 light:bg-slate-50 border border-dashed border-slate-800/80 light:border-slate-300 text-[11px] text-slate-500 light:text-slate-500 italic ${
             isYou ? 'justify-start' : 'justify-end sm:justify-start'
           }`}
         >
@@ -212,16 +212,16 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
       <div
         className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border transition-colors min-w-0 ${
           badge.kind === 'exact'
-            ? 'bg-emerald-500/[0.08] border-emerald-400/35'
+            ? 'bg-emerald-500/[0.08] light:bg-emerald-50 border-emerald-400/35 light:border-emerald-200'
             : badge.kind === 'only-you'
-            ? 'bg-pink-500/[0.06] border-pink-400/25'
+            ? 'bg-pink-500/[0.06] light:bg-pink-50/70 border-pink-400/25 light:border-pink-200'
             : badge.kind === 'only-friend'
-            ? 'bg-cyan-500/[0.06] border-cyan-400/25'
-            : 'bg-slate-900/75 border-slate-800/90'
+            ? 'bg-cyan-500/[0.06] light:bg-cyan-50/70 border-cyan-400/25 light:border-cyan-200'
+            : 'bg-slate-900/75 light:bg-white border-slate-800/90 light:border-slate-200'
         }`}
       >
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-8 h-8 rounded-lg overflow-hidden border border-white/15 shrink-0 bg-slate-950">
+          <div className="w-8 h-8 rounded-lg overflow-hidden border border-white/15 light:border-slate-200 shrink-0 bg-slate-950 light:bg-slate-100">
             <TraineePortrait
               trainee={trainee}
               lookMode={portraitLook}
@@ -232,11 +232,11 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
             />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-black text-white truncate" title={name}>
+            <p className="text-xs font-black text-white light:text-slate-900 truncate" title={name}>
               {name}
             </p>
             {(badge.kind === 'higher' || badge.kind === 'lower') && badge.opposingRank && (
-              <p className="text-[10px] font-mono text-slate-400 truncate">
+              <p className="text-[10px] font-mono text-slate-400 light:text-slate-500 truncate">
                 {oppPrefix} #{badge.opposingRank}
               </p>
             )}
@@ -264,8 +264,8 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
         data-testid={`diff-row-${row.rank}`}
         className={`grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2.5 p-1.5 rounded-2xl border transition-colors ${
           row.isExactMatch
-            ? 'bg-emerald-500/[0.06] border-emerald-400/30'
-            : 'bg-slate-950/50 border-slate-800/70 hover:border-slate-700/90'
+            ? 'bg-emerald-500/[0.06] light:bg-emerald-50/50 border-emerald-400/30 light:border-emerald-200'
+            : 'bg-slate-950/50 light:bg-slate-50/90 border-slate-800/70 light:border-slate-200 hover:border-slate-700/90'
         }`}
       >
         {/* Left: You */}
@@ -276,16 +276,16 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
           <span
             className={`px-2 py-1 rounded-xl font-mono text-[11px] font-black border text-center w-full ${
               row.isExactMatch
-                ? 'bg-emerald-500/25 border-emerald-400/50 text-emerald-200 shadow-sm'
+                ? 'bg-emerald-500/25 light:bg-emerald-100 border-emerald-400/50 light:border-emerald-300 text-emerald-200 light:text-emerald-800 shadow-sm'
                 : row.rank <= 5
-                ? 'bg-amber-500/15 border-amber-400/35 text-amber-200'
-                : 'bg-slate-900 border-slate-700/80 text-slate-200'
+                ? 'bg-amber-500/15 light:bg-amber-100 border-amber-400/35 light:border-amber-300 text-amber-200 light:text-amber-800'
+                : 'bg-slate-900 light:bg-white border-slate-700/80 light:border-slate-200 text-slate-200 light:text-slate-700'
             }`}
           >
             #{row.rank}
           </span>
           {showTierPill && tierMeta && (
-            <span className="text-[8px] font-mono text-slate-400 mt-0.5 whitespace-nowrap">
+            <span className="text-[8px] font-mono text-slate-400 light:text-slate-500 mt-0.5 whitespace-nowrap">
               {tierMeta.shortLabel}
             </span>
           )}
@@ -306,117 +306,128 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
   ];
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-950/65 light:bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5 animate-fadeIn overflow-y-auto select-none"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="compatibility-modal-title"
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="compatibility-modal-title"
+      backdropClassName="bg-slate-950/65 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-5 select-none"
+      panelClassName="relative w-full max-w-4xl bg-[#070b16]/95 light:bg-white/95 backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_90px_rgba(0,0,0,0.8)] light:shadow-2xl flex flex-col max-h-[94vh] my-auto text-slate-100 light:text-slate-900"
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-[#070b16]/95 light:bg-white backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_90px_rgba(0,0,0,0.8)] light:shadow-2xl flex flex-col max-h-[94vh] my-auto animate-scaleIn text-slate-100 light:text-slate-900"
-      >
-        {/* Top Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500/25 to-fuchsia-500/25 border border-pink-400/40 flex items-center justify-center text-pink-300">
-              <HeartHandshake className="w-4 h-4" />
-            </div>
-            <div>
-              <h2
-                id="compatibility-modal-title"
-                className="text-sm sm:text-base font-black text-white tracking-tight"
-              >
-                Oshi Compatibility Sync
-              </h2>
-              <p className="text-[11px] text-slate-400">
-                Weighted Top 50 overlap, Twin Oshis &amp; Courtroom Hot Takes
-              </p>
-            </div>
+      {/* Top Modal Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-slate-50/90 shrink-0">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500/25 to-fuchsia-500/25 light:from-pink-100 light:to-fuchsia-100 border border-pink-400/40 light:border-pink-200 flex items-center justify-center text-pink-300 light:text-pink-600">
+            <HeartHandshake className="w-4 h-4" />
           </div>
-
-          <div className="flex items-center gap-2">
-            {modalMode === 'verdict' && (
-              <button
-                type="button"
-                onClick={handleDownloadPng}
-                disabled={isExporting}
-                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 hover:from-pink-400 hover:to-fuchsia-400 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-pink-500/25 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
-              >
-                {exportedOnce ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-200" />
-                    <span>Saved PNG!</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-3.5 h-3.5" />
-                    <span>
-                      {isExporting ? 'Rendering Card...' : 'Download Compatibility Card (PNG)'}
-                    </span>
-                  </>
-                )}
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close compatibility modal"
-              className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
+          <div>
+            <h2
+              id="compatibility-modal-title"
+              className="text-sm sm:text-base font-black text-white light:text-slate-900 tracking-tight"
             >
-              <X className="w-4 h-4" />
-            </button>
+              Oshi Compatibility Sync
+            </h2>
+            <p className="text-[11px] text-slate-400 light:text-slate-600">
+              Weighted Top 50 overlap, Twin Oshis &amp; Courtroom Hot Takes
+            </p>
           </div>
         </div>
 
-        {/* Segmented Mode Switcher: Verdict Card vs Side-by-Side Diff (#1-#50) */}
-        <div className="px-4 sm:px-6 pt-3 pb-2 border-b border-white/[0.06] bg-slate-950/40 shrink-0 flex flex-wrap items-center justify-between gap-2">
-          <div
-            role="tablist"
-            aria-label="Compatibility view mode"
-            className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-white/10"
+        <div className="flex items-center gap-2">
+          {modalMode === 'verdict' && (
+            <button
+              type="button"
+              onClick={handleDownloadPng}
+              disabled={isExporting}
+              data-keep-white="true"
+              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 hover:from-pink-400 hover:to-fuchsia-400 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-pink-500/25 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            >
+              {exportedOnce ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-200" />
+                  <span>Saved PNG!</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-3.5 h-3.5" />
+                  <span>
+                    {isExporting ? 'Rendering Card...' : 'Download Compatibility Card (PNG)'}
+                  </span>
+                </>
+              )}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close compatibility modal"
+            className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] light:bg-white light:hover:bg-slate-100 border border-white/10 light:border-slate-200 text-slate-200 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={modalMode === 'verdict'}
-              onClick={() => setModalMode('verdict')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
-                modalMode === 'verdict'
-                  ? 'bg-gradient-to-r from-pink-500/30 to-fuchsia-500/30 text-white border border-pink-400/50 shadow-sm'
-                  : 'text-slate-400 hover:text-white border border-transparent'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-pink-300" />
-              <span>✨ Verdict Card</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={modalMode === 'diff'}
-              onClick={() => setModalMode('diff')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
-                modalMode === 'diff'
-                  ? 'bg-gradient-to-r from-cyan-500/30 to-indigo-500/30 text-white border border-cyan-400/50 shadow-sm'
-                  : 'text-slate-400 hover:text-white border border-transparent'
-              }`}
-            >
-              <GitCompareArrows className="w-3.5 h-3.5 text-cyan-300" />
-              <span>🔀 Side-by-Side Diff (#1–#50)</span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400">
-            <span className="px-2 py-0.5 rounded-lg bg-slate-900/80 border border-slate-800 text-pink-300 font-bold">
-              {result.score}% Sync
-            </span>
-            <span className="px-2 py-0.5 rounded-lg bg-slate-900/80 border border-slate-800 text-emerald-300 font-bold">
-              {diffData.exactCount} Exact
-            </span>
-          </div>
+            <X className="w-4 h-4" />
+          </button>
         </div>
+      </div>
+
+      {/* Segmented Mode Switcher: Verdict Card vs Side-by-Side Diff (#1-#50) */}
+      <div className="px-4 sm:px-6 pt-3 pb-2 border-b border-white/[0.06] light:border-slate-200 bg-slate-950/40 light:bg-[#f4f7fb] shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div
+          role="tablist"
+          aria-label="Compatibility view mode"
+          className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 light:bg-slate-200/75 border border-white/10 light:border-slate-200"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={modalMode === 'verdict'}
+            onClick={() => setModalMode('verdict')}
+            className={`relative px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer ${
+              modalMode === 'verdict'
+                ? 'text-white light:text-slate-900'
+                : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+            }`}
+          >
+            {modalMode === 'verdict' && (
+              <motion.span
+                layoutId="compatibilityModePill"
+                transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                className="absolute inset-0 rounded-lg bg-gradient-to-r from-pink-500/30 to-fuchsia-500/30 light:from-white light:to-white border border-pink-400/50 light:border-slate-200 shadow-sm"
+              />
+            )}
+            <Sparkles className="w-3.5 h-3.5 text-pink-300 light:text-pink-600 relative z-10" />
+            <span className="relative z-10">✨ Verdict Card</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={modalMode === 'diff'}
+            onClick={() => setModalMode('diff')}
+            className={`relative px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer ${
+              modalMode === 'diff'
+                ? 'text-white light:text-slate-900'
+                : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+            }`}
+          >
+            {modalMode === 'diff' && (
+              <motion.span
+                layoutId="compatibilityModePill"
+                transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                className="absolute inset-0 rounded-lg bg-gradient-to-r from-cyan-500/30 to-indigo-500/30 light:from-white light:to-white border border-cyan-400/50 light:border-slate-200 shadow-sm"
+              />
+            )}
+            <GitCompareArrows className="w-3.5 h-3.5 text-cyan-300 light:text-cyan-600 relative z-10" />
+            <span className="relative z-10">🔀 Side-by-Side Diff (#1–#50)</span>
+          </button>
+        </div>
+
+        <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 light:text-slate-600">
+          <span className="px-2 py-0.5 rounded-lg bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200 text-pink-300 light:text-pink-700 font-bold">
+            {result.score}% Sync
+          </span>
+          <span className="px-2 py-0.5 rounded-lg bg-slate-900/80 light:bg-white border border-slate-800 light:border-slate-200 text-emerald-300 light:text-emerald-700 font-bold">
+            {diffData.exactCount} Exact
+          </span>
+        </div>
+      </div>
 
         {/* Scrollable Body */}
         <div className="p-3 sm:p-5 overflow-y-auto custom-scrollbar">
@@ -828,7 +839,6 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

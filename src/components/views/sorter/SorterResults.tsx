@@ -63,7 +63,7 @@ const RESULT_TIERS = [
     badgeEmoji: '✨',
     textColor: 'text-slate-300',
     pillBg: 'bg-slate-800 text-slate-300 border-slate-700',
-    headerBg: 'bg-gradient-to-r from-slate-800/40 via-slate-900/30 to-transparent',
+    headerBg: 'bg-gradient-to-r from-slate-800/40 via-slate-900/30 to-transparent light:from-slate-100/90 light:via-slate-50/60 light:to-transparent',
     borderAccent: 'border-slate-700/60',
     cardBorder: 'border-slate-700/80 hover:border-slate-500 shadow-slate-900/40',
     startIndex: 30,

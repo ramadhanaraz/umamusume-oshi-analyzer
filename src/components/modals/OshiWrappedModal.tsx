@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { toPng } from 'html-to-image';
 import {
   X,
@@ -24,6 +25,7 @@ import { OshiSlot, AnalysisResult } from '../../utils/calculator';
 import { buildOshiWrapped } from '../../utils/wrappedAnalyzer';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { AppLogo } from '../AppLogo';
+import { ModalShell } from './ModalShell';
 
 interface OshiWrappedModalProps {
   isOpen: boolean;
@@ -64,8 +66,6 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
   }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
 
   const getName = (t: Trainee) => (mode === 'jp' ? t.nameJp || t.nameEn : t.nameEn);
   const crowned = wrapped.crownedOshi;
@@ -112,101 +112,114 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
   const isStory = format === 'story';
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-950/70 light:bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 animate-fadeIn overflow-y-auto select-none"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="oshi-wrapped-modal-title"
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="oshi-wrapped-modal-title"
+      backdropClassName="bg-slate-950/70 light:bg-slate-900/40 backdrop-blur-sm p-2.5 sm:p-4 select-none"
+      panelClassName="relative w-full max-w-5xl bg-[#070b16]/95 light:bg-white/95 backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_28px_90px_rgba(0,0,0,0.85)] light:shadow-2xl flex flex-col max-h-[95vh] my-auto text-slate-100 light:text-slate-900"
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl bg-[#070b16]/95 light:bg-white backdrop-blur-2xl border border-white/15 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_28px_90px_rgba(0,0,0,0.85)] light:shadow-2xl flex flex-col max-h-[95vh] my-auto animate-scaleIn text-slate-100 light:text-slate-900"
-      >
-        {/* Top Modal Control Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500/25 via-pink-500/25 to-cyan-500/25 border border-pink-400/40 flex items-center justify-center text-amber-300">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div>
-              <h2
-                id="oshi-wrapped-modal-title"
-                className="text-sm sm:text-base font-black text-white tracking-tight"
-              >
-                My Oshi Wrapped
-              </h2>
-              <p className="text-[11px] text-slate-400">
-                Your Top {wrapped.rankedCount} aura, extremes, era affinity &amp; collector stamp
-              </p>
-            </div>
+      {/* Top Modal Control Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-slate-50/90 shrink-0">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500/25 via-pink-500/25 to-cyan-500/25 light:from-amber-100 light:via-pink-100 light:to-cyan-100 border border-pink-400/40 light:border-pink-200 flex items-center justify-center text-amber-300 light:text-pink-600">
+            <Sparkles className="w-4 h-4" />
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Landscape (900x540) vs Vertical Story (540x900) Toggle */}
-            <div
-              className="inline-flex items-center bg-slate-900 p-1 rounded-xl border border-white/10 text-[11px]"
-              role="group"
-              aria-label="Wrapped card layout format"
+          <div>
+            <h2
+              id="oshi-wrapped-modal-title"
+              className="text-sm sm:text-base font-black text-white light:text-slate-900 tracking-tight"
             >
-              <button
-                type="button"
-                onClick={() => setFormat('landscape')}
-                className={`px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                  format === 'landscape'
-                    ? 'bg-pink-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <Monitor className="w-3.5 h-3.5" />
-                <span>Discord (900×540)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setFormat('story')}
-                className={`px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                  format === 'story'
-                    ? 'bg-cyan-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>Story (540×900)</span>
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleDownloadPng}
-              disabled={isExporting}
-              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-pink-500 to-fuchsia-500 hover:from-amber-400 hover:to-fuchsia-400 text-white text-xs font-black flex items-center gap-1.5 shadow-lg shadow-pink-500/25 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
-            >
-              {exportedOnce ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-200" />
-                  <span>Saved PNG!</span>
-                </>
-              ) : (
-                <>
-                  <Download className="w-3.5 h-3.5" />
-                  <span>{isExporting ? 'Rendering...' : 'Download Wrapped PNG'}</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close Oshi Wrapped modal"
-              className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+              My Oshi Wrapped
+            </h2>
+            <p className="text-[11px] text-slate-400 light:text-slate-600">
+              Your Top {wrapped.rankedCount} aura, extremes, era affinity &amp; collector stamp
+            </p>
           </div>
         </div>
 
-        {/* Scrollable Preview Canvas */}
-        <div className="p-4 sm:p-5 overflow-auto custom-scrollbar flex justify-center items-start bg-[#040711] light:bg-[#eef2f7]">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Landscape (900x540) vs Vertical Story (540x900) Toggle */}
+          <div
+            className="inline-flex items-center bg-slate-900 light:bg-slate-100 p-1 rounded-xl border border-white/10 light:border-slate-200 text-[11px]"
+            role="group"
+            aria-label="Wrapped card layout format"
+          >
+            <button
+              type="button"
+              onClick={() => setFormat('landscape')}
+              data-keep-white={format === 'landscape' ? 'true' : undefined}
+              className={`relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                format === 'landscape'
+                  ? 'text-white'
+                  : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+              }`}
+            >
+              {format === 'landscape' && (
+                <motion.span
+                  layoutId="wrappedFormatPill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                  className="absolute inset-0 rounded-lg bg-pink-600 shadow-sm"
+                />
+              )}
+              <Monitor className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">Discord (900×540)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setFormat('story')}
+              data-keep-white={format === 'story' ? 'true' : undefined}
+              className={`relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                format === 'story'
+                  ? 'text-white'
+                  : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+              }`}
+            >
+              {format === 'story' && (
+                <motion.span
+                  layoutId="wrappedFormatPill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                  className="absolute inset-0 rounded-lg bg-cyan-600 shadow-sm"
+                />
+              )}
+              <Smartphone className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">Story (540×900)</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleDownloadPng}
+            disabled={isExporting}
+            data-keep-white="true"
+            className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-pink-500 to-fuchsia-500 hover:from-amber-400 hover:to-fuchsia-400 text-white text-xs font-black flex items-center gap-1.5 shadow-lg shadow-pink-500/25 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+          >
+            {exportedOnce ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-200" />
+                <span>Saved PNG!</span>
+              </>
+            ) : (
+              <>
+                <Download className="w-3.5 h-3.5" />
+                <span>{isExporting ? 'Rendering...' : 'Download Wrapped PNG'}</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Oshi Wrapped modal"
+            className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] light:bg-white light:hover:bg-slate-100 border border-white/10 light:border-slate-200 text-slate-200 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Scrollable Preview Canvas */}
+      <div className="p-4 sm:p-5 overflow-auto custom-scrollbar flex justify-center items-start bg-[#040711] light:bg-[#eef2f7]">
           <div
             ref={exportRef}
             data-export-theme="dark"
@@ -592,7 +605,6 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

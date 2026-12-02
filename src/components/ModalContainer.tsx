@@ -244,34 +244,33 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
         onClose={onCloseBioModal}
       />
 
-      {activeSlotRank !== null && (
-        <TraineeModal
-          rank={activeSlotRank}
-          trainees={trainees}
-          activeTraineeRanks={activeTraineeRanks}
-          mode={mode}
-          portraitLook={portraitLook}
-          onSelect={onSelectTrainee}
-          onClose={onCloseTraineeModal}
-          onBack={openedFromActionMenu ? onBackToActionMenu : undefined}
-        />
-      )}
+      <TraineeModal
+        isOpen={activeSlotRank !== null}
+        rank={activeSlotRank}
+        trainees={trainees}
+        activeTraineeRanks={activeTraineeRanks}
+        mode={mode}
+        portraitLook={portraitLook}
+        onSelect={onSelectTrainee}
+        onClose={onCloseTraineeModal}
+        onBack={openedFromActionMenu ? onBackToActionMenu : undefined}
+      />
 
-      {actionMenuRank !== null && activeMenuTrainee && (
-        <CardActionModal
-          rank={actionMenuRank}
-          trainee={activeMenuTrainee}
-          totalCount={activeCount}
-          onClose={onCloseActionMenu}
-          onOpenBio={() => {
-            onCloseActionMenu();
-            onOpenBioModal(activeMenuTrainee);
-          }}
-          onChangeTrainee={onChangeTraineeFromAction}
-          onMoveToRank={onMoveToRank}
-          onRemove={onRemoveTrainee}
-        />
-      )}
+      <CardActionModal
+        isOpen={actionMenuRank !== null && Boolean(activeMenuTrainee)}
+        rank={actionMenuRank}
+        trainee={activeMenuTrainee}
+        totalCount={activeCount}
+        onClose={onCloseActionMenu}
+        onOpenBio={() => {
+          const target = activeMenuTrainee;
+          onCloseActionMenu();
+          if (target) onOpenBioModal(target);
+        }}
+        onChangeTrainee={onChangeTraineeFromAction}
+        onMoveToRank={onMoveToRank}
+        onRemove={onRemoveTrainee}
+      />
 
       <ConfirmModal
         isOpen={isClearModalOpen}

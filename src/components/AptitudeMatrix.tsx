@@ -11,8 +11,7 @@ export interface AptitudeMatrixProps {
   variant?: 'compact' | 'full';
   /**
    * 'row' uses 2-col Track + 4-col Distance + 4-col Style (DatabaseView, OshiCard, OshiBioModal).
-   * 'narrow' uses 2-col Track + 2x2 Distance + 2x2 Style for narrow portrait cards (TopFiveOshis)
-   * so full discipline names never clip.
+   * 'narrow' uses 2-col Track + 2x2 Distance + 2x2 Style for narrow portrait layouts.
    */
   layout?: 'row' | 'narrow';
   showRowHeaders?: boolean;
@@ -62,22 +61,19 @@ export const AptitudeMatrix: React.FC<AptitudeMatrixProps> = ({
   ];
 
   const fourColGrid =
-    layout === 'narrow'
-      ? 'grid-cols-2'
-      : isCompact
-      ? 'grid-cols-2 sm:grid-cols-4'
-      : 'grid-cols-2 sm:grid-cols-4';
+    layout === 'narrow' ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4';
 
+  // Uniform capsule height, padding, border radius & grade badge geometry across ALL 3 rows
   const cellClass = isCompact
-    ? 'px-1.5 py-0.5 rounded-lg bg-slate-900/85 light:bg-[#eef2f7] border border-slate-800/90 light:border-slate-200/90 flex items-center justify-between gap-1 min-w-0'
-    : 'px-2.5 py-1.5 rounded-xl bg-slate-900/80 light:bg-[#eef2f7] border border-slate-800/90 light:border-slate-200/90 flex items-center justify-between gap-1.5 min-w-0';
+    ? 'h-7 px-2 rounded-lg bg-slate-900/80 light:bg-[#eef2f7] border border-slate-800/90 light:border-slate-200/90 flex items-center justify-between gap-1.5 min-w-0'
+    : 'h-9 px-2.5 rounded-xl bg-slate-900/75 light:bg-[#eef2f7] border border-slate-800/90 light:border-slate-200/90 flex items-center justify-between gap-2 min-w-0';
 
   const labelClass = isCompact
-    ? 'text-[9.5px] font-semibold text-slate-300 light:text-slate-700 truncate leading-none'
+    ? 'text-[10px] font-semibold text-slate-300 light:text-slate-700 truncate leading-none'
     : 'text-[11px] font-bold text-slate-200 light:text-slate-700 truncate leading-none';
 
   const badgeClass = isCompact
-    ? 'w-4 h-4 rounded-[5px] border text-[9px] font-black flex items-center justify-center shrink-0 leading-none'
+    ? 'w-[18px] h-[18px] rounded-[5px] border text-[9.5px] font-black flex items-center justify-center shrink-0 leading-none'
     : 'w-5 h-5 rounded-md border text-[11px] font-black flex items-center justify-center shrink-0 leading-none';
 
   const renderRow = (title: string, items: DisciplineItem[], gridColsClass: string) => (

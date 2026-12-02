@@ -146,9 +146,9 @@ export function getUmaBioLightGlassStyle(primary?: string, secondary?: string): 
   return {
     backgroundColor: 'rgba(255, 255, 255, 0.96)',
     backgroundImage: [
-      `radial-gradient(ellipse 75% 45% at 10% 0%, ${hexToRgba(p, 0.16, '#EC4899')} 0%, transparent 65%)`,
-      `radial-gradient(ellipse 70% 45% at 92% 100%, ${hexToRgba(s, 0.14, '#6366F1')} 0%, transparent 68%)`,
-      `linear-gradient(135deg, ${hexToRgba(p, 0.06, '#EC4899')} 0%, rgba(255, 255, 255, 0.92) 50%, ${hexToRgba(s, 0.06, '#6366F1')} 100%)`,
+      `radial-gradient(ellipse 68% 36% at 10% 0%, ${hexToRgba(p, 0.14, '#EC4899')} 0%, transparent 62%)`,
+      `radial-gradient(ellipse 65% 40% at 92% 100%, ${hexToRgba(s, 0.13, '#6366F1')} 0%, transparent 66%)`,
+      `linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, rgba(255, 255, 255, 0.98) 42%, rgba(248, 250, 252, 0.96) 100%)`,
     ].join(', '),
   };
 }

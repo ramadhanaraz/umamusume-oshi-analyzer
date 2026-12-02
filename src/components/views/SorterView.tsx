@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { Trainee, TerminologyMode, PortraitLookMode } from '../../types/trainee';
 import { SorterState, Phase3MergeState, TraineeLedgerEntry } from '../../types/sorter';
@@ -644,7 +645,7 @@ export const SorterView: React.FC<SorterViewProps> = ({
       {!isViewingIntro && (
         <>
           {/* Top Status & Exit Bar */}
-          <div className="flex items-center justify-between bg-slate-950/40 light:bg-white p-3 rounded-2xl border border-slate-800/80 light:border-slate-200/90 light:shadow-sm text-xs">
+          <div className="glass-section flex items-center justify-between p-3 rounded-2xl border text-xs">
             <div className="flex items-center gap-2 text-slate-400 light:text-slate-600">
               <span className="w-2 h-2 rounded-full bg-emerald-400 light:bg-emerald-500 animate-pulse" />
               <span>
@@ -666,72 +667,131 @@ export const SorterView: React.FC<SorterViewProps> = ({
             </button>
           </div>
 
-          {/* Phase 1 View */}
-          {state.phase === 1 && (
-            <div key={`p1-${state.p1_cycle}-${state.p1_idx}`} className="animate-sorterSlide">
-              <Phase1Triage
-                group={state.p1_groups[state.p1_idx] || []}
-                currentPicks={state.p1_current_picks}
-                cycle={state.p1_cycle}
-                groupIdx={state.p1_idx}
-                totalGroups={state.p1_groups.length}
-                totalQualified={state.p1_qualifiers.length}
-                targetThreshold={getDynamicP1Threshold(Object.keys(state.ledger).length)}
-                mode={mode}
-                portraitLook={portraitLook}
-                onTogglePick={handleP1Toggle}
-                onConfirmGroup={handleP1ConfirmGroup}
-              />
-            </div>
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {/* Phase 1 View */}
+            {state.phase === 1 && (
+              <motion.div
+                key={`p1-${state.p1_cycle}-${state.p1_idx}`}
+                initial={{ opacity: 0, x: 22, scale: 0.985 }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  scale: 1,
+                  transition: { duration: 0.23, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  x: -16,
+                  transition: { duration: 0.14, ease: 'easeIn' },
+                }}
+              >
+                <Phase1Triage
+                  group={state.p1_groups[state.p1_idx] || []}
+                  currentPicks={state.p1_current_picks}
+                  cycle={state.p1_cycle}
+                  groupIdx={state.p1_idx}
+                  totalGroups={state.p1_groups.length}
+                  totalQualified={state.p1_qualifiers.length}
+                  targetThreshold={getDynamicP1Threshold(Object.keys(state.ledger).length)}
+                  mode={mode}
+                  portraitLook={portraitLook}
+                  onTogglePick={handleP1Toggle}
+                  onConfirmGroup={handleP1ConfirmGroup}
+                />
+              </motion.div>
+            )}
 
-          {/* Phase 2 View */}
-          {state.phase === 2 && (
-            <div key={`p2-${state.p2_round}-${state.p2_idx}`} className="animate-sorterSlide">
-              <Phase2Swiss
-                group={state.p2_groups[state.p2_idx] || []}
-                currentPicks={state.p2_current_picks}
-                round={state.p2_round}
-                clusterIdx={state.p2_idx}
-                totalClusters={state.p2_groups.length}
-                totalQualifiers={state.p2_qualifiers.length}
-                mode={mode}
-                portraitLook={portraitLook}
-                onPick={handleP2Pick}
-                onConfirmCluster={handleP2ConfirmCluster}
-              />
-            </div>
-          )}
+            {/* Phase 2 View */}
+            {state.phase === 2 && (
+              <motion.div
+                key={`p2-${state.p2_round}-${state.p2_idx}`}
+                initial={{ opacity: 0, x: 22, scale: 0.985 }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  scale: 1,
+                  transition: { duration: 0.23, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  x: -16,
+                  transition: { duration: 0.14, ease: 'easeIn' },
+                }}
+              >
+                <Phase2Swiss
+                  group={state.p2_groups[state.p2_idx] || []}
+                  currentPicks={state.p2_current_picks}
+                  round={state.p2_round}
+                  clusterIdx={state.p2_idx}
+                  totalClusters={state.p2_groups.length}
+                  totalQualifiers={state.p2_qualifiers.length}
+                  mode={mode}
+                  portraitLook={portraitLook}
+                  onPick={handleP2Pick}
+                  onConfirmCluster={handleP2ConfirmCluster}
+                />
+              </motion.div>
+            )}
 
-          {/* Phase 3 View */}
-          {state.phase === 3 && state.p3.currentLeft && state.p3.currentRight && (
-            <div key={`p3-${state.p3.comparisonsDone}`} className="animate-sorterSlide">
-              <Phase3Arena
-                left={state.p3.currentLeft[state.p3.leftIdx]}
-                right={state.p3.currentRight[state.p3.rightIdx]}
-                comparisonsDone={state.p3.comparisonsDone}
-                totalEstimate={state.p3.totalComparisonsEstimate}
-                mode={mode}
-                portraitLook={portraitLook}
-                onChoose={handleP3Choice}
-                onUndo={handleP3Undo}
-                canUndo={p3History.length > 0}
-              />
-            </div>
-          )}
+            {/* Phase 3 View */}
+            {state.phase === 3 && state.p3.currentLeft && state.p3.currentRight && (
+              <motion.div
+                key={`p3-${state.p3.comparisonsDone}`}
+                initial={{ opacity: 0, x: 22, scale: 0.985 }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  scale: 1,
+                  transition: { duration: 0.23, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  x: -16,
+                  transition: { duration: 0.14, ease: 'easeIn' },
+                }}
+              >
+                <Phase3Arena
+                  left={state.p3.currentLeft[state.p3.leftIdx]}
+                  right={state.p3.currentRight[state.p3.rightIdx]}
+                  comparisonsDone={state.p3.comparisonsDone}
+                  totalEstimate={state.p3.totalComparisonsEstimate}
+                  mode={mode}
+                  portraitLook={portraitLook}
+                  onChoose={handleP3Choice}
+                  onUndo={handleP3Undo}
+                  canUndo={p3History.length > 0}
+                />
+              </motion.div>
+            )}
 
-          {/* Results View */}
-          {state.phase === 'results' && (
-            <SorterResults
-              tier1={state.tier1}
-              tier2={state.tier2}
-              tier3={state.tier3}
-              tier4={state.tier4}
-              mode={mode}
-              onApplyToRoster={handleApplyRosterAttempt}
-              onRestart={handleRequestReset}
-            />
-          )}
+            {/* Results View */}
+            {state.phase === 'results' && (
+              <motion.div
+                key="sorter-results"
+                initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  transition: { duration: 0.14 },
+                }}
+              >
+                <SorterResults
+                  tier1={state.tier1}
+                  tier2={state.tier2}
+                  tier3={state.tier3}
+                  tier4={state.tier4}
+                  mode={mode}
+                  onApplyToRoster={handleApplyRosterAttempt}
+                  onRestart={handleRequestReset}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </>
       )}
 

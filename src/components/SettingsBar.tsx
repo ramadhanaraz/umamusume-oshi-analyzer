@@ -48,7 +48,7 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
   const basisLabel = distributionBasis === 'equalized' ? 'Roster-Equalized' : 'Raw Share';
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0e1424]/90 light:bg-white border border-slate-800/90 light:border-slate-200/90 shadow-lg light:shadow-sm">
+    <div className="glass-section flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 rounded-2xl border">
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="w-7 h-7 rounded-xl bg-pink-500/15 light:bg-pink-100 text-pink-400 light:text-pink-600 flex items-center justify-center border border-pink-500/25 light:border-pink-200 shrink-0">
           <SlidersHorizontal className="w-3.5 h-3.5" />

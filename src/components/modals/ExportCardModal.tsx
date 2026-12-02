@@ -31,6 +31,7 @@ import { decodeFriendLinkToSlots } from '../../utils/rosterComparison';
 import { AppLogo } from '../AppLogo';
 import { TraineePortrait } from '../common/TraineePortrait';
 import { PortraitLookToggle } from '../common/PortraitLookToggle';
+import { ModalShell } from './ModalShell';
 
 interface ExportCardModalProps {
   isOpen: boolean;
@@ -90,7 +91,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
   const CANVAS_WIDTH = 900;
   const CANVAS_HEIGHT = 510;
 
-  // Responsive scale preview calculator for mobile screens
+  // Responsive scale preview calculator for mobile screens + Escape key close
   useEffect(() => {
     if (!isOpen) return;
     setFriendLinkError(null);
@@ -106,12 +107,18 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
       }
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+
     handleResize();
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [isOpen]);
-
-  if (!isOpen) return null;
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const dict = TERMINOLOGY[mode] || TERMINOLOGY.global;
   const filledCount = (slots || []).filter((s) => s.trainee !== null).length;
@@ -197,31 +204,31 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
   const distanceKeys = ['short', 'mile', 'medium', 'long'] as const;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slate-950/50 light:bg-slate-900/35 backdrop-blur-sm animate-fadeIn overflow-y-auto select-none"
-      onClick={onClose}
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      panelRef={containerRef}
+      ariaLabel="Export Oshi Summary Card"
+      backdropClassName="p-2 sm:p-5 bg-slate-950/55 light:bg-slate-900/35 backdrop-blur-sm select-none"
+      panelClassName="relative w-full max-w-5xl bg-slate-950/95 light:bg-white/95 backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl flex flex-col max-h-[96vh] my-auto text-slate-100 light:text-slate-900"
     >
-      <div
-        ref={containerRef}
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl bg-slate-950/95 light:bg-white backdrop-blur-2xl border border-white/20 light:border-slate-200 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] light:shadow-2xl flex flex-col max-h-[96vh] my-auto animate-scaleIn text-slate-100 light:text-slate-900"
-      >
-        {/* Modal Window Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">
-          <div className="flex items-center gap-2.5">
-            <Share2 className="w-4 h-4 text-pink-400" />
-            <h2 className="text-sm font-bold text-white tracking-tight">
-              Export Oshi Summary Card
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+      {/* Modal Window Header */}
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 light:border-slate-200 bg-white/[0.03] light:bg-slate-50/90 shrink-0">
+        <div className="flex items-center gap-2.5">
+          <Share2 className="w-4 h-4 text-pink-400 light:text-pink-600" />
+          <h2 className="text-sm font-bold text-white light:text-slate-900 tracking-tight">
+            Export Oshi Summary Card
+          </h2>
         </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close export modal"
+          className="p-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] light:bg-white light:hover:bg-slate-100 border border-white/10 light:border-slate-200 text-slate-200 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
 
         {/* Modal Window Body */}
         <div className="p-3 sm:p-5 overflow-y-auto space-y-4 flex flex-col items-center">
@@ -561,21 +568,21 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
 
           {/* Compare With a Friend's Link URL Paste Input */}
           {onCompareWithFriend && trainees.length > 0 && (
-            <div className="w-full p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-pink-950/35 via-slate-900/80 to-cyan-950/35 border border-pink-500/25 space-y-2.5 shrink-0">
+            <div className="w-full p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-pink-950/35 via-slate-900/80 to-cyan-950/35 light:from-pink-50/90 light:via-white/90 light:to-cyan-50/90 border border-pink-500/25 light:border-pink-200/80 space-y-2.5 shrink-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-black text-pink-200">
-                  <HeartHandshake className="w-4 h-4 text-pink-400 shrink-0" />
+                <div className="flex items-center gap-2 text-xs font-black text-pink-200 light:text-pink-600">
+                  <HeartHandshake className="w-4 h-4 text-pink-400 light:text-pink-600 shrink-0" />
                   <span>Compare With a Friend&apos;s Link</span>
                 </div>
-                <span className="text-[10px] text-slate-400">
-                  Paste any shared <code className="text-pink-300">?roster=</code> or{' '}
-                  <code className="text-cyan-300">?share=</code> URL to launch Oshi Compatibility Sync
+                <span className="text-[10px] text-slate-400 light:text-slate-600">
+                  Paste any shared <code className="text-pink-300 light:text-pink-700 font-bold">?roster=</code> or{' '}
+                  <code className="text-cyan-300 light:text-cyan-700 font-bold">?share=</code> URL to launch Oshi Compatibility Sync
                 </span>
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div className="relative flex-1 min-w-0">
-                  <Link2 className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+                  <Link2 className="w-3.5 h-3.5 text-slate-400 light:text-slate-500 absolute left-3 top-2.5 pointer-events-none" />
                   <input
                     type="text"
                     value={friendLinkInput}
@@ -600,7 +607,7 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                     }}
                     placeholder="https://.../?roster=... (or paste compressed roster code)"
                     aria-label="Friend's shared roster URL"
-                    className="w-full bg-slate-950/90 border border-slate-800 focus:border-pink-500 rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
+                    className="w-full bg-slate-950/90 light:bg-white border border-slate-800 light:border-slate-300 focus:border-pink-500 rounded-xl pl-8 pr-3 py-2 text-xs text-white light:text-slate-900 placeholder-slate-500 light:placeholder-slate-400 focus:outline-none transition-colors"
                   />
                 </div>
                 <button
@@ -618,14 +625,19 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
                     onCompareWithFriend(decoded.slots);
                   }}
                   disabled={!friendLinkInput.trim()}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 hover:from-pink-400 hover:to-fuchsia-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-md shadow-pink-500/20 transition-all active:scale-95 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                  data-keep-white={friendLinkInput.trim() ? 'true' : undefined}
+                  className={`px-4 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all shrink-0 ${
+                    friendLinkInput.trim()
+                      ? 'bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-500 hover:to-rose-400 text-white shadow-md shadow-pink-500/25 active:scale-95 cursor-pointer'
+                      : 'bg-slate-800 light:bg-slate-200 text-slate-500 light:text-slate-500 cursor-not-allowed'
+                  }`}
                 >
                   <span>💞 Compare Rosters</span>
                 </button>
               </div>
 
               {friendLinkError && (
-                <p role="alert" className="text-[11px] text-amber-300 font-medium">
+                <p role="alert" className="text-[11px] text-amber-300 light:text-amber-700 font-medium">
                   {friendLinkError}
                 </p>
               )}
@@ -633,7 +645,6 @@ export const ExportCardModal: React.FC<ExportCardModalProps> = ({
           )}
 
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };
