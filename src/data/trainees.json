@@ -27403,7 +27403,7 @@
     "emoji": "🌿",
     "baseRarity": 3,
     "isPlayable": true,
-    "isReleasedGlobal": false,
+    "isReleasedGlobal": true,
     "raceImage": "/trainees/race/mr-cb.webp",
     "casualImage": "/trainees/casual/mr-cb.webp",
     "costumes": [
@@ -27412,8 +27412,8 @@
     ],
     "release": {
       "jpDate": "2023-02-24",
-      "globalDate": null,
-      "globalEstimatedDate": "2026-12-01"
+      "globalDate": "2026-12-01",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#6FC346",
@@ -34214,7 +34214,7 @@
     "emoji": "🏎️",
     "baseRarity": 1,
     "isPlayable": true,
-    "isReleasedGlobal": false,
+    "isReleasedGlobal": true,
     "raceImage": "/trainees/race/twin-turbo.webp",
     "casualImage": "/trainees/casual/twin-turbo.webp",
     "costumes": [
@@ -34222,8 +34222,8 @@
     ],
     "release": {
       "jpDate": "2023-02-24",
-      "globalDate": null,
-      "globalEstimatedDate": "2026-12-01"
+      "globalDate": "2026-12-01",
+      "globalEstimatedDate": null
     },
     "colors": {
       "primary": "#1985D2",
@@ -85241,6 +85241,63 @@
     }
   },
   {
+    "id": "tucker-bryne",
+    "charaId": 9049,
+    "category": "npc",
+    "nameEn": "Tucker Bryne",
+    "nameJp": "タッカーブライン",
+    "emoji": "🎭",
+    "baseRarity": 3,
+    "isPlayable": false,
+    "isReleasedGlobal": false,
+    "raceImage": "/trainees/race/tucker-bryne.webp",
+    "casualImage": null,
+    "costumes": [
+      "Story NPC"
+    ],
+    "release": {
+      "jpDate": "",
+      "globalDate": null,
+      "globalEstimatedDate": null
+    },
+    "colors": {
+      "primary": "#C4B076",
+      "secondary": "#00857D"
+    },
+    "surface": {
+      "turf": "G",
+      "dirt": "G"
+    },
+    "distance": {
+      "short": "G",
+      "mile": "G",
+      "medium": "G",
+      "long": "G"
+    },
+    "style": {
+      "front": "G",
+      "pace": "G",
+      "late": "G",
+      "end": "G"
+    },
+    "bio": {
+      "tagline": "She charges ahead with a fiery heart at the helm of the Desert Island Project.",
+      "introQuote": "My name is Tucker Bryne! I launched the Desert Island Project to help all you Umamusume soar to even greater heights! Now, unleash your instincts!!",
+      "voiceActor": {
+        "en": "",
+        "jp": "小林ゆう"
+      },
+      "birthday": "June 21",
+      "heightCm": 168,
+      "weightNote": "",
+      "dormitory": "Off-Campus / None",
+      "schoolDivision": "",
+      "secrets": [
+        "Did you know? She tried wearing contact lenses but gave up."
+      ]
+    }
+  },
+  {
     "id": "yunohana-bloom",
     "charaId": 9051,
     "category": "npc",
@@ -85862,63 +85919,6 @@
       "schoolDivision": "",
       "secrets": [
         "Did you know? She eats sashimi with wasabi and nothing else."
-      ]
-    }
-  },
-  {
-    "id": "tucker-bryne",
-    "charaId": 9049,
-    "category": "human",
-    "nameEn": "Tucker Bryne",
-    "nameJp": "タッカーブライン",
-    "emoji": "🧑‍🏫",
-    "baseRarity": 3,
-    "isPlayable": false,
-    "isReleasedGlobal": false,
-    "raceImage": "/trainees/race/tucker-bryne.webp",
-    "casualImage": null,
-    "costumes": [
-      "Staff / Human"
-    ],
-    "release": {
-      "jpDate": "",
-      "globalDate": null,
-      "globalEstimatedDate": null
-    },
-    "colors": {
-      "primary": "#C4B076",
-      "secondary": "#00857D"
-    },
-    "surface": {
-      "turf": "G",
-      "dirt": "G"
-    },
-    "distance": {
-      "short": "G",
-      "mile": "G",
-      "medium": "G",
-      "long": "G"
-    },
-    "style": {
-      "front": "G",
-      "pace": "G",
-      "late": "G",
-      "end": "G"
-    },
-    "bio": {
-      "tagline": "She charges ahead with a fiery heart at the helm of the Desert Island Project.",
-      "introQuote": "My name is Tucker Bryne! I launched the Desert Island Project to help all you Umamusume soar to even greater heights! Now, unleash your instincts!!",
-      "voiceActor": {
-        "en": "",
-        "jp": "小林ゆう"
-      },
-      "birthday": "June 21",
-      "heightCm": 168,
-      "weightNote": "",
-      "dormitory": "Off-Campus / None",
-      "schoolDivision": "",
-      "secrets": [
-        "Did you know? She tried wearing contact lenses but gave up."
       ]
     }
   },

@@ -12,14 +12,24 @@ import { useRosterStore } from './useRosterStore';
 const SETTINGS_STORAGE_KEY = 'umamusume-top50-calc-settings';
 const TERMINOLOGY_STORAGE_KEY = 'umamusume-top50-terminology-mode';
 const PORTRAIT_LOOK_STORAGE_KEY = 'umamusume-top50-portrait-look';
+const THEME_STORAGE_KEY = 'umamusume-top50-theme';
 const ANALYSIS_SCOPE_STORAGE_KEY = 'umamusume-top50-analysis-scope';
 const DISTRIBUTION_BASIS_STORAGE_KEY = 'umamusume-top50-distribution-basis';
+
+export type ThemeMode = 'dark' | 'light';
+
+function applyThemeToDocument(theme: ThemeMode) {
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+}
 
 interface SettingsState {
   weightMode: WeightingMode;
   filterMode: AptitudeFilterMode;
   mode: TerminologyMode;
   portraitLook: PortraitLookMode;
+  theme: ThemeMode;
   analysisScope: AnalysisScope;
   distributionBasis: DistributionBasis;
 
@@ -27,6 +37,8 @@ interface SettingsState {
   setFilterMode: (mode: AptitudeFilterMode) => void;
   setMode: (mode: TerminologyMode) => void;
   setPortraitLook: (look: PortraitLookMode) => void;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   setAnalysisScope: (scope: AnalysisScope) => void;
   setDistributionBasis: (basis: DistributionBasis) => void;
   loadSavedSettings: () => void;
@@ -38,6 +50,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   filterMode: 'aOnly',
   mode: 'global',
   portraitLook: 'race',
+  theme: 'dark',
   analysisScope: 50,
   distributionBasis: 'equalized',
 
@@ -91,6 +104,23 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         console.error('Failed to save portrait look to LocalStorage', e);
       }
     }
+  },
+
+  setTheme: (theme) => {
+    set({ theme });
+    applyThemeToDocument(theme);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch (e) {
+        console.error('Failed to save theme to LocalStorage', e);
+      }
+    }
+  },
+
+  toggleTheme: () => {
+    const next: ThemeMode = get().theme === 'dark' ? 'light' : 'dark';
+    get().setTheme(next);
   },
 
   setAnalysisScope: (analysisScope) => {
@@ -185,6 +215,11 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       if (savedLook === 'race' || savedLook === 'casual') {
         set({ portraitLook: savedLook });
       }
+
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      const nextTheme: ThemeMode = savedTheme === 'light' ? 'light' : 'dark';
+      set({ theme: nextTheme });
+      applyThemeToDocument(nextTheme);
     } catch (e) {
       console.error('Failed to load settings from LocalStorage', e);
     }

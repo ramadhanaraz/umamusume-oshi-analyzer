@@ -20,10 +20,12 @@ interface UIState {
   isClearModalOpen: boolean;
   isImportConfirmOpen: boolean;
   isExportOpen: boolean;
+  isWrappedOpen: boolean;
   compatibilityFriendSlots: OshiSlot[] | null;
   setIsClearModalOpen: (open: boolean) => void;
   setIsImportConfirmOpen: (open: boolean) => void;
   setIsExportOpen: (open: boolean) => void;
+  setIsWrappedOpen: (open: boolean) => void;
   setCompatibilityFriendSlots: (slots: OshiSlot[] | null) => void;
 
   closeAllModals: () => void;
@@ -46,10 +48,12 @@ export const useUIStore = create<UIState>((set) => ({
   isClearModalOpen: false,
   isImportConfirmOpen: false,
   isExportOpen: false,
+  isWrappedOpen: false,
   compatibilityFriendSlots: null,
   setIsClearModalOpen: (isClearModalOpen) => set({ isClearModalOpen }),
   setIsImportConfirmOpen: (isImportConfirmOpen) => set({ isImportConfirmOpen }),
   setIsExportOpen: (isExportOpen) => set({ isExportOpen }),
+  setIsWrappedOpen: (isWrappedOpen) => set({ isWrappedOpen }),
   setCompatibilityFriendSlots: (compatibilityFriendSlots) => set({ compatibilityFriendSlots }),
 
   closeAllModals: () =>
@@ -61,6 +65,7 @@ export const useUIStore = create<UIState>((set) => ({
       isClearModalOpen: false,
       isImportConfirmOpen: false,
       isExportOpen: false,
+      isWrappedOpen: false,
       compatibilityFriendSlots: null,
     }),
 }));

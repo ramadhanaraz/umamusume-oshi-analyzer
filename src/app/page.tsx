@@ -49,6 +49,8 @@ function HomeContent() {
     setMode,
     portraitLook,
     setPortraitLook,
+    theme,
+    toggleTheme,
     analysisScope,
     setAnalysisScope,
     distributionBasis,
@@ -66,6 +68,7 @@ function HomeContent() {
     isClearModalOpen,
     isImportConfirmOpen,
     isExportOpen,
+    isWrappedOpen,
     compatibilityFriendSlots,
     setActiveSlotRank,
     setActionMenuRank,
@@ -74,6 +77,7 @@ function HomeContent() {
     setIsClearModalOpen,
     setIsImportConfirmOpen,
     setIsExportOpen,
+    setIsWrappedOpen,
     setCompatibilityFriendSlots,
   } = useUIStore();
 
@@ -172,6 +176,10 @@ function HomeContent() {
           mode={mode}
           isReadOnly={isSharedPreview}
           setMode={setMode}
+          portraitLook={portraitLook}
+          setPortraitLook={setPortraitLook}
+          theme={theme}
+          onToggleTheme={toggleTheme}
           activeCount={activeCount}
           totalCount={allTrainees.length}
           onOpenExport={() => setIsExportOpen(true)}
@@ -216,6 +224,7 @@ function HomeContent() {
         onClear={() => activeCount > 0 && setIsClearModalOpen(true)}
         onAddTrainee={addFirstEmpty}
         onOpenExportCard={() => setIsExportOpen(true)}
+        onOpenWrapped={() => setIsWrappedOpen(true)}
         onShare={() => handleShare(weightMode, filterMode, analysisScope, distributionBasis)}
         onExportCSV={exportCSV}
         copied={copied}
@@ -240,6 +249,8 @@ function HomeContent() {
         distributionBasis={distributionBasis}
         isExportOpen={isExportOpen}
         onCloseExport={() => setIsExportOpen(false)}
+        isWrappedOpen={isWrappedOpen}
+        onCloseWrapped={() => setIsWrappedOpen(false)}
         compatibilityFriendSlots={compatibilityFriendSlots}
         onOpenCompatibility={setCompatibilityFriendSlots}
         onCloseCompatibility={() => setCompatibilityFriendSlots(null)}

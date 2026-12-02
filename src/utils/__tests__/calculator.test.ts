@@ -23,7 +23,8 @@ describe('Calculator Utilities', () => {
     expect(result.activeCount).toBe(0);
     expect(result.turfCount).toBe(0);
     expect(result.dirtCount).toBe(0);
-    expect(result.archetype.badge).toContain('Stable Initializing');
+    expect(result.archetype.badge).toContain('Waiting for Your Top 50');
+    expect(result.archetype.title).toBe('Pick Your Oshis');
   });
 
   it('calculates active roster analysis correctly', () => {

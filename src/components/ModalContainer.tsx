@@ -18,6 +18,7 @@ import { CardActionModal } from './modals/CardActionModal';
 import { ConfirmModal } from './modals/ConfirmModal';
 import { OshiBioModal } from './modals/OshiBioModal';
 import { CompatibilityModal } from './modals/CompatibilityModal';
+import { OshiWrappedModal } from './modals/OshiWrappedModal';
 
 interface ModalContainerProps {
   trainees: Trainee[];
@@ -37,6 +38,9 @@ interface ModalContainerProps {
 
   isExportOpen: boolean;
   onCloseExport: () => void;
+
+  isWrappedOpen: boolean;
+  onCloseWrapped: () => void;
 
   compatibilityFriendSlots: OshiSlot[] | null;
   onOpenCompatibility: (friendSlots: OshiSlot[]) => void;
@@ -85,6 +89,8 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   distributionBasis = 'equalized',
   isExportOpen,
   onCloseExport,
+  isWrappedOpen,
+  onCloseWrapped,
   compatibilityFriendSlots,
   onOpenCompatibility,
   onCloseCompatibility,
@@ -134,6 +140,15 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
         distanceScores={analysis?.distanceRaw}
       />
 
+      <OshiWrappedModal
+        isOpen={isWrappedOpen}
+        onClose={onCloseWrapped}
+        slots={slots}
+        analysis={analysis}
+        mode={mode}
+        portraitLook={portraitLook}
+      />
+
       <CompatibilityModal
         isOpen={compatibilityFriendSlots !== null}
         onClose={onCloseCompatibility}
@@ -147,6 +162,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
       <OshiBioModal
         trainee={bioModalTrainee}
         allTrainees={trainees}
+        mode={mode}
         initialLook={portraitLook}
         onSelectTrainee={onOpenBioModal}
         onClose={onCloseBioModal}
@@ -157,6 +173,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
           rank={activeSlotRank}
           trainees={trainees}
           activeTraineeRanks={activeTraineeRanks}
+          mode={mode}
           portraitLook={portraitLook}
           onSelect={onSelectTrainee}
           onClose={onCloseTraineeModal}

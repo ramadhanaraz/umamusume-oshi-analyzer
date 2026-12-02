@@ -66,8 +66,8 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
   trainees,
   mode = 'global',
   portraitLook = 'race',
-  youLabel = 'Your Stable',
-  friendLabel = "Friend's Stable",
+  youLabel = 'Your Roster',
+  friendLabel = "Friend's Roster",
 }) => {
   const exportRef = useRef<HTMLDivElement>(null);
   const [modalMode, setModalMode] = useState<ModalMode>('verdict');
@@ -314,8 +314,9 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
       aria-labelledby="compatibility-modal-title"
     >
       <div
+        data-export-theme="dark"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-[#070b16]/95 backdrop-blur-2xl border border-white/15 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_90px_rgba(0,0,0,0.8)] flex flex-col max-h-[94vh] my-auto animate-scaleIn"
+        className="relative w-full max-w-4xl bg-[#070b16]/95 backdrop-blur-2xl border border-white/15 rounded-3xl overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_90px_rgba(0,0,0,0.8)] flex flex-col max-h-[94vh] my-auto animate-scaleIn text-slate-100"
       >
         {/* Top Modal Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b border-white/10 bg-white/[0.03] shrink-0">
@@ -582,7 +583,7 @@ export const CompatibilityModal: React.FC<CompatibilityModalProps> = ({
                   {result.hotTakes.length === 0 ? (
                     <p className="text-xs text-slate-400 italic py-2">
                       {result.sharedCount === 0
-                        ? 'No overlapping trainees to put on trial — two totally different stables!'
+                        ? 'No overlapping trainees to put on trial — two totally different rosters!'
                         : 'Order in the court! Every shared trainee sits at the exact same rank.'}
                     </p>
                   ) : (

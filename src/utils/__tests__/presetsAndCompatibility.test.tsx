@@ -277,7 +277,7 @@ describe('Part 2: Curated Presets, Plain-Text Importer & Oshi Compatibility Sync
     // All 4 official Oshi tier headers are rendered
     expect(screen.getByText(/Tier 1 — Top 5 Crowned/i)).toBeInTheDocument();
     expect(screen.getByText(/Tier 2 — Inner Circle/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tier 3 — Core Stable/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tier 3 — Oshi Picks/i)).toBeInTheDocument();
     expect(screen.getByText(/Tier 4 — Honorable Mentions/i)).toBeInTheDocument();
 
     // Exact match and delta badges visible

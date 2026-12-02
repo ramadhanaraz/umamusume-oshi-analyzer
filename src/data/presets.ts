@@ -21,13 +21,13 @@ export const PRESET_CATEGORIES: PresetCategoryMeta[] = [
   {
     id: 'anime-manga',
     label: 'Anime & Manga Factions',
-    subtitle: 'Iconic teams, bloodlines & story arcs from the anime and manga',
+    subtitle: 'Iconic teams, lineages & story arcs from the anime and manga',
     badgeClass: 'bg-pink-500/15 text-pink-300 border-pink-500/35',
   },
   {
     id: 'rl-eras',
     label: 'RL Racing Eras',
-    subtitle: 'Auto-filtered from real-life thoroughbred active racing years',
+    subtitle: 'Auto-filtered from real-life active racing years',
     badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
   },
   {
@@ -39,7 +39,7 @@ export const PRESET_CATEGORIES: PresetCategoryMeta[] = [
   {
     id: 'smart-shuffles',
     label: 'Smart Shuffles',
-    subtitle: 'Randomized instant 50s — pure chaos, Global-only, or color-aura matched',
+    subtitle: 'Instant 50-slot rolls — pure chaos, Global-only, or color-aura matched',
     badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
   },
 ];
@@ -66,6 +66,22 @@ export interface PresetDefinition {
 
 const TOTAL_SLOTS = 50;
 
+export interface QuickAuraColor {
+  name: string;
+  hex: string;
+}
+
+export const QUICK_AURA_COLORS: QuickAuraColor[] = [
+  { name: 'Sakura Pink', hex: '#EC4899' },
+  { name: 'Crimson Red', hex: '#EF4444' },
+  { name: 'Golden Amber', hex: '#F59E0B' },
+  { name: 'Emerald Mint', hex: '#10B981' },
+  { name: 'Sky Cyan', hex: '#0EA5E9' },
+  { name: 'Royal Blue', hex: '#3B82F6' },
+  { name: 'Amethyst Violet', hex: '#8B5CF6' },
+  { name: 'Midnight Navy', hex: '#334155' },
+];
+
 function shuffleCopy<T>(items: T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -89,54 +105,54 @@ function pickByOrderedIds(ids: string[], allTrainees: Trainee[]): Trainee[] {
   return result;
 }
 
-function hexToHsl(hex: string): { h: number; s: number; l: number } {
-  const clean = (hex || '#EC4899').replace('#', '');
-  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { h: 330, s: 80, l: 60 };
-  const r = parseInt(clean.slice(0, 2), 16) / 255;
-  const g = parseInt(clean.slice(2, 4), 16) / 255;
-  const b = parseInt(clean.slice(4, 6), 16) / 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const l = (max + min) / 2;
-  let h = 0;
-  let s = 0;
-  if (max !== min) {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case r:
-        h = (g - b) / d + (g < b ? 6 : 0);
-        break;
-      case g:
-        h = (b - r) / d + 2;
-        break;
-      case b:
-        h = (r - g) / d + 4;
-        break;
-    }
-    h *= 60;
-  }
-  return { h, s: s * 100, l: l * 100 };
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const clean = (hex || '#EC4899').replace('#', '').trim();
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 236, g: 72, b: 153 };
+  return {
+    r: parseInt(clean.slice(0, 2), 16),
+    g: parseInt(clean.slice(2, 4), 16),
+    b: parseInt(clean.slice(4, 6), 16),
+  };
 }
 
-interface AuraFamily {
-  name: string;
-  targetHue: number;
-  monochrome?: boolean;
+/**
+ * Redmean perceptual RGB color distance (approximates human chromatic perception).
+ */
+export function perceptualColorDistance(hexA: string, hexB: string): number {
+  const a = hexToRgb(hexA);
+  const b = hexToRgb(hexB);
+  const rMean = (a.r + b.r) / 2;
+  const dr = a.r - b.r;
+  const dg = a.g - b.g;
+  const db = a.b - b.b;
+  return Math.sqrt(
+    (2 + rMean / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rMean) / 256) * db * db
+  );
 }
 
-const COLOR_AURA_FAMILIES: AuraFamily[] = [
-  { name: 'Crimson & Rose Aura', targetHue: 348 },
-  { name: 'Sakura & Magenta Aura', targetHue: 320 },
-  { name: 'Azure & Sapphire Aura', targetHue: 215 },
-  { name: 'Emerald & Mint Aura', targetHue: 150 },
-  { name: 'Golden & Amber Aura', targetHue: 42 },
-  { name: 'Amethyst & Violet Aura', targetHue: 275 },
-];
+/**
+ * Ranks non-human Umamusume by perceptual color distance against colors.primary & colors.secondary.
+ */
+export function rankTraineesByColorHex(
+  targetHex: string,
+  allTrainees: Trainee[],
+  limit: number = TOTAL_SLOTS
+): Trainee[] {
+  const umas = allTrainees.filter((t) => getTraineeCategory(t) !== 'human');
+  return [...umas]
+    .sort((a, b) => {
+      const primA = perceptualColorDistance(targetHex, a.colors?.primary || '#EC4899');
+      const secA = perceptualColorDistance(targetHex, a.colors?.secondary || '#6366F1');
+      const scoreA = Math.min(primA, primA * 0.72 + secA * 0.28, secA * 1.15);
 
-function hueDistance(a: number, b: number): number {
-  const diff = Math.abs(a - b) % 360;
-  return diff > 180 ? 360 - diff : diff;
+      const primB = perceptualColorDistance(targetHex, b.colors?.primary || '#EC4899');
+      const secB = perceptualColorDistance(targetHex, b.colors?.secondary || '#6366F1');
+      const scoreB = Math.min(primB, primB * 0.72 + secB * 0.28, secB * 1.15);
+
+      if (Math.abs(scoreA - scoreB) < 0.001) return a.charaId - b.charaId;
+      return scoreA - scoreB;
+    })
+    .slice(0, limit);
 }
 
 export const CURATED_PRESETS: PresetDefinition[] = [
@@ -347,7 +363,7 @@ export const CURATED_PRESETS: PresetDefinition[] = [
     title: 'Mejiro Bloodline & Council',
     tag: 'Tracen Royalty',
     description:
-      'The prestigious Mejiro Estate paired with the Tracen Student Council & aristocratic thoroughbred royalty.',
+      'The prestigious Mejiro Estate paired with the Tracen Student Council & aristocratic Tracen royalty.',
     accentGradient: 'from-emerald-500/20 via-teal-500/10 to-transparent',
     borderHover: 'hover:border-emerald-400/60',
     tagClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
@@ -399,7 +415,7 @@ export const CURATED_PRESETS: PresetDefinition[] = [
     title: '90s Golden Generation',
     tag: '1990–1999 Active',
     description:
-      'Auto-filtered from real-life thoroughbred records active across the iconic 1990s Golden Era.',
+      'Auto-filtered from real-life racing careers active across the iconic 1990s Golden Era.',
     accentGradient: 'from-amber-500/20 via-yellow-500/10 to-transparent',
     borderHover: 'hover:border-amber-400/60',
     tagClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
@@ -417,7 +433,7 @@ export const CURATED_PRESETS: PresetDefinition[] = [
     title: '2000s Heisei Legends',
     tag: '2000–2009 Active',
     description:
-      'Auto-filtered from real-life thoroughbred careers debuting throughout the 2000s Heisei decade.',
+      'Auto-filtered from real-life racing careers debuting throughout the 2000s Heisei decade.',
     accentGradient: 'from-indigo-500/20 via-violet-500/10 to-transparent',
     borderHover: 'hover:border-indigo-400/60',
     tagClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35',
@@ -435,7 +451,7 @@ export const CURATED_PRESETS: PresetDefinition[] = [
     title: '2010s+ Reiwa Aces',
     tag: '2010+ Active',
     description:
-      'Auto-filtered modern thoroughbred titans active from 2010 into the Reiwa era.',
+      'Auto-filtered modern racing legends active from 2010 into the Reiwa era.',
     accentGradient: 'from-fuchsia-500/20 via-pink-500/10 to-transparent',
     borderHover: 'hover:border-fuchsia-400/60',
     tagClass: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/35',
@@ -517,7 +533,7 @@ export const CURATED_PRESETS: PresetDefinition[] = [
   {
     id: 'ritto-dorm',
     category: 'server-academy',
-    title: 'Ritto Dormitory Purebreds',
+    title: 'Ritto Dormitory Lineup',
     tag: 'Ritto Dorm',
     description:
       'A curated 50-Uma showcase drawn exclusively from Tracen Academy’s bustling Ritto Dormitory.',
@@ -536,10 +552,10 @@ export const CURATED_PRESETS: PresetDefinition[] = [
   {
     id: 'miho-dorm',
     category: 'server-academy',
-    title: 'Miho Dormitory Purebreds',
+    title: 'Miho Dormitory Lineup',
     tag: 'Miho Dorm',
     description:
-      'Every single resident of Tracen Academy’s Miho Dormitory assembled in one unified stable.',
+      'Every single resident of Tracen Academy’s Miho Dormitory assembled in one unified roster.',
     accentGradient: 'from-cyan-500/20 via-blue-500/10 to-transparent',
     borderHover: 'hover:border-cyan-400/60',
     tagClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
@@ -646,26 +662,17 @@ export const CURATED_PRESETS: PresetDefinition[] = [
     title: 'Color-Aura Matched 50',
     tag: 'Palette Sync',
     description:
-      'Picks a random signature color aura and fills 50 slots with trainees sharing matching primary palettes!',
+      'Pick any signature color below (or roll the dice) to rank 50 trainees by closest matching primary & secondary aura!',
     accentGradient: 'from-violet-500/20 via-pink-500/15 to-amber-500/15',
     borderHover: 'hover:border-violet-400/60',
     tagClass: 'bg-violet-500/15 text-violet-300 border-violet-500/35',
     isDynamicShuffle: true,
     previewIds: ['curren-chan', 'mihono-bourbon', 'agnes-tachyon', 'rice-shower', 'fine-motion'],
     resolve: (all) => {
-      const family =
-        COLOR_AURA_FAMILIES[Math.floor(Math.random() * COLOR_AURA_FAMILIES.length)];
-      const umas = all.filter((t) => getTraineeCategory(t) !== 'human');
-      const rankedByColor = [...umas].sort((a, b) => {
-        const ha = hexToHsl(a.colors?.primary || '#EC4899');
-        const hb = hexToHsl(b.colors?.primary || '#EC4899');
-        const distA = hueDistance(ha.h, family.targetHue) + (ha.s < 18 ? 60 : 0);
-        const distB = hueDistance(hb.h, family.targetHue) + (hb.s < 18 ? 60 : 0);
-        return distA - distB;
-      });
+      const swatch = QUICK_AURA_COLORS[Math.floor(Math.random() * QUICK_AURA_COLORS.length)];
       return {
-        trainees: rankedByColor.slice(0, TOTAL_SLOTS),
-        metaLabel: family.name,
+        trainees: rankTraineesByColorHex(swatch.hex, all, TOTAL_SLOTS),
+        metaLabel: `${swatch.name} (${swatch.hex})`,
       };
     },
   },
@@ -685,7 +692,8 @@ export function findPresetById(presetId: string): PresetDefinition | undefined {
 
 export function resolvePresetTrainees(
   presetId: string,
-  allTrainees: Trainee[]
+  allTrainees: Trainee[],
+  customColorHex?: string
 ): { preset: PresetDefinition | null; trainees: Trainee[]; metaLabel?: string } {
   const preset = findPresetById(presetId);
   if (!preset) {
@@ -695,6 +703,13 @@ export function resolvePresetTrainees(
         0,
         TOTAL_SLOTS
       ),
+    };
+  }
+  if (preset.id === 'color-aura' && customColorHex) {
+    return {
+      preset,
+      trainees: rankTraineesByColorHex(customColorHex, allTrainees, TOTAL_SLOTS),
+      metaLabel: customColorHex.toUpperCase(),
     };
   }
   const res = preset.resolve(allTrainees);

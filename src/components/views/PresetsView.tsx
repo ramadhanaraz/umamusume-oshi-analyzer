@@ -9,6 +9,7 @@ import {
   Zap,
   Undo2,
   ClipboardPaste,
+  ClipboardCopy,
   Check,
   AlertCircle,
   Shuffle,
@@ -17,7 +18,7 @@ import {
   HeartHandshake,
   Trash2,
 } from 'lucide-react';
-import { Trainee, PortraitLookMode } from '../../types/trainee';
+import { Trainee, PortraitLookMode, TerminologyMode } from '../../types/trainee';
 import { OshiSlot } from '../../utils/calculator';
 import {
   CURATED_PRESETS,
@@ -25,8 +26,10 @@ import {
   PresetCategory,
   PresetApplyMode,
   PresetDefinition,
+  QUICK_AURA_COLORS,
   getPresetPreviewTrainees,
   resolvePresetTrainees,
+  rankTraineesByColorHex,
   applyTraineesToSlots,
 } from '../../data/presets';
 import { parseRosterText } from '../../utils/rosterImporter';
@@ -35,6 +38,7 @@ import { TraineePortrait } from '../common/TraineePortrait';
 interface PresetsViewProps {
   trainees: Trainee[];
   slots: OshiSlot[];
+  mode?: TerminologyMode;
   portraitLook?: PortraitLookMode;
   onApplySlots: (nextSlots: OshiSlot[]) => void;
   onLoadPreset?: (presetId: string, mode?: PresetApplyMode) => void;
@@ -43,6 +47,8 @@ interface PresetsViewProps {
   onExportCSV: () => void;
   copied: boolean;
 }
+
+type CopyTextFormat = 'numbered' | 'tiered';
 
 interface UndoToastState {
   label: string;
@@ -61,9 +67,42 @@ const SAMPLE_IMPORT_TEXT = `1. Special Week
 9. Kitasan Black
 10. Maruzensky`;
 
+export function formatRosterAsText(
+  slots: OshiSlot[],
+  format: CopyTextFormat,
+  mode: TerminologyMode = 'global'
+): string {
+  const filled = slots.filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null);
+  if (filled.length === 0) return '';
+
+  const getName = (t: Trainee) => (mode === 'jp' ? t.nameJp || t.nameEn : t.nameEn);
+
+  if (format === 'numbered') {
+    return filled.map((s) => `${s.rank}. ${getName(s.trainee)}`).join('\n');
+  }
+
+  const tiers = [
+    { label: 'Tier 1 — Born for dem Oshis (#1–#5)', min: 1, max: 5 },
+    { label: 'Tier 2 — Beloved Ones (#6–#15)', min: 6, max: 15 },
+    { label: 'Tier 3 — Oshi Picks (#16–#30)', min: 16, max: 30 },
+    { label: 'Tier 4 — Honorable Mentions (#31–#50)', min: 31, max: 50 },
+  ];
+
+  const blocks: string[] = [];
+  for (const tier of tiers) {
+    const items = filled.filter((s) => s.rank >= tier.min && s.rank <= tier.max);
+    if (items.length === 0) continue;
+    blocks.push(
+      `${tier.label}:\n${items.map((s) => `  #${s.rank} ${getName(s.trainee)}`).join('\n')}`
+    );
+  }
+  return blocks.join('\n\n');
+}
+
 export const PresetsView: React.FC<PresetsViewProps> = ({
   trainees,
   slots,
+  mode = 'global',
   portraitLook = 'race',
   onApplySlots,
   onOpenExportCard,
@@ -76,15 +115,26 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
   const [undoToast, setUndoToast] = useState<UndoToastState | null>(null);
   const undoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Plain-text / TierMaker Importer state
+  // Interactive Color-Aura Picker state
+  const [auraColorHex, setAuraColorHex] = useState<string>(QUICK_AURA_COLORS[0].hex);
+
+  // Plain-text / TierMaker Importer + Copy My Roster Text state
   const [pasteText, setPasteText] = useState('');
+  const [copyFormat, setCopyFormat] = useState<CopyTextFormat>('numbered');
+  const [copiedRosterText, setCopiedRosterText] = useState(false);
 
   const filledCount = useMemo(
     () => slots.filter((s) => s.trainee !== null).length,
     [slots]
   );
 
-  // Cache deterministic 5-portrait previews for every preset card
+  // Live 5-portrait preview for Color-Aura Matched 50 based on selected hex
+  const liveColorAuraPreview = useMemo(
+    () => rankTraineesByColorHex(auraColorHex, trainees, 5),
+    [auraColorHex, trainees]
+  );
+
+  // Cache deterministic 5-portrait previews for every other preset card
   const presetPreviews = useMemo(() => {
     const map: Record<string, { portraits: Trainee[]; count: number }> = {};
     for (const preset of CURATED_PRESETS) {
@@ -125,13 +175,26 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
 
   const handleApplyPreset = (preset: PresetDefinition) => {
     const snapshot = slots.map((s) => ({ ...s }));
-    const resolved = resolvePresetTrainees(preset.id, trainees);
+    const resolved = resolvePresetTrainees(
+      preset.id,
+      trainees,
+      preset.id === 'color-aura' ? auraColorHex : undefined
+    );
     const nextSlots = applyTraineesToSlots(slots, resolved.trainees, applyMode);
     onApplySlots(nextSlots);
 
     const modeTag = applyMode === 'fill-empty' ? 'filled empty slots with' : 'loaded';
     const extra = resolved.metaLabel && preset.id === 'color-aura' ? ` (${resolved.metaLabel})` : '';
     triggerUndoToast(`${modeTag} "${preset.title}"${extra}`, snapshot);
+  };
+
+  const handleRandomizeAuraColor = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const randomHex = `#${Math.floor(Math.random() * 0xffffff)
+      .toString(16)
+      .padStart(6, '0')
+      .toUpperCase()}`;
+    setAuraColorHex(randomHex);
   };
 
   const handleApplyImportedText = () => {
@@ -148,6 +211,21 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
     );
   };
 
+  const handleCopyMyRosterText = async () => {
+    const formatted = formatRosterAsText(slots, copyFormat, mode);
+    if (!formatted) return;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(formatted);
+      }
+      setCopiedRosterText(true);
+      setTimeout(() => setCopiedRosterText(false), 2200);
+    } catch {
+      setCopiedRosterText(true);
+      setTimeout(() => setCopiedRosterText(false), 2200);
+    }
+  };
+
   const visibleCategories =
     activeCategory === 'all'
       ? PRESET_CATEGORIES
@@ -160,7 +238,8 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-[#0b1224]/95 backdrop-blur-xl border border-emerald-400/45 shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden animate-fadeIn"
+          data-export-theme="dark"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-[#0b1224]/95 backdrop-blur-xl border border-emerald-400/45 shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden animate-fadeIn text-slate-100"
         >
           <div className="px-4 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -212,7 +291,7 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              Jump-start your Top 50 with Anime factions, RL thoroughbred eras, Academy packs, or
+              Jump-start your Top 50 with Anime factions, RL racing eras, Tracen Academy packs, or
               color-synced shuffles — every apply has a 5-second Undo safety net.
             </p>
           </div>
@@ -275,7 +354,7 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
             onClick={() => setActiveCategory('all')}
             className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
               activeCategory === 'all'
-                ? 'bg-white text-slate-950 shadow-sm'
+                ? 'bg-pink-600 text-white shadow-sm'
                 : 'bg-slate-950/80 text-slate-400 border border-slate-800 hover:text-white'
             }`}
           >
@@ -322,24 +401,44 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {presets.map((preset) => {
+                    const isColorAura = preset.id === 'color-aura';
                     const preview = presetPreviews[preset.id];
+                    const portraits = isColorAura
+                      ? liveColorAuraPreview
+                      : preview?.portraits || [];
+
                     return (
-                      <button
+                      <div
                         key={preset.id}
-                        type="button"
+                        role="button"
+                        tabIndex={0}
                         onClick={() => handleApplyPreset(preset)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleApplyPreset(preset);
+                          }
+                        }}
+                        aria-label={preset.title}
                         className={`group relative overflow-hidden p-4 rounded-2xl bg-[#090e1c] border border-slate-800/90 ${preset.borderHover} text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl flex flex-col justify-between gap-3.5 cursor-pointer`}
                       >
                         {/* Subtle ambient corner wash */}
                         <div
                           className={`absolute inset-0 bg-gradient-to-br ${preset.accentGradient} opacity-45 group-hover:opacity-80 transition-opacity pointer-events-none`}
+                          style={
+                            isColorAura
+                              ? {
+                                  background: `radial-gradient(circle at 85% 15%, ${auraColorHex}33, transparent 70%)`,
+                                }
+                              : undefined
+                          }
                         />
 
                         <div className="relative z-10 space-y-2.5">
                           {/* Top Row: 5 Overlapping Circular Portraits + Subtle Tag */}
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center -space-x-2.5">
-                              {(preview?.portraits || []).slice(0, 5).map((t, idx) => (
+                              {portraits.slice(0, 5).map((t, idx) => (
                                 <div
                                   key={`${preset.id}-${t.id}`}
                                   style={{ zIndex: 10 - idx }}
@@ -359,7 +458,7 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
                             <span
                               className={`px-2 py-0.5 rounded-lg border text-[10px] font-bold whitespace-nowrap ${preset.tagClass}`}
                             >
-                              {preset.tag}
+                              {isColorAura ? auraColorHex.toUpperCase() : preset.tag}
                             </span>
                           </div>
 
@@ -375,6 +474,64 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
                               {preset.description}
                             </p>
                           </div>
+
+                          {/* Interactive Color Picker + 8 Quick-Pick Aura Dots + Randomizer */}
+                          {isColorAura && (
+                            <div
+                              onClick={(e) => e.stopPropagation()}
+                              className="p-2 rounded-xl bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2"
+                            >
+                              <div className="flex items-center gap-1.5">
+                                <label
+                                  title="Pick custom signature aura color"
+                                  className="relative w-6 h-6 rounded-lg overflow-hidden border border-white/30 shadow-sm cursor-pointer shrink-0"
+                                  style={{ backgroundColor: auraColorHex }}
+                                >
+                                  <input
+                                    type="color"
+                                    aria-label="Pick custom aura color"
+                                    value={auraColorHex}
+                                    onChange={(e) => setAuraColorHex(e.target.value.toUpperCase())}
+                                    className="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
+                                  />
+                                </label>
+                                <div className="flex items-center gap-1">
+                                  {QUICK_AURA_COLORS.map((swatch) => {
+                                    const active =
+                                      auraColorHex.toUpperCase() === swatch.hex.toUpperCase();
+                                    return (
+                                      <button
+                                        key={swatch.hex}
+                                        type="button"
+                                        title={swatch.name}
+                                        aria-label={`Select ${swatch.name} aura`}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setAuraColorHex(swatch.hex);
+                                        }}
+                                        style={{ backgroundColor: swatch.hex }}
+                                        className={`w-4 h-4 rounded-full transition-transform cursor-pointer ${
+                                          active
+                                            ? 'ring-2 ring-white scale-110'
+                                            : 'ring-1 ring-white/25 hover:scale-110'
+                                        }`}
+                                      />
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={handleRandomizeAuraColor}
+                                title="Randomize aura color"
+                                aria-label="Randomize aura color"
+                                className="px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs transition-transform active:scale-90 cursor-pointer"
+                              >
+                                🎲
+                              </button>
+                            </div>
+                          )}
                         </div>
 
                         {/* Footer Action Hint */}
@@ -386,13 +543,15 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
                             <span>
                               {applyMode === 'fill-empty'
                                 ? 'Fill Empty Slots →'
+                                : isColorAura
+                                ? 'Apply Aura 50 →'
                                 : preset.isDynamicShuffle
                                 ? 'Roll Shuffle →'
                                 : 'Apply Pack →'}
                             </span>
                           </span>
                         </div>
-                      </button>
+                      </div>
                     );
                   })}
                 </div>
@@ -403,7 +562,7 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
       </div>
 
       {/* ================================================================= */}
-      {/* 2. PLAIN-TEXT / TIERMAKER LIST IMPORTER                           */}
+      {/* 2. PLAIN-TEXT / TIERMAKER LIST IMPORTER + COPY TEXT ROSTER        */}
       {/* ================================================================= */}
       <div className="p-5 sm:p-6 rounded-3xl bg-[#0e1424]/90 border border-slate-800/90 shadow-xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -420,7 +579,56 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Numbered | Tiered Format Toggle + Copy My Roster Text */}
+            <div
+              className="inline-flex items-center bg-slate-950 p-0.5 rounded-xl border border-slate-800 text-[11px]"
+              role="group"
+              aria-label="Roster copy text format"
+            >
+              <button
+                type="button"
+                onClick={() => setCopyFormat('numbered')}
+                className={`px-2 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                  copyFormat === 'numbered'
+                    ? 'bg-cyan-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Numbered
+              </button>
+              <button
+                type="button"
+                onClick={() => setCopyFormat('tiered')}
+                className={`px-2 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                  copyFormat === 'tiered'
+                    ? 'bg-cyan-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Tiered
+              </button>
+            </div>
+
+            <button
+              type="button"
+              disabled={filledCount === 0}
+              onClick={handleCopyMyRosterText}
+              className="px-3 py-1.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 disabled:opacity-40 border border-cyan-500/40 text-cyan-200 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:cursor-not-allowed"
+            >
+              {copiedRosterText ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-300" />
+                  <span className="text-emerald-200">✓ Copied!</span>
+                </>
+              ) : (
+                <>
+                  <ClipboardCopy className="w-3.5 h-3.5" />
+                  <span>📋 Copy My Roster Text</span>
+                </>
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => setPasteText(SAMPLE_IMPORT_TEXT)}
@@ -428,6 +636,7 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
             >
               Load Sample List
             </button>
+
             {pasteText && (
               <button
                 type="button"
@@ -558,7 +767,9 @@ export const PresetsView: React.FC<PresetsViewProps> = ({
             </div>
 
             <p className="text-[10px] text-slate-500 pt-2 border-t border-slate-800/70">
-              Respects active apply mode ({applyMode === 'fill-empty' ? 'Fill Empty Slots Only' : 'Replace Full Roster'}) • Max 50 slots.
+              Respects active apply mode (
+              {applyMode === 'fill-empty' ? 'Fill Empty Slots Only' : 'Replace Full Roster'}) • Max
+              50 slots.
             </p>
           </div>
         </div>

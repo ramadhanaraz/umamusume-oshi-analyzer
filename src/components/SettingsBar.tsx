@@ -76,7 +76,7 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
           </div>
           <div className="min-w-0 flex-1">
             <h3 className="text-sm font-black text-white tracking-tight truncate">
-              Fandom Profile Diagnostics &amp; Scope
+              Fandom Profile Scope &amp; Scoring
             </h3>
             <p
               className="text-[11px] text-slate-400 truncate whitespace-nowrap"
@@ -178,7 +178,7 @@ export const SettingsBar: React.FC<SettingsBarProps> = ({
                     Official 4-Tier Analysis Scope
                   </p>
                   <p className="text-[11px] text-slate-300 leading-relaxed">
-                    Slice your diagnostics by Oshi tier: <strong className="text-white">Top 5</strong> (Tier 1), <strong className="text-white">Top 15</strong> (Tiers 1–2), <strong className="text-white">Top 30</strong> (Tiers 1–3), or <strong className="text-white">Top 50</strong> (Full Roster).
+                    Slice your profile breakdown by Oshi tier: <strong className="text-white">Top 5</strong> (Tier 1), <strong className="text-white">Top 15</strong> (Tiers 1–2), <strong className="text-white">Top 30</strong> (Tiers 1–3), or <strong className="text-white">Top 50</strong> (Full Roster).
                   </p>
                   <p className="text-[11px] text-slate-400 leading-relaxed">
                     Rank Multiplier Curve weighting applies exclusively on <strong className="text-slate-200">Top 50</strong>.

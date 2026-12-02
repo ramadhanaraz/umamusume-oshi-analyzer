@@ -60,6 +60,7 @@ interface ViewContainerProps {
   onClear: () => void;
   onAddTrainee: (trainee: Trainee) => void;
   onOpenExportCard: () => void;
+  onOpenWrapped?: () => void;
   onShare: () => void;
   onExportCSV: () => void;
   copied: boolean;
@@ -71,7 +72,6 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   setActiveTab,
   mode,
   portraitLook,
-  setPortraitLook,
   analysisScope,
   setAnalysisScope,
   distributionBasis,
@@ -97,6 +97,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
   onClear,
   onAddTrainee,
   onOpenExportCard,
+  onOpenWrapped,
   onShare,
   onExportCSV,
   copied,
@@ -116,12 +117,12 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
             excludedNpcCount={analysis.excludedNpcCount}
             isReadOnly={isSharedPreview}
             onFillMore={() => setActiveTab('roster')}
+            onOpenWrapped={onOpenWrapped}
           />
           <TopFiveOshis
             slots={slots}
             mode={mode}
             portraitLook={portraitLook}
-            onChangePortraitLook={setPortraitLook}
             isReadOnly={isSharedPreview}
             onSelectSlot={onSelectSlot}
             onOpenActionMenu={onOpenActionMenu}
@@ -149,7 +150,6 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
           activeCount={activeCount}
           mode={mode}
           portraitLook={portraitLook}
-          onChangePortraitLook={setPortraitLook}
           isReadOnly={isSharedPreview}
           onOpenActionMenu={onOpenActionMenu}
           onOpenModal={onOpenModal}
@@ -178,7 +178,6 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
           onOpenBio={onOpenBio}
           mode={mode}
           portraitLook={portraitLook}
-          onChangePortraitLook={setPortraitLook}
           isReadOnly={isSharedPreview}
           maxSlots={50}
         />
@@ -203,6 +202,7 @@ export const ViewContainer: React.FC<ViewContainerProps> = ({
         <PresetsView
           trainees={trainees}
           slots={slots}
+          mode={mode}
           portraitLook={portraitLook}
           onApplySlots={onApplySlots}
           onLoadPreset={onLoadPreset}

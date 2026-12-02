@@ -539,7 +539,7 @@ def classify_category(
 ) -> str:
     if is_playable:
         return "playable"
-    if tid == "casino-drive":
+    if tid == "casino-drive" or "tucker" in tid.lower():
         return "npc"
     if 1000 <= char_id < 2000:
         return "upcoming"
@@ -1252,7 +1252,7 @@ def sync_roster(
         prev = preserved_meta.get(tid, {})
         prev_emoji = prev.get("emoji")
         # If character transitioned to npc/human and only held a generic fallback emoji, refresh it
-        if category in ("npc", "human") and prev_emoji in ("🌟", "🐴", None):
+        if category in ("npc", "human") and prev_emoji in ("🌟", "🐴", "🎭", "🧑‍🏫", None):
             emoji = CATEGORY_FALLBACK_EMOJIS[category]
         else:
             emoji = prev_emoji or CATEGORY_FALLBACK_EMOJIS[category]

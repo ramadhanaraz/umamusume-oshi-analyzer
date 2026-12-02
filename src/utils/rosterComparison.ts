@@ -76,9 +76,9 @@ export function getRelationshipTier(score: number): RelationshipTier {
   }
   if (score >= 35) {
     return {
-      title: 'Friendly Turf Rivals 🏇',
+      title: 'Friendly Turf Rivals 🏁',
       subtitle:
-        'You cross paths down the homestretch on a few favorites, then branch into wildly different stables.',
+        'You cross paths down the homestretch on a few favorites, then branch into wildly different lineups.',
       badgeClass: 'bg-amber-500/20 text-amber-200 border-amber-400/50',
       ringFrom: '#f59e0b',
       ringTo: '#f43f5e',
@@ -87,7 +87,7 @@ export function getRelationshipTier(score: number): RelationshipTier {
   return {
     title: 'Zero Banner Competition — Safe to Share a Discord 💎',
     subtitle:
-      'Polar-opposite stables! Zero salt over gacha pulls and endless fresh Oshi propaganda to trade.',
+      'Polar-opposite rosters! Zero salt over gacha pulls and endless fresh Oshi propaganda to trade.',
     badgeClass: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50',
     ringFrom: '#38bdf8',
     ringTo: '#818cf8',
@@ -330,7 +330,7 @@ export const DIFF_TIERS: OshiDiffTier[] = [
   },
   {
     id: 'tier3',
-    label: 'Tier 3 — Core Stable',
+    label: 'Tier 3 — Oshi Picks',
     shortLabel: 'Ranks 16–30',
     start: 16,
     end: 30,
