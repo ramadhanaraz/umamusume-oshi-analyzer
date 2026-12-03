@@ -83,6 +83,25 @@ const SPECIALTY_KEYS: AptitudeSpecialtyKey[] = [
   'Dirt',
 ];
 
+const TIMELINE_ZOOM_STEPS = [0.6, 0.8, 1, 1.35, 1.8, 2.4] as const;
+
+function stepZoomValue(curr: number, direction: -1 | 1): number {
+  let nearestIdx = 0;
+  let bestDiff = Infinity;
+  TIMELINE_ZOOM_STEPS.forEach((step, idx) => {
+    const d = Math.abs(step - curr);
+    if (d < bestDiff) {
+      bestDiff = d;
+      nearestIdx = idx;
+    }
+  });
+  const nextIdx = Math.max(
+    0,
+    Math.min(TIMELINE_ZOOM_STEPS.length - 1, nearestIdx + direction)
+  );
+  return TIMELINE_ZOOM_STEPS[nextIdx];
+}
+
 const SPECIALTY_JP_LABELS: Record<AptitudeSpecialtyKey, string> = {
   Front: '逃げ (Front)',
   Pace: '先行 (Pace)',
@@ -329,6 +348,9 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
   const exportRef = useRef<HTMLDivElement>(null);
   const timelineScrollRef = useRef<HTMLDivElement>(null);
   const stampTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dragCleanupRef = useRef<(() => void) | null>(null);
+  const lastWheelZoomAtRef = useRef<number>(0);
+  const prevTimelineZoomRef = useRef<number>(1);
 
   const [activeStep, setActiveStep] = useState<number>(0);
   const [format, setFormat] = useState<WrappedFormat>('landscape');
@@ -347,6 +369,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
   const [selectedAsymTraineeId, setSelectedAsymTraineeId] = useState<string | null>(null);
   const [eraFilter, setEraFilter] = useState<EraFilterKey>('all');
   const [selectedTimelineId, setSelectedTimelineId] = useState<string | null>(null);
+  const [timelineZoom, setTimelineZoom] = useState<number>(1);
   const [selectedOrbId, setSelectedOrbId] = useState<string | null>(null);
   const [revealedTopOshi, setRevealedTopOshi] = useState(false);
   const [stampPressed, setStampPressed] = useState(false);
@@ -369,6 +392,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     setStampPressed(false);
     setSelectedOrbId(null);
     setEraFilter('all');
+    setTimelineZoom(1);
     setLockerTab('dormitories');
 
     const firstPopulatedSpecialty =
@@ -389,10 +413,14 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     setSelectedTimelineId(wrapped.chronologicalTimeline[0]?.trainee.id || null);
   }, [isOpen, wrapped]);
 
-  // Clean up pending stamp advance timer on unmount
+  // Clean up pending timers or drag listeners on unmount
   useEffect(() => {
     return () => {
       if (stampTimerRef.current) clearTimeout(stampTimerRef.current);
+      if (dragCleanupRef.current) {
+        dragCleanupRef.current();
+        dragCleanupRef.current = null;
+      }
     };
   }, []);
 
@@ -431,22 +459,36 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     return wrapped.chronologicalTimeline.filter((item) => item.decadeLabel === eraFilter);
   }, [wrapped.chronologicalTimeline, eraFilter]);
 
-  // Wide high-density 180px/year zero-collision packing for IRL Racing Timeline
+  const spotlightTimelineEntry: ChronologicalTimelineEntry | null = useMemo(() => {
+    if (filteredTimeline.length === 0) return null;
+    return (
+      filteredTimeline.find((e) => e.trainee.id === selectedTimelineId) || filteredTimeline[0]
+    );
+  }, [filteredTimeline, selectedTimelineId]);
+
+  // Zoom-aware zero-collision packing for IRL Racing Timeline
   const timelineLayout = useMemo(() => {
-    const PX_PER_YEAR = 180;
+    const pxPerYear = Math.round(150 * timelineZoom);
+    const activeId = spotlightTimelineEntry?.trainee.id || null;
     if (filteredTimeline.length === 0) {
       return {
         minYear: 1990,
         maxYear: 2022,
-        pxPerYear: PX_PER_YEAR,
-        trackWidth: 920,
+        pxPerYear,
+        trackWidth: 860,
         lanes: [] as {
           entry: ChronologicalTimelineEntry;
           xStart: number;
-          barWidth: number;
+          baseBarWidth: number;
+          spanWidthPx: number;
+          renderedCapsuleWidth: number;
+          isSelected: boolean;
           lane: number;
         }[][],
-        placementById: {} as Record<string, { xStart: number; barWidth: number }>,
+        placementById: {} as Record<
+          string,
+          { xStart: number; baseBarWidth: number; spanWidthPx: number; renderedCapsuleWidth: number }
+        >,
         yearTicks: [] as number[],
       };
     }
@@ -458,14 +500,29 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     const lanes: {
       entry: ChronologicalTimelineEntry;
       xStart: number;
-      barWidth: number;
+      baseBarWidth: number;
+      spanWidthPx: number;
+      renderedCapsuleWidth: number;
+      isSelected: boolean;
       lane: number;
     }[][] = [];
-    const placementById: Record<string, { xStart: number; barWidth: number }> = {};
+    const placementById: Record<
+      string,
+      { xStart: number; baseBarWidth: number; spanWidthPx: number; renderedCapsuleWidth: number }
+    > = {};
 
     for (const item of filteredTimeline) {
-      const xStart = (item.startYear - minYear) * PX_PER_YEAR;
-      const barWidth = Math.max((item.endYear - item.startYear + 1) * PX_PER_YEAR, 225);
+      const displayName =
+        mode === 'jp' ? item.trainee.nameJp || item.trainee.nameEn : item.trainee.nameEn;
+      const estimatedLabelWidthPx = Math.max(
+        210,
+        Math.min(290, Math.round(145 + displayName.length * (mode === 'jp' ? 10 : 6.4)))
+      );
+      const xStart = (item.startYear - minYear) * pxPerYear;
+      const spanWidthPx = (item.endYear - item.startYear + 1) * pxPerYear;
+      const baseBarWidth = Math.max(spanWidthPx, estimatedLabelWidthPx);
+      const isSelected = activeId === item.trainee.id;
+      const renderedCapsuleWidth = isSelected ? baseBarWidth + 16 : baseBarWidth;
 
       let targetRow = rowEnds.findIndex((endX) => endX <= xStart);
       if (targetRow === -1) {
@@ -474,9 +531,22 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
         lanes.push([]);
       }
 
-      lanes[targetRow].push({ entry: item, xStart, barWidth, lane: targetRow });
-      placementById[item.trainee.id] = { xStart, barWidth };
-      rowEnds[targetRow] = xStart + barWidth + 18;
+      lanes[targetRow].push({
+        entry: item,
+        xStart,
+        baseBarWidth,
+        spanWidthPx,
+        renderedCapsuleWidth,
+        isSelected,
+        lane: targetRow,
+      });
+      placementById[item.trainee.id] = {
+        xStart,
+        baseBarWidth,
+        spanWidthPx,
+        renderedCapsuleWidth,
+      };
+      rowEnds[targetRow] = xStart + renderedCapsuleWidth + 16;
     }
 
     // Always render at least 5 swimlane tracks (growing dynamically if >5 simultaneous overlaps occur)
@@ -490,49 +560,106 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     }
 
     const maxCapsuleRight = rowEnds.length > 0 ? Math.max(...rowEnds) + 48 : 0;
-    const trackWidth = Math.max(920, (maxYear - minYear + 2) * PX_PER_YEAR, maxCapsuleRight);
+    const trackWidth = Math.max(860, (maxYear - minYear + 2) * pxPerYear, maxCapsuleRight);
 
     return {
       minYear,
       maxYear,
-      pxPerYear: PX_PER_YEAR,
+      pxPerYear,
       trackWidth,
       lanes,
       placementById,
       yearTicks,
     };
-  }, [filteredTimeline]);
+  }, [filteredTimeline, timelineZoom, spotlightTimelineEntry, mode]);
 
-  const spotlightTimelineEntry: ChronologicalTimelineEntry | null = useMemo(() => {
-    if (filteredTimeline.length === 0) return null;
-    return (
-      filteredTimeline.find((e) => e.trainee.id === selectedTimelineId) || filteredTimeline[0]
-    );
-  }, [filteredTimeline, selectedTimelineId]);
-
-  // Auto-center scroll horizontally when Slide 3 selection, Era filter, or step changes
+  // Auto-center scroll horizontally when Slide 3 selection, Era filter, zoom, or step changes
   useEffect(() => {
+    const zoomChanged = prevTimelineZoomRef.current !== timelineZoom;
+    prevTimelineZoomRef.current = timelineZoom;
     if (!isOpen || activeStep !== 2 || !spotlightTimelineEntry) return;
     const viewport = timelineScrollRef.current;
     if (!viewport) return;
     const placement = timelineLayout.placementById[spotlightTimelineEntry.trainee.id];
     if (!placement) return;
 
-    const timer = setTimeout(() => {
-      const viewportWidth = viewport.clientWidth || 760;
-      const targetLeft = Math.max(
-        0,
-        placement.xStart + 24 - viewportWidth / 2 + placement.barWidth / 2
-      );
-      if (typeof viewport.scrollTo === 'function') {
-        viewport.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      } else {
-        viewport.scrollLeft = targetLeft;
-      }
-    }, 45);
+    const timer = setTimeout(
+      () => {
+        const viewportWidth = viewport.clientWidth || 760;
+        const targetLeft = Math.max(
+          0,
+          placement.xStart + 24 - viewportWidth / 2 + placement.renderedCapsuleWidth / 2
+        );
+        if (typeof viewport.scrollTo === 'function') {
+          viewport.scrollTo({ left: targetLeft, behavior: zoomChanged ? 'auto' : 'smooth' });
+        } else {
+          viewport.scrollLeft = targetLeft;
+        }
+      },
+      zoomChanged ? 0 : 45
+    );
 
     return () => clearTimeout(timer);
-  }, [isOpen, activeStep, spotlightTimelineEntry, timelineLayout, eraFilter]);
+  }, [isOpen, activeStep, spotlightTimelineEntry, timelineLayout, eraFilter, timelineZoom]);
+
+  // Non-passive Ctrl/Cmd + Wheel and trackpad pinch zoom over Slide 3 timeline canvas
+  useEffect(() => {
+    if (!isOpen || activeStep !== 2) return;
+    const viewport = timelineScrollRef.current;
+    if (!viewport) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      if (e.deltaY === 0) return;
+
+      const now = Date.now();
+      if (now - lastWheelZoomAtRef.current < 120) return;
+      lastWheelZoomAtRef.current = now;
+
+      setTimelineZoom((curr) => stepZoomValue(curr, e.deltaY < 0 ? 1 : -1));
+    };
+
+    viewport.addEventListener('wheel', handleWheel, { passive: false });
+    return () => viewport.removeEventListener('wheel', handleWheel);
+  }, [isOpen, activeStep, filteredTimeline.length]);
+
+  const handleTimelineMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button')) return;
+
+    const viewport = timelineScrollRef.current;
+    if (!viewport) return;
+
+    e.preventDefault();
+    if (dragCleanupRef.current) {
+      dragCleanupRef.current();
+      dragCleanupRef.current = null;
+    }
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startScrollLeft = viewport.scrollLeft;
+    const startScrollTop = viewport.scrollTop;
+
+    const onMouseMove = (ev: MouseEvent) => {
+      viewport.scrollLeft = startScrollLeft - (ev.clientX - startX);
+      viewport.scrollTop = startScrollTop - (ev.clientY - startY);
+    };
+
+    const cleanup = () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', cleanup);
+      window.removeEventListener('blur', cleanup);
+      dragCleanupRef.current = null;
+    };
+
+    dragCleanupRef.current = cleanup;
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', cleanup);
+    window.addEventListener('blur', cleanup);
+  };
 
   const activeOrbSwatch = useMemo(() => {
     if (!selectedOrbId) return null;
@@ -2614,7 +2741,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                           </span>
                         </div>
 
-                        {/* Era Filter Pills + Historical Span Badge */}
+                        {/* Era Filter Pills + Compact Zoom Bar + Historical Span Badge */}
                         <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
                           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                             {(
@@ -2651,160 +2778,207 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                             })}
                           </div>
 
-                          {wrapped.earliestOshi && wrapped.latestOshi && (
-                            <div className="text-[11px] font-mono text-slate-300 light:text-slate-700 bg-slate-950/55 light:bg-white px-3 py-1 rounded-xl border border-white/10 light:border-slate-200">
-                              {wrapped.earliestOshi.startYear} → {wrapped.latestOshi.endYear} (
-                              {wrapped.latestOshi.endYear - wrapped.earliestOshi.startYear + 1} yrs)
+                          <div className="flex flex-wrap items-center gap-2">
+                            <div
+                              className="inline-flex items-center rounded-xl bg-slate-950/55 light:bg-white border border-white/10 light:border-slate-200 p-0.5 text-[11px] font-mono shadow-sm"
+                              role="group"
+                              aria-label="Timeline zoom controls"
+                            >
+                              <button
+                                type="button"
+                                disabled={timelineZoom <= TIMELINE_ZOOM_STEPS[0]}
+                                onClick={() => setTimelineZoom((curr) => stepZoomValue(curr, -1))}
+                                aria-label="Zoom out timeline"
+                                title="Zoom out"
+                                className="w-6 h-6 rounded-lg flex items-center justify-center font-bold text-slate-200 hover:bg-white/10 light:text-slate-700 light:hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                              >
+                                −
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setTimelineZoom(1)}
+                                title="Reset zoom to 100%"
+                                className="px-2 h-6 rounded-lg font-bold text-amber-200 hover:bg-white/10 light:text-amber-700 light:hover:bg-slate-100 tabular-nums cursor-pointer transition-colors"
+                              >
+                                {Math.round(timelineZoom * 100)}%
+                              </button>
+                              <button
+                                type="button"
+                                disabled={
+                                  timelineZoom >=
+                                  TIMELINE_ZOOM_STEPS[TIMELINE_ZOOM_STEPS.length - 1]
+                                }
+                                onClick={() => setTimelineZoom((curr) => stepZoomValue(curr, 1))}
+                                aria-label="Zoom in timeline"
+                                title="Zoom in"
+                                className="w-6 h-6 rounded-lg flex items-center justify-center font-bold text-slate-200 hover:bg-white/10 light:text-slate-700 light:hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                              >
+                                +
+                              </button>
                             </div>
-                          )}
+
+                            {wrapped.earliestOshi && wrapped.latestOshi && (
+                              <div className="text-[11px] font-mono text-slate-300 light:text-slate-700 bg-slate-950/55 light:bg-white px-3 py-1 rounded-xl border border-white/10 light:border-slate-200">
+                                {wrapped.earliestOshi.startYear} → {wrapped.latestOshi.endYear} (
+                                {wrapped.latestOshi.endYear - wrapped.earliestOshi.startYear + 1} yrs)
+                              </div>
+                            )}
+                          </div>
                         </div>
 
-                        {/* Wide Uncapped 180px/yr Horizontal Scroll Swimlane Track */}
+                        {/* Zoomable 2D Canvas Swimlane Track */}
                         {filteredTimeline.length > 0 ? (
                           <div
                             ref={timelineScrollRef}
-                            className="flex-1 min-h-0 rounded-2xl bg-slate-950/65 light:bg-white border border-white/10 light:border-slate-200 overflow-x-auto custom-scrollbar flex flex-col justify-center py-2.5"
+                            onMouseDown={handleTimelineMouseDown}
+                            title="Drag to explore timeline • Ctrl+Scroll to zoom"
+                            className="flex-1 min-h-0 rounded-2xl bg-slate-950/65 light:bg-white border border-white/10 light:border-slate-200 overflow-auto custom-scrollbar flex flex-col py-2.5 cursor-grab active:cursor-grabbing"
                           >
                             <div
-                              className="px-6 shrink-0"
+                              className="px-6 shrink-0 my-auto"
                               style={{
-                                width: `${Math.max(
-                                  920,
-                                  (timelineLayout.maxYear - timelineLayout.minYear + 2) * 180,
-                                  timelineLayout.trackWidth
-                                )}px`,
+                                width: `${timelineLayout.trackWidth}px`,
                               }}
                             >
-                              <div className="relative">
-                                {/* Active-Years Highlight Band for Selected Oshi */}
-                                {spotlightTimelineEntry && (
-                                  <div
-                                    className="absolute top-5 bottom-0 pointer-events-none rounded-xl transition-all z-0"
-                                    style={{
-                                      left: `${
-                                        (spotlightTimelineEntry.startYear -
-                                          timelineLayout.minYear) *
-                                        180
-                                      }px`,
-                                      width: `${
-                                        (spotlightTimelineEntry.endYear -
-                                          spotlightTimelineEntry.startYear +
-                                          1) *
-                                        180
-                                      }px`,
-                                      background: `${
-                                        spotlightTimelineEntry.trainee.colors?.primary || '#F59E0B'
-                                      }20`,
-                                      borderLeft: `1px dashed ${
-                                        spotlightTimelineEntry.trainee.colors?.primary || '#F59E0B'
-                                      }`,
-                                      borderRight: `1px dashed ${
-                                        spotlightTimelineEntry.trainee.colors?.primary || '#F59E0B'
-                                      }`,
-                                    }}
-                                  />
-                                )}
+                              {(() => {
+                                const labelStep =
+                                  timelineLayout.pxPerYear >= 190
+                                    ? 1
+                                    : timelineLayout.pxPerYear >= 115
+                                      ? 2
+                                      : 5;
+                                const highlightPlacement = spotlightTimelineEntry
+                                  ? timelineLayout.placementById[spotlightTimelineEntry.trainee.id]
+                                  : undefined;
 
-                                {/* Subtle Full-Height Vertical Every-Year Tick Guides (180px apart) */}
-                                <div className="absolute inset-0 pointer-events-none z-0">
-                                  {timelineLayout.yearTicks.map((yr) => {
-                                    const leftPx = (yr - timelineLayout.minYear) * 180;
-                                    const isMajor =
-                                      eraFilter !== 'all'
-                                        ? yr % 2 === 0 || yr === timelineLayout.minYear
-                                        : yr % 5 === 0 || yr === timelineLayout.minYear;
-                                    return (
+                                return (
+                                  <div className="relative">
+                                    {/* Active Career Window Highlight Band matched strictly to rendered capsule width */}
+                                    {spotlightTimelineEntry && highlightPlacement && (
                                       <div
-                                        key={`vline-${yr}`}
-                                        className="absolute top-5 bottom-0 w-px"
+                                        className="absolute top-5 bottom-0 pointer-events-none rounded-xl transition-all z-0 box-border"
                                         style={{
-                                          left: `${leftPx}px`,
-                                          backgroundColor: isMajor
-                                            ? 'rgba(251, 191, 36, 0.22)'
-                                            : 'rgba(148, 163, 184, 0.12)',
+                                          left: `${highlightPlacement.xStart}px`,
+                                          width: `${Math.max(
+                                            highlightPlacement.spanWidthPx,
+                                            highlightPlacement.renderedCapsuleWidth
+                                          )}px`,
+                                          background: `${
+                                            spotlightTimelineEntry.trainee.colors?.primary || '#F59E0B'
+                                          }20`,
+                                          borderLeft: `1px dashed ${
+                                            spotlightTimelineEntry.trainee.colors?.primary || '#F59E0B'
+                                          }`,
+                                          borderRight: `1px dashed ${
+                                            spotlightTimelineEntry.trainee.colors?.primary || '#F59E0B'
+                                          }`,
                                         }}
                                       />
-                                    );
-                                  })}
-                                </div>
+                                    )}
 
-                                {/* Year Tick Axis Labels Header */}
-                                <div className="relative h-5 border-b border-white/10 light:border-slate-200 mb-2">
-                                  {timelineLayout.yearTicks.map((yr) => {
-                                    const leftPx = (yr - timelineLayout.minYear) * 180;
-                                    const isMajor =
-                                      eraFilter !== 'all'
-                                        ? yr % 2 === 0 || yr === timelineLayout.minYear
-                                        : yr % 5 === 0 || yr === timelineLayout.minYear;
-                                    if (!isMajor) return null;
-                                    return (
-                                      <span
-                                        key={`ylbl-${yr}`}
-                                        style={{ left: `${leftPx}px` }}
-                                        className="absolute top-0 text-[10px] font-mono font-black text-amber-300 light:text-amber-700 -translate-x-1/2 select-none"
-                                      >
-                                        {yr}
-                                      </span>
-                                    );
-                                  })}
-                                </div>
-
-                                {/* 5+ Non-Overlapping Career Span Swimlanes */}
-                                <div className="relative z-10 space-y-1.5 py-0.5">
-                                  {timelineLayout.lanes.map((laneItems, laneIdx) => (
-                                    <div key={laneIdx} className="relative h-8">
-                                      {laneItems.map(({ entry, xStart, barWidth }) => {
-                                        const isSelected =
-                                          spotlightTimelineEntry?.trainee.id === entry.trainee.id;
-                                        const pCol = entry.trainee.colors?.primary || '#F59E0B';
+                                    {/* Subtle Full-Height Vertical Every-Year Tick Guides */}
+                                    <div className="absolute inset-0 pointer-events-none z-0">
+                                      {timelineLayout.yearTicks.map((yr) => {
+                                        const leftPx =
+                                          (yr - timelineLayout.minYear) * timelineLayout.pxPerYear;
+                                        const isMajor =
+                                          yr % labelStep === 0 || yr === timelineLayout.minYear;
                                         return (
-                                          <button
-                                            key={`${entry.trainee.id}-${entry.startYear}`}
-                                            type="button"
-                                            onClick={() => setSelectedTimelineId(entry.trainee.id)}
+                                          <div
+                                            key={`vline-${yr}`}
+                                            className="absolute top-5 bottom-0 w-px"
                                             style={{
-                                              left: `${xStart}px`,
-                                              width: `${barWidth}px`,
-                                              borderColor: isSelected ? pCol : `${pCol}66`,
+                                              left: `${leftPx}px`,
+                                              backgroundColor: isMajor
+                                                ? 'rgba(251, 191, 36, 0.22)'
+                                                : 'rgba(148, 163, 184, 0.12)',
                                             }}
-                                            className={`absolute top-0 h-8 rounded-full border flex items-center gap-1.5 pl-1 pr-2.5 transition-all cursor-pointer focus:outline-none overflow-hidden ${
-                                              isSelected
-                                                ? 'bg-slate-900 light:bg-white shadow-lg ring-1 ring-amber-400/60 scale-[1.02]'
-                                                : 'bg-slate-900/85 light:bg-slate-50 hover:scale-[1.01]'
-                                            }`}
-                                          >
-                                            <span
-                                              className="absolute inset-0 pointer-events-none"
-                                              style={{
-                                                background: `linear-gradient(90deg, ${pCol}34 0%, ${pCol}14 100%)`,
-                                              }}
-                                            />
-                                            <div
-                                              className="relative z-10 w-6 h-6 rounded-full overflow-hidden border shrink-0"
-                                              style={{ borderColor: pCol }}
-                                            >
-                                              <TraineePortrait
-                                                trainee={entry.trainee}
-                                                lookMode={portraitLook}
-                                                alt={getName(entry.trainee)}
-                                                className="w-full h-full"
-                                                imgClassName="w-full h-full object-cover object-top"
-                                                emojiClassName="text-xs"
-                                              />
-                                            </div>
-                                            <span className="relative z-10 text-[10px] font-bold text-white light:text-slate-900 truncate">
-                                              #{entry.rank} {getName(entry.trainee)}
-                                            </span>
-                                            <span className="relative z-10 text-[9px] font-mono text-amber-200 light:text-amber-800 whitespace-nowrap ml-auto shrink-0">
-                                              ({entry.activeLabel})
-                                            </span>
-                                          </button>
+                                          />
                                         );
                                       })}
                                     </div>
-                                  ))}
-                                </div>
-                              </div>
+
+                                    {/* Adaptive Year Tick Axis Labels Header */}
+                                    <div className="relative h-5 border-b border-white/10 light:border-slate-200 mb-2">
+                                      {timelineLayout.yearTicks.map((yr) => {
+                                        const leftPx =
+                                          (yr - timelineLayout.minYear) * timelineLayout.pxPerYear;
+                                        const isMajor =
+                                          yr % labelStep === 0 || yr === timelineLayout.minYear;
+                                        if (!isMajor) return null;
+                                        return (
+                                          <span
+                                            key={`ylbl-${yr}`}
+                                            style={{ left: `${leftPx}px` }}
+                                            className="absolute top-0 text-[10px] font-mono font-black text-amber-300 light:text-amber-700 -translate-x-1/2 select-none"
+                                          >
+                                            {yr}
+                                          </span>
+                                        );
+                                      })}
+                                    </div>
+
+                                    {/* 5+ Non-Overlapping Career Span Swimlanes */}
+                                    <div className="relative z-10 space-y-1.5 py-0.5">
+                                      {timelineLayout.lanes.map((laneItems, laneIdx) => (
+                                        <div key={laneIdx} className="relative h-8">
+                                          {laneItems.map(
+                                            ({ entry, xStart, renderedCapsuleWidth, isSelected }) => {
+                                              const pCol =
+                                                entry.trainee.colors?.primary || '#F59E0B';
+                                              return (
+                                                <button
+                                                  key={`${entry.trainee.id}-${entry.startYear}`}
+                                                  type="button"
+                                                  onClick={() =>
+                                                    setSelectedTimelineId(entry.trainee.id)
+                                                  }
+                                                  style={{
+                                                    left: `${xStart}px`,
+                                                    width: `${renderedCapsuleWidth}px`,
+                                                    borderColor: isSelected ? pCol : `${pCol}66`,
+                                                  }}
+                                                  className={`box-border absolute top-0 h-8 rounded-full border flex items-center gap-1.5 transition-all cursor-pointer focus:outline-none overflow-hidden ${
+                                                    isSelected
+                                                      ? 'pl-2 pr-3.5 bg-slate-900 light:bg-white shadow-lg ring-1 ring-amber-400/70'
+                                                      : 'pl-1 pr-2.5 bg-slate-900/85 light:bg-slate-50 hover:brightness-110'
+                                                  }`}
+                                                >
+                                                  <span
+                                                    className="absolute inset-0 pointer-events-none"
+                                                    style={{
+                                                      background: `linear-gradient(90deg, ${pCol}34 0%, ${pCol}14 100%)`,
+                                                    }}
+                                                  />
+                                                  <div
+                                                    className="relative z-10 w-6 h-6 rounded-full overflow-hidden border shrink-0"
+                                                    style={{ borderColor: pCol }}
+                                                  >
+                                                    <TraineePortrait
+                                                      trainee={entry.trainee}
+                                                      lookMode={portraitLook}
+                                                      alt={getName(entry.trainee)}
+                                                      className="w-full h-full"
+                                                      imgClassName="w-full h-full object-cover object-top"
+                                                      emojiClassName="text-xs"
+                                                    />
+                                                  </div>
+                                                  <span className="relative z-10 text-[10px] font-bold text-white light:text-slate-900 truncate">
+                                                    #{entry.rank} {getName(entry.trainee)}
+                                                  </span>
+                                                  <span className="relative z-10 text-[9px] font-mono text-amber-200 light:text-amber-800 whitespace-nowrap ml-auto shrink-0">
+                                                    ({entry.activeLabel})
+                                                  </span>
+                                                </button>
+                                              );
+                                            }
+                                          )}
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                );
+                              })()}
                             </div>
                           </div>
                         ) : (
