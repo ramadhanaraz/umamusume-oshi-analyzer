@@ -340,8 +340,10 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
   const [selectedDorm, setSelectedDorm] = useState<'ritto' | 'miho' | 'offCampus'>('ritto');
   const [lockerTab, setLockerTab] = useState<LockerTab>('dormitories');
   const [selectedHeightBracket, setSelectedHeightBracket] = useState<HeightBracketKey>('short');
+  const [selectedHeightTraineeId, setSelectedHeightTraineeId] = useState<string | null>(null);
   const [selectedThreeSizesBracket, setSelectedThreeSizesBracket] =
     useState<ThreeSizesBracketKey>('petite');
+  const [selectedThreeSizesTraineeId, setSelectedThreeSizesTraineeId] = useState<string | null>(null);
   const [selectedAsymTraineeId, setSelectedAsymTraineeId] = useState<string | null>(null);
   const [eraFilter, setEraFilter] = useState<EraFilterKey>('all');
   const [selectedTimelineId, setSelectedTimelineId] = useState<string | null>(null);
@@ -380,7 +382,9 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     else setSelectedDorm('offCampus');
 
     setSelectedHeightBracket('short');
+    setSelectedHeightTraineeId(null);
     setSelectedThreeSizesBracket('petite');
+    setSelectedThreeSizesTraineeId(null);
     setSelectedAsymTraineeId(wrapped.shoeCabinet.asymmetricList[0]?.trainee.id || null);
     setSelectedTimelineId(wrapped.chronologicalTimeline[0]?.trainee.id || null);
   }, [isOpen, wrapped]);
@@ -619,18 +623,19 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     setActiveStep(0);
   };
 
-  const renderPortraitChip = (trainee: Trainee, badgeText?: string) => {
+  const renderPortraitChip = (
+    trainee: Trainee,
+    badgeText?: string,
+    options?: { isSelected?: boolean; onClick?: () => void }
+  ) => {
     const rank = wrapped.ranksByTraineeId[trainee.id];
     const primary = trainee.colors?.primary || '#EC4899';
-    return (
-      <div
-        key={trainee.id}
-        className="inline-flex items-center gap-2 pr-2.5 pl-1 py-1 rounded-full bg-slate-900/70 light:bg-white border border-white/15 light:border-slate-200 shadow-sm shrink-0"
-        style={{ borderColor: `${primary}55` }}
-      >
+    const isSelected = Boolean(options?.isSelected);
+    const chipContent = (
+      <>
         <div
           className="w-7 h-7 rounded-full overflow-hidden shrink-0 border"
-          style={{ borderColor: primary }}
+          style={{ borderColor: isSelected ? '#10b981' : primary }}
         >
           <TraineePortrait
             trainee={trainee}
@@ -652,17 +657,51 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
             {getName(trainee)}
           </span>
           {badgeText && (
-            <span className="text-[10px] font-mono text-slate-300 light:text-slate-600 shrink-0">
+            <span
+              className={`text-[10px] font-mono shrink-0 ${
+                isSelected
+                  ? 'text-emerald-300 light:text-emerald-700 font-bold'
+                  : 'text-slate-300 light:text-slate-600'
+              }`}
+            >
               {badgeText}
             </span>
           )}
         </div>
+      </>
+    );
+
+    if (options?.onClick) {
+      return (
+        <button
+          key={trainee.id}
+          type="button"
+          onClick={options.onClick}
+          className={`inline-flex items-center gap-2 pr-2.5 pl-1 py-1 rounded-full border shadow-sm shrink-0 transition-all cursor-pointer ${
+            isSelected
+              ? 'bg-emerald-500/20 light:bg-emerald-50 border-emerald-400 light:border-emerald-500 ring-2 ring-emerald-400/50 light:ring-emerald-400/40 shadow-[0_0_14px_-2px_rgba(16,185,129,0.75)]'
+              : 'bg-slate-900/70 light:bg-white border-white/15 light:border-slate-200 hover:border-cyan-400/60 light:hover:border-cyan-400'
+          }`}
+          style={{ borderColor: isSelected ? '#10b981' : `${primary}55` }}
+        >
+          {chipContent}
+        </button>
+      );
+    }
+
+    return (
+      <div
+        key={trainee.id}
+        className="inline-flex items-center gap-2 pr-2.5 pl-1 py-1 rounded-full bg-slate-900/70 light:bg-white border border-white/15 light:border-slate-200 shadow-sm shrink-0"
+        style={{ borderColor: `${primary}55` }}
+      >
+        {chipContent}
       </div>
     );
   };
 
-  // Exact height mapping: Ground at y=226, UmaFullBodyLineArtSvg ear crest at y=-175 scaled by (cm/175)
-  const heightCmToTopY = (cm: number) => 226 - cm;
+  // Exact height mapping: Ground at y=226, UmaFullBodyLineArtSvg ear crest at y=-175 scaled by (cm/175)*1.15
+  const heightCmToTopY = (cm: number) => 226 - cm * 1.15;
 
   return (
     <ModalShell
@@ -1335,241 +1374,418 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                         {lockerTab === 'height' && (
                           <div className="flex-1 min-h-0 flex flex-col justify-between p-3.5 rounded-2xl bg-[#071124] light:bg-sky-50/85 border border-cyan-500/25 light:border-cyan-200 gap-2 overflow-hidden">
                             {wrapped.heightExtremes ? (
-                              <>
-                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-                                  <span className="font-black text-cyan-200 light:text-cyan-900">
-                                    TRACEN INFIRMARY • Height Lineup
-                                  </span>
-                                  <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 light:bg-cyan-100 border border-cyan-400/40 light:border-cyan-300 text-cyan-200 light:text-cyan-800 font-mono text-[11px] font-black">
-                                    Height Diff: +{wrapped.heightExtremes.deltaCm} cm
-                                  </span>
-                                </div>
+                              (() => {
+                                const hExt = wrapped.heightExtremes;
+                                const selectedHeightInfo = (() => {
+                                  if (!selectedHeightTraineeId) return null;
+                                  const keys: HeightBracketKey[] = ['short', 'midfield', 'tall'];
+                                  for (const bk of keys) {
+                                    const match = hExt.brackets[bk].find(
+                                      (t) => t.id === selectedHeightTraineeId
+                                    );
+                                    if (match) return { trainee: match, bracketKey: bk };
+                                  }
+                                  return null;
+                                })();
 
-                                {(() => {
-                                  const lineup = [
-                                    {
-                                      key: 'short' as const,
-                                      role: 'Shortest',
-                                      trainee: wrapped.heightExtremes.shortest,
-                                      cx: 132,
-                                    },
-                                    {
-                                      key: 'midfield' as const,
-                                      role: 'Midfield',
-                                      trainee: wrapped.heightExtremes.midfield,
-                                      cx: 264,
-                                    },
-                                    {
-                                      key: 'tall' as const,
-                                      role: 'Tallest',
-                                      trainee: wrapped.heightExtremes.tallest,
-                                      cx: 396,
-                                    },
-                                  ];
-                                  const groundY = 226;
-                                  const axisX = 56;
-                                  const sortedLabels = lineup
-                                    .map((item) => ({
-                                      key: item.key,
-                                      hCm: item.trainee.bio.heightCm,
-                                      topY: heightCmToTopY(item.trainee.bio.heightCm),
-                                      labelY: heightCmToTopY(item.trainee.bio.heightCm),
-                                      primary: item.trainee.colors?.primary || '#38BDF8',
-                                    }))
-                                    .sort((a, b) => a.topY - b.topY);
-                                  for (let i = 1; i < sortedLabels.length; i += 1) {
-                                    if (sortedLabels[i].labelY - sortedLabels[i - 1].labelY < 10) {
-                                      sortedLabels[i].labelY = Math.min(
-                                        groundY - 9,
-                                        sortedLabels[i - 1].labelY + 10
+                                const repEntries = [
+                                  {
+                                    key: 'short' as const,
+                                    bracketKey: 'short' as const,
+                                    role: 'Shortest',
+                                    trainee: hExt.shortest,
+                                    repOrder: 0,
+                                  },
+                                  {
+                                    key: 'midfield' as const,
+                                    bracketKey: 'midfield' as const,
+                                    role: 'Midfield',
+                                    trainee: hExt.midfield,
+                                    repOrder: 1,
+                                  },
+                                  {
+                                    key: 'tall' as const,
+                                    bracketKey: 'tall' as const,
+                                    role: 'Tallest',
+                                    trainee: hExt.tallest,
+                                    repOrder: 2,
+                                  },
+                                ];
+
+                                const selectedMatchesRep = selectedHeightInfo
+                                  ? repEntries.some((r) => r.trainee.id === selectedHeightInfo.trainee.id)
+                                  : false;
+
+                                const rawFigures = [
+                                  ...repEntries.map((r) => ({
+                                    ...r,
+                                    key: r.key as 'short' | 'midfield' | 'tall' | 'selected',
+                                    isSelected: selectedHeightInfo?.trainee.id === r.trainee.id,
+                                    strokeColor:
+                                      selectedHeightInfo?.trainee.id === r.trainee.id
+                                        ? '#10b981'
+                                        : r.trainee.colors?.primary || '#38BDF8',
+                                  })),
+                                  ...(selectedHeightInfo && !selectedMatchesRep
+                                    ? [
+                                        {
+                                          key: 'selected' as const,
+                                          bracketKey: selectedHeightInfo.bracketKey,
+                                          role: 'Selected',
+                                          trainee: selectedHeightInfo.trainee,
+                                          repOrder: 1.5,
+                                          isSelected: true,
+                                          strokeColor: '#10b981',
+                                        },
+                                      ]
+                                    : []),
+                                ];
+
+                                if (rawFigures.length > 3) {
+                                  rawFigures.sort(
+                                    (a, b) =>
+                                      a.trainee.bio.heightCm - b.trainee.bio.heightCm ||
+                                      a.repOrder - b.repOrder
+                                  );
+                                }
+
+                                const cxMin = 235;
+                                const cxMax = 675;
+                                const plottedFigures = rawFigures.map((item, idx) => ({
+                                  ...item,
+                                  cx:
+                                    rawFigures.length <= 1
+                                      ? (cxMin + cxMax) / 2
+                                      : Math.round(
+                                          (cxMin + (idx / (rawFigures.length - 1)) * (cxMax - cxMin)) *
+                                            10
+                                        ) / 10,
+                                }));
+
+                                const groundY = 226;
+                                const axisX = 125;
+                                const minLabelGap = 11;
+                                const sortedLabels = plottedFigures
+                                  .map((item) => ({
+                                    key: `${item.key}-${item.trainee.id}`,
+                                    hCm: item.trainee.bio.heightCm,
+                                    topY: heightCmToTopY(item.trainee.bio.heightCm),
+                                    labelY: heightCmToTopY(item.trainee.bio.heightCm),
+                                    strokeColor: item.strokeColor,
+                                    isSelected: item.isSelected,
+                                  }))
+                                  .sort((a, b) => a.topY - b.topY);
+
+                                for (let i = 1; i < sortedLabels.length; i += 1) {
+                                  if (sortedLabels[i].labelY - sortedLabels[i - 1].labelY < minLabelGap) {
+                                    sortedLabels[i].labelY =
+                                      sortedLabels[i - 1].labelY + minLabelGap;
+                                  }
+                                }
+                                if (
+                                  sortedLabels.length > 0 &&
+                                  sortedLabels[sortedLabels.length - 1].labelY > groundY - 9
+                                ) {
+                                  sortedLabels[sortedLabels.length - 1].labelY = groundY - 9;
+                                  for (let i = sortedLabels.length - 2; i >= 0; i -= 1) {
+                                    if (
+                                      sortedLabels[i + 1].labelY - sortedLabels[i].labelY <
+                                      minLabelGap
+                                    ) {
+                                      sortedLabels[i].labelY = Math.max(
+                                        12,
+                                        sortedLabels[i + 1].labelY - minLabelGap
                                       );
                                     }
                                   }
+                                }
 
-                                  return (
-                                    <div className="flex-1 min-h-0 flex flex-col rounded-xl bg-[#050c1b] light:bg-white border border-cyan-500/20 light:border-cyan-200 px-2 pt-1.5 pb-1 select-none overflow-hidden">
-                                      {/* HTML Header Portraits using TraineePortrait (identical URL & onError fallback as bottom chips) */}
-                                      <div className="relative h-9 shrink-0">
-                                        {lineup.map((item) => {
-                                          const hCm = item.trainee.bio.heightCm;
-                                          const primary = item.trainee.colors?.primary || '#38BDF8';
-                                          const active = selectedHeightBracket === item.key;
+                                return (
+                                  <>
+                                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+                                      <span className="font-black text-cyan-200 light:text-cyan-900">
+                                        TRACEN INFIRMARY • Height Lineup
+                                      </span>
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        {selectedHeightInfo && (
+                                          <button
+                                            type="button"
+                                            onClick={() => setSelectedHeightTraineeId(null)}
+                                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 light:bg-emerald-100 light:hover:bg-emerald-200 border border-emerald-400/50 light:border-emerald-300 text-emerald-200 light:text-emerald-800 font-mono text-[11px] font-black transition-all cursor-pointer"
+                                          >
+                                            <span>
+                                              Selected: {getName(selectedHeightInfo.trainee)} (
+                                              {selectedHeightInfo.trainee.bio.heightCm} cm)
+                                            </span>
+                                            <span aria-hidden="true">×</span>
+                                          </button>
+                                        )}
+                                        <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 light:bg-cyan-100 border border-cyan-400/40 light:border-cyan-300 text-cyan-200 light:text-cyan-800 font-mono text-[11px] font-black">
+                                          Height Diff: +{hExt.deltaCm} cm
+                                        </span>
+                                      </div>
+                                    </div>
+
+                                    <div
+                                      className="flex-1 min-h-0 w-full flex items-center justify-center rounded-xl bg-[#050c1b] light:bg-white border border-cyan-500/20 light:border-cyan-200 px-2 py-1 select-none overflow-hidden"
+                                      style={{ containerType: 'size' }}
+                                    >
+                                      <div
+                                        className="flex flex-col shrink-0"
+                                        style={{
+                                          width:
+                                            'min(100cqw, calc(max(60px, 100cqh - 50px) * 760 / 245))',
+                                        }}
+                                      >
+                                        {/* Synchronized Top Portrait Badges directly above each SVG silhouette cx */}
+                                        <div className="relative w-full h-[50px] shrink-0">
+                                          {plottedFigures.map((item) => {
+                                            const hCm = item.trainee.bio.heightCm;
+                                            const active =
+                                              item.key !== 'selected' &&
+                                              selectedHeightBracket === item.key;
+                                            return (
+                                              <button
+                                                key={`hpin-${item.key}-${item.trainee.id}`}
+                                                type="button"
+                                                onClick={() =>
+                                                  setSelectedHeightBracket(item.bracketKey)
+                                                }
+                                                style={{ left: `${(item.cx / 760) * 100}%` }}
+                                                className="absolute top-0.5 -translate-x-1/2 flex flex-col items-center cursor-pointer group"
+                                              >
+                                                <div
+                                                  className={`w-7 h-7 rounded-full overflow-hidden border-2 shrink-0 transition-transform ${
+                                                    item.isSelected
+                                                      ? 'scale-110 ring-2 ring-emerald-400/75 shadow-[0_0_12px_rgba(16,185,129,0.7)]'
+                                                      : active
+                                                        ? 'scale-105 shadow-md'
+                                                        : 'group-hover:scale-105'
+                                                  }`}
+                                                  style={{
+                                                    borderColor: item.isSelected
+                                                      ? '#10b981'
+                                                      : item.strokeColor,
+                                                  }}
+                                                >
+                                                  <TraineePortrait
+                                                    trainee={item.trainee}
+                                                    lookMode={portraitLook}
+                                                    themeIntensity="subtle"
+                                                    alt={getName(item.trainee)}
+                                                    className="w-full h-full"
+                                                    imgClassName="w-full h-full object-cover object-top"
+                                                    emojiClassName="text-xs"
+                                                  />
+                                                </div>
+                                                <div className="mt-0.5 flex flex-col items-center leading-none whitespace-nowrap">
+                                                  <div className="flex items-center gap-1">
+                                                    <span
+                                                      className={`text-[9px] font-bold ${
+                                                        item.isSelected
+                                                          ? 'text-emerald-300 light:text-emerald-700'
+                                                          : 'text-slate-200 light:text-slate-800'
+                                                      }`}
+                                                    >
+                                                      {item.role}
+                                                    </span>
+                                                    {item.isSelected && item.key !== 'selected' && (
+                                                      <span className="px-1 py-px rounded bg-emerald-500/25 light:bg-emerald-100 border border-emerald-400/50 light:border-emerald-300 text-[8px] font-black text-emerald-300 light:text-emerald-800 uppercase tracking-tight">
+                                                        Selected
+                                                      </span>
+                                                    )}
+                                                  </div>
+                                                  <span
+                                                    className={`text-[9.5px] font-mono font-black ${
+                                                      item.isSelected
+                                                        ? 'text-emerald-300 light:text-emerald-700'
+                                                        : 'text-amber-300 light:text-amber-700'
+                                                    }`}
+                                                  >
+                                                    {hCm} cm
+                                                  </span>
+                                                </div>
+                                              </button>
+                                            );
+                                          })}
+                                        </div>
+
+                                        <svg
+                                          viewBox="0 0 760 245"
+                                          className="w-full h-auto block shrink-0"
+                                          role="img"
+                                          aria-label="Tracen Infirmary Umamusume height lineup"
+                                        >
+                                          {/* Ground baseline */}
+                                          <line
+                                            x1={axisX}
+                                            y1={groundY}
+                                            x2="735"
+                                            y2={groundY}
+                                            stroke="#22D3EE"
+                                            strokeOpacity={0.7}
+                                            strokeWidth={1.6}
+                                          />
+                                          <text
+                                            x={axisX - 8}
+                                            y={groundY + 3}
+                                            textAnchor="end"
+                                            className="text-[9px] font-bold fill-cyan-300 light:fill-cyan-700"
+                                          >
+                                            Ground
+                                          </text>
+
+                                          {/* Left vertical ruler axis */}
+                                          <line
+                                            x1={axisX}
+                                            y1="10"
+                                            x2={axisX}
+                                            y2={groundY}
+                                            stroke="#38BDF8"
+                                            strokeOpacity={0.5}
+                                            strokeWidth={1.2}
+                                          />
+
+                                          {/* Representative + Selected left-axis cm labels (collision-resolved) */}
+                                          {sortedLabels.map((lbl) => (
+                                            <g key={`hlbl-${lbl.key}`}>
+                                              {Math.abs(lbl.labelY - lbl.topY) > 1 && (
+                                                <line
+                                                  x1={axisX}
+                                                  y1={lbl.topY}
+                                                  x2={axisX - 5}
+                                                  y2={lbl.labelY}
+                                                  stroke={lbl.strokeColor}
+                                                  strokeOpacity={0.65}
+                                                  strokeWidth={0.9}
+                                                />
+                                              )}
+                                              <text
+                                                x={axisX - 8}
+                                                y={lbl.labelY + 3}
+                                                textAnchor="end"
+                                                fill={lbl.isSelected ? '#10b981' : undefined}
+                                                className={`text-[9px] font-mono font-bold ${
+                                                  lbl.isSelected
+                                                    ? ''
+                                                    : 'fill-cyan-300 light:fill-cyan-800'
+                                                }`}
+                                              >
+                                                {lbl.hCm} cm
+                                              </text>
+                                            </g>
+                                          ))}
+
+                                          {/* Proportionally Scaled Pure Outer-Perimeter Umamusume Outlines */}
+                                          {plottedFigures.map((item) => {
+                                            const hCm = item.trainee.bio.heightCm;
+                                            const figScale = (hCm / 175) * 1.15;
+                                            const topY = heightCmToTopY(hCm);
+                                            const active =
+                                              item.isSelected ||
+                                              (item.key !== 'selected' &&
+                                                selectedHeightBracket === item.key);
+
+                                            return (
+                                              <g
+                                                key={`hfig-${item.key}-${item.trainee.id}`}
+                                                onClick={() =>
+                                                  setSelectedHeightBracket(item.bracketKey)
+                                                }
+                                                className="cursor-pointer"
+                                              >
+                                                {/* Horizontal dashed height line from left axis to silhouette ear crest */}
+                                                <line
+                                                  x1={axisX}
+                                                  y1={topY}
+                                                  x2={item.cx}
+                                                  y2={topY}
+                                                  stroke={item.strokeColor}
+                                                  strokeWidth={active ? 1.6 : 1.1}
+                                                  strokeDasharray="5 3"
+                                                />
+
+                                                {/* Pure outer-perimeter Umamusume standing silhouette */}
+                                                <g
+                                                  transform={`translate(${item.cx}, ${groundY}) scale(${figScale})`}
+                                                >
+                                                  <UmaFullBodyLineArtSvg
+                                                    primaryColor={item.strokeColor}
+                                                  />
+                                                </g>
+
+                                                <text
+                                                  x={item.cx}
+                                                  y={groundY + 13}
+                                                  textAnchor="middle"
+                                                  fill={item.isSelected ? '#10b981' : undefined}
+                                                  className={`text-[8.5px] font-bold ${
+                                                    item.isSelected
+                                                      ? ''
+                                                      : 'fill-slate-300 light:fill-slate-700'
+                                                  }`}
+                                                >
+                                                  {getName(item.trainee).slice(0, 18)}
+                                                </text>
+                                              </g>
+                                            );
+                                          })}
+                                        </svg>
+                                      </div>
+                                    </div>
+
+                                    {/* Bracket Pills + Interactive Horizontal-Scrolling Roster Chips */}
+                                    <div className="space-y-1.5 shrink-0">
+                                      <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-0.5">
+                                        {(
+                                          [
+                                            {
+                                              id: 'short' as const,
+                                              label: `Shortest (${hExt.brackets.short.length})`,
+                                            },
+                                            {
+                                              id: 'midfield' as const,
+                                              label: `Midfield (${hExt.brackets.midfield.length})`,
+                                            },
+                                            {
+                                              id: 'tall' as const,
+                                              label: `Tallest (${hExt.brackets.tall.length})`,
+                                            },
+                                          ] as const
+                                        ).map((b) => {
+                                          const active = selectedHeightBracket === b.id;
                                           return (
                                             <button
-                                              key={`hpin-${item.key}`}
+                                              key={b.id}
                                               type="button"
-                                              onClick={() => setSelectedHeightBracket(item.key)}
-                                              style={{ left: `${(item.cx / 480) * 100}%` }}
-                                              className="absolute top-0.5 -translate-x-1/2 flex items-center gap-1.5 cursor-pointer group"
+                                              onClick={() => setSelectedHeightBracket(b.id)}
+                                              data-keep-white={active ? 'true' : undefined}
+                                              className={`px-3 py-1 rounded-xl text-xs font-bold border shrink-0 transition-all cursor-pointer ${
+                                                active
+                                                  ? 'bg-cyan-600 border-cyan-400 text-white shadow-sm'
+                                                  : 'bg-white/[0.06] light:bg-white border-white/10 light:border-slate-200 text-slate-200 light:text-slate-700'
+                                              }`}
                                             >
-                                              <div
-                                                className={`w-7 h-7 rounded-full overflow-hidden border-2 shrink-0 transition-transform ${
-                                                  active ? 'scale-110 shadow-md' : 'group-hover:scale-105'
-                                                }`}
-                                                style={{ borderColor: primary }}
-                                              >
-                                                <TraineePortrait
-                                                  trainee={item.trainee}
-                                                  lookMode={portraitLook}
-                                                  themeIntensity="subtle"
-                                                  alt={getName(item.trainee)}
-                                                  className="w-full h-full"
-                                                  imgClassName="w-full h-full object-cover object-top"
-                                                  emojiClassName="text-xs"
-                                                />
-                                              </div>
-                                              <div className="text-left leading-tight whitespace-nowrap">
-                                                <span className="text-[9px] font-bold text-slate-200 light:text-slate-800 block">
-                                                  {item.role}
-                                                </span>
-                                                <span className="text-[10px] font-mono font-black text-amber-300 light:text-amber-700 block">
-                                                  {hCm} cm
-                                                </span>
-                                              </div>
+                                              {b.label}
                                             </button>
                                           );
                                         })}
                                       </div>
-
-                                      <svg
-                                        viewBox="0 36 480 206"
-                                        className="w-full flex-1 min-h-0"
-                                        role="img"
-                                        aria-label="Tracen Infirmary Umamusume height lineup"
-                                      >
-                                        {/* Ground baseline */}
-                                        <line
-                                          x1={axisX}
-                                          y1={groundY}
-                                          x2="465"
-                                          y2={groundY}
-                                          stroke="#22D3EE"
-                                          strokeOpacity={0.7}
-                                          strokeWidth={1.6}
-                                        />
-                                        <text
-                                          x={axisX - 5}
-                                          y={groundY + 3}
-                                          textAnchor="end"
-                                          className="text-[8.5px] font-bold fill-cyan-300 light:fill-cyan-700"
-                                        >
-                                          Ground
-                                        </text>
-
-                                        {/* Left vertical ruler axis */}
-                                        <line
-                                          x1={axisX}
-                                          y1="38"
-                                          x2={axisX}
-                                          y2={groundY}
-                                          stroke="#38BDF8"
-                                          strokeOpacity={0.5}
-                                          strokeWidth={1.2}
-                                        />
-
-                                        {/* Representative-only left-axis cm labels (Shortest, Midfield, Tallest) */}
-                                        {sortedLabels.map((lbl) => (
-                                          <text
-                                            key={`hlbl-${lbl.key}`}
-                                            x={axisX - 5}
-                                            y={lbl.labelY + 3}
-                                            textAnchor="end"
-                                            className="text-[8.5px] font-mono font-bold fill-cyan-300 light:fill-cyan-800"
-                                          >
-                                            {lbl.hCm} cm
-                                          </text>
-                                        ))}
-
-                                        {/* 3 Proportionally Scaled Pure Outer-Perimeter Umamusume Outlines */}
-                                        {lineup.map((item) => {
-                                          const hCm = item.trainee.bio.heightCm;
-                                          const figScale = hCm / 175;
-                                          const topY = heightCmToTopY(hCm);
-                                          const primary = item.trainee.colors?.primary || '#38BDF8';
-                                          const active = selectedHeightBracket === item.key;
-
-                                          return (
-                                            <g
-                                              key={item.key}
-                                              onClick={() => setSelectedHeightBracket(item.key)}
-                                              className="cursor-pointer"
-                                            >
-                                              {/* Representative-only horizontal dashed height line to top of figure */}
-                                              <line
-                                                x1={axisX}
-                                                y1={topY}
-                                                x2={item.cx}
-                                                y2={topY}
-                                                stroke={primary}
-                                                strokeWidth={active ? 1.5 : 1.1}
-                                                strokeDasharray="4 3"
-                                              />
-
-                                              {/* Pure outer-perimeter Umamusume standing silhouette */}
-                                              <g transform={`translate(${item.cx}, ${groundY}) scale(${figScale})`}>
-                                                <UmaFullBodyLineArtSvg primaryColor={primary} />
-                                              </g>
-
-                                              <text
-                                                x={item.cx}
-                                                y={groundY + 12}
-                                                textAnchor="middle"
-                                                className="text-[8px] font-bold fill-slate-300 light:fill-slate-700"
-                                              >
-                                                {getName(item.trainee).slice(0, 16)}
-                                              </text>
-                                            </g>
-                                          );
-                                        })}
-                                      </svg>
+                                      <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-1 custom-scrollbar">
+                                        {hExt.brackets[selectedHeightBracket].map((t) =>
+                                          renderPortraitChip(t, `${t.bio.heightCm}cm`, {
+                                            isSelected: selectedHeightTraineeId === t.id,
+                                            onClick: () =>
+                                              setSelectedHeightTraineeId((prev) =>
+                                                prev === t.id ? null : t.id
+                                              ),
+                                          })
+                                        )}
+                                      </div>
                                     </div>
-                                  );
-                                })()}
-
-                                {/* Bracket Pills + Horizontal-Scrolling Roster Chips */}
-                                <div className="space-y-1.5 shrink-0">
-                                  <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
-                                    {(
-                                      [
-                                        {
-                                          id: 'short' as const,
-                                          label: `Shortest (${wrapped.heightExtremes.brackets.short.length})`,
-                                        },
-                                        {
-                                          id: 'midfield' as const,
-                                          label: `Midfield (${wrapped.heightExtremes.brackets.midfield.length})`,
-                                        },
-                                        {
-                                          id: 'tall' as const,
-                                          label: `Tallest (${wrapped.heightExtremes.brackets.tall.length})`,
-                                        },
-                                      ] as const
-                                    ).map((b) => {
-                                      const active = selectedHeightBracket === b.id;
-                                      return (
-                                        <button
-                                          key={b.id}
-                                          type="button"
-                                          onClick={() => setSelectedHeightBracket(b.id)}
-                                          data-keep-white={active ? 'true' : undefined}
-                                          className={`px-3 py-1 rounded-xl text-xs font-bold border shrink-0 transition-all cursor-pointer ${
-                                            active
-                                              ? 'bg-cyan-600 border-cyan-400 text-white shadow-sm'
-                                              : 'bg-white/[0.06] light:bg-white border-white/10 light:border-slate-200 text-slate-200 light:text-slate-700'
-                                          }`}
-                                        >
-                                          {b.label}
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                  <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-1 custom-scrollbar">
-                                    {wrapped.heightExtremes.brackets[selectedHeightBracket].map(
-                                      (t) => renderPortraitChip(t, `${t.bio.heightCm}cm`)
-                                    )}
-                                  </div>
-                                </div>
-                              </>
+                                  </>
+                                );
+                              })()
                             ) : (
                               <p className="text-xs text-slate-400 light:text-slate-600 italic py-4">
                                 No height measurements found in your current roster.
@@ -1582,58 +1798,120 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                         {lockerTab === 'threeSizes' && (
                           <div className="flex-1 min-h-0 flex flex-col justify-between p-3.5 rounded-2xl border border-pink-500/25 light:border-pink-200 bg-[#0b0718] light:bg-pink-50/75 gap-2.5 overflow-hidden">
                             {wrapped.threeSizesExtremes ? (
-                              <>
-                                <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
-                                  <span className="text-xs font-black text-pink-100 light:text-pink-900">
-                                    TRACEN TAILOR STUDIO • 3-Sizes Comparison (B · W · H)
-                                  </span>
-                                  <div className="flex items-center gap-2 text-[10px] font-mono text-slate-300 light:text-slate-700">
-                                    <span className="text-cyan-300 light:text-cyan-700 font-bold">
-                                      --- {getName(wrapped.threeSizesExtremes.petite)}
-                                    </span>
-                                    <span className="text-violet-300 light:text-violet-700 font-bold">
-                                      - - {getName(wrapped.threeSizesExtremes.midfield)}
-                                    </span>
-                                    <span className="text-pink-300 light:text-pink-700 font-bold">
-                                      ━━ {getName(wrapped.threeSizesExtremes.grand)}
-                                    </span>
-                                  </div>
-                                </div>
+                              (() => {
+                                const tsExt = wrapped.threeSizesExtremes;
+                                const { petite, midfield, grand, deltaBust, deltaWaist, deltaHip } =
+                                  tsExt;
+                                const pTs = petite.bio.threeSizes!;
+                                const mTs = midfield.bio.threeSizes!;
+                                const gTs = grand.bio.threeSizes!;
 
-                                {(() => {
-                                  const { petite, midfield, grand, deltaBust, deltaWaist, deltaHip } =
-                                    wrapped.threeSizesExtremes!;
-                                  const pTs = petite.bio.threeSizes!;
-                                  const mTs = midfield.bio.threeSizes!;
-                                  const gTs = grand.bio.threeSizes!;
+                                const allThreeSizesTrainees = [
+                                  ...tsExt.brackets.petite,
+                                  ...tsExt.brackets.midfield,
+                                  ...tsExt.brackets.grand,
+                                ];
+                                const selectedTrainee = selectedThreeSizesTraineeId
+                                  ? allThreeSizesTrainees.find(
+                                      (t) => t.id === selectedThreeSizesTraineeId
+                                    ) || null
+                                  : null;
+                                const matchedRepKey = selectedTrainee
+                                  ? selectedTrainee.id === petite.id
+                                    ? 'petite'
+                                    : selectedTrainee.id === midfield.id
+                                      ? 'midfield'
+                                      : selectedTrainee.id === grand.id
+                                        ? 'grand'
+                                        : null
+                                  : null;
+                                const selTs = selectedTrainee?.bio.threeSizes || null;
+                                const hasFourthSelected = Boolean(
+                                  selectedTrainee && selTs && !matchedRepKey
+                                );
 
-                                  const pGeom = buildParametricUmaSvg(pTs.bust, pTs.waist, pTs.hip);
-                                  const mGeom = buildParametricUmaSvg(mTs.bust, mTs.waist, mTs.hip);
-                                  const gGeom = buildParametricUmaSvg(gTs.bust, gTs.waist, gTs.hip);
+                                const pGeom = buildParametricUmaSvg(pTs.bust, pTs.waist, pTs.hip);
+                                const mGeom = buildParametricUmaSvg(mTs.bust, mTs.waist, mTs.hip);
+                                const gGeom = buildParametricUmaSvg(gTs.bust, gTs.waist, gTs.hip);
+                                const selGeom =
+                                  hasFourthSelected && selTs
+                                    ? buildParametricUmaSvg(selTs.bust, selTs.waist, selTs.hip)
+                                    : null;
 
-                                  return (
-                                    <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-3 gap-2.5 items-stretch">
+                                return (
+                                  <>
+                                    {/* Header Row */}
+                                    <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
+                                      <span className="text-xs font-black text-pink-100 light:text-pink-900">
+                                        TRACEN TAILOR STUDIO • 3-Sizes Comparison (B · W · H)
+                                      </span>
+                                      <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-slate-300 light:text-slate-700">
+                                        <span
+                                          className={`font-bold transition-all ${
+                                            matchedRepKey === 'petite'
+                                              ? 'px-1.5 py-0.5 rounded-md bg-emerald-500/20 light:bg-emerald-100 border border-emerald-400/60 light:border-emerald-400 text-emerald-300 light:text-emerald-800'
+                                              : 'text-cyan-300 light:text-cyan-700'
+                                          }`}
+                                        >
+                                          --- {getName(petite)}
+                                        </span>
+                                        <span
+                                          className={`font-bold transition-all ${
+                                            matchedRepKey === 'midfield'
+                                              ? 'px-1.5 py-0.5 rounded-md bg-emerald-500/20 light:bg-emerald-100 border border-emerald-400/60 light:border-emerald-400 text-emerald-300 light:text-emerald-800'
+                                              : 'text-violet-300 light:text-violet-700'
+                                          }`}
+                                        >
+                                          - - {getName(midfield)}
+                                        </span>
+                                        <span
+                                          className={`font-bold transition-all ${
+                                            matchedRepKey === 'grand'
+                                              ? 'px-1.5 py-0.5 rounded-md bg-emerald-500/20 light:bg-emerald-100 border border-emerald-400/60 light:border-emerald-400 text-emerald-300 light:text-emerald-800'
+                                              : 'text-pink-300 light:text-pink-700'
+                                          }`}
+                                        >
+                                          ━━ {getName(grand)}
+                                        </span>
+                                        {selectedTrainee && selTs && (
+                                          <button
+                                            type="button"
+                                            onClick={() => setSelectedThreeSizesTraineeId(null)}
+                                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 light:bg-emerald-100 light:hover:bg-emerald-200 border border-emerald-400/60 light:border-emerald-400 text-emerald-300 light:text-emerald-800 font-bold cursor-pointer transition-all"
+                                          >
+                                            <span>
+                                              ━ {getName(selectedTrainee)} (B{selTs.bust} W
+                                              {selTs.waist} H{selTs.hip})
+                                            </span>
+                                            <span aria-hidden="true">×</span>
+                                          </button>
+                                        )}
+                                      </div>
+                                    </div>
+
+                                    {/* 3-Column Orthographic CAD Grid */}
+                                    <div className="flex-1 min-h-0 grid grid-cols-3 gap-3 items-stretch">
                                       {/* PANEL 1: Side Profile • Bust (B) */}
-                                      <div className="p-2.5 rounded-2xl bg-[#050816] light:bg-white border border-pink-400/25 light:border-pink-200 flex flex-col justify-between gap-1.5">
+                                      <div className="p-2.5 rounded-2xl bg-[#050816] light:bg-white border border-pink-400/25 light:border-pink-200 flex flex-col justify-between gap-1.5 min-w-0">
                                         <div className="flex items-center justify-between gap-1 shrink-0">
-                                          <span className="text-[11px] font-black text-pink-300 light:text-pink-700">
+                                          <span className="text-[11px] font-black text-pink-300 light:text-pink-700 truncate">
                                             Side Profile • Bust (B)
                                           </span>
-                                          <span className="px-1.5 py-0.5 rounded-md bg-pink-500/20 light:bg-pink-100 text-[9px] font-mono font-black text-pink-200 light:text-pink-800">
+                                          <span className="px-1.5 py-0.5 rounded-md bg-pink-500/20 light:bg-pink-100 text-[9px] font-mono font-black text-pink-200 light:text-pink-800 shrink-0">
                                             +{deltaBust} cm
                                           </span>
                                         </div>
                                         <svg
-                                          viewBox="0 0 180 165"
+                                          viewBox="0 10 180 142"
                                           className="w-full flex-1 min-h-0 rounded-xl bg-[#030612] light:bg-slate-50 border border-white/10 light:border-slate-200"
                                           role="img"
                                           aria-label="Side Profile Bust comparison"
                                         >
                                           <line
                                             x1={gGeom.spineX}
-                                            y1={16}
+                                            y1={18}
                                             x2={gGeom.spineX}
-                                            y2={148}
+                                            y2={145}
                                             stroke="#64748B"
                                             strokeDasharray="3 3"
                                             strokeWidth={0.9}
@@ -1641,52 +1919,74 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           <path
                                             d={gGeom.sideProfilePath}
                                             fill="#F472B6"
-                                            fillOpacity={0.14}
+                                            fillOpacity={matchedRepKey === 'grand' ? 0.24 : 0.12}
                                             stroke="#F472B6"
-                                            strokeWidth={1.8}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'grand' ? 0.6 : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'grand' ? 2.6 : 1.7}
                                             strokeLinejoin="round"
                                           />
                                           <path
                                             d={mGeom.sideProfilePath}
-                                            fill="none"
+                                            fill={matchedRepKey === 'midfield' ? '#A78BFA' : 'none'}
+                                            fillOpacity={matchedRepKey === 'midfield' ? 0.16 : 0}
                                             stroke="#A78BFA"
-                                            strokeWidth={1.4}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'midfield'
+                                                ? 0.6
+                                                : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'midfield' ? 2.5 : 1.4}
                                             strokeDasharray="6 3"
                                             strokeLinejoin="round"
                                           />
                                           <path
                                             d={pGeom.sideProfilePath}
                                             fill="#22D3EE"
-                                            fillOpacity={0.08}
+                                            fillOpacity={matchedRepKey === 'petite' ? 0.22 : 0.08}
                                             stroke="#22D3EE"
-                                            strokeWidth={1.5}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'petite' ? 0.6 : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'petite' ? 2.5 : 1.5}
                                             strokeDasharray="3 3"
                                             strokeLinejoin="round"
                                           />
-                                          <text
-                                            x={90}
-                                            y={158}
-                                            textAnchor="middle"
-                                            className="text-[8.5px] font-mono fill-pink-300 light:fill-pink-700"
-                                          >
-                                            {`B${pTs.bust} · B${mTs.bust} · B${gTs.bust} cm`}
-                                          </text>
+                                          {selGeom && (
+                                            <path
+                                              d={selGeom.sideProfilePath}
+                                              fill="#10b981"
+                                              fillOpacity={0.14}
+                                              stroke="#10b981"
+                                              strokeWidth={2.2}
+                                              strokeLinejoin="round"
+                                            />
+                                          )}
                                         </svg>
+                                        <div className="shrink-0 text-center text-[10px] font-mono leading-tight text-pink-300 light:text-pink-700 truncate">
+                                          <span>{`B${pTs.bust} · B${mTs.bust} · B${gTs.bust} cm`}</span>
+                                          {hasFourthSelected && selTs && (
+                                            <span className="text-emerald-400 light:text-emerald-700 font-bold">
+                                              {` • B${selTs.bust} cm`}
+                                            </span>
+                                          )}
+                                        </div>
                                       </div>
 
                                       {/* PANEL 2: Waist Shape • Waist (W) */}
-                                      <div className="p-2.5 rounded-2xl bg-[#050816] light:bg-white border border-cyan-400/25 light:border-cyan-200 flex flex-col justify-between gap-1.5">
+                                      <div className="p-2.5 rounded-2xl bg-[#050816] light:bg-white border border-cyan-400/25 light:border-cyan-200 flex flex-col justify-between gap-1.5 min-w-0">
                                         <div className="flex items-center justify-between gap-1 shrink-0">
-                                          <span className="text-[11px] font-black text-cyan-300 light:text-cyan-700">
+                                          <span className="text-[11px] font-black text-cyan-300 light:text-cyan-700 truncate">
                                             Waist Shape • Waist (W)
                                           </span>
-                                          <span className="px-1.5 py-0.5 rounded-md bg-cyan-500/20 light:bg-cyan-100 text-[9px] font-mono font-black text-cyan-200 light:text-cyan-800">
+                                          <span className="px-1.5 py-0.5 rounded-md bg-cyan-500/20 light:bg-cyan-100 text-[9px] font-mono font-black text-cyan-200 light:text-cyan-800 shrink-0">
                                             {deltaWaist >= 0 ? '+' : ''}
                                             {deltaWaist} cm
                                           </span>
                                         </div>
                                         <svg
-                                          viewBox="0 0 180 165"
+                                          viewBox="0 10 180 142"
                                           className="w-full flex-1 min-h-0 rounded-xl bg-[#030612] light:bg-slate-50 border border-white/10 light:border-slate-200"
                                           role="img"
                                           aria-label="Natural Waist Shape comparison"
@@ -1712,51 +2012,73 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           <path
                                             d={gGeom.waistShapePath}
                                             fill="#F472B6"
-                                            fillOpacity={0.14}
+                                            fillOpacity={matchedRepKey === 'grand' ? 0.24 : 0.12}
                                             stroke="#F472B6"
-                                            strokeWidth={1.8}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'grand' ? 0.6 : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'grand' ? 2.6 : 1.7}
                                             strokeLinejoin="round"
                                           />
                                           <path
                                             d={mGeom.waistShapePath}
-                                            fill="none"
+                                            fill={matchedRepKey === 'midfield' ? '#A78BFA' : 'none'}
+                                            fillOpacity={matchedRepKey === 'midfield' ? 0.16 : 0}
                                             stroke="#A78BFA"
-                                            strokeWidth={1.4}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'midfield'
+                                                ? 0.6
+                                                : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'midfield' ? 2.5 : 1.4}
                                             strokeDasharray="6 3"
                                             strokeLinejoin="round"
                                           />
                                           <path
                                             d={pGeom.waistShapePath}
                                             fill="#22D3EE"
-                                            fillOpacity={0.1}
+                                            fillOpacity={matchedRepKey === 'petite' ? 0.22 : 0.08}
                                             stroke="#22D3EE"
-                                            strokeWidth={1.5}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'petite' ? 0.6 : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'petite' ? 2.5 : 1.5}
                                             strokeDasharray="3 3"
                                             strokeLinejoin="round"
                                           />
-                                          <text
-                                            x={90}
-                                            y={158}
-                                            textAnchor="middle"
-                                            className="text-[8.5px] font-mono fill-cyan-300 light:fill-cyan-700"
-                                          >
-                                            {`W${pTs.waist} · W${mTs.waist} · W${gTs.waist} cm`}
-                                          </text>
+                                          {selGeom && (
+                                            <path
+                                              d={selGeom.waistShapePath}
+                                              fill="#10b981"
+                                              fillOpacity={0.14}
+                                              stroke="#10b981"
+                                              strokeWidth={2.2}
+                                              strokeLinejoin="round"
+                                            />
+                                          )}
                                         </svg>
+                                        <div className="shrink-0 text-center text-[10px] font-mono leading-tight text-cyan-300 light:text-cyan-700 truncate">
+                                          <span>{`W${pTs.waist} · W${mTs.waist} · W${gTs.waist} cm`}</span>
+                                          {hasFourthSelected && selTs && (
+                                            <span className="text-emerald-400 light:text-emerald-700 font-bold">
+                                              {` • W${selTs.waist} cm`}
+                                            </span>
+                                          )}
+                                        </div>
                                       </div>
 
                                       {/* PANEL 3: Front Silhouette • Hip (H) */}
-                                      <div className="p-2.5 rounded-2xl bg-[#050816] light:bg-white border border-amber-400/25 light:border-amber-200 flex flex-col justify-between gap-1.5">
+                                      <div className="p-2.5 rounded-2xl bg-[#050816] light:bg-white border border-amber-400/25 light:border-amber-200 flex flex-col justify-between gap-1.5 min-w-0">
                                         <div className="flex items-center justify-between gap-1 shrink-0">
-                                          <span className="text-[11px] font-black text-amber-300 light:text-amber-700">
+                                          <span className="text-[11px] font-black text-amber-300 light:text-amber-700 truncate">
                                             Front Silhouette • Hip (H)
                                           </span>
-                                          <span className="px-1.5 py-0.5 rounded-md bg-amber-500/20 light:bg-amber-100 text-[9px] font-mono font-black text-amber-200 light:text-amber-800">
+                                          <span className="px-1.5 py-0.5 rounded-md bg-amber-500/20 light:bg-amber-100 text-[9px] font-mono font-black text-amber-200 light:text-amber-800 shrink-0">
                                             +{deltaHip} cm
                                           </span>
                                         </div>
                                         <svg
-                                          viewBox="0 0 180 165"
+                                          viewBox="0 10 180 142"
                                           className="w-full flex-1 min-h-0 rounded-xl bg-[#030612] light:bg-slate-50 border border-white/10 light:border-slate-200"
                                           role="img"
                                           aria-label="Front Silhouette Hip comparison"
@@ -1773,28 +2095,50 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           <path
                                             d={gGeom.frontProfilePath}
                                             fill="#F472B6"
-                                            fillOpacity={0.14}
+                                            fillOpacity={matchedRepKey === 'grand' ? 0.24 : 0.12}
                                             stroke="#F472B6"
-                                            strokeWidth={1.8}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'grand' ? 0.6 : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'grand' ? 2.6 : 1.7}
                                             strokeLinejoin="round"
                                           />
                                           <path
                                             d={mGeom.frontProfilePath}
-                                            fill="none"
+                                            fill={matchedRepKey === 'midfield' ? '#A78BFA' : 'none'}
+                                            fillOpacity={matchedRepKey === 'midfield' ? 0.16 : 0}
                                             stroke="#A78BFA"
-                                            strokeWidth={1.4}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'midfield'
+                                                ? 0.6
+                                                : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'midfield' ? 2.5 : 1.4}
                                             strokeDasharray="6 3"
                                             strokeLinejoin="round"
                                           />
                                           <path
                                             d={pGeom.frontProfilePath}
                                             fill="#22D3EE"
-                                            fillOpacity={0.08}
+                                            fillOpacity={matchedRepKey === 'petite' ? 0.22 : 0.08}
                                             stroke="#22D3EE"
-                                            strokeWidth={1.5}
+                                            strokeOpacity={
+                                              matchedRepKey && matchedRepKey !== 'petite' ? 0.6 : 1
+                                            }
+                                            strokeWidth={matchedRepKey === 'petite' ? 2.5 : 1.5}
                                             strokeDasharray="3 3"
                                             strokeLinejoin="round"
                                           />
+                                          {selGeom && (
+                                            <path
+                                              d={selGeom.frontProfilePath}
+                                              fill="#10b981"
+                                              fillOpacity={0.14}
+                                              stroke="#10b981"
+                                              strokeWidth={2.2}
+                                              strokeLinejoin="round"
+                                            />
+                                          )}
                                           <line
                                             x1={90 - gGeom.halfHip}
                                             y1={gGeom.hipLineY}
@@ -1804,69 +2148,79 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                             strokeDasharray="3 3"
                                             strokeWidth={1}
                                           />
-                                          <text
-                                            x={90}
-                                            y={158}
-                                            textAnchor="middle"
-                                            className="text-[8.5px] font-mono fill-amber-300 light:fill-amber-700"
-                                          >
-                                            {`H${pTs.hip} · H${mTs.hip} · H${gTs.hip} cm`}
-                                          </text>
                                         </svg>
+                                        <div className="shrink-0 text-center text-[10px] font-mono leading-tight text-amber-300 light:text-amber-700 truncate">
+                                          <span>{`H${pTs.hip} · H${mTs.hip} · H${gTs.hip} cm`}</span>
+                                          {hasFourthSelected && selTs && (
+                                            <span className="text-emerald-400 light:text-emerald-700 font-bold">
+                                              {` • H${selTs.hip} cm`}
+                                            </span>
+                                          )}
+                                        </div>
                                       </div>
                                     </div>
-                                  );
-                                })()}
 
-                                {/* Petite / Midfield / Grand Filter Toolbar + Horizontal Trainee Chips */}
-                                <div className="space-y-1.5 shrink-0">
-                                  <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-0.5">
-                                    {(
-                                      [
-                                        {
-                                          id: 'petite' as const,
-                                          label: `Petite (${wrapped.threeSizesExtremes.brackets.petite.length})`,
-                                        },
-                                        {
-                                          id: 'midfield' as const,
-                                          label: `Midfield (${wrapped.threeSizesExtremes.brackets.midfield.length})`,
-                                        },
-                                        {
-                                          id: 'grand' as const,
-                                          label: `Grand (${wrapped.threeSizesExtremes.brackets.grand.length})`,
-                                        },
-                                      ] as const
-                                    ).map((b) => {
-                                      const active = selectedThreeSizesBracket === b.id;
-                                      return (
-                                        <button
-                                          key={b.id}
-                                          type="button"
-                                          onClick={() => setSelectedThreeSizesBracket(b.id)}
-                                          data-keep-white={active ? 'true' : undefined}
-                                          className={`px-3 py-1 rounded-xl text-xs font-bold border shrink-0 transition-all cursor-pointer ${
-                                            active
-                                              ? 'bg-pink-600 border-pink-400 text-white shadow-sm'
-                                              : 'bg-white/[0.06] light:bg-white border-white/10 light:border-slate-200 text-slate-200 light:text-slate-700'
-                                          }`}
-                                        >
-                                          {b.label}
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                  <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-1 custom-scrollbar">
-                                    {wrapped.threeSizesExtremes.brackets[
-                                      selectedThreeSizesBracket
-                                    ].map((t) =>
-                                      renderPortraitChip(
-                                        t,
-                                        `B${t.bio.threeSizes?.bust} W${t.bio.threeSizes?.waist} H${t.bio.threeSizes?.hip}`
-                                      )
-                                    )}
-                                  </div>
-                                </div>
-                              </>
+                                    {/* Normal-Flow Bracket Toolbar */}
+                                    <div className="shrink-0 flex items-center justify-between gap-2">
+                                      <div className="flex items-center gap-2 overflow-x-auto pr-4">
+                                        {(
+                                          [
+                                            {
+                                              id: 'petite' as const,
+                                              label: `Petite (${tsExt.brackets.petite.length})`,
+                                            },
+                                            {
+                                              id: 'midfield' as const,
+                                              label: `Midfield (${tsExt.brackets.midfield.length})`,
+                                            },
+                                            {
+                                              id: 'grand' as const,
+                                              label: `Grand (${tsExt.brackets.grand.length})`,
+                                            },
+                                          ] as const
+                                        ).map((b) => {
+                                          const active = selectedThreeSizesBracket === b.id;
+                                          return (
+                                            <button
+                                              key={b.id}
+                                              type="button"
+                                              onClick={() => setSelectedThreeSizesBracket(b.id)}
+                                              data-keep-white={active ? 'true' : undefined}
+                                              className={`px-3 py-1 rounded-xl text-xs font-bold border shrink-0 transition-all cursor-pointer ${
+                                                active
+                                                  ? 'bg-pink-600 border-pink-400 text-white shadow-sm'
+                                                  : 'bg-white/[0.06] light:bg-white border-white/10 light:border-slate-200 text-slate-200 light:text-slate-700'
+                                              }`}
+                                            >
+                                              {b.label}
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                      <span className="hidden sm:inline text-[10px] text-slate-400 light:text-slate-600 shrink-0">
+                                        Click a trainee chip to overlay her B·W·H contour
+                                      </span>
+                                    </div>
+
+                                    {/* Horizontal Trainee Chip Strip */}
+                                    <div className="shrink-0 flex items-center gap-2.5 overflow-x-auto pr-4 pb-0.5 custom-scrollbar">
+                                      {tsExt.brackets[selectedThreeSizesBracket].map((t) =>
+                                        renderPortraitChip(
+                                          t,
+                                          `B${t.bio.threeSizes?.bust} W${t.bio.threeSizes?.waist} H${t.bio.threeSizes?.hip}`,
+                                          {
+                                            isSelected: selectedThreeSizesTraineeId === t.id,
+                                            onClick: () =>
+                                              setSelectedThreeSizesTraineeId((prev) =>
+                                                prev === t.id ? null : t.id
+                                              ),
+                                          }
+                                        )
+                                      )}
+                                    </div>
+                                  </>
+                                );
+                              })()
                             ) : (
                               <p className="text-xs text-slate-400 light:text-slate-600 italic py-4">
                                 No 3-sizes data found in your current roster.
