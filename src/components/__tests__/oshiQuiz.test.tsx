@@ -1,16 +1,19 @@
 import React from 'react';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import traineesData from '../../data/trainees.json';
 import { Trainee } from '../../types/trainee';
 import { OshiSlot } from '../../utils/calculator';
 import {
-  QUIZ_PB_STORAGE_KEY,
+  DIGITAN_SECRET_BOSS_STORAGE_KEY,
+  QUIZ_LEAGUES,
+  QUIZ_CATEGORY_ORDER,
+  QUIZ_LEAGUE_PB_STORAGE_KEY,
   QUIZ_STATS_STORAGE_KEY,
-  formatStopwatchMs,
-  generateOshiQuiz,
-  getQuizVerdict,
-  isNewPersonalBest,
+  buildLeaguePool,
+  computeSpeedQuestionPoints,
+  generateQuizSession,
+  getLeagueVerdict,
   maskTraineeName,
 } from '../../utils/quizGenerator';
 import { HeroArchetype } from '../HeroArchetype';
@@ -25,14 +28,18 @@ const makeSlots = (list: Trainee[]): OshiSlot[] =>
     trainee: list[idx] || null,
   }));
 
-describe('Feature C: Oshi Knowledge Quiz', () => {
+describe("Agnes Digital's Oshi Certification Exam", () => {
   beforeEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   describe('quizGenerator utilities', () => {
-    it('masks trainee full names and distinctive tokens without leaking answers', () => {
+    it("masks trainee full names and distinctive tokens with '???' without leaking answers", () => {
       const oguri = allTrainees.find((t) => t.id === 'oguri-cap')!;
       const masked = maskTraineeName(
         `Oguri Cap (${oguri.nameJp}) loves eating! Oguri never stops.`,
@@ -40,74 +47,88 @@ describe('Feature C: Oshi Knowledge Quiz', () => {
       );
       expect(masked).not.toMatch(/oguri/i);
       expect(masked).not.toContain(oguri.nameJp);
-      expect(masked).toContain('[???]');
+      expect(masked).toContain('???');
     });
 
-    it('formats stopwatch milliseconds cleanly as 00.00s', () => {
-      expect(formatStopwatchMs(0)).toBe('00.00s');
-      expect(formatStopwatchMs(4325)).toBe('04.32s');
-      expect(formatStopwatchMs(61290)).toBe('61.29s');
+    it('defines all 5 difficulty leagues with expected pools, question counts, and multipliers', () => {
+      expect(QUIZ_LEAGUES.open.questionCount).toBe(3);
+      expect(QUIZ_LEAGUES.open.multiplier).toBe(1.0);
+      expect(QUIZ_LEAGUES.graded.questionCount).toBe(5);
+      expect(QUIZ_LEAGUES.graded.multiplier).toBe(1.5);
+      expect(QUIZ_LEAGUES.heroes.questionCount).toBe(10);
+      expect(QUIZ_LEAGUES.heroes.multiplier).toBe(2.0);
+      expect(QUIZ_LEAGUES.digitan.questionCount).toBe(15);
+      expect(QUIZ_LEAGUES.digitan.multiplier).toBe(3.0);
+      expect(QUIZ_LEAGUES.john_umamusume.questionCount).toBe(25);
+      expect(QUIZ_LEAGUES.john_umamusume.multiplier).toBe(5.0);
     });
 
-    it('evaluates Personal Best by higher score first, then faster elapsedMs tie-breaker', () => {
-      expect(isNewPersonalBest({ correctCount: 3, elapsedMs: 12000 }, null)).toBe(true);
-      const prev = { correctCount: 4, elapsedMs: 9500, updatedAt: '2026-01-01T00:00:00Z' };
-      expect(isNewPersonalBest({ correctCount: 5, elapsedMs: 25000 }, prev)).toBe(true);
-      expect(isNewPersonalBest({ correctCount: 3, elapsedMs: 2000 }, prev)).toBe(false);
-      expect(isNewPersonalBest({ correctCount: 4, elapsedMs: 8200 }, prev)).toBe(true);
-      expect(isNewPersonalBest({ correctCount: 4, elapsedMs: 9500 }, prev)).toBe(false);
-    });
-
-    it('returns Agnes Digital dynamic verdicts and matching chibi assets', () => {
-      const v5 = getQuizVerdict(5, 5);
-      expect(v5.title).toBe('Certified Oshi Connoisseur 🌸');
-      expect(v5.chibiSrc).toBe('/chibis/AgnesDigitalChibi1-2.png');
-
-      const v4 = getQuizVerdict(4, 5);
-      expect(v4.title).toBe('Dedicated Trainer ✨');
-      expect(v4.chibiSrc).toBe('/chibis/AgnesDigitalChibi1.png');
-
-      const v1 = getQuizVerdict(1, 5);
-      expect(v1.title).toBe('Fake Fan Exposed 💀');
-      expect(v1.chibiSrc).toBe('/chibis/AgnesDigitalChibi1.png');
-    });
-
-    it('draws 5 questions strictly from the Top 20 Oshis with 4 unique options each', () => {
-      const ranked30 = allTrainees.filter((t) => t.category === 'playable').slice(0, 30);
-      const top20Ids = new Set(ranked30.slice(0, 20).map((t) => t.id));
-      const allRankedIds = new Set(ranked30.map((t) => t.id));
-
-      const questions = generateOshiQuiz(makeSlots(ranked30), allTrainees, 'global', 5);
+    it('generates questions with 4 unique options and 2 wrong pre-selected eliminatedOrder IDs', () => {
+      const top15 = allTrainees.filter((t) => t.category === 'playable').slice(0, 15);
+      const questions = generateQuizSession(
+        top15,
+        5,
+        [...QUIZ_CATEGORY_ORDER],
+        allTrainees,
+        'global'
+      );
       expect(questions).toHaveLength(5);
 
       for (const q of questions) {
-        expect(top20Ids.has(q.correctTrainee.id)).toBe(true);
         expect(q.options).toHaveLength(4);
         const optionIds = new Set(q.options.map((o) => o.id));
         expect(optionIds.size).toBe(4);
-        expect(optionIds.has(q.correctTrainee.id)).toBe(true);
-        q.options.forEach((opt) => {
-          expect(allRankedIds.has(opt.id)).toBe(true);
-        });
+        expect(optionIds.has(q.target.id)).toBe(true);
+        expect(q.eliminatedOrder).toHaveLength(2);
+        expect(q.eliminatedOrder[0]).not.toBe(q.target.id);
+        expect(q.eliminatedOrder[1]).not.toBe(q.target.id);
+        expect(q.eliminatedOrder[0]).not.toBe(q.eliminatedOrder[1]);
+        expect(optionIds.has(q.eliminatedOrder[0])).toBe(true);
+        expect(optionIds.has(q.eliminatedOrder[1])).toBe(true);
+        expect(q.revealFact.length).toBeGreaterThan(0);
       }
     });
 
-    it('automatically skips categories where fewer than 4 ranked trainees have valid data', () => {
-      const base = allTrainees.filter((t) => t.category === 'playable').slice(0, 12);
-      // Strip careerRivals and secrets so fewer than 4 have valid data for those categories
-      const stripped: Trainee[] = base.map((t, idx) => ({
-        ...t,
-        bio: {
-          ...t.bio,
-          secrets: idx < 2 ? t.bio.secrets : [],
-          careerRivals: idx < 2 ? t.bio.careerRivals : [],
-        },
-      }));
+    it('supports customPool for Free Play sessions identically to ranked rosters', () => {
+      const custom = allTrainees.filter((t) => t.category === 'playable').slice(20, 32);
+      const { pool } = buildLeaguePool('graded', makeSlots([]), allTrainees, custom);
+      expect(pool).toHaveLength(12);
+      const qs = generateQuizSession(pool, 5, ['colors', 'quote'], allTrainees);
+      expect(qs).toHaveLength(5);
+      const customIds = new Set(custom.map((t) => t.id));
+      for (const q of qs) {
+        expect(customIds.has(q.target.id)).toBe(true);
+        expect(['colors', 'quote']).toContain(q.category);
+      }
+    });
 
-      const questions = generateOshiQuiz(makeSlots(stripped), stripped, 'global', 5);
-      expect(questions).toHaveLength(5);
-      expect(questions.some((q) => q.category === 'secret')).toBe(false);
-      expect(questions.some((q) => q.category === 'rivals')).toBe(false);
+    it('calculates decaying speed points with multiplier and streak bonus', () => {
+      expect(computeSpeedQuestionPoints(30, 1.0, 0, true)).toBe(1000);
+      expect(computeSpeedQuestionPoints(0, 1.0, 0, true)).toBe(100);
+      expect(computeSpeedQuestionPoints(15, 2.0, 3, true)).toBe(1250);
+      expect(computeSpeedQuestionPoints(28, 3.0, 4, false)).toBe(0);
+    });
+
+    it('returns calibrated league verdicts across all 5 tiers and unlocks Secret Boss at >= 4/15', () => {
+      expect(getLeagueVerdict('open', 3, 3).rank).toBe('S');
+      expect(getLeagueVerdict('open', 2, 3).rank).toBe('B');
+      expect(getLeagueVerdict('open', 1, 3).rank).toBe('D');
+      expect(getLeagueVerdict('open', 0, 3).rank).toBe('F');
+
+      expect(getLeagueVerdict('graded', 5, 5).rank).toBe('S+');
+      expect(getLeagueVerdict('graded', 4, 5).rank).toBe('A');
+      expect(getLeagueVerdict('graded', 2, 5).rank).toBe('F');
+
+      expect(getLeagueVerdict('heroes', 9, 10).rank).toBe('S+');
+      expect(getLeagueVerdict('heroes', 3, 10).rank).toBe('C');
+
+      expect(getLeagueVerdict('digitan', 10, 15).unlockedSecretBoss).toBe(true);
+      expect(getLeagueVerdict('digitan', 4, 15).rank).toBe('A');
+      expect(getLeagueVerdict('digitan', 4, 15).unlockedSecretBoss).toBe(true);
+      expect(getLeagueVerdict('digitan', 3, 15).unlockedSecretBoss).toBeUndefined();
+
+      expect(getLeagueVerdict('john_umamusume', 15, 25).rank).toBe('EX');
+      expect(getLeagueVerdict('john_umamusume', 0, 25).rank).toBe('F');
     });
   });
 
@@ -195,16 +216,11 @@ describe('Feature C: Oshi Knowledge Quiz', () => {
     });
   });
 
-  describe('OshiQuizModal end-to-end flow', () => {
-    it('plays 5 rounds, saves PB & category stats, renders Agnes Digital verdict, and submits gracefully to /api/leaderboard', async () => {
+  describe('OshiQuizModal Exam Flow', () => {
+    it('supports 5-tap Digitan easter egg unlock, 10s/20s eliminations, category multi-select, and calibrated Verdict screen', () => {
+      vi.useFakeTimers();
       const ranked20 = allTrainees.filter((t) => t.category === 'playable').slice(0, 20);
       const slots = makeSlots(ranked20);
-
-      const fetchMock = vi.fn().mockResolvedValue({
-        ok: false,
-        status: 404,
-      });
-      global.fetch = fetchMock as unknown as typeof fetch;
 
       render(
         <OshiQuizModal
@@ -217,105 +233,73 @@ describe('Feature C: Oshi Knowledge Quiz', () => {
         />
       );
 
-      expect(screen.getByTestId('quiz-round-progress')).toHaveTextContent('Round 1 / 5');
-      expect(screen.getByTestId('quiz-stopwatch')).toHaveTextContent(/\d{2}\.\d{2}s/);
+      // Lobby rendered with locked secret boss initially
+      expect(screen.getByText(/Locked Secret Boss Challenge/i)).toBeInTheDocument();
 
-      // Play through all 5 rounds
-      for (let round = 1; round <= 5; round++) {
-        expect(screen.getByTestId('quiz-round-progress')).toHaveTextContent(`Round ${round} / 5`);
-        const optionsGrid = screen.getByTestId('quiz-options-grid');
-        const optionButtons = optionsGrid.querySelectorAll('button');
-        expect(optionButtons).toHaveLength(4);
+      // Tap Agnes Digital chibi 5 times to unlock John Umamusume
+      const chibiBtn = screen.getByAltText('Agnes Digital Chibi').closest('button')!;
+      for (let i = 0; i < 5; i++) {
+        fireEvent.click(chibiBtn);
+      }
 
-        fireEvent.click(optionButtons[0]);
+      expect(localStorage.getItem(DIGITAN_SECRET_BOSS_STORAGE_KEY)).toBe('true');
+      expect(screen.getByText(/Secret Boss Unlocked: John Umamusume!/i)).toBeInTheDocument();
+      expect(screen.getByText(/John Umamusume — Full/i)).toBeInTheDocument();
 
+      // Switch back to Open League (3 questions) and verify category multi-select prevents 0 selected
+      fireEvent.click(screen.getByRole('button', { name: /Open League/i }));
+      for (const cat of QUIZ_CATEGORY_ORDER.slice(0, 4)) {
+        fireEvent.click(
+          screen.getByRole('button', { name: new RegExp(cat === 'secrets' ? 'Tracen Confidential' : cat === 'colors' ? 'Chromatic Instinct' : cat === 'anatomy' ? 'Ear & Tail Tell' : 'Voice in Your Head', 'i') })
+        );
+      }
+      // Last category ("Vital Stats & Campus") should remain locked active if clicked alone
+      fireEvent.click(screen.getByRole('button', { name: /Vital Stats & Campus/i }));
+      expect(screen.getByText(/Question Categories \(1\/5\)/i)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /All Categories/i }));
+      expect(screen.getByText(/Question Categories \(5\/5\)/i)).toBeInTheDocument();
+
+      // Start Open League exam
+      fireEvent.click(screen.getByRole('button', { name: /Start Certification Exam/i }));
+      expect(screen.getByTestId('quiz-round-progress')).toHaveTextContent('Q 1 / 3');
+      expect(screen.getByTestId('quiz-timer')).toHaveTextContent('30.0s');
+
+      // Advance 10.5s -> 1st wrong decoy automatically eliminated
+      act(() => {
+        vi.advanceTimersByTime(10500);
+      });
+      expect(screen.getByText('Eliminated • 10s')).toBeInTheDocument();
+
+      // Advance another 10s -> 2nd wrong decoy automatically eliminated
+      act(() => {
+        vi.advanceTimersByTime(10000);
+      });
+      expect(screen.getByText('Eliminated • 20s')).toBeInTheDocument();
+
+      // Finish all 3 questions clicking first enabled option
+      for (let round = 1; round <= 3; round++) {
+        const optionBtns = Array.from(
+          screen.getByTestId('quiz-options-grid').querySelectorAll('button')
+        ).filter((b) => !b.disabled);
+        fireEvent.click(optionBtns[0]);
         const nextBtn = screen.getByRole('button', {
-          name: round === 5 ? /See Results/i : /^Next$/i,
+          name: round === 3 ? /See Verdict/i : /^Next$/i,
         });
         fireEvent.click(nextBtn);
       }
 
-      // Verify results screen + localStorage persistence
       expect(screen.getByTestId('quiz-results-screen')).toBeInTheDocument();
-      expect(screen.getByTestId('quiz-final-score')).toHaveTextContent(/[0-5] \/ 5/);
-      expect(screen.getByText(/New Personal Best!/i)).toBeInTheDocument();
-      expect(screen.getByAltText('Agnes Digital Quiz Verdict')).toBeInTheDocument();
+      expect(screen.getByTestId('quiz-final-score')).toHaveTextContent(/[0-3]\/3/);
+      expect(screen.getByRole('button', { name: /Copy Exam Result/i })).toBeInTheDocument();
 
-      const savedPB = JSON.parse(localStorage.getItem(QUIZ_PB_STORAGE_KEY) || 'null');
-      expect(savedPB).not.toBeNull();
-      expect(typeof savedPB.correctCount).toBe('number');
-      expect(typeof savedPB.elapsedMs).toBe('number');
+      const savedPBs = JSON.parse(localStorage.getItem(QUIZ_LEAGUE_PB_STORAGE_KEY) || '{}');
+      expect(savedPBs.open).toBeDefined();
 
       const savedStats = JSON.parse(localStorage.getItem(QUIZ_STATS_STORAGE_KEY) || '{}');
       const totalRecorded = Object.values(
         savedStats as Record<string, { correct: number; total: number }>
       ).reduce((sum, entry) => sum + entry.total, 0);
-      expect(totalRecorded).toBe(5);
-
-      // Submit to Hall of Fame -> graceful fallback on 404
-      const nameInput = screen.getByLabelText('Trainer Name for Quiz Hall of Fame');
-      fireEvent.change(nameInput, { target: { value: 'Spica Ace' } });
-      fireEvent.click(screen.getByRole('button', { name: /Post Score/i }));
-
-      await waitFor(() => {
-        expect(screen.getByRole('status')).toHaveTextContent(/launching soon/i);
-      });
-
-      expect(fetchMock).toHaveBeenCalledWith(
-        '/api/leaderboard',
-        expect.objectContaining({
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-        })
-      );
-      const body = JSON.parse(fetchMock.mock.calls[0][1].body);
-      expect(body).toEqual(
-        expect.objectContaining({
-          action: 'submit_quiz',
-          trainerName: 'Spica Ace',
-          topOshiId: ranked20[0].id,
-          correctCount: savedPB.correctCount,
-        })
-      );
-      expect(typeof body.voterId).toBe('string');
-      expect(typeof body.elapsedMs).toBe('number');
-      expect(body.categoryResults).toBeDefined();
-
-      // Play Again resets to Round 1 / 5
-      fireEvent.click(screen.getByRole('button', { name: /Play Again/i }));
-      expect(screen.getByTestId('quiz-round-progress')).toHaveTextContent('Round 1 / 5');
-    });
-
-    it('shows confirmed status when POST /api/leaderboard responds 200 OK', async () => {
-      const ranked20 = allTrainees.filter((t) => t.category === 'playable').slice(0, 20);
-      const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 });
-      global.fetch = fetchMock as unknown as typeof fetch;
-
-      render(
-        <OshiQuizModal
-          isOpen
-          onClose={vi.fn()}
-          slots={makeSlots(ranked20)}
-          trainees={allTrainees}
-        />
-      );
-
-      for (let round = 1; round <= 5; round++) {
-        const optionButtons = screen.getByTestId('quiz-options-grid').querySelectorAll('button');
-        fireEvent.click(optionButtons[0]);
-        fireEvent.click(
-          screen.getByRole('button', { name: round === 5 ? /See Results/i : /^Next$/i })
-        );
-      }
-
-      fireEvent.change(screen.getByLabelText('Trainer Name for Quiz Hall of Fame'), {
-        target: { value: 'Digital Fan' },
-      });
-      fireEvent.click(screen.getByRole('button', { name: /Post Score/i }));
-
-      await waitFor(() => {
-        expect(screen.getByRole('status')).toHaveTextContent(/Posted as Digital Fan/i);
-      });
+      expect(totalRecorded).toBe(3);
     });
   });
 });
