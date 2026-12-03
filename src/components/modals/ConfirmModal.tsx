@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
+import { ModalShell } from './ModalShell';
 
 interface ConfirmModalProps {
   isOpen: boolean;
@@ -24,23 +25,34 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   onConfirm,
   onClose,
 }) => {
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   const getVariantStyles = () => {
     switch (variant) {
       case 'warning':
         return {
-          border: 'border-amber-500/30',
-          iconBg: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
-          btnBg: 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/25',
+          border: 'border-amber-500/30 light:border-amber-200',
+          iconBg:
+            'bg-amber-500/10 light:bg-amber-100 border-amber-500/20 light:border-amber-300 text-amber-400 light:text-amber-700',
+          btnBg:
+            'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/25',
           Icon: AlertTriangle,
         };
       case 'danger':
       default:
         return {
-          border: 'border-rose-500/30',
-          iconBg: 'bg-rose-500/10 border-rose-500/20 text-rose-400',
-          btnBg: 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-600/30',
+          border: 'border-rose-500/30 light:border-rose-200',
+          iconBg:
+            'bg-rose-500/10 light:bg-rose-100 border-rose-500/20 light:border-rose-300 text-rose-400 light:text-rose-700',
+          btnBg:
+            'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-600/30',
           Icon: Trash2,
         };
     }
@@ -49,54 +61,66 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
   const { border, iconBg, btnBg, Icon } = getVariantStyles();
 
   return (
-    <div
-      className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn"
-      onClick={onClose}
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      zIndexClass="z-[100]"
+      role="alertdialog"
+      ariaLabelledBy="confirm-modal-title"
+      backdropClassName="bg-black/55 light:bg-slate-900/35 backdrop-blur-md p-4"
+      panelClassName={`glass-modal border ${border} rounded-3xl w-full max-w-md p-6 space-y-5 relative select-none`}
     >
-      <div
-        className={`bg-slate-950/40 backdrop-blur-2xl border ${border} rounded-3xl w-full max-w-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_90px_rgba(0,0,0,0.75)] space-y-5 animate-scaleIn relative`}
-        onClick={(e) => e.stopPropagation()}
+      {/* Close Button */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close dialog"
+        className="absolute top-4 right-4 p-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] light:bg-slate-100 light:hover:bg-slate-200 border border-white/10 light:border-slate-200 text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-colors cursor-pointer"
+        title="Close dialog"
       >
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
-          title="Close dialog"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <X className="w-4 h-4" />
+      </button>
 
-        {/* Header Icon + Titles */}
-        <div className="flex items-start gap-4">
-          <div className={`p-3 rounded-2xl border backdrop-blur-md ${iconBg} shrink-0`}>
-            <Icon className="w-6 h-6" />
-          </div>
-          <div className="space-y-1 min-w-0 pr-4">
-            <h3 className="text-base font-black text-white">{title}</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">{description}</p>
-          </div>
+      {/* Header Icon + Titles */}
+      <div className="flex items-start gap-4">
+        <div className={`p-3 rounded-2xl border backdrop-blur-md ${iconBg} shrink-0`}>
+          <Icon className="w-6 h-6" />
         </div>
-
-        {/* Actions */}
-        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-white/10">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 hover:text-white text-xs font-bold transition-all active:scale-95 cursor-pointer"
+        <div className="space-y-1 min-w-0 pr-4">
+          <h3
+            id="confirm-modal-title"
+            className="text-base font-black text-white light:text-slate-900"
           >
-            {cancelLabel}
-          </button>
-          <button
-            onClick={() => {
-              onConfirm();
-              onClose();
-            }}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold shadow-lg transition-all active:scale-95 ${btnBg}`}
-          >
-            <Icon className="w-3.5 h-3.5" />
-            <span>{confirmLabel}</span>
-          </button>
+            {title}
+          </h3>
+          <p className="text-xs text-slate-300 light:text-slate-600 leading-relaxed">
+            {description}
+          </p>
         </div>
       </div>
-    </div>
+
+      {/* Actions */}
+      <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-white/10 light:border-slate-200">
+        <button
+          type="button"
+          onClick={onClose}
+          className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] light:bg-slate-100 light:hover:bg-slate-200 border border-white/15 light:border-slate-200 text-slate-200 hover:text-white light:text-slate-700 light:hover:text-slate-900 text-xs font-bold transition-all active:scale-95 cursor-pointer"
+        >
+          {cancelLabel}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            onConfirm();
+            onClose();
+          }}
+          data-keep-white={variant !== 'warning' ? 'true' : undefined}
+          className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold shadow-lg transition-all active:scale-95 cursor-pointer ${btnBg}`}
+        >
+          <Icon className="w-3.5 h-3.5" />
+          <span>{confirmLabel}</span>
+        </button>
+      </div>
+    </ModalShell>
   );
 };

@@ -3,103 +3,204 @@ import { OshiSlot } from './calculator';
 import { getTraineeCategory } from './traineeHelpers';
 import { parseShoeSizes } from './traineeFilters';
 
-export type QuizCategory =
-  | 'secret'
-  | 'colors'
-  | 'points'
-  | 'quirk'
-  | 'quote'
-  | 'profile'
-  | 'rivals';
+export type QuizLeagueId = 'open' | 'graded' | 'heroes' | 'digitan' | 'john_umamusume';
+
+export type QuizCategory = 'secrets' | 'colors' | 'anatomy' | 'quote' | 'vitals';
+
+export interface QuizLeagueMeta {
+  id: QuizLeagueId;
+  name: string;
+  tagline: string;
+  poolLabel: string;
+  topLimit: number | null; // null = entire allTrainees database
+  questionCount: number;
+  multiplier: number;
+  minRankedRequired: number;
+  isSecretBoss?: boolean;
+  badge: string;
+}
+
+export const QUIZ_LEAGUES: Record<QuizLeagueId, QuizLeagueMeta> = {
+  open: {
+    id: 'open',
+    name: 'Open League',
+    tagline: 'Pure Top 5 devotion sprint',
+    poolLabel: 'Top 5 Pool',
+    topLimit: 5,
+    questionCount: 3,
+    multiplier: 1.0,
+    minRankedRequired: 5,
+    badge: '1.0×',
+  },
+  graded: {
+    id: 'graded',
+    name: 'Graded League',
+    tagline: 'Essential lore across your inner circle',
+    poolLabel: 'Top 15 Pool',
+    topLimit: 15,
+    questionCount: 5,
+    multiplier: 1.5,
+    minRankedRequired: 15,
+    badge: '1.5×',
+  },
+  heroes: {
+    id: 'heroes',
+    name: 'Perfect Heroes',
+    tagline: 'Deep roster memory endurance run',
+    poolLabel: 'Top 30 Pool',
+    topLimit: 30,
+    questionCount: 10,
+    multiplier: 2.0,
+    minRankedRequired: 30,
+    badge: '2.0×',
+  },
+  digitan: {
+    id: 'digitan',
+    name: 'Arch-Tempered Digitan',
+    tagline: 'Score ≥ 4/15 to unlock the Secret Boss',
+    poolLabel: 'Top 50 Pool',
+    topLimit: 50,
+    questionCount: 15,
+    multiplier: 3.0,
+    minRankedRequired: 50,
+    badge: '3.0×',
+  },
+  john_umamusume: {
+    id: 'john_umamusume',
+    name: 'John Umamusume',
+    tagline:
+      '"I\'m the John Umamusume, Simp of Digitan. And I have never known defeat."',
+    poolLabel: 'Full Academy Archive',
+    topLimit: null,
+    questionCount: 25,
+    multiplier: 5.0,
+    minRankedRequired: 0,
+    isSecretBoss: true,
+    badge: '5.0× BOSS',
+  },
+};
+
+export const QUIZ_LEAGUE_ORDER: QuizLeagueId[] = [
+  'open',
+  'graded',
+  'heroes',
+  'digitan',
+  'john_umamusume',
+];
 
 export interface QuizCategoryMeta {
   id: QuizCategory;
   label: string;
   shortLabel: string;
+  description: string;
   emoji: string;
   badgeClass: string;
 }
 
 export const QUIZ_CATEGORIES: Record<QuizCategory, QuizCategoryMeta> = {
-  secret: {
-    id: 'secret',
+  secrets: {
+    id: 'secrets',
     label: 'Tracen Confidential',
     shortLabel: 'Secrets',
+    description: 'Masked "Did you know?" trainee trivia',
     emoji: '🤫',
-    badgeClass: 'bg-amber-500/20 text-amber-200 border-amber-400/45',
+    badgeClass:
+      'bg-amber-500/20 light:bg-amber-100 text-amber-200 light:text-amber-800 border-amber-400/45 light:border-amber-300',
   },
   colors: {
     id: 'colors',
     label: 'Chromatic Instinct',
     shortLabel: 'Colors',
+    description: 'Signature dual hex color swatches',
     emoji: '🎨',
-    badgeClass: 'bg-pink-500/20 text-pink-200 border-pink-400/45',
+    badgeClass:
+      'bg-pink-500/20 light:bg-pink-100 text-pink-200 light:text-pink-800 border-pink-400/45 light:border-pink-300',
   },
-  points: {
-    id: 'points',
-    label: 'Strong & Weak Points',
-    shortLabel: 'Traits',
-    emoji: '⚡',
-    badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/45',
-  },
-  quirk: {
-    id: 'quirk',
-    label: 'Ears, Tail & Family',
-    shortLabel: 'Quirks',
-    emoji: '🌸',
-    badgeClass: 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/45',
+  anatomy: {
+    id: 'anatomy',
+    label: 'Ear & Tail Tell',
+    shortLabel: 'Anatomy',
+    description: 'Characteristic ear & tail lore clues',
+    emoji: '🥕',
+    badgeClass:
+      'bg-fuchsia-500/20 light:bg-fuchsia-100 text-fuchsia-200 light:text-fuchsia-800 border-fuchsia-400/45 light:border-fuchsia-300',
   },
   quote: {
     id: 'quote',
-    label: 'Signature Intro Quote',
+    label: 'Voice in Your Head',
     shortLabel: 'Quotes',
+    description: 'Masked signature self-introduction lines',
     emoji: '💬',
-    badgeClass: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/45',
+    badgeClass:
+      'bg-cyan-500/20 light:bg-cyan-100 text-cyan-200 light:text-cyan-800 border-cyan-400/45 light:border-cyan-300',
   },
-  profile: {
-    id: 'profile',
-    label: 'Dorm, 3-Sizes & Shoes',
-    shortLabel: 'Profile',
+  vitals: {
+    id: 'vitals',
+    label: 'Vital Stats & Campus',
+    shortLabel: 'Vitals',
+    description: 'Dorm, birthday, height, 3-sizes & L/R shoes',
     emoji: '👟',
-    badgeClass: 'bg-violet-500/20 text-violet-200 border-violet-400/45',
-  },
-  rivals: {
-    id: 'rivals',
-    label: 'Career Rivals',
-    shortLabel: 'Rivals',
-    emoji: '🏁',
-    badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/45',
+    badgeClass:
+      'bg-violet-500/20 light:bg-violet-100 text-violet-200 light:text-violet-800 border-violet-400/45 light:border-violet-300',
   },
 };
 
-export interface QuizQuestion {
-  id: string;
-  category: QuizCategory;
-  prompt: string;
+export const QUIZ_CATEGORY_ORDER: QuizCategory[] = [
+  'secrets',
+  'colors',
+  'anatomy',
+  'quote',
+  'vitals',
+];
+
+export interface QuizQuestionSubVisual {
+  type: 'colors' | 'clue';
+  primaryHex?: string;
+  secondaryHex?: string;
+  sublabel?: string;
   clueText?: string;
-  clueSublabel?: string;
-  colorSwatch?: { primary: string; secondary: string };
-  rivalSpotlight?: { trainee: Trainee; raceName: string; grade?: string };
-  correctTrainee: Trainee;
-  correctRank: number;
-  options: Trainee[]; // 4 shuffled trainees including correctTrainee
-  explanation: string;
 }
 
-export interface QuizPersonalBest {
-  correctCount: number;
-  elapsedMs: number;
+export interface QuizQuestion {
+  id: string;
+  target: Trainee;
+  targetRank?: number;
+  category: QuizCategory;
+  promptText: string;
+  subVisual: QuizQuestionSubVisual;
+  options: Trainee[]; // 4 shuffled trainees (1 target + 3 unambiguous decoys)
+  eliminatedOrder: [string, string]; // 2 wrong trainee IDs eliminated at 10s & 20s elapsed
+  revealFact: string;
+}
+
+export interface QuizLeagueBest {
+  bestCorrect: number;
+  totalQuestions: number;
+  highScore: number;
   updatedAt: string;
 }
+
+export type QuizLeagueBestMap = Partial<Record<QuizLeagueId, QuizLeagueBest>>;
 
 export type QuizCategoryStats = Partial<
   Record<QuizCategory, { correct: number; total: number }>
 >;
 
-export const QUIZ_PB_STORAGE_KEY = 'uma-quiz-pb';
-export const QUIZ_STATS_STORAGE_KEY = 'uma-quiz-stats';
-export const VOTER_ID_STORAGE_KEY = 'uma-voter-id';
-export const QUIZ_QUESTIONS_PER_RUN = 5;
+export const DIGITAN_SECRET_BOSS_STORAGE_KEY = 'digitan_secret_boss_unlocked';
+export const QUIZ_LEAGUE_PB_STORAGE_KEY = 'digitan_exam_league_pbs_v1';
+export const QUIZ_STATS_STORAGE_KEY = 'digitan_exam_category_stats_v1';
+
+export type VerdictRank = 'EX' | 'S+' | 'S' | 'A' | 'B' | 'C' | 'D' | 'F';
+
+export interface LeagueVerdict {
+  rank: VerdictRank;
+  title: string;
+  reaction: string;
+  chibiSrc: string;
+  badgeClass: string;
+  rankGradientClass: string;
+  unlockedSecretBoss?: boolean;
+}
 
 function shuffleCopy<T>(items: T[]): T[] {
   const arr = [...items];
@@ -116,7 +217,7 @@ function escapeRegExp(str: string): string {
 
 /**
  * Masks the target trainee's English or Japanese name (and distinctive name tokens >= 4 chars)
- * so clues from secrets, intro quotes, or family notes never leak the answer.
+ * with '???' so bio clues never leak the answer.
  */
 export function maskTraineeName(text: string, trainee: Trainee): string {
   if (!text) return '';
@@ -127,10 +228,9 @@ export function maskTraineeName(text: string, trainee: Trainee): string {
     .filter(Boolean);
 
   for (const name of fullNames) {
-    masked = masked.replace(new RegExp(escapeRegExp(name), 'gi'), '[???]');
+    masked = masked.replace(new RegExp(escapeRegExp(name), 'gi'), '???');
   }
 
-  // Mask distinctive parts of English name (length >= 4, excluding common English words)
   const commonIgnore = new Set([
     'king',
     'gold',
@@ -185,7 +285,7 @@ export function maskTraineeName(text: string, trainee: Trainee): string {
     .filter((t) => t.length >= 4 && !commonIgnore.has(t.toLowerCase()));
 
   for (const token of tokens) {
-    masked = masked.replace(new RegExp(`\\b${escapeRegExp(token)}\\b`, 'gi'), '[???]');
+    masked = masked.replace(new RegExp(`\\b${escapeRegExp(token)}\\b`, 'gi'), '???');
   }
 
   return masked;
@@ -203,419 +303,343 @@ function truncateClue(text: string, maxLen = 175): string {
 
 function pickDecoys(
   target: Trainee,
-  rankedTop20: Trainee[],
-  allRanked: Trainee[],
+  primaryPool: Trainee[],
+  fallbackPool: Trainee[],
   predicate: (candidate: Trainee) => boolean
 ): Trainee[] | null {
-  const top20Pool = shuffleCopy(
-    rankedTop20.filter((c) => c.id !== target.id && predicate(c))
-  );
-  const chosen: Trainee[] = [];
   const seen = new Set<string>([target.id]);
+  const chosen: Trainee[] = [];
 
-  for (const c of top20Pool) {
+  for (const c of shuffleCopy(primaryPool)) {
     if (chosen.length >= 3) break;
-    if (!seen.has(c.id)) {
+    if (!seen.has(c.id) && predicate(c)) {
       seen.add(c.id);
       chosen.push(c);
     }
   }
 
   if (chosen.length < 3) {
-    const restPool = shuffleCopy(
-      allRanked.filter((c) => !seen.has(c.id) && predicate(c))
-    );
-    for (const c of restPool) {
+    for (const c of shuffleCopy(fallbackPool)) {
       if (chosen.length >= 3) break;
-      seen.add(c.id);
-      chosen.push(c);
+      if (!seen.has(c.id) && predicate(c)) {
+        seen.add(c.id);
+        chosen.push(c);
+      }
     }
   }
 
   return chosen.length === 3 ? chosen : null;
 }
 
-interface RankedEntry {
-  rank: number;
-  trainee: Trainee;
+function makeEliminatedOrder(target: Trainee, decoys: Trainee[]): [string, string] {
+  const wrongIds = shuffleCopy(decoys.filter((d) => d.id !== target.id).map((d) => d.id));
+  return [wrongIds[0] || '', wrongIds[1] || wrongIds[0] || ''];
 }
 
-function buildQuestionForCategory(
+function buildQuestionFromTarget(
   category: QuizCategory,
-  top20: RankedEntry[],
-  allRanked: RankedEntry[],
-  rosterLookup: Map<string, Trainee>,
-  usedTargetIds: Set<string>,
+  target: Trainee,
+  primaryPool: Trainee[],
+  fallbackPool: Trainee[],
   mode: TerminologyMode,
-  questionIdx: number
+  questionIdx: number,
+  rankByTraineeId?: Record<string, number>
 ): QuizQuestion | null {
-  const allRankedTrainees = allRanked.map((e) => e.trainee);
-  const top20Trainees = top20.map((e) => e.trainee);
+  const targetRank = rankByTraineeId?.[target.id];
+  const rankTag = typeof targetRank === 'number' ? `#${targetRank} ` : '';
+  const targetName = `${rankTag}${getDisplayName(target, mode)}`;
 
-  // Order candidate targets: unused Top 20 first, then remaining Top 20
-  const orderedTop20 = [
-    ...shuffleCopy(top20.filter((e) => !usedTargetIds.has(e.trainee.id))),
-    ...shuffleCopy(top20.filter((e) => usedTargetIds.has(e.trainee.id))),
-  ];
-
-  // Category eligibility check: require at least 4 ranked trainees with valid data for the field
   switch (category) {
-    case 'secret': {
-      const validCount = allRankedTrainees.filter((t) => (t.bio?.secrets?.length || 0) > 0).length;
-      if (validCount < 4) return null;
+    case 'secrets': {
+      const secrets = (target.bio?.secrets || []).filter((s) => s.trim().length > 8);
+      if (secrets.length === 0) return null;
+      const chosenSecret = secrets[Math.floor(Math.random() * secrets.length)];
+      const decoys = pickDecoys(
+        target,
+        primaryPool,
+        fallbackPool,
+        (c) => !(c.bio?.secrets || []).includes(chosenSecret)
+      );
+      if (!decoys) return null;
 
-      for (const { rank, trainee } of orderedTop20) {
-        const secrets = (trainee.bio?.secrets || []).filter((s) => s.trim().length > 8);
-        if (secrets.length === 0) continue;
-        const chosenSecret = secrets[Math.floor(Math.random() * secrets.length)];
-        const decoys = pickDecoys(
-          trainee,
-          top20Trainees,
-          allRankedTrainees,
-          (c) => (c.bio?.secrets?.length || 0) > 0 && !c.bio.secrets.includes(chosenSecret)
-        );
-        if (!decoys) continue;
-        return {
-          id: `q-${questionIdx}-secret-${trainee.id}`,
-          category: 'secret',
-          prompt: 'Which of your ranked Oshis does this Tracen secret belong to?',
-          clueSublabel: 'Did You Know?',
-          clueText: maskTraineeName(chosenSecret, trainee),
-          correctTrainee: trainee,
-          correctRank: rank,
-          options: shuffleCopy([trainee, ...decoys]),
-          explanation: `Secret belongs to #${rank} ${getDisplayName(trainee, mode)}.`,
-        };
-      }
-      return null;
+      return {
+        id: `q-${questionIdx}-secrets-${target.id}`,
+        target,
+        targetRank,
+        category: 'secrets',
+        promptText: 'Which Umamusume does this Tracen Confidential secret belong to?',
+        subVisual: {
+          type: 'clue',
+          sublabel: 'Tracen Confidential • Did You Know?',
+          clueText: truncateClue(maskTraineeName(chosenSecret, target), 185),
+        },
+        options: shuffleCopy([target, ...decoys]),
+        eliminatedOrder: makeEliminatedOrder(target, decoys),
+        revealFact: `${targetName}: “${truncateClue(chosenSecret, 145)}”`,
+      };
     }
 
     case 'colors': {
-      const validCount = allRankedTrainees.filter(
-        (t) => Boolean(t.colors?.primary) && Boolean(t.colors?.secondary)
-      ).length;
-      if (validCount < 4) return null;
+      const primary = (target.colors?.primary || '').trim().toUpperCase();
+      const secondary = (target.colors?.secondary || '').trim().toUpperCase();
+      if (!primary || !secondary) return null;
 
-      for (const { rank, trainee } of orderedTop20) {
-        const primary = (trainee.colors?.primary || '').toUpperCase();
-        const secondary = (trainee.colors?.secondary || '').toUpperCase();
-        if (!primary || !secondary) continue;
+      const decoys = pickDecoys(
+        target,
+        primaryPool,
+        fallbackPool,
+        (c) =>
+          Boolean(c.colors?.primary) &&
+          Boolean(c.colors?.secondary) &&
+          !(
+            c.colors.primary.toUpperCase() === primary &&
+            c.colors.secondary.toUpperCase() === secondary
+          )
+      );
+      if (!decoys) return null;
 
-        const decoys = pickDecoys(
-          trainee,
-          top20Trainees,
-          allRankedTrainees,
-          (c) =>
-            Boolean(c.colors?.primary) &&
-            Boolean(c.colors?.secondary) &&
-            !(
-              c.colors.primary.toUpperCase() === primary &&
-              c.colors.secondary.toUpperCase() === secondary
-            )
-        );
-        if (!decoys) continue;
-
-        return {
-          id: `q-${questionIdx}-colors-${trainee.id}`,
-          category: 'colors',
-          prompt: 'Whose signature two-color Tracen palette is this?',
-          colorSwatch: { primary, secondary },
-          correctTrainee: trainee,
-          correctRank: rank,
-          options: shuffleCopy([trainee, ...decoys]),
-          explanation: `${primary} / ${secondary} is #${rank} ${getDisplayName(trainee, mode)}'s palette.`,
-        };
-      }
-      return null;
+      return {
+        id: `q-${questionIdx}-colors-${target.id}`,
+        target,
+        targetRank,
+        category: 'colors',
+        promptText: 'Whose signature palette is this?',
+        subVisual: {
+          type: 'colors',
+          primaryHex: primary,
+          secondaryHex: secondary,
+          sublabel: 'Signature Colors',
+        },
+        options: shuffleCopy([target, ...decoys]),
+        eliminatedOrder: makeEliminatedOrder(target, decoys),
+        revealFact: `${targetName}'s official colors are ${primary} & ${secondary}.`,
+      };
     }
 
-    case 'points': {
-      const validCount = allRankedTrainees.filter(
-        (t) => Boolean(t.bio?.strongPoints?.trim()) || Boolean(t.bio?.weakPoints?.trim())
-      ).length;
-      if (validCount < 4) return null;
-
-      for (const { rank, trainee } of orderedTop20) {
-        const candidates: { kind: 'Strong Point' | 'Weak Point'; text: string }[] = [];
-        if (trainee.bio?.strongPoints?.trim()) {
-          candidates.push({ kind: 'Strong Point', text: trainee.bio.strongPoints.trim() });
-        }
-        if (trainee.bio?.weakPoints?.trim()) {
-          candidates.push({ kind: 'Weak Point', text: trainee.bio.weakPoints.trim() });
-        }
-        if (candidates.length === 0) continue;
-        const pick = candidates[Math.floor(Math.random() * candidates.length)];
-
-        const decoys = pickDecoys(trainee, top20Trainees, allRankedTrainees, (c) => {
-          const val =
-            pick.kind === 'Strong Point' ? c.bio?.strongPoints?.trim() : c.bio?.weakPoints?.trim();
-          return Boolean(val) && val!.toLowerCase() !== pick.text.toLowerCase();
-        });
-        if (!decoys) continue;
-
-        return {
-          id: `q-${questionIdx}-points-${trainee.id}`,
-          category: 'points',
-          prompt:
-            pick.kind === 'Strong Point'
-              ? 'Which of your Oshis lists this as her Strong Point?'
-              : 'Which of your Oshis lists this as her Weak Point?',
-          clueSublabel: pick.kind,
-          clueText: maskTraineeName(pick.text, trainee),
-          correctTrainee: trainee,
-          correctRank: rank,
-          options: shuffleCopy([trainee, ...decoys]),
-          explanation: `${pick.kind} of #${rank} ${getDisplayName(trainee, mode)}.`,
-        };
+    case 'anatomy': {
+      const traits: { label: string; text: string }[] = [];
+      if (target.bio?.earsFact?.trim()) {
+        traits.push({ label: 'Ear Lore Clue', text: target.bio.earsFact.trim() });
       }
-      return null;
-    }
-
-    case 'quirk': {
-      const validCount = allRankedTrainees.filter(
-        (t) =>
-          Boolean(t.bio?.earsFact?.trim()) ||
-          Boolean(t.bio?.tailFact?.trim()) ||
-          Boolean(t.bio?.family?.trim())
-      ).length;
-      if (validCount < 4) return null;
-
-      for (const { rank, trainee } of orderedTop20) {
-        const traits: { label: string; text: string }[] = [];
-        if (trainee.bio?.earsFact?.trim()) {
-          traits.push({ label: 'Ears Quirk', text: trainee.bio.earsFact.trim() });
-        }
-        if (trainee.bio?.tailFact?.trim()) {
-          traits.push({ label: 'Tail Quirk', text: trainee.bio.tailFact.trim() });
-        }
-        if (trainee.bio?.family?.trim()) {
-          traits.push({ label: 'Family Note', text: trainee.bio.family.trim() });
-        }
-        if (traits.length === 0) continue;
-        const pick = traits[Math.floor(Math.random() * traits.length)];
-
-        const decoys = pickDecoys(trainee, top20Trainees, allRankedTrainees, (c) => {
-          const hasAny =
-            Boolean(c.bio?.earsFact?.trim()) ||
-            Boolean(c.bio?.tailFact?.trim()) ||
-            Boolean(c.bio?.family?.trim());
-          return (
-            hasAny &&
-            c.bio?.earsFact?.trim() !== pick.text &&
-            c.bio?.tailFact?.trim() !== pick.text &&
-            c.bio?.family?.trim() !== pick.text
-          );
-        });
-        if (!decoys) continue;
-
-        return {
-          id: `q-${questionIdx}-quirk-${trainee.id}`,
-          category: 'quirk',
-          prompt: `Match this ${pick.label.toLowerCase()} to the right Oshi:`,
-          clueSublabel: pick.label,
-          clueText: maskTraineeName(pick.text, trainee),
-          correctTrainee: trainee,
-          correctRank: rank,
-          options: shuffleCopy([trainee, ...decoys]),
-          explanation: `${pick.label} belongs to #${rank} ${getDisplayName(trainee, mode)}.`,
-        };
+      if (target.bio?.tailFact?.trim()) {
+        traits.push({ label: 'Tail Lore Clue', text: target.bio.tailFact.trim() });
       }
-      return null;
+      if (traits.length === 0) return null;
+
+      const pick = traits[Math.floor(Math.random() * traits.length)];
+      const decoys = pickDecoys(
+        target,
+        primaryPool,
+        fallbackPool,
+        (c) => c.bio?.earsFact?.trim() !== pick.text && c.bio?.tailFact?.trim() !== pick.text
+      );
+      if (!decoys) return null;
+
+      return {
+        id: `q-${questionIdx}-anatomy-${target.id}`,
+        target,
+        targetRank,
+        category: 'anatomy',
+        promptText: `Whose ${pick.label === 'Ear Lore Clue' ? 'ears' : 'tail'} behave like this?`,
+        subVisual: {
+          type: 'clue',
+          sublabel: pick.label,
+          clueText: truncateClue(maskTraineeName(pick.text, target), 180),
+        },
+        options: shuffleCopy([target, ...decoys]),
+        eliminatedOrder: makeEliminatedOrder(target, decoys),
+        revealFact: `${targetName} — ${pick.label}: “${truncateClue(pick.text, 130)}”`,
+      };
     }
 
     case 'quote': {
-      const validCount = allRankedTrainees.filter(
-        (t) => (t.bio?.introQuote?.trim().length || 0) >= 12
-      ).length;
-      if (validCount < 4) return null;
+      const quote = target.bio?.introQuote?.trim();
+      if (!quote || quote.length < 10) return null;
 
-      for (const { rank, trainee } of orderedTop20) {
-        const quote = trainee.bio?.introQuote?.trim();
-        if (!quote || quote.length < 12) continue;
+      const decoys = pickDecoys(
+        target,
+        primaryPool,
+        fallbackPool,
+        (c) => (c.bio?.introQuote?.trim() || '') !== quote
+      );
+      if (!decoys) return null;
 
-        const decoys = pickDecoys(
-          trainee,
-          top20Trainees,
-          allRankedTrainees,
-          (c) => (c.bio?.introQuote?.trim().length || 0) >= 12 && c.bio.introQuote.trim() !== quote
-        );
-        if (!decoys) continue;
-
-        return {
-          id: `q-${questionIdx}-quote-${trainee.id}`,
-          category: 'quote',
-          prompt: 'Who says this signature self-introduction line?',
-          clueSublabel: 'Self-Introduction',
-          clueText: `“${truncateClue(maskTraineeName(quote, trainee), 165)}”`,
-          correctTrainee: trainee,
-          correctRank: rank,
-          options: shuffleCopy([trainee, ...decoys]),
-          explanation: `Spoken by #${rank} ${getDisplayName(trainee, mode)}.`,
-        };
-      }
-      return null;
+      return {
+        id: `q-${questionIdx}-quote-${target.id}`,
+        target,
+        targetRank,
+        category: 'quote',
+        promptText: 'Which trainee introduces herself with this line?',
+        subVisual: {
+          type: 'clue',
+          sublabel: 'Voice in Your Head',
+          clueText: `“${truncateClue(maskTraineeName(quote, target), 170)}”`,
+        },
+        options: shuffleCopy([target, ...decoys]),
+        eliminatedOrder: makeEliminatedOrder(target, decoys),
+        revealFact: `${targetName}: “${truncateClue(quote, 135)}”`,
+      };
     }
 
-    case 'profile': {
-      const subTypes = shuffleCopy<'shoes' | 'measurements' | 'dorm'>([
+    case 'vitals': {
+      const subOrder = shuffleCopy<'shoes' | 'measurements' | 'height' | 'dorm' | 'birthday'>([
         'shoes',
         'measurements',
+        'height',
         'dorm',
+        'birthday',
       ]);
 
-      for (const sub of subTypes) {
+      for (const sub of subOrder) {
         if (sub === 'shoes') {
-          const validCount = allRankedTrainees.filter((t) => Boolean(parseShoeSizes(t.bio?.shoes))).length;
-          if (validCount < 4) continue;
+          const parsed = parseShoeSizes(target.bio?.shoes);
+          if (!parsed || !target.bio?.shoes) continue;
+          const decoys = pickDecoys(target, primaryPool, fallbackPool, (c) => {
+            const cp = parseShoeSizes(c.bio?.shoes);
+            if (!cp) return false;
+            return cp.left !== parsed.left || cp.right !== parsed.right;
+          });
+          if (!decoys) continue;
 
-          // Prefer asymmetrical shoe owners first for extra fun!
-          const shoeOrdered = [
-            ...orderedTop20.filter((e) => parseShoeSizes(e.trainee.bio?.shoes)?.isAsymmetrical),
-            ...orderedTop20.filter((e) => !parseShoeSizes(e.trainee.bio?.shoes)?.isAsymmetrical),
-          ];
-
-          for (const { rank, trainee } of shoeOrdered) {
-            const parsed = parseShoeSizes(trainee.bio?.shoes);
-            if (!parsed || !trainee.bio?.shoes) continue;
-            const decoys = pickDecoys(trainee, top20Trainees, allRankedTrainees, (c) => {
-              const cp = parseShoeSizes(c.bio?.shoes);
-              if (!cp) return false;
-              return cp.left !== parsed.left || cp.right !== parsed.right;
-            });
-            if (!decoys) continue;
-
-            return {
-              id: `q-${questionIdx}-profile-shoes-${trainee.id}`,
-              category: 'profile',
-              prompt: parsed.isAsymmetrical
-                ? 'Which Oshi wears these asymmetrical left/right shoe sizes?'
-                : 'Which of your Oshis wears this exact Tracen shoe size?',
-              clueSublabel: parsed.isAsymmetrical ? 'Asymmetrical Shoe Cabinet (L ≠ R)' : 'Tracen Shoe Size',
-              clueText: trainee.bio.shoes,
-              correctTrainee: trainee,
-              correctRank: rank,
-              options: shuffleCopy([trainee, ...decoys]),
-              explanation: `#${rank} ${getDisplayName(trainee, mode)} wears ${trainee.bio.shoes}.`,
-            };
-          }
+          return {
+            id: `q-${questionIdx}-vitals-shoes-${target.id}`,
+            target,
+            targetRank,
+            category: 'vitals',
+            promptText: parsed.isAsymmetrical
+              ? 'Which trainee has this asymmetrical Left / Right shoe fit?'
+              : 'Which of these 4 trainees wears this exact Tracen shoe size?',
+            subVisual: {
+              type: 'clue',
+              sublabel: parsed.isAsymmetrical
+                ? 'Asymmetrical Shoe Fit (L ≠ R)'
+                : 'Tracen Shoe Size',
+              clueText: target.bio.shoes,
+            },
+            options: shuffleCopy([target, ...decoys]),
+            eliminatedOrder: makeEliminatedOrder(target, decoys),
+            revealFact: `${targetName} wears ${target.bio.shoes}.`,
+          };
         }
 
         if (sub === 'measurements') {
-          const validCount = allRankedTrainees.filter(
-            (t) => getTraineeCategory(t) !== 'human' && Boolean(t.bio?.measurements)
-          ).length;
-          if (validCount < 4) continue;
-
-          for (const { rank, trainee } of orderedTop20) {
-            if (getTraineeCategory(trainee) === 'human' || !trainee.bio?.measurements) continue;
-            const meas = trainee.bio.measurements;
-            const decoys = pickDecoys(
-              trainee,
-              top20Trainees,
-              allRankedTrainees,
-              (c) =>
-                getTraineeCategory(c) !== 'human' &&
-                Boolean(c.bio?.measurements) &&
-                c.bio.measurements !== meas
-            );
-            if (!decoys) continue;
-
-            return {
-              id: `q-${questionIdx}-profile-3sizes-${trainee.id}`,
-              category: 'profile',
-              prompt: 'Which of your Oshis has these official 3-Sizes?',
-              clueSublabel: 'Official 3-Sizes (B · W · H)',
-              clueText: meas,
-              correctTrainee: trainee,
-              correctRank: rank,
-              options: shuffleCopy([trainee, ...decoys]),
-              explanation: `${meas} belongs to #${rank} ${getDisplayName(trainee, mode)}.`,
-            };
+          if (getTraineeCategory(target) === 'human' || !target.bio?.measurements?.trim()) {
+            continue;
           }
+          const meas = target.bio.measurements.trim();
+          const decoys = pickDecoys(
+            target,
+            primaryPool,
+            fallbackPool,
+            (c) =>
+              getTraineeCategory(c) !== 'human' &&
+              Boolean(c.bio?.measurements) &&
+              c.bio.measurements!.trim() !== meas
+          );
+          if (!decoys) continue;
+
+          return {
+            id: `q-${questionIdx}-vitals-3sizes-${target.id}`,
+            target,
+            targetRank,
+            category: 'vitals',
+            promptText: 'Whose Tailor Studio 3-Sizes match these exact measurements?',
+            subVisual: {
+              type: 'clue',
+              sublabel: 'Official 3-Sizes (B · W · H)',
+              clueText: meas,
+            },
+            options: shuffleCopy([target, ...decoys]),
+            eliminatedOrder: makeEliminatedOrder(target, decoys),
+            revealFact: `${targetName} measures ${meas}.`,
+          };
+        }
+
+        if (sub === 'height') {
+          const hCm = target.bio?.heightCm;
+          if (!hCm || hCm <= 0) continue;
+          const decoys = pickDecoys(
+            target,
+            primaryPool,
+            fallbackPool,
+            (c) => Boolean(c.bio?.heightCm) && c.bio.heightCm !== hCm
+          );
+          if (!decoys) continue;
+
+          return {
+            id: `q-${questionIdx}-vitals-height-${target.id}`,
+            target,
+            targetRank,
+            category: 'vitals',
+            promptText: 'Which of these 4 trainees stands at this exact height?',
+            subVisual: {
+              type: 'clue',
+              sublabel: 'Infirmary Height Reading',
+              clueText: `${hCm} cm`,
+            },
+            options: shuffleCopy([target, ...decoys]),
+            eliminatedOrder: makeEliminatedOrder(target, decoys),
+            revealFact: `${targetName} is ${hCm} cm tall.`,
+          };
+        }
+
+        if (sub === 'birthday') {
+          const bday = target.bio?.birthday?.trim();
+          if (!bday || bday === 'Unknown' || bday === '-') continue;
+          const decoys = pickDecoys(
+            target,
+            primaryPool,
+            fallbackPool,
+            (c) => Boolean(c.bio?.birthday?.trim()) && c.bio.birthday.trim() !== bday
+          );
+          if (!decoys) continue;
+
+          return {
+            id: `q-${questionIdx}-vitals-birthday-${target.id}`,
+            target,
+            targetRank,
+            category: 'vitals',
+            promptText: 'Which of these 4 trainees celebrates her birthday on this date?',
+            subVisual: {
+              type: 'clue',
+              sublabel: 'Academy Birthday Calendar',
+              clueText: bday,
+            },
+            options: shuffleCopy([target, ...decoys]),
+            eliminatedOrder: makeEliminatedOrder(target, decoys),
+            revealFact: `${targetName}'s birthday is ${bday}.`,
+          };
         }
 
         if (sub === 'dorm') {
-          const validCount = allRankedTrainees.filter((t) => Boolean(t.bio?.dormitory)).length;
-          if (validCount < 4) continue;
+          const dorm = target.bio?.dormitory?.trim();
+          if (!dorm) continue;
+          const decoys = pickDecoys(
+            target,
+            primaryPool,
+            fallbackPool,
+            (c) => Boolean(c.bio?.dormitory?.trim()) && c.bio.dormitory.trim() !== dorm
+          );
+          if (!decoys) continue;
 
-          for (const { rank, trainee } of orderedTop20) {
-            const dorm = trainee.bio?.dormitory?.trim();
-            if (!dorm) continue;
-            const decoys = pickDecoys(
-              trainee,
-              top20Trainees,
-              allRankedTrainees,
-              (c) => Boolean(c.bio?.dormitory) && c.bio.dormitory.trim() !== dorm
-            );
-            if (!decoys) continue;
-
-            return {
-              id: `q-${questionIdx}-profile-dorm-${trainee.id}`,
-              category: 'profile',
-              prompt: `Which of these 4 Oshis is the ONLY one assigned to "${dorm}"?`,
-              clueSublabel: 'Tracen Dormitory',
+          return {
+            id: `q-${questionIdx}-vitals-dorm-${target.id}`,
+            target,
+            targetRank,
+            category: 'vitals',
+            promptText: `Which of these 4 trainees resides in ${dorm}?`,
+            subVisual: {
+              type: 'clue',
+              sublabel: 'Tracen Campus Housing',
               clueText: dorm,
-              correctTrainee: trainee,
-              correctRank: rank,
-              options: shuffleCopy([trainee, ...decoys]),
-              explanation: `#${rank} ${getDisplayName(trainee, mode)} belongs to ${dorm}.`,
-            };
-          }
+            },
+            options: shuffleCopy([target, ...decoys]),
+            eliminatedOrder: makeEliminatedOrder(target, decoys),
+            revealFact: `${targetName} lives in ${dorm}.`,
+          };
         }
       }
-      return null;
-    }
 
-    case 'rivals': {
-      const validCount = allRankedTrainees.filter(
-        (t) => (t.bio?.careerRivals?.length || 0) > 0
-      ).length;
-      if (validCount < 4) return null;
-
-      for (const { rank, trainee } of orderedTop20) {
-        const encounters = trainee.bio?.careerRivals || [];
-        if (encounters.length === 0) continue;
-
-        // Shuffle encounters (preferring objective races) to find an unambiguous rival+race clue
-        const shuffledEncounters = [
-          ...shuffleCopy(encounters.filter((e) => e.isObjectiveRace)),
-          ...shuffleCopy(encounters.filter((e) => !e.isObjectiveRace)),
-        ];
-
-        for (const enc of shuffledEncounters) {
-          const candidateRivals = shuffleCopy(enc.rivals)
-            .map((slug) => rosterLookup.get(slug))
-            .filter((r): r is Trainee => Boolean(r) && r.id !== trainee.id);
-
-          for (const rival of candidateRivals) {
-            const decoys = pickDecoys(trainee, top20Trainees, allRankedTrainees, (c) => {
-              if (c.id === rival.id) return false;
-              const cRivals = c.bio?.careerRivals || [];
-              if (cRivals.length === 0) return false;
-              // Ensure decoy does not face this same rival in the same race
-              return !cRivals.some(
-                (cr) =>
-                  cr.raceName.toLowerCase() === enc.raceName.toLowerCase() &&
-                  cr.rivals.includes(rival.id)
-              );
-            });
-            if (!decoys) continue;
-
-            const rivalName = getDisplayName(rival, mode);
-            return {
-              id: `q-${questionIdx}-rivals-${trainee.id}-${rival.id}`,
-              category: 'rivals',
-              prompt: `Which of your Oshis clashes with ${rivalName} in the ${enc.raceName}?`,
-              clueSublabel: `${enc.year} Year • ${enc.halfMonth} (${enc.grade})`,
-              rivalSpotlight: { trainee: rival, raceName: enc.raceName, grade: enc.grade },
-              correctTrainee: trainee,
-              correctRank: rank,
-              options: shuffleCopy([trainee, ...decoys]),
-              explanation: `#${rank} ${getDisplayName(trainee, mode)} faces ${rivalName} in the ${enc.raceName}.`,
-            };
-          }
-        }
-      }
       return null;
     }
 
@@ -625,133 +649,448 @@ function buildQuestionForCategory(
 }
 
 /**
- * Generates up to 5 randomized multiple-choice questions strictly from the user's
- * Top 20 ranked Oshis (with 3 decoys from their ranked roster).
+ * Generates an Agnes Digital Oshi Certification Exam session from any candidate pool
+ * (ranked Top N slice, full roster, or Free Play customPool) with multi-select categories
+ * and pre-selected 10s/20s decoy eliminations.
  */
-export function generateOshiQuiz(
-  slots: OshiSlot[],
+export function generateQuizSession(
+  pool: Trainee[],
+  questionCount: number,
+  enabledCategories: QuizCategory[],
   allTrainees: Trainee[],
   mode: TerminologyMode = 'global',
-  count: number = QUIZ_QUESTIONS_PER_RUN
+  rankByTraineeId?: Record<string, number>
 ): QuizQuestion[] {
-  const allRanked: RankedEntry[] = slots
-    .filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null)
-    .sort((a, b) => a.rank - b.rank);
-
-  if (allRanked.length < 4) return [];
-
-  const top20 = allRanked.slice(0, 20);
-  const rosterLookup = new Map<string, Trainee>();
-  for (const t of allTrainees) {
-    rosterLookup.set(t.id, t);
-  }
-  for (const { trainee } of allRanked) {
-    rosterLookup.set(trainee.id, trainee);
+  const uniquePool: Trainee[] = [];
+  const seenPoolIds = new Set<string>();
+  for (const t of pool) {
+    if (t && !seenPoolIds.has(t.id)) {
+      seenPoolIds.add(t.id);
+      uniquePool.push(t);
+    }
   }
 
-  const allCategoryKeys: QuizCategory[] = [
-    'secret',
-    'colors',
-    'points',
-    'quirk',
-    'quote',
-    'profile',
-    'rivals',
-  ];
+  const fallbackPool: Trainee[] = allTrainees.length >= 4 ? allTrainees : uniquePool;
+  if (uniquePool.length === 0 || fallbackPool.length < 4) return [];
+
+  const activeCategories: QuizCategory[] =
+    enabledCategories.length > 0 ? enabledCategories : [...QUIZ_CATEGORY_ORDER];
 
   const questions: QuizQuestion[] = [];
   const usedTargetIds = new Set<string>();
+  const usedTargetCategoryPairs = new Set<string>();
 
-  // Pass 1: try distinct randomized categories first
-  for (const cat of shuffleCopy(allCategoryKeys)) {
-    if (questions.length >= count) break;
-    const q = buildQuestionForCategory(
-      cat,
-      top20,
-      allRanked,
-      rosterLookup,
-      usedTargetIds,
-      mode,
-      questions.length + 1
-    );
-    if (q) {
-      usedTargetIds.add(q.correctTrainee.id);
-      questions.push(q);
-    }
-  }
+  // Pass 1: prioritize unique trainees across shuffled categories
+  let pass = 0;
+  while (questions.length < questionCount && pass < 24) {
+    const allowReuseTargets = pass >= activeCategories.length;
+    const catCycle = shuffleCopy(activeCategories);
+    let addedInPass = false;
 
-  // Pass 2: if fewer than 5 questions generated (e.g. heavy NPC/human roster), top up from eligible categories
-  let guard = 0;
-  while (questions.length < count && guard < 15) {
-    guard++;
-    let added = false;
-    for (const cat of shuffleCopy(allCategoryKeys)) {
-      if (questions.length >= count) break;
-      const q = buildQuestionForCategory(
-        cat,
-        top20,
-        allRanked,
-        rosterLookup,
-        usedTargetIds,
-        mode,
-        questions.length + 1
-      );
-      if (q) {
-        usedTargetIds.add(q.correctTrainee.id);
-        questions.push(q);
-        added = true;
+    for (const cat of catCycle) {
+      if (questions.length >= questionCount) break;
+
+      const candidateTargets = shuffleCopy(uniquePool).filter((t) => {
+        if (!allowReuseTargets && usedTargetIds.has(t.id)) return false;
+        if (usedTargetCategoryPairs.has(`${cat}:${t.id}`)) return false;
+        return true;
+      });
+
+      // On late fallback passes if pool is tiny (e.g. Top 5 across 5+ questions), allow same pair
+      const fallbackTargets =
+        candidateTargets.length > 0 || !allowReuseTargets ? candidateTargets : shuffleCopy(uniquePool);
+
+      for (const target of fallbackTargets) {
+        const q = buildQuestionFromTarget(
+          cat,
+          target,
+          uniquePool,
+          fallbackPool,
+          mode,
+          questions.length + 1,
+          rankByTraineeId
+        );
+        if (q) {
+          usedTargetIds.add(target.id);
+          usedTargetCategoryPairs.add(`${cat}:${target.id}`);
+          questions.push(q);
+          addedInPass = true;
+          break;
+        }
       }
     }
-    if (!added) break;
+
+    if (!addedInPass && allowReuseTargets) break;
+    pass += 1;
   }
 
   return questions;
 }
 
-export function formatStopwatchMs(ms: number): string {
-  const safeMs = Math.max(0, Math.round(ms));
-  const seconds = Math.floor(safeMs / 1000);
-  const hundredths = Math.floor((safeMs % 1000) / 10);
-  return `${String(seconds).padStart(2, '0')}.${String(hundredths).padStart(2, '0')}s`;
-}
-
-export function isNewPersonalBest(
-  candidate: { correctCount: number; elapsedMs: number },
-  existing: QuizPersonalBest | null
-): boolean {
-  if (!existing) return true;
-  if (candidate.correctCount !== existing.correctCount) {
-    return candidate.correctCount > existing.correctCount;
+/**
+ * Convenience helper for building a League pool from either ranked slots or a custom Free Play pool.
+ */
+export function buildLeaguePool(
+  leagueId: QuizLeagueId,
+  slots: OshiSlot[],
+  allTrainees: Trainee[],
+  customPool?: Trainee[]
+): { pool: Trainee[]; rankByTraineeId: Record<string, number> } {
+  const rankByTraineeId: Record<string, number> = {};
+  for (const s of slots) {
+    if (s.trainee) {
+      rankByTraineeId[s.trainee.id] = s.rank;
+    }
   }
-  return candidate.elapsedMs < existing.elapsedMs;
+
+  const league = QUIZ_LEAGUES[leagueId];
+  if (league.id === 'john_umamusume') {
+    return { pool: allTrainees, rankByTraineeId };
+  }
+
+  if (customPool && customPool.length > 0) {
+    const pool = league.topLimit ? customPool.slice(0, league.topLimit) : customPool;
+    return { pool, rankByTraineeId };
+  }
+
+  const ranked = slots
+    .filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null)
+    .sort((a, b) => a.rank - b.rank)
+    .map((s) => s.trainee);
+
+  const pool = league.topLimit ? ranked.slice(0, league.topLimit) : ranked;
+  return { pool, rankByTraineeId };
 }
 
-export function loadQuizPersonalBest(): QuizPersonalBest | null {
-  if (typeof window === 'undefined') return null;
+/**
+ * Computes speed-decay points for a correct answer:
+ * Math.round((100 + 900 * (timeLeft / 30)) * league.multiplier) + (streak * 50)
+ */
+export function computeSpeedQuestionPoints(
+  timeLeftSeconds: number,
+  multiplier: number,
+  currentStreakBeforeAnswer: number,
+  isCorrect: boolean
+): number {
+  if (!isCorrect) return 0;
+  const clampedTime = Math.max(0, Math.min(30, timeLeftSeconds));
+  const baseDecay = Math.round((100 + 900 * (clampedTime / 30)) * multiplier);
+  return baseDecay + currentStreakBeforeAnswer * 50;
+}
+
+/**
+ * Question-count-calibrated verdict engine for Agnes Digital's Oshi Certification Exam.
+ */
+export function getLeagueVerdict(
+  league: QuizLeagueId,
+  correctCount: number,
+  totalQuestions: number
+): LeagueVerdict {
+  const safeTotal = Math.max(1, totalQuestions);
+  const pct = (correctCount / safeTotal) * 100;
+
+  switch (league) {
+    case 'open': {
+      if (correctCount >= safeTotal) {
+        return {
+          rank: 'S',
+          title: 'Certified Top 5 Devotee 🌸',
+          reaction: 'Flawless 3/3! Pure, unfiltered Oshi devotion radiating from your soul~!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-pink-500/20 light:bg-pink-100 text-pink-200 light:text-pink-800 border-pink-400/50 light:border-pink-300',
+          rankGradientClass: 'from-pink-400 via-rose-400 to-amber-300',
+        };
+      }
+      if (correctCount === 2 || pct >= 60) {
+        return {
+          rank: 'B',
+          title: 'Almost Loyal — Review Your #4 & #5! 👀',
+          reaction: '2/3?! Excuse me, who in your Top 5 just got neglected?!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+          badgeClass:
+            'bg-cyan-500/20 light:bg-cyan-100 text-cyan-200 light:text-cyan-800 border-cyan-400/50 light:border-cyan-300',
+          rankGradientClass: 'from-cyan-400 to-blue-400',
+        };
+      }
+      if (correctCount === 1 || pct > 0) {
+        return {
+          rank: 'D',
+          title: 'FAKE FAN EXPOSED 💀',
+          reaction: '1/3 on your OWN Top 5?! Report to Tracen Remedial Study immediately!!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+          badgeClass:
+            'bg-amber-500/20 light:bg-amber-100 text-amber-200 light:text-amber-800 border-amber-400/50 light:border-amber-300',
+          rankGradientClass: 'from-amber-400 to-orange-500',
+        };
+      }
+      return {
+        rank: 'F',
+        title: 'FRAUD ALERT — Did You Click Random 50?! 🚨',
+        reaction:
+          'ZERO OUT OF THREE?! Digitan is literally fainting from secondhand embarrassment!!',
+        chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+        badgeClass:
+          'bg-rose-500/20 light:bg-rose-100 text-rose-200 light:text-rose-800 border-rose-400/50 light:border-rose-300',
+        rankGradientClass: 'from-rose-500 to-red-600',
+      };
+    }
+
+    case 'graded': {
+      if (correctCount >= safeTotal) {
+        return {
+          rank: 'S+',
+          title: 'Graded League Champion ✨',
+          reaction: '5/5 sweep across your Top 15! Truly a Trainer of culture and refinement!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-amber-500/20 light:bg-amber-100 text-amber-200 light:text-amber-800 border-amber-400/50 light:border-amber-300',
+          rankGradientClass: 'from-amber-300 via-pink-400 to-fuchsia-400',
+        };
+      }
+      if (correctCount === 4 || pct >= 75) {
+        return {
+          rank: 'A',
+          title: 'Devoted Tracen Trainer 💖',
+          reaction: '4/5! Just one tiny slip—your Top 15 bond is rock solid!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-emerald-500/20 light:bg-emerald-100 text-emerald-200 light:text-emerald-800 border-emerald-400/50 light:border-emerald-300',
+          rankGradientClass: 'from-emerald-300 to-cyan-400',
+        };
+      }
+      if (correctCount === 3 || pct >= 55) {
+        return {
+          rank: 'B',
+          title: 'Solid Roster Admirer 📖',
+          reaction: '3/5—you definitely know your favorites, though #11–#15 need more study!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+          badgeClass:
+            'bg-cyan-500/20 light:bg-cyan-100 text-cyan-200 light:text-cyan-800 border-cyan-400/50 light:border-cyan-300',
+          rankGradientClass: 'from-cyan-400 to-indigo-400',
+        };
+      }
+      return {
+        rank: 'F',
+        title: 'Casual Tourist Detected 💀',
+        reaction: `Only ${correctCount}/${safeTotal}?! You really only memorize your Top 5, don't you?!`,
+        chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+        badgeClass:
+          'bg-rose-500/20 light:bg-rose-100 text-rose-200 light:text-rose-800 border-rose-400/50 light:border-rose-300',
+        rankGradientClass: 'from-rose-500 to-red-600',
+      };
+    }
+
+    case 'heroes': {
+      if (pct >= 90) {
+        return {
+          rank: 'S+',
+          title: 'Platinum Hero of Tracen 🏆',
+          reaction: '90%+ across 30 Oshis?! Your brain is practically an encyclopedic fanbook!!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-amber-500/20 light:bg-amber-100 text-amber-200 light:text-amber-800 border-amber-400/50 light:border-amber-300',
+          rankGradientClass: 'from-amber-300 via-yellow-400 to-pink-400',
+        };
+      }
+      if (pct >= 70) {
+        return {
+          rank: 'A',
+          title: 'Hero of Tracen Academy ✨',
+          reaction: '70%+! Remembering trivia this deep into your Top 30 is serious dedication!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-emerald-500/20 light:bg-emerald-100 text-emerald-200 light:text-emerald-800 border-emerald-400/50 light:border-emerald-300',
+          rankGradientClass: 'from-emerald-300 to-cyan-400',
+        };
+      }
+      if (pct >= 40) {
+        return {
+          rank: 'B',
+          title: 'True Multi-Oshi Enthusiast 🔥',
+          reaction: 'Respectable mid-bracket survival—you held your ground across 30 trainees!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+          badgeClass:
+            'bg-cyan-500/20 light:bg-cyan-100 text-cyan-200 light:text-cyan-800 border-cyan-400/50 light:border-cyan-300',
+          rankGradientClass: 'from-cyan-400 to-blue-400',
+        };
+      }
+      return {
+        rank: 'C',
+        title: 'Overwhelmed by the Roster 📖',
+        reaction: 'The 30-Uma depth got you this time—re-read those bio secrets and run it back!',
+        chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+        badgeClass:
+          'bg-amber-500/20 light:bg-amber-100 text-amber-200 light:text-amber-800 border-amber-400/50 light:border-amber-300',
+        rankGradientClass: 'from-amber-400 to-orange-500',
+      };
+    }
+
+    case 'digitan': {
+      const clearThreshold = Math.max(4, Math.ceil(safeTotal * 0.25));
+      if (correctCount >= 10 || pct >= 66) {
+        return {
+          rank: 'S+',
+          title: 'ASCENDED DIGITAN INCARNATE 🌸⚡',
+          reaction:
+            'IMPOSSIBLE!! Over two-thirds right on Arch-Tempered?! You ARE Digitan herself!!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-orange-500/25 light:bg-orange-100 text-orange-200 light:text-orange-800 border-orange-400/60 light:border-orange-300',
+          rankGradientClass: 'from-amber-300 via-orange-400 to-rose-500',
+          unlockedSecretBoss: true,
+        };
+      }
+      if (correctCount >= clearThreshold) {
+        return {
+          rank: 'A',
+          title: 'Arch-Tempered Survivor 🔥',
+          reaction: 'YOU SURVIVED ARCH-TEMPERED DIGITAN!! Genuinely terrifying Oshi memory!!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-emerald-500/20 light:bg-emerald-100 text-emerald-200 light:text-emerald-800 border-emerald-400/50 light:border-emerald-300',
+          rankGradientClass: 'from-emerald-300 via-amber-400 to-orange-400',
+          unlockedSecretBoss: true,
+        };
+      }
+      if (correctCount >= 1) {
+        return {
+          rank: 'C',
+          title: 'Valiant Attempt — The Top 50 Abyss Bites Back!',
+          reaction: 'So close to the 25% clear threshold! Ranks #35–#50 claimed another hunter!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+          badgeClass:
+            'bg-amber-500/20 light:bg-amber-100 text-amber-200 light:text-amber-800 border-amber-400/50 light:border-amber-300',
+          rankGradientClass: 'from-amber-400 to-orange-500',
+        };
+      }
+      return {
+        rank: 'F',
+        title: 'Carted Back to Camp 💀',
+        reaction: '0/15?! One-shotted by Arch-Tempered Digitan—upgrade your lore armor first!',
+        chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+        badgeClass:
+          'bg-rose-500/20 light:bg-rose-100 text-rose-200 light:text-rose-800 border-rose-400/50 light:border-rose-300',
+        rankGradientClass: 'from-rose-500 to-red-700',
+      };
+    }
+
+    case 'john_umamusume': {
+      if (correctCount >= 15 || pct >= 60) {
+        return {
+          rank: 'EX',
+          title: 'UNDISPUTED JOHN UMAMUSUME 👑⚡',
+          reaction:
+            'KNEEL BEFORE ROYALTY!! You conquered the entire 175-Uma archive without defeat!!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-amber-500/25 light:bg-amber-100 text-amber-200 light:text-amber-800 border-amber-400/70 light:border-amber-400',
+          rankGradientClass: 'from-yellow-300 via-amber-400 to-rose-500',
+        };
+      }
+      if (correctCount >= 6 || pct >= 24) {
+        return {
+          rank: 'S',
+          title: 'Demigod of Tracen Lore 🔥',
+          reaction:
+            'Unbelievable recall across the whole academy—even Digitan is taking notes!!',
+          chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
+          badgeClass:
+            'bg-pink-500/20 light:bg-pink-100 text-pink-200 light:text-pink-800 border-pink-400/50 light:border-pink-300',
+          rankGradientClass: 'from-pink-400 via-rose-400 to-amber-400',
+        };
+      }
+      if (correctCount >= 1) {
+        return {
+          rank: 'B',
+          title: 'Felled by the 175-Uma Gauntlet ⚔️',
+          reaction:
+            "You landed hits on the Secret Boss! Most trainers don't even survive one round!",
+          chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+          badgeClass:
+            'bg-cyan-500/20 light:bg-cyan-100 text-cyan-200 light:text-cyan-800 border-cyan-400/50 light:border-cyan-300',
+          rankGradientClass: 'from-cyan-400 to-indigo-500',
+        };
+      }
+      return {
+        rank: 'F',
+        title: 'YOU DIED — Digitan Claims Another Victim 💀',
+        reaction:
+          'The full 175-character roster showed zero mercy. Rest at the Site of Grace!',
+        chibiSrc: '/chibis/AgnesDigitalChibi1.png',
+        badgeClass:
+          'bg-rose-500/20 light:bg-rose-100 text-rose-200 light:text-rose-800 border-rose-400/50 light:border-rose-300',
+        rankGradientClass: 'from-rose-600 to-red-800',
+      };
+    }
+  }
+}
+
+export function loadSecretBossUnlocked(): boolean {
+  if (typeof window === 'undefined') return false;
   try {
-    const raw = localStorage.getItem(QUIZ_PB_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (
-      parsed &&
-      typeof parsed.correctCount === 'number' &&
-      typeof parsed.elapsedMs === 'number'
-    ) {
-      return parsed as QuizPersonalBest;
+    return localStorage.getItem(DIGITAN_SECRET_BOSS_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function saveSecretBossUnlocked(unlocked = true): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (unlocked) {
+      localStorage.setItem(DIGITAN_SECRET_BOSS_STORAGE_KEY, 'true');
+    } else {
+      localStorage.removeItem(DIGITAN_SECRET_BOSS_STORAGE_KEY);
     }
   } catch {
     // ignore storage errors
   }
-  return null;
 }
 
-export function saveQuizPersonalBest(pb: QuizPersonalBest): void {
-  if (typeof window === 'undefined') return;
+export function loadLeaguePersonalBests(): QuizLeagueBestMap {
+  if (typeof window === 'undefined') return {};
   try {
-    localStorage.setItem(QUIZ_PB_STORAGE_KEY, JSON.stringify(pb));
+    const raw = localStorage.getItem(QUIZ_LEAGUE_PB_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as QuizLeagueBestMap) : {};
   } catch {
-    // ignore storage errors
+    return {};
   }
+}
+
+export function recordLeaguePersonalBest(
+  leagueId: QuizLeagueId,
+  correctCount: number,
+  totalQuestions: number,
+  totalScore: number
+): { bestMap: QuizLeagueBestMap; isNewBest: boolean } {
+  const bestMap = loadLeaguePersonalBests();
+  const prev = bestMap[leagueId];
+
+  const isBetter =
+    !prev ||
+    correctCount > prev.bestCorrect ||
+    (correctCount === prev.bestCorrect && totalScore > prev.highScore);
+
+  if (isBetter || totalScore > (prev?.highScore || 0)) {
+    bestMap[leagueId] = {
+      bestCorrect: Math.max(prev?.bestCorrect || 0, correctCount),
+      totalQuestions,
+      highScore: Math.max(prev?.highScore || 0, totalScore),
+      updatedAt: new Date().toISOString(),
+    };
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(QUIZ_LEAGUE_PB_STORAGE_KEY, JSON.stringify(bestMap));
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }
+
+  return { bestMap, isNewBest: isBetter };
 }
 
 export function loadQuizCategoryStats(): QuizCategoryStats {
@@ -785,55 +1124,4 @@ export function updateQuizCategoryStats(
     }
   }
   return stats;
-}
-
-export function getOrCreateVoterId(): string {
-  if (typeof window === 'undefined') return 'trainer-ssr';
-  try {
-    const existing = localStorage.getItem(VOTER_ID_STORAGE_KEY);
-    if (existing && existing.trim()) return existing;
-    const created =
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : `trainer-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    localStorage.setItem(VOTER_ID_STORAGE_KEY, created);
-    return created;
-  } catch {
-    return `trainer-${Date.now()}`;
-  }
-}
-
-export interface QuizVerdict {
-  title: string;
-  subtitle: string;
-  chibiSrc: string;
-  badgeClass: string;
-}
-
-export function getQuizVerdict(correctCount: number, total: number = 5): QuizVerdict {
-  if (correctCount >= total && total > 0) {
-    return {
-      title: 'Certified Oshi Connoisseur 🌸',
-      subtitle:
-        '“UOOOOOH!! Flawless 5/5?! Your Tracen lore mastery just sent my heart rate into orbit, Trainer-san!!”',
-      chibiSrc: '/chibis/AgnesDigitalChibi1-2.png',
-      badgeClass: 'bg-pink-500/20 text-pink-200 border-pink-400/50',
-    };
-  }
-  if (correctCount >= 3) {
-    return {
-      title: 'Dedicated Trainer ✨',
-      subtitle:
-        '“Solid Tracen instincts! You clearly adore your lineup — one more sprint for that spotless 5/5!”',
-      chibiSrc: '/chibis/AgnesDigitalChibi1.png',
-      badgeClass: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50',
-    };
-  }
-  return {
-    title: 'Fake Fan Exposed 💀',
-    subtitle:
-      '“Eeeeh?! Did you just pick your Top 50 by vibes alone?! Report to the Bio modal for immediate study hall!”',
-    chibiSrc: '/chibis/AgnesDigitalChibi1.png',
-    badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/50',
-  };
 }

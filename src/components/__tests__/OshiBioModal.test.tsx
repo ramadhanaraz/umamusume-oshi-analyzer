@@ -5,6 +5,7 @@ import { OshiBioModal } from '../modals/OshiBioModal';
 import { TraineeModal } from '../modals/TraineeModal';
 import { Header } from '../Header';
 import { SettingsBar } from '../SettingsBar';
+import { SettingsModal } from '../modals/SettingsModal';
 import { DatabaseView } from '../views/DatabaseView';
 import { SorterView } from '../views/SorterView';
 import { TraineePortrait } from '../common/TraineePortrait';
@@ -263,10 +264,32 @@ describe('OshiBioModal, DatabaseView, Lazy Loading & Navigation Polish', () => {
     expect(screen.getByText(/Oshi Matchmaker & Fandom Profile/i)).toBeInTheDocument();
   });
 
-  it('collapses Curve & Matrix into a dropdown in SettingsBar and disables Rank Multiplier Curve unless Top 50 is selected', () => {
+  it('renders streamlined SettingsBar status pill and disables Rank Multiplier Curve inside SettingsModal unless Top 50 is selected', () => {
     const setWeightMode = vi.fn();
-    const { rerender } = render(
+    const onOpenScoringSettings = vi.fn();
+
+    render(
       <SettingsBar
+        weightMode="tiered"
+        filterMode="aOnly"
+        analysisScope={5}
+        distributionBasis="equalized"
+        onOpenScoringSettings={onOpenScoringSettings}
+      />
+    );
+
+    const statusPill = screen.getByRole('button', { name: /Configure Scoring and Formula Engine/i });
+    expect(statusPill).toHaveTextContent('Equal');
+    expect(statusPill).toHaveTextContent('Top 5');
+    fireEvent.click(statusPill);
+    expect(onOpenScoringSettings).toHaveBeenCalledTimes(1);
+
+    const { rerender } = render(
+      <SettingsModal
+        isOpen
+        activeTab="scoring"
+        onChangeTab={vi.fn()}
+        onClose={vi.fn()}
         weightMode="tiered"
         setWeightMode={setWeightMode}
         filterMode="aOnly"
@@ -275,14 +298,18 @@ describe('OshiBioModal, DatabaseView, Lazy Loading & Navigation Polish', () => {
         setAnalysisScope={vi.fn()}
         distributionBasis="equalized"
         setDistributionBasis={vi.fn()}
+        trainees={TRAINEES}
+        slots={[]}
+        mode="global"
+        portraitLook="race"
+        onApplySlots={vi.fn()}
+        onOpenExportCard={vi.fn()}
+        onShare={vi.fn()}
+        onExportCSV={vi.fn()}
+        copied={false}
       />
     );
 
-    // Dropdown starts collapsed
-    expect(screen.queryByText('Rank Multiplier Curve')).toBeNull();
-
-    // Open dropdown
-    fireEvent.click(screen.getByRole('button', { name: /Scoring Engine & Curve/i }));
     expect(screen.getByText('Rank Multiplier Curve')).toBeInTheDocument();
     expect(screen.getByText(/Select Top 50 to enable/i)).toBeInTheDocument();
 
@@ -292,7 +319,11 @@ describe('OshiBioModal, DatabaseView, Lazy Loading & Navigation Polish', () => {
 
     // Switch scope to Top 50 -> Curve unlocks
     rerender(
-      <SettingsBar
+      <SettingsModal
+        isOpen
+        activeTab="scoring"
+        onChangeTab={vi.fn()}
+        onClose={vi.fn()}
         weightMode="tiered"
         setWeightMode={setWeightMode}
         filterMode="aOnly"
@@ -301,6 +332,15 @@ describe('OshiBioModal, DatabaseView, Lazy Loading & Navigation Polish', () => {
         setAnalysisScope={vi.fn()}
         distributionBasis="equalized"
         setDistributionBasis={vi.fn()}
+        trainees={TRAINEES}
+        slots={[]}
+        mode="global"
+        portraitLook="race"
+        onApplySlots={vi.fn()}
+        onOpenExportCard={vi.fn()}
+        onShare={vi.fn()}
+        onExportCSV={vi.fn()}
+        copied={false}
       />
     );
     expect(screen.getByRole('button', { name: /Equal Weight/i })).not.toBeDisabled();

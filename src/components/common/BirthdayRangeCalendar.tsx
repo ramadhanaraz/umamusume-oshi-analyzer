@@ -184,7 +184,7 @@ export const BirthdayRangeCalendar: React.FC<BirthdayRangeCalendarProps> = ({
         <div
           role="dialog"
           aria-label="Birthday range calendar"
-          className="absolute left-0 top-full mt-2 w-[310px] sm:w-[348px] p-3.5 rounded-2xl bg-[#0d1426]/95 backdrop-blur-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.8)] z-50 space-y-3 animate-fadeIn"
+          className="absolute left-0 top-full mt-2 w-[310px] sm:w-[348px] p-3.5 rounded-2xl bg-[#0d1426]/95 light:bg-white backdrop-blur-2xl border border-white/15 light:border-slate-200 shadow-[0_24px_60px_rgba(0,0,0,0.8)] light:shadow-2xl z-50 space-y-3 animate-fadeIn"
         >
           {/* Month Navigator */}
           <div className="flex items-center justify-between gap-2">
@@ -192,19 +192,19 @@ export const BirthdayRangeCalendar: React.FC<BirthdayRangeCalendarProps> = ({
               type="button"
               onClick={handlePrevMonth}
               aria-label="Previous month"
-              className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 light:bg-slate-100 light:hover:bg-slate-200 border border-slate-800 light:border-slate-200 text-slate-300 hover:text-white light:text-slate-700 light:hover:text-slate-900 transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black text-white tracking-tight">
+              <span className="text-xs font-black text-white light:text-slate-900 tracking-tight">
                 {monthMeta.name}
               </span>
               <button
                 type="button"
                 onClick={handleSelectWholeMonth}
-                className="px-2 py-0.5 rounded-md bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-[10px] font-bold text-rose-200 transition-colors cursor-pointer"
+                className="px-2 py-0.5 rounded-md bg-rose-500/15 hover:bg-rose-500/25 light:bg-rose-100 light:hover:bg-rose-200/80 border border-rose-500/35 light:border-rose-300 text-[10px] font-bold text-rose-200 light:text-rose-800 transition-colors cursor-pointer"
               >
                 Whole Month
               </button>
@@ -214,7 +214,7 @@ export const BirthdayRangeCalendar: React.FC<BirthdayRangeCalendarProps> = ({
               type="button"
               onClick={handleNextMonth}
               aria-label="Next month"
-              className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 light:bg-slate-100 light:hover:bg-slate-200 border border-slate-800 light:border-slate-200 text-slate-300 hover:text-white light:text-slate-700 light:hover:text-slate-900 transition-colors cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -229,10 +229,11 @@ export const BirthdayRangeCalendar: React.FC<BirthdayRangeCalendarProps> = ({
                   key={m.month}
                   type="button"
                   onClick={() => setViewMonth(m.month)}
+                  data-keep-white={active ? 'true' : undefined}
                   className={`py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                     active
                       ? 'bg-pink-600 text-white shadow-sm'
-                      : 'bg-slate-900/80 text-slate-400 hover:text-white hover:bg-slate-800'
+                      : 'bg-slate-900/80 light:bg-slate-100 text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900 hover:bg-slate-800 light:hover:bg-slate-200'
                   }`}
                 >
                   {m.short}
@@ -253,12 +254,13 @@ export const BirthdayRangeCalendar: React.FC<BirthdayRangeCalendarProps> = ({
                   type="button"
                   onClick={() => handleDayClick(day)}
                   aria-label={`${monthMeta.name} ${day}`}
+                  data-keep-white={endpoint ? 'true' : undefined}
                   className={`h-8 rounded-lg text-[11px] font-mono transition-all cursor-pointer flex items-center justify-center border ${
                     endpoint
                       ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black border-pink-400 shadow-md shadow-pink-500/25'
                       : inRange
-                      ? 'bg-pink-500/20 text-pink-200 font-bold border-pink-500/30'
-                      : 'bg-slate-950/70 text-slate-300 border-slate-800/70 hover:bg-slate-800 hover:text-white hover:border-slate-700'
+                      ? 'bg-pink-500/20 light:bg-pink-100 text-pink-200 light:text-pink-800 font-bold border-pink-500/30 light:border-pink-300'
+                      : 'bg-slate-950/70 light:bg-slate-50 text-slate-300 light:text-slate-700 border-slate-800/70 light:border-slate-200 hover:bg-slate-800 light:hover:bg-slate-200 hover:text-white light:hover:text-slate-900 hover:border-slate-700'
                   }`}
                 >
                   {day}
@@ -268,8 +270,8 @@ export const BirthdayRangeCalendar: React.FC<BirthdayRangeCalendarProps> = ({
           </div>
 
           {/* Footer Status & Actions */}
-          <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-[10px]">
-            <span className="text-slate-400 truncate">
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10 light:border-slate-200 text-[10px]">
+            <span className="text-slate-400 light:text-slate-600 truncate">
               {!value.start
                 ? 'Click a start date (cross-month supported)'
                 : !value.end
@@ -281,7 +283,7 @@ export const BirthdayRangeCalendar: React.FC<BirthdayRangeCalendarProps> = ({
                 <button
                   type="button"
                   onClick={() => onChange({ start: null, end: null })}
-                  className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold cursor-pointer"
+                  className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 light:bg-slate-100 light:hover:bg-slate-200 text-slate-300 light:text-slate-700 font-bold cursor-pointer"
                 >
                   Clear
                 </button>
@@ -289,6 +291,7 @@ export const BirthdayRangeCalendar: React.FC<BirthdayRangeCalendarProps> = ({
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
+                data-keep-white="true"
                 className="px-2.5 py-1 rounded-lg bg-pink-600 hover:bg-pink-500 text-white font-bold cursor-pointer"
               >
                 Done

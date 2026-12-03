@@ -86,7 +86,7 @@ export function CustomSortDropdown<T extends string>({
         <ul
           role="listbox"
           aria-label="Sort options"
-          className="absolute right-0 top-full mt-2 w-56 p-1.5 rounded-2xl bg-[#0d1426]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.75)] z-50 space-y-0.5 animate-fadeIn"
+          className="absolute right-0 top-full mt-2 w-56 p-1.5 rounded-2xl bg-[#0d1426]/95 light:bg-white backdrop-blur-2xl border border-white/15 light:border-slate-200 shadow-[0_20px_50px_rgba(0,0,0,0.75)] light:shadow-xl z-50 space-y-0.5 animate-scaleIn"
         >
           {options.map((opt) => {
             const isSelected = opt.id === value;
@@ -100,12 +100,12 @@ export function CustomSortDropdown<T extends string>({
                   }}
                   className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-gradient-to-r from-pink-600/30 to-rose-600/20 text-pink-200 border border-pink-500/40'
-                      : 'text-slate-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
+                      ? 'bg-gradient-to-r from-pink-600/30 to-rose-600/20 light:from-pink-50 light:to-rose-50 text-pink-200 light:text-pink-700 border border-pink-500/40 light:border-pink-200'
+                      : 'text-slate-300 light:text-slate-700 hover:text-white light:hover:text-slate-900 hover:bg-white/[0.06] light:hover:bg-slate-100 border border-transparent'
                   }`}
                 >
                   <span>{opt.label}</span>
-                  {isSelected && <Check className="w-3.5 h-3.5 text-pink-400 shrink-0" />}
+                  {isSelected && <Check className="w-3.5 h-3.5 text-pink-400 light:text-pink-600 shrink-0" />}
                 </button>
               </li>
             );

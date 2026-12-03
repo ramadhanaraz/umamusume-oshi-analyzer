@@ -3,6 +3,8 @@ import { TabType } from '../components/Header';
 import { Trainee } from '../types/trainee';
 import { OshiSlot } from '../utils/calculator';
 
+export type SettingsTabType = 'scoring' | 'roster-tools';
+
 interface UIState {
   activeTab: TabType;
   setActiveTab: (tab: TabType) => void;
@@ -16,6 +18,12 @@ interface UIState {
 
   bioModalTrainee: Trainee | null;
   setBioModalTrainee: (trainee: Trainee | null) => void;
+
+  isSettingsOpen: boolean;
+  settingsTab: SettingsTabType;
+  openSettingsModal: (tab?: SettingsTabType) => void;
+  closeSettingsModal: () => void;
+  setSettingsTab: (tab: SettingsTabType) => void;
 
   isClearModalOpen: boolean;
   isImportConfirmOpen: boolean;
@@ -47,6 +55,12 @@ export const useUIStore = create<UIState>((set) => ({
   bioModalTrainee: null,
   setBioModalTrainee: (bioModalTrainee) => set({ bioModalTrainee }),
 
+  isSettingsOpen: false,
+  settingsTab: 'scoring',
+  openSettingsModal: (tab = 'scoring') => set({ isSettingsOpen: true, settingsTab: tab }),
+  closeSettingsModal: () => set({ isSettingsOpen: false }),
+  setSettingsTab: (settingsTab) => set({ settingsTab }),
+
   isClearModalOpen: false,
   isImportConfirmOpen: false,
   isExportOpen: false,
@@ -66,6 +80,7 @@ export const useUIStore = create<UIState>((set) => ({
       actionMenuRank: null,
       openedFromActionMenu: false,
       bioModalTrainee: null,
+      isSettingsOpen: false,
       isClearModalOpen: false,
       isImportConfirmOpen: false,
       isExportOpen: false,

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { Trainee, TerminologyMode, PortraitLookMode } from '../../types/trainee';
 import { SorterState, Phase3MergeState, TraineeLedgerEntry } from '../../types/sorter';
@@ -13,7 +14,10 @@ import {
   initPhase3MergeState,
   getDynamicP1Threshold,
   estimatePhase3Comparisons,
+  serializeSorterSession,
+  hydrateSorterSession,
 } from '../../utils/sorterEngine';
+import { useSorterStore } from '../../stores/useSorterStore';
 import { ConfirmModal } from '../modals/ConfirmModal';
 import { SorterIntro, SorterPoolOption } from './sorter/SorterIntro';
 import { Phase1Triage } from './sorter/Phase1Triage';
@@ -21,7 +25,7 @@ import { Phase2Swiss } from './sorter/Phase2Swiss';
 import { Phase3Arena } from './sorter/Phase3Arena';
 import { SorterResults } from './sorter/SorterResults';
 
-const SORTER_STORAGE_KEY = 'umamusume-top50-sorter-session';
+export const SORTER_STORAGE_KEY = 'umamusume-top50-sorter-session';
 
 interface SorterViewProps {
   trainees: Trainee[];
@@ -68,6 +72,17 @@ const createDefaultState = (trainees: Trainee[]): SorterState => {
     tier4: [],
   };
 };
+
+function isQuotaExceededError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { name?: string; code?: number };
+  return (
+    e.name === 'QuotaExceededError' ||
+    e.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+    e.code === 22 ||
+    e.code === 1014
+  );
+}
 
 export const SorterView: React.FC<SorterViewProps> = ({
   trainees,
@@ -134,50 +149,77 @@ export const SorterView: React.FC<SorterViewProps> = ({
   const isHydratedRef = useRef(false);
 
   // ----------------------------------------------------------------
-  // 1. Initial Hydration: Detect In-Progress Session
+  // 1. Initial Hydration: Re-hydrate ID-Only Session from loaded trainees
   // ----------------------------------------------------------------
   useEffect(() => {
-    if (isHydratedRef.current) return;
+    if (isHydratedRef.current || trainees.length === 0) return;
 
     try {
       const saved = localStorage.getItem(SORTER_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.state && parsed.state.phase) {
-          setState(parsed.state);
+        const hydrated = hydrateSorterSession(parsed, trainees);
+        if (hydrated) {
+          setState(hydrated.state);
+          setP3History(hydrated.p3History);
           setHasSavedSession(true);
-          if (Array.isArray(parsed.p3History)) {
-            setP3History(parsed.p3History);
+          useSorterStore.getState().setHasActiveSession(true);
+
+          // Automatically upgrade legacy full-object saves to compact ID-only v2 payload
+          if (parsed?.version !== 2) {
+            try {
+              const compact = serializeSorterSession(hydrated.state, hydrated.p3History);
+              localStorage.setItem(SORTER_STORAGE_KEY, JSON.stringify(compact));
+            } catch {
+              // Ignore migration write failure; next auto-save will retry
+            }
           }
+        } else {
+          localStorage.removeItem(SORTER_STORAGE_KEY);
+          setHasSavedSession(false);
+          useSorterStore.getState().setHasActiveSession(false);
         }
       }
     } catch (e) {
       console.error('Failed to restore sorter session from LocalStorage:', e);
+      try {
+        localStorage.removeItem(SORTER_STORAGE_KEY);
+      } catch {
+        // Ignore storage cleanup error
+      }
+      setHasSavedSession(false);
+      useSorterStore.getState().setHasActiveSession(false);
     }
 
     isHydratedRef.current = true;
-  }, []);
+  }, [trainees]);
 
   // ----------------------------------------------------------------
-  // 2. Auto-Save Session to LocalStorage
+  // 2. Auto-Save Lightweight ID-Only Session (< 15 KB) to LocalStorage
   // ----------------------------------------------------------------
   useEffect(() => {
-    if (!isHydratedRef.current) return;
+    if (!isHydratedRef.current || isViewingIntro) return;
+
+    const payload = JSON.stringify(serializeSorterSession(state, p3History));
 
     try {
-      if (!isViewingIntro) {
-        localStorage.setItem(
-          SORTER_STORAGE_KEY,
-          JSON.stringify({
-            state,
-            p3History,
-            timestamp: Date.now(),
-          })
-        );
-        setHasSavedSession(true);
-      }
+      localStorage.setItem(SORTER_STORAGE_KEY, payload);
+      setHasSavedSession(true);
+      useSorterStore.getState().setHasActiveSession(true);
     } catch (e) {
-      console.error('Failed to save sorter session to LocalStorage:', e);
+      if (isQuotaExceededError(e)) {
+        try {
+          // Purge any oversized legacy entry and retry with the compact ID-only payload
+          localStorage.removeItem(SORTER_STORAGE_KEY);
+          localStorage.setItem(SORTER_STORAGE_KEY, payload);
+          setHasSavedSession(true);
+          useSorterStore.getState().setHasActiveSession(true);
+        } catch (retryErr) {
+          console.error('Failed to save sorter session after quota purge:', retryErr);
+        }
+      } else {
+        console.error('Failed to save sorter session to LocalStorage:', e);
+      }
     }
   }, [state, p3History, isViewingIntro]);
 
@@ -186,10 +228,15 @@ export const SorterView: React.FC<SorterViewProps> = ({
   // ----------------------------------------------------------------
   const handleStartFresh = () => {
     const freshState = createDefaultState(poolTrainees);
-    localStorage.removeItem(SORTER_STORAGE_KEY);
+    try {
+      localStorage.removeItem(SORTER_STORAGE_KEY);
+    } catch {
+      // Ignore storage error
+    }
     setState(freshState);
     setP3History([]);
     setHasSavedSession(false);
+    useSorterStore.getState().setHasActiveSession(false);
     setIsViewingIntro(false);
   };
 
@@ -202,10 +249,15 @@ export const SorterView: React.FC<SorterViewProps> = ({
   };
 
   const executeReset = () => {
-    localStorage.removeItem(SORTER_STORAGE_KEY);
+    try {
+      localStorage.removeItem(SORTER_STORAGE_KEY);
+    } catch {
+      // Ignore storage error
+    }
     setState(createDefaultState(poolTrainees));
     setP3History([]);
     setHasSavedSession(false);
+    useSorterStore.getState().setHasActiveSession(false);
     setIsViewingIntro(true);
     setShowResetModal(false);
   };
@@ -220,7 +272,13 @@ export const SorterView: React.FC<SorterViewProps> = ({
   };
 
   const finalizeApply = (rosterToApply: Trainee[]) => {
-    localStorage.removeItem(SORTER_STORAGE_KEY);
+    try {
+      localStorage.removeItem(SORTER_STORAGE_KEY);
+    } catch {
+      // Ignore storage error
+    }
+    setHasSavedSession(false);
+    useSorterStore.getState().setHasActiveSession(false);
     onApplyRoster(rosterToApply);
     setShowOverwriteModal(false);
     setPendingRosterToApply(null);
@@ -228,13 +286,13 @@ export const SorterView: React.FC<SorterViewProps> = ({
 
   const getSessionSummaryText = () => {
     if (state.phase === 1) {
-      return `Phase 1: Quick Instinct Picks (Group ${state.p1_idx + 1} of ${state.p1_groups.length})`;
+      return `Phase 1: Quick Instinct Picks (Pass ${state.p1_cycle}/3 • Group ${state.p1_idx + 1} of ${state.p1_groups.length})`;
     }
     if (state.phase === 2) {
-      return `Phase 2: Group Showdowns (Round ${state.p2_round}/3 • Group ${state.p2_idx + 1} of ${state.p2_groups.length})`;
+      return `Phase 2: Group Showdowns (Round ${state.p2_round}/3 • Cluster ${state.p2_idx + 1} of ${state.p2_groups.length})`;
     }
     if (state.phase === 3) {
-      return `Phase 3: Championship Duels (${state.p3.comparisonsDone + 1} of ~${state.p3.totalComparisonsEstimate})`;
+      return `Phase 3: Championship Duels (Duel ${state.p3.comparisonsDone + 1} of ~${state.p3.totalComparisonsEstimate})`;
     }
     if (state.phase === 'results') {
       return 'Results Review & Finalizing';
@@ -587,9 +645,9 @@ export const SorterView: React.FC<SorterViewProps> = ({
       {!isViewingIntro && (
         <>
           {/* Top Status & Exit Bar */}
-          <div className="flex items-center justify-between bg-slate-950/40 p-3 rounded-2xl border border-slate-800/80 text-xs">
-            <div className="flex items-center gap-2 text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="glass-section flex items-center justify-between p-3 rounded-2xl border text-xs">
+            <div className="flex items-center gap-2 text-slate-400 light:text-slate-600">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 light:bg-emerald-500 animate-pulse" />
               <span>
                 Session auto-saved •{' '}
                 {state.phase === 1 && 'Phase 1: Quick Instinct Picks'}
@@ -602,73 +660,138 @@ export const SorterView: React.FC<SorterViewProps> = ({
             <button
               type="button"
               onClick={handleRequestReset}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-950/40 border border-slate-800 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 font-bold transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-950/40 light:bg-slate-100 light:hover:bg-rose-50 border border-slate-800 hover:border-rose-500/40 light:border-slate-200 light:hover:border-rose-300 text-slate-400 hover:text-rose-300 light:text-slate-600 light:hover:text-rose-700 font-bold transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset & Exit</span>
             </button>
           </div>
 
-          {/* Phase 1 View */}
-          {state.phase === 1 && (
-            <Phase1Triage
-              group={state.p1_groups[state.p1_idx] || []}
-              currentPicks={state.p1_current_picks}
-              cycle={state.p1_cycle}
-              groupIdx={state.p1_idx}
-              totalGroups={state.p1_groups.length}
-              totalQualified={state.p1_qualifiers.length}
-              targetThreshold={getDynamicP1Threshold(Object.keys(state.ledger).length)}
-              mode={mode}
-              portraitLook={portraitLook}
-              onTogglePick={handleP1Toggle}
-              onConfirmGroup={handleP1ConfirmGroup}
-            />
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {/* Phase 1 View */}
+            {state.phase === 1 && (
+              <motion.div
+                key={`p1-${state.p1_cycle}-${state.p1_idx}`}
+                initial={{ opacity: 0, x: 22, scale: 0.985 }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  scale: 1,
+                  transition: { duration: 0.23, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  x: -16,
+                  transition: { duration: 0.14, ease: 'easeIn' },
+                }}
+              >
+                <Phase1Triage
+                  group={state.p1_groups[state.p1_idx] || []}
+                  currentPicks={state.p1_current_picks}
+                  cycle={state.p1_cycle}
+                  groupIdx={state.p1_idx}
+                  totalGroups={state.p1_groups.length}
+                  totalQualified={state.p1_qualifiers.length}
+                  targetThreshold={getDynamicP1Threshold(Object.keys(state.ledger).length)}
+                  mode={mode}
+                  portraitLook={portraitLook}
+                  onTogglePick={handleP1Toggle}
+                  onConfirmGroup={handleP1ConfirmGroup}
+                />
+              </motion.div>
+            )}
 
-          {/* Phase 2 View */}
-          {state.phase === 2 && (
-            <Phase2Swiss
-              group={state.p2_groups[state.p2_idx] || []}
-              currentPicks={state.p2_current_picks}
-              round={state.p2_round}
-              clusterIdx={state.p2_idx}
-              totalClusters={state.p2_groups.length}
-              totalQualifiers={state.p2_qualifiers.length}
-              mode={mode}
-              portraitLook={portraitLook}
-              onPick={handleP2Pick}
-              onConfirmCluster={handleP2ConfirmCluster}
-            />
-          )}
+            {/* Phase 2 View */}
+            {state.phase === 2 && (
+              <motion.div
+                key={`p2-${state.p2_round}-${state.p2_idx}`}
+                initial={{ opacity: 0, x: 22, scale: 0.985 }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  scale: 1,
+                  transition: { duration: 0.23, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  x: -16,
+                  transition: { duration: 0.14, ease: 'easeIn' },
+                }}
+              >
+                <Phase2Swiss
+                  group={state.p2_groups[state.p2_idx] || []}
+                  currentPicks={state.p2_current_picks}
+                  round={state.p2_round}
+                  clusterIdx={state.p2_idx}
+                  totalClusters={state.p2_groups.length}
+                  totalQualifiers={state.p2_qualifiers.length}
+                  mode={mode}
+                  portraitLook={portraitLook}
+                  onPick={handleP2Pick}
+                  onConfirmCluster={handleP2ConfirmCluster}
+                />
+              </motion.div>
+            )}
 
-          {/* Phase 3 View */}
-          {state.phase === 3 && state.p3.currentLeft && state.p3.currentRight && (
-            <Phase3Arena
-              left={state.p3.currentLeft[state.p3.leftIdx]}
-              right={state.p3.currentRight[state.p3.rightIdx]}
-              comparisonsDone={state.p3.comparisonsDone}
-              totalEstimate={state.p3.totalComparisonsEstimate}
-              mode={mode}
-              portraitLook={portraitLook}
-              onChoose={handleP3Choice}
-              onUndo={handleP3Undo}
-              canUndo={p3History.length > 0}
-            />
-          )}
+            {/* Phase 3 View */}
+            {state.phase === 3 && state.p3.currentLeft && state.p3.currentRight && (
+              <motion.div
+                key={`p3-${state.p3.comparisonsDone}`}
+                initial={{ opacity: 0, x: 22, scale: 0.985 }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  scale: 1,
+                  transition: { duration: 0.23, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  x: -16,
+                  transition: { duration: 0.14, ease: 'easeIn' },
+                }}
+              >
+                <Phase3Arena
+                  left={state.p3.currentLeft[state.p3.leftIdx]}
+                  right={state.p3.currentRight[state.p3.rightIdx]}
+                  comparisonsDone={state.p3.comparisonsDone}
+                  totalEstimate={state.p3.totalComparisonsEstimate}
+                  mode={mode}
+                  portraitLook={portraitLook}
+                  onChoose={handleP3Choice}
+                  onUndo={handleP3Undo}
+                  canUndo={p3History.length > 0}
+                />
+              </motion.div>
+            )}
 
-          {/* Results View */}
-          {state.phase === 'results' && (
-            <SorterResults
-              tier1={state.tier1}
-              tier2={state.tier2}
-              tier3={state.tier3}
-              tier4={state.tier4}
-              mode={mode}
-              onApplyToRoster={handleApplyRosterAttempt}
-              onRestart={handleRequestReset}
-            />
-          )}
+            {/* Results View */}
+            {state.phase === 'results' && (
+              <motion.div
+                key="sorter-results"
+                initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  transition: { duration: 0.14 },
+                }}
+              >
+                <SorterResults
+                  tier1={state.tier1}
+                  tier2={state.tier2}
+                  tier3={state.tier3}
+                  tier4={state.tier4}
+                  mode={mode}
+                  onApplyToRoster={handleApplyRosterAttempt}
+                  onRestart={handleRequestReset}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </>
       )}
 

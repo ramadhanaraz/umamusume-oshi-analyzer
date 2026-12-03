@@ -21,6 +21,7 @@ export type ThemeMode = 'dark' | 'light';
 function applyThemeToDocument(theme: ThemeMode) {
   if (typeof document !== 'undefined') {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', theme === 'dark');
   }
 }
 

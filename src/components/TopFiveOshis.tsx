@@ -2,10 +2,11 @@
 
 import React from 'react';
 import { Crown, ChevronRight, MoreVertical, Plus } from 'lucide-react';
-import { Trainee, TerminologyMode, PortraitLookMode } from '../types/trainee';
+import { Trainee, TerminologyMode, PortraitLookMode, AptitudeGrade } from '../types/trainee';
 import { OshiSlot } from '../utils/calculator';
-import { getGradeBadgeStyle, getRankPillStyle } from '../utils/gradeStyles';
-import { getTraineeCategory } from '../utils/traineeHelpers';
+import { getTraineeCategory, getExpectedReleaseLabel } from '../utils/traineeHelpers';
+import { getAptitudeSquareBadgeStyle } from '../utils/gradeStyles';
+import { hexToRgba } from '../utils/colorHelpers';
 import { TraineePortrait } from './common/TraineePortrait';
 
 interface TopFiveOshisProps {
@@ -30,38 +31,82 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
   isReadOnly = false,
 }) => {
   const top5 = slots.slice(0, 5);
+  const isJp = mode === 'jp';
+  const hasPlayableTop5 = top5.some(
+    (s) => s.trainee && getTraineeCategory(s.trainee) === 'playable'
+  );
 
-  const getCardRing = (rank: number): string => {
-    if (rank === 1) return 'ring-1 ring-inset ring-amber-400/90 shadow-lg shadow-amber-500/15';
-    if (rank === 2) return 'ring-1 ring-inset ring-slate-300/80 shadow-md shadow-slate-300/10';
-    if (rank === 3) return 'ring-1 ring-inset ring-amber-600/80 shadow-md shadow-amber-800/15';
-    return 'ring-1 ring-inset ring-white/15 shadow-sm shadow-slate-950/40';
+  const getHolderFrameClasses = (rank: number, hasTrainee: boolean): string => {
+    if (!hasTrainee) {
+      return 'border-dashed border-slate-700/80 light:border-slate-300 bg-slate-950/70 light:bg-slate-50';
+    }
+    if (rank === 1) {
+      return 'border-amber-400 shadow-xl shadow-amber-500/20 light:shadow-amber-500/15';
+    }
+    if (rank === 2) {
+      return 'border-slate-200 light:border-slate-300 shadow-lg shadow-slate-300/15';
+    }
+    if (rank === 3) {
+      return 'border-amber-500 shadow-lg shadow-amber-600/20';
+    }
+    return 'border-slate-700/90 light:border-slate-300 hover:border-pink-400/80 shadow-md';
   };
 
-  const labels = {
-    front: mode === 'jp' ? '逃' : 'FR',
-    pace: mode === 'jp' ? '先' : 'PC',
-    late: mode === 'jp' ? '差' : 'LS',
-    end: mode === 'jp' ? '追' : 'EC',
-    short: mode === 'jp' ? '短' : 'SP',
-    mile: mode === 'jp' ? 'マ' : 'MI',
-    medium: mode === 'jp' ? '中' : 'MD',
-    long: mode === 'jp' ? '長' : 'LG',
+  const getCompanionPodBorderClasses = (rank: number): string => {
+    if (rank === 1) return 'border-amber-400/45 light:border-amber-300/90';
+    if (rank === 2) return 'border-slate-300/40 light:border-slate-300/90';
+    if (rank === 3) return 'border-amber-500/45 light:border-amber-300/90';
+    return 'border-white/[0.08] light:border-slate-200/85';
+  };
+
+  const getFlushRankTabClasses = (rank: number): string => {
+    if (rank === 1) {
+      return 'bg-gradient-to-br from-amber-300 via-amber-400 to-rose-400 text-slate-950 shadow-md shadow-amber-500/30';
+    }
+    if (rank === 2) {
+      return 'bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 text-slate-950 shadow-md shadow-slate-300/25';
+    }
+    if (rank === 3) {
+      return 'bg-gradient-to-br from-amber-500 to-amber-700 text-amber-50 shadow-md shadow-amber-700/30';
+    }
+    return 'bg-slate-900/95 text-slate-200 border-r border-b border-white/15 backdrop-blur-md shadow-sm';
+  };
+
+  const renderPodBadge = (label: string, grade?: AptitudeGrade, fullTitle?: string) => {
+    const g: AptitudeGrade = grade || 'G';
+    return (
+      <div
+        key={label}
+        title={`${fullTitle || label}: ${g}`}
+        className="h-6 px-1.5 rounded-md bg-slate-950/65 light:bg-[#eef2f7] border border-white/[0.07] light:border-slate-200/90 flex items-center justify-between gap-1 min-w-0"
+      >
+        <span className="text-[9px] font-bold text-slate-300 light:text-slate-700 truncate leading-none">
+          {label}
+        </span>
+        <span
+          className={`w-4 h-4 rounded-[4px] border text-[8.5px] font-black flex items-center justify-center shrink-0 leading-none ${getAptitudeSquareBadgeStyle(
+            g
+          )}`}
+        >
+          {g}
+        </span>
+      </div>
+    );
   };
 
   return (
-    <div className="bg-[#0b101e]/90 border border-slate-800/90 rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden flex flex-col space-y-5 animate-fadeIn select-none">
+    <div className="glass-section border rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col space-y-5 animate-fadeIn select-none">
       {/* Unified Section Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 light:border-slate-200/80 pb-3.5">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-inner shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-amber-500/15 light:bg-amber-100 border border-amber-500/30 light:border-amber-200 flex items-center justify-center text-amber-400 light:text-amber-600 shadow-inner shrink-0">
             <Crown className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm sm:text-base font-black text-amber-400 tracking-tight">
+            <h3 className="text-sm sm:text-base font-black text-amber-400 light:text-amber-700 tracking-tight">
               I WAS BORN FOR DEM OSHIS
             </h3>
-            <p className="text-[11px] text-slate-400 font-medium">
+            <p className="text-[11px] text-slate-400 light:text-slate-600 font-medium">
               Top 5 Crowned Oshis • Rank #1–#5 (Tier 1 Priority) — Click any card for Bio &amp; Secrets
             </p>
           </div>
@@ -73,214 +118,286 @@ export const TopFiveOshis: React.FC<TopFiveOshisProps> = ({
             <button
               type="button"
               onClick={onManageTop50}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5 active:scale-95 shadow-sm whitespace-nowrap cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 light:bg-white/80 light:hover:bg-slate-100 border border-slate-700/70 light:border-slate-200 text-slate-300 hover:text-white light:text-slate-700 light:hover:text-slate-900 text-xs font-semibold transition-all flex items-center gap-1.5 active:scale-95 shadow-sm whitespace-nowrap cursor-pointer"
             >
               <span>Manage Top 50</span>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 light:text-slate-500" />
             </button>
           )}
         </div>
       </div>
 
-      {/* Top 5 Showcase Grid — Always-Visible Aptitudes & Direct Bio Click */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+      {/* Top 5 Showcase Grid — Pure Unobstructed Portrait Holders + Docked External Companion Pods */}
+      <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 items-start">
         {top5.map((slot) => {
           const t = slot.trainee;
           const category = t ? getTraineeCategory(t) : 'playable';
+          const primary = t?.colors?.primary || '#EC4899';
+          const secondary = t?.colors?.secondary || '#6366F1';
+          const displayName = t ? (isJp ? t.nameJp || t.nameEn : t.nameEn) : '';
+          const subName = t ? (isJp ? t.nameEn : t.nameJp) : '';
 
           return (
-            <div
-              key={slot.rank}
-              data-top5-card="true"
-              onClick={() => {
-                if (!t) {
-                  if (!isReadOnly) onSelectSlot(slot.rank);
-                } else {
-                  onOpenBio?.(t);
-                }
-              }}
-              role={t || !isReadOnly ? 'button' : undefined}
-              tabIndex={t || !isReadOnly ? 0 : undefined}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
+            <div key={slot.rank} className="flex flex-col gap-2 min-w-0">
+              {/* 1. Pure Beveled Portrait Card (Zero internal stat tray) */}
+              <div
+                data-top5-card="true"
+                onClick={() => {
                   if (!t) {
                     if (!isReadOnly) onSelectSlot(slot.rank);
                   } else {
                     onOpenBio?.(t);
                   }
+                }}
+                role={t || !isReadOnly ? 'button' : undefined}
+                tabIndex={t || !isReadOnly ? 0 : undefined}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (!t) {
+                      if (!isReadOnly) onSelectSlot(slot.rank);
+                    } else {
+                      onOpenBio?.(t);
+                    }
+                  }
+                }}
+                aria-label={
+                  t
+                    ? `View ${displayName} bio and profile`
+                    : isReadOnly
+                    ? undefined
+                    : `Assign Rank #${slot.rank} Oshi`
                 }
-              }}
-              aria-label={
-                t
-                  ? `View ${mode === 'jp' ? t.nameJp : t.nameEn} bio and profile`
-                  : isReadOnly
-                  ? undefined
-                  : `Assign Rank #${slot.rank} Oshi`
-              }
-              style={{ WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}
-              className={`group relative h-72 sm:h-80 rounded-2xl overflow-hidden isolate bg-[#0d1426] select-none transition-transform duration-200 ${
-                !t && isReadOnly ? 'cursor-default' : 'cursor-pointer hover:scale-[1.02] active:scale-[0.99]'
-              }`}
-            >
-              {t ? (
-                <>
-                  <TraineePortrait
-                    trainee={t}
-                    lookMode={portraitLook}
-                    priority
-                    themeIntensity="rich"
-                    alt={mode === 'jp' ? t.nameJp : t.nameEn}
-                    className="absolute inset-0 w-full h-full rounded-2xl"
-                    imgClassName="w-full h-full object-cover object-top drop-shadow-[0_2px_6px_rgba(0,0,0,0.32)]"
-                    emojiClassName="text-5xl"
-                  />
-                  {/* Subtle top & bottom contrast gradients for always-visible badges */}
-                  <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-950/75 via-slate-950/30 to-transparent pointer-events-none z-[1] rounded-t-2xl" />
-                  <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent pointer-events-none z-[1] rounded-b-2xl" />
-                </>
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-slate-950/80 text-slate-500 group-hover:text-slate-300 transition-colors p-3 text-center">
-                  {!isReadOnly && (
-                    <div className="w-11 h-11 rounded-full border border-dashed border-slate-700 flex items-center justify-center mb-2 group-hover:border-slate-500">
-                      <Plus className="w-5 h-5 text-slate-400" />
-                    </div>
-                  )}
-                  <span className="text-xs font-bold">
-                    {isReadOnly ? `Unassigned #${slot.rank}` : `Assign #${slot.rank}`}
-                  </span>
-                </div>
-              )}
-
-              {/* Enlarged Rank Badge */}
-              <div
-                className={`absolute top-2.5 left-2.5 h-7 min-w-[28px] px-2.5 py-0.5 rounded-lg flex items-center justify-center gap-1 text-xs sm:text-sm font-black tracking-tight z-20 ${getRankPillStyle(
-                  slot.rank
-                )}`}
+                style={
+                  t && slot.rank >= 4
+                    ? ({
+                        '--card-accent-primary': primary,
+                        '--card-accent-secondary': secondary,
+                      } as React.CSSProperties)
+                    : undefined
+                }
+                className={`group relative h-64 sm:h-72 rounded-2xl border-[3px] isolate overflow-hidden [mask-image:radial-gradient(white,black)] flex flex-col select-none transition-all duration-200 ${getHolderFrameClasses(
+                  slot.rank,
+                  Boolean(t)
+                )} ${
+                  !t && isReadOnly
+                    ? 'cursor-default'
+                    : 'cursor-pointer hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98]'
+                }`}
               >
-                <span>{slot.rank === 1 ? '★ 1' : slot.rank}</span>
+                {/* Inner Specular Bevel */}
+                {t && (
+                  <div className="pointer-events-none absolute inset-0 rounded-[13px] ring-1 ring-inset ring-white/25 z-30" />
+                )}
+
+                {/* Prismatic Gold-to-Rose Sheen for #1 Crowned */}
+                {t && slot.rank === 1 && (
+                  <div
+                    className="pointer-events-none absolute inset-0 z-20 opacity-50 group-hover:opacity-75 transition-opacity"
+                    style={{
+                      background:
+                        'linear-gradient(135deg, rgba(251,191,36,0.22) 0%, transparent 32%, transparent 68%, rgba(244,63,94,0.22) 100%)',
+                    }}
+                  />
+                )}
+
+                {/* Character Two-Color Hover Accent for #4-#5 */}
+                {t && slot.rank >= 4 && (
+                  <div
+                    className="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    style={{
+                      background: `linear-gradient(135deg, ${hexToRgba(primary, 0.18)} 0%, transparent 45%, ${hexToRgba(secondary, 0.18)} 100%)`,
+                    }}
+                  />
+                )}
+
+                {t ? (
+                  <div
+                    data-portrait-overlay="true"
+                    className="relative w-full h-full overflow-hidden bg-[#0d1426]"
+                  >
+                    <TraineePortrait
+                      trainee={t}
+                      lookMode={portraitLook}
+                      priority
+                      themeIntensity="rich"
+                      alt={displayName}
+                      className="absolute inset-0 w-full h-full"
+                      imgClassName="w-full h-full object-cover object-top scale-[1.03] drop-shadow-[0_2px_6px_rgba(0,0,0,0.32)] transition-transform duration-300 group-hover:scale-[1.07]"
+                      emojiClassName="text-5xl"
+                    />
+
+                    {/* Subtle Bottom Fade for Clean Name / JP Subtitle Only */}
+                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent pointer-events-none z-[2]" />
+
+                    {/* Flush Top-Left Corner Rank Crest */}
+                    <div
+                      className={`absolute top-0 left-0 h-7 min-w-[34px] px-2.5 rounded-br-xl flex items-center justify-center gap-1 text-xs sm:text-sm font-black tracking-tight z-20 ${getFlushRankTabClasses(
+                        slot.rank
+                      )}`}
+                    >
+                      <span>{slot.rank === 1 ? '★ 1' : slot.rank}</span>
+                    </div>
+
+                    {/* Top-Right Action Menu Button (Hidden in Read-Only Mode) */}
+                    {!isReadOnly && (
+                      <div className="absolute top-2 right-2 flex items-center gap-1 z-20">
+                        <button
+                          type="button"
+                          aria-label="Card Actions"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenActionMenu(slot.rank);
+                          }}
+                          className="p-1.5 rounded-lg bg-black/70 hover:bg-black/90 text-slate-200 hover:text-white backdrop-blur-md border border-white/15 transition-all active:scale-90 shadow-md cursor-pointer"
+                        >
+                          <MoreVertical className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Clean Name & JP Subtitle Along Bottom Fade */}
+                    <div className="absolute inset-x-0 bottom-0 p-2.5 z-10">
+                      <h4 className="text-xs sm:text-sm font-black text-white truncate tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+                        {displayName}
+                      </h4>
+                      {subName && (
+                        <p className="text-[10px] text-slate-200/90 font-medium truncate drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                          {subName}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  /* Empty Slot Card — Light Mode Friendly */
+                  <div className="relative h-full w-full flex flex-col items-center justify-center bg-slate-950/75 light:bg-slate-50 text-slate-400 light:text-slate-600 group-hover:text-slate-200 light:group-hover:text-slate-800 transition-colors p-4 text-center">
+                    <div
+                      className={`absolute top-0 left-0 h-7 min-w-[34px] px-2.5 rounded-br-xl flex items-center justify-center gap-1 text-xs sm:text-sm font-black tracking-tight z-10 ${getFlushRankTabClasses(
+                        slot.rank
+                      )}`}
+                    >
+                      <span>{slot.rank === 1 ? '★ 1' : slot.rank}</span>
+                    </div>
+
+                    {!isReadOnly && (
+                      <div className="w-11 h-11 rounded-full border-2 border-dashed border-slate-700 light:border-slate-300 bg-slate-900/50 light:bg-white flex items-center justify-center mb-2.5 group-hover:border-pink-400/70 light:group-hover:border-pink-400 transition-colors">
+                        <Plus className="w-5 h-5 text-slate-400 light:text-slate-500 group-hover:text-pink-400 light:group-hover:text-pink-600 transition-colors" />
+                      </div>
+                    )}
+                    <span className="text-xs font-bold text-slate-400 light:text-slate-600">
+                      {isReadOnly ? `Unassigned #${slot.rank}` : `Assign #${slot.rank}`}
+                    </span>
+                  </div>
+                )}
               </div>
 
-              {/* Top-Right Action Menu Only (hidden when isReadOnly) */}
-              {t && !isReadOnly && (
-                <div className="absolute top-2.5 right-2.5 flex items-center gap-1 z-20">
-                  <button
-                    type="button"
-                    aria-label="Card Actions"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onOpenActionMenu(slot.rank);
-                    }}
-                    className="p-1.5 rounded-lg bg-black/70 hover:bg-black/90 text-slate-300 hover:text-white backdrop-blur-md border border-white/10 transition-all active:scale-90 shadow-md cursor-pointer"
-                  >
-                    <MoreVertical className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
-
-              {/* Permanently Visible Top Surface Badges (Playable Umas only) */}
-              {t && category === 'playable' && (
-                <div className="absolute inset-x-2 top-11 z-10 flex items-center justify-between gap-1 pointer-events-none">
-                  <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-slate-950/80 backdrop-blur-md border border-slate-700/80 shadow-md">
-                    <span className="text-slate-200 text-[9px] font-bold tracking-tight">Turf</span>
-                    <span
-                      className={`px-1 py-0.2 rounded border text-[9px] font-black ${getGradeBadgeStyle(
-                        t.surface?.turf
-                      )}`}
-                    >
-                      {t.surface?.turf || 'G'}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-slate-950/80 backdrop-blur-md border border-slate-700/80 shadow-md">
-                    <span className="text-slate-200 text-[9px] font-bold tracking-tight">Dirt</span>
-                    <span
-                      className={`px-1 py-0.2 rounded border text-[9px] font-black ${getGradeBadgeStyle(
-                        t.surface?.dirt
-                      )}`}
-                    >
-                      {t.surface?.dirt || 'G'}
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* Permanently Docked Bottom Name + 2×4 Aptitude Matrix */}
+              {/* 2. Docked External Aptitude Companion Pod (Outside portrait border, aligned beneath) */}
               {t && (
-                <div className="absolute -inset-x-px -bottom-px p-2.5 pt-6 z-10 flex flex-col space-y-1.5">
-                  <div className="px-0.5">
-                    <h4 className="text-xs font-black text-white truncate tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-                      {mode === 'jp' ? t.nameJp : t.nameEn}
-                    </h4>
-                  </div>
-
+                <div
+                  data-testid={`top5-companion-pod-${slot.rank}`}
+                  className={`glass-card rounded-xl border p-2 transition-colors ${getCompanionPodBorderClasses(
+                    slot.rank
+                  )}`}
+                >
                   {category === 'human' ? (
-                    <div className="w-full bg-slate-950/80 backdrop-blur-md px-2 py-1.5 rounded-xl border border-sky-500/30 shadow-xl text-center">
-                      <span className="inline-block px-2 py-0.5 rounded-full border text-[9px] font-black uppercase tracking-wider bg-sky-500/15 border-sky-500/35 text-sky-300">
+                    <div className="py-1.5 px-2 rounded-lg bg-sky-500/10 light:bg-sky-50 border border-sky-500/30 light:border-sky-200 text-center">
+                      <span className="text-[9.5px] font-black uppercase tracking-wider text-sky-300 light:text-sky-800">
                         Staff / Human
                       </span>
                     </div>
-                  ) : category !== 'playable' ? (
-                    <div className="w-full bg-slate-950/80 backdrop-blur-md p-2 rounded-xl border border-fuchsia-500/30 shadow-xl text-center space-y-1">
-                      <span
-                        className={`inline-block px-2 py-0.5 rounded-full border text-[9px] font-black uppercase tracking-wider ${
-                          category === 'upcoming'
-                            ? 'bg-fuchsia-500/15 border-fuchsia-500/35 text-fuchsia-300'
-                            : 'bg-violet-500/15 border-violet-500/35 text-violet-300'
-                        }`}
-                      >
-                        {category === 'upcoming' ? 'Upcoming Uma' : 'Story NPC'}
+                  ) : category === 'npc' ? (
+                    <div className="py-1.5 px-2 rounded-lg bg-violet-500/10 light:bg-violet-50 border border-violet-500/30 light:border-violet-200 text-center">
+                      <span className="text-[9.5px] font-black uppercase tracking-wider text-violet-300 light:text-violet-800">
+                        Story NPC
                       </span>
-                      {t.bio?.measurements && (
-                        <p className="text-[9px] font-mono text-pink-200">{t.bio.measurements}</p>
-                      )}
+                    </div>
+                  ) : category === 'upcoming' ? (
+                    <div className="py-1.5 px-2 rounded-lg bg-fuchsia-500/10 light:bg-fuchsia-50 border border-fuchsia-500/30 light:border-fuchsia-200 text-center space-y-0.5">
+                      <span className="block text-[9.5px] font-black uppercase tracking-wider text-fuchsia-300 light:text-fuchsia-800">
+                        Upcoming Uma
+                      </span>
+                      <span className="block text-[9px] font-mono font-semibold text-slate-300 light:text-slate-600 truncate">
+                        {getExpectedReleaseLabel(t)}
+                      </span>
                     </div>
                   ) : (
-                    <div className="space-y-1 w-full bg-slate-950/80 backdrop-blur-md p-1 rounded-xl border border-slate-800/90 shadow-xl">
-                      {/* Row 1: Running Style */}
-                      <div className="grid grid-cols-4 gap-1 text-center font-mono">
-                        {(['front', 'pace', 'late', 'end'] as const).map((key) => (
-                          <div
-                            key={key}
-                            className={`py-0.5 px-0.5 rounded border text-[9px] leading-tight flex items-center justify-center gap-0.5 shadow-sm ${getGradeBadgeStyle(
-                              t.style?.[key]
-                            )}`}
-                          >
-                            <span className="opacity-70 text-[8px] font-medium">{labels[key]}:</span>
-                            <strong className="font-black">{t.style?.[key] || 'G'}</strong>
-                          </div>
-                        ))}
+                    <div className="space-y-1">
+                      {/* Band 1: Track (Turf / Dirt) */}
+                      <div className="grid grid-cols-2 gap-1">
+                        {renderPodBadge(isJp ? '芝' : 'Turf', t.surface?.turf, isJp ? '芝 (Turf)' : 'Turf')}
+                        {renderPodBadge(isJp ? 'ダート' : 'Dirt', t.surface?.dirt, isJp ? 'ダート (Dirt)' : 'Dirt')}
                       </div>
-
-                      {/* Row 2: Distance Range */}
-                      <div className="grid grid-cols-4 gap-1 text-center font-mono">
-                        {(['short', 'mile', 'medium', 'long'] as const).map((key) => (
-                          <div
-                            key={key}
-                            className={`py-0.5 px-0.5 rounded border text-[9px] leading-tight flex items-center justify-center gap-0.5 shadow-sm ${getGradeBadgeStyle(
-                              t.distance?.[key]
-                            )}`}
-                          >
-                            <span className="opacity-70 text-[8px] font-medium">{labels[key]}:</span>
-                            <strong className="font-black">{t.distance?.[key] || 'G'}</strong>
-                          </div>
-                        ))}
+                      {/* Band 2: Distance (SP / MI / MD / LG) */}
+                      <div className="grid grid-cols-4 gap-1">
+                        {renderPodBadge(isJp ? '短' : 'SP', t.distance?.short, isJp ? '短距離' : 'Sprint')}
+                        {renderPodBadge(isJp ? 'マ' : 'MI', t.distance?.mile, isJp ? 'マイル' : 'Mile')}
+                        {renderPodBadge(isJp ? '中' : 'MD', t.distance?.medium, isJp ? '中距離' : 'Medium')}
+                        {renderPodBadge(isJp ? '長' : 'LG', t.distance?.long, isJp ? '長距離' : 'Long')}
+                      </div>
+                      {/* Band 3: Style (FR / PC / LS / EC) */}
+                      <div className="grid grid-cols-4 gap-1">
+                        {renderPodBadge(isJp ? '逃' : 'FR', t.style?.front, isJp ? '逃げ' : 'Front')}
+                        {renderPodBadge(isJp ? '先' : 'PC', t.style?.pace, isJp ? '先行' : 'Pace')}
+                        {renderPodBadge(isJp ? '差' : 'LS', t.style?.late, isJp ? '差し' : 'Late')}
+                        {renderPodBadge(isJp ? '追' : 'EC', t.style?.end, isJp ? '追込' : 'End')}
                       </div>
                     </div>
                   )}
                 </div>
               )}
-
-              {/* Crisp inset border ring above portrait */}
-              <div
-                className={`pointer-events-none absolute inset-0 rounded-2xl z-30 ${getCardRing(
-                  slot.rank
-                )}`}
-              />
             </div>
           );
         })}
       </div>
+
+      {/* Compact Aptitude Abbreviation Legend */}
+      {hasPlayableTop5 && (
+        <div
+          data-testid="top5-aptitude-legend"
+          className="pt-2.5 border-t border-white/[0.06] light:border-slate-200/80 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[10px] text-slate-400 light:text-slate-600"
+        >
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-black uppercase tracking-wider text-slate-300 light:text-slate-700">
+              {isJp ? '距離:' : 'Distance:'}
+            </span>
+            {isJp ? (
+              <span>
+                <strong className="text-slate-200 light:text-slate-800">短</strong> 短距離 ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">マ</strong> マイル ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">中</strong> 中距離 ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">長</strong> 長距離
+              </span>
+            ) : (
+              <span>
+                <strong className="text-slate-200 light:text-slate-800">SP</strong> Sprint ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">MI</strong> Mile ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">MD</strong> Medium ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">LG</strong> Long
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-black uppercase tracking-wider text-slate-300 light:text-slate-700">
+              {isJp ? '脚質:' : 'Style:'}
+            </span>
+            {isJp ? (
+              <span>
+                <strong className="text-slate-200 light:text-slate-800">逃</strong> 逃げ ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">先</strong> 先行 ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">差</strong> 差し ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">追</strong> 追込
+              </span>
+            ) : (
+              <span>
+                <strong className="text-slate-200 light:text-slate-800">FR</strong> Front ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">PC</strong> Pace ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">LS</strong> Late ·{' '}
+                <strong className="text-slate-200 light:text-slate-800">EC</strong> End
+              </span>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
