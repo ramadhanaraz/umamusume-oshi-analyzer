@@ -36,7 +36,7 @@ import {
   TERMINOLOGY,
 } from '../../types/trainee';
 import { OshiSlot, AnalysisResult } from '../../utils/calculator';
-import { getTraineePortrait } from '../../utils/traineeHelpers';
+import { getTraineePortrait, getTraineeCategory } from '../../utils/traineeHelpers';
 import {
   buildOshiWrapped,
   AptitudeSpecialtyKey,
@@ -124,14 +124,14 @@ function getSignatureStyleLabel(trainee: Trainee, mode: TerminologyMode): string
 }
 
 /**
- * Shared Y coordinate helper for the Shoe Size Chart.
- * Used identically for both horizontal dashed ruler lines and the top-of-toe sole apex.
+ * Shared Y coordinate helper for the Shoe Size Chart using true zero-baseline proportional scaling.
+ * Scales uniformly by (cm / maxScaleCm) so both height and width preserve exact physical ratios.
  */
-function shoeCmToY(cm: number): number {
-  const heelY = 156;
-  const maxSpan = 136;
-  const clamped = Math.max(16, Math.min(30, cm));
-  return heelY - ((clamped - 10) / 20) * maxSpan;
+function shoeCmToY(cm: number, maxScaleCm: number = 28): number {
+  const floorY = 156;
+  const maxSolePx = 128;
+  const scale = Math.max(0.15, Math.min(1.05, cm / Math.max(20, maxScaleCm)));
+  return floorY - scale * maxSolePx;
 }
 
 /**
@@ -535,6 +535,28 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
     return wrapped.auraPalette.swatches.find((sw) => sw.traineeId === selectedOrbId) || null;
   }, [wrapped.auraPalette.swatches, selectedOrbId]);
 
+  const collectorTierPreview = useMemo(() => {
+    const ranked = slots
+      .filter((s): s is { rank: number; trainee: Trainee } => s.trainee !== null)
+      .sort((a, b) => a.rank - b.rank);
+    const star3: Trainee[] = [];
+    const lowStar: Trainee[] = [];
+    const special: Trainee[] = [];
+
+    for (const { trainee } of ranked) {
+      const cat = getTraineeCategory(trainee);
+      if (cat === 'upcoming' || cat === 'npc' || cat === 'human') {
+        if (special.length < 4) special.push(trainee);
+      } else if (trainee.baseRarity === 1 || trainee.baseRarity === 2) {
+        if (lowStar.length < 4) lowStar.push(trainee);
+      } else {
+        if (star3.length < 4) star3.push(trainee);
+      }
+    }
+
+    return { star3, lowStar, special };
+  }, [slots]);
+
   const getName = (t: Trainee) => (mode === 'jp' ? t.nameJp || t.nameEn : t.nameEn);
   const crowned = wrapped.crownedOshi;
   const crownedPrimary = crowned?.colors?.primary || '#EC4899';
@@ -885,9 +907,9 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                     {activeStep === 0 && (
                       <div
                         data-testid="wrapped-slide-1"
-                        className="rounded-3xl p-4 sm:p-5 border border-white/15 light:border-slate-200 bg-gradient-to-br from-slate-900/75 via-indigo-950/35 to-pink-950/30 light:from-white light:via-pink-50/50 light:to-indigo-50/50 space-y-4 shadow-xl"
+                        className="h-full w-full rounded-3xl p-4 sm:p-5 border border-white/15 light:border-slate-200 bg-gradient-to-br from-slate-900/75 via-indigo-950/35 to-pink-950/30 light:from-white light:via-pink-50/50 light:to-indigo-50/50 flex flex-col justify-between gap-4 shadow-xl overflow-hidden"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2.5 shrink-0">
                           <div className="flex items-center gap-2.5">
                             <div className="w-8 h-8 rounded-2xl bg-pink-500/20 light:bg-pink-100 border border-pink-400/35 light:border-pink-200 flex items-center justify-center text-pink-300 light:text-pink-600">
                               <Dna className="w-4 h-4" />
@@ -907,7 +929,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                         </div>
 
                         {/* Dominant Style / Distance / Surface Trio */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 shrink-0">
                           <div className="p-3.5 rounded-2xl bg-slate-950/60 light:bg-white border border-pink-500/25 light:border-pink-200 space-y-2 shadow-sm">
                             <span className="text-[10px] font-black uppercase tracking-wider text-pink-300 light:text-pink-600">
                               Dominant Running Style
@@ -1055,63 +1077,67 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                           </div>
                         </div>
 
-                        {/* Clickable Specialty Pills + Horizontal 2-Row Matched Oshi Grid */}
-                        <div className="p-3.5 rounded-2xl bg-slate-950/55 light:bg-white/90 border border-white/10 light:border-slate-200 space-y-2.5">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-xs font-black text-white light:text-slate-900">
-                              Tap a Specialty to Inspect Native A / S Oshis
-                            </span>
-                            <span className="text-[11px] font-mono text-slate-300 light:text-slate-600">
-                              {wrapped.aptitudeDNA.membersBySpecialty[selectedSpecialty].length}{' '}
-                              matched in Top {wrapped.rankedCount}
-                            </span>
-                          </div>
+                        {/* Clickable Specialty Pills + Horizontal Matched Oshi Grid */}
+                        <div className="flex-1 min-h-0 flex flex-col justify-between gap-2.5 p-3.5 rounded-2xl bg-slate-950/55 light:bg-white/90 border border-white/10 light:border-slate-200 overflow-hidden">
+                          <div className="space-y-2 shrink-0">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-xs font-black text-white light:text-slate-900">
+                                Tap a Specialty to Inspect Native A / S Oshis
+                              </span>
+                              <span className="text-[11px] font-mono text-slate-300 light:text-slate-600">
+                                {wrapped.aptitudeDNA.membersBySpecialty[selectedSpecialty].length}{' '}
+                                matched in Top {wrapped.rankedCount}
+                              </span>
+                            </div>
 
-                          <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 custom-scrollbar">
-                            {SPECIALTY_KEYS.map((spec) => {
-                              const count = wrapped.aptitudeDNA.membersBySpecialty[spec].length;
-                              const isSelected = selectedSpecialty === spec;
-                              return (
-                                <button
-                                  key={spec}
-                                  type="button"
-                                  onClick={() => setSelectedSpecialty(spec)}
-                                  data-keep-white={isSelected ? 'true' : undefined}
-                                  className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition-all shrink-0 cursor-pointer ${
-                                    isSelected
-                                      ? 'bg-pink-600 border-pink-400 text-white shadow-md shadow-pink-500/25'
-                                      : 'bg-white/[0.06] hover:bg-white/[0.12] light:bg-slate-100 light:hover:bg-slate-200 border-white/10 light:border-slate-200 text-slate-200 light:text-slate-700'
-                                  }`}
-                                >
-                                  <span>
-                                    {mode === 'jp' ? SPECIALTY_JP_LABELS[spec] : spec}
-                                  </span>
-                                  <span
-                                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-black ${
+                            <div className="flex items-center gap-1.5 overflow-x-auto pr-4 pb-1 custom-scrollbar">
+                              {SPECIALTY_KEYS.map((spec) => {
+                                const count = wrapped.aptitudeDNA.membersBySpecialty[spec].length;
+                                const isSelected = selectedSpecialty === spec;
+                                return (
+                                  <button
+                                    key={spec}
+                                    type="button"
+                                    onClick={() => setSelectedSpecialty(spec)}
+                                    data-keep-white={isSelected ? 'true' : undefined}
+                                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition-all shrink-0 cursor-pointer ${
                                       isSelected
-                                        ? 'bg-white/20 text-white'
-                                        : 'bg-slate-900/70 light:bg-white text-slate-300 light:text-slate-600'
+                                        ? 'bg-pink-600 border-pink-400 text-white shadow-md shadow-pink-500/25'
+                                        : 'bg-white/[0.06] hover:bg-white/[0.12] light:bg-slate-100 light:hover:bg-slate-200 border-white/10 light:border-slate-200 text-slate-200 light:text-slate-700'
                                     }`}
                                   >
-                                    {count}
-                                  </span>
-                                </button>
-                              );
-                            })}
+                                    <span>
+                                      {mode === 'jp' ? SPECIALTY_JP_LABELS[spec] : spec}
+                                    </span>
+                                    <span
+                                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-black ${
+                                        isSelected
+                                          ? 'bg-white/20 text-white'
+                                          : 'bg-slate-900/70 light:bg-white text-slate-300 light:text-slate-600'
+                                      }`}
+                                    >
+                                      {count}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
                           </div>
 
-                          {wrapped.aptitudeDNA.membersBySpecialty[selectedSpecialty].length > 0 ? (
-                            <div className="grid grid-rows-2 grid-flow-col auto-cols-max gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
-                              {wrapped.aptitudeDNA.membersBySpecialty[selectedSpecialty].map((t) =>
-                                renderPortraitChip(t)
-                              )}
-                            </div>
-                          ) : (
-                            <p className="text-xs text-slate-400 light:text-slate-500 italic py-3">
-                              No Oshis in your ranked list hold native A or S aptitude for{' '}
-                              {selectedSpecialty}.
-                            </p>
-                          )}
+                          <div className="flex-1 min-h-0 flex items-center">
+                            {wrapped.aptitudeDNA.membersBySpecialty[selectedSpecialty].length > 0 ? (
+                              <div className="w-full grid grid-rows-3 grid-flow-col auto-cols-max content-center gap-2 overflow-x-auto pr-4 pb-1 custom-scrollbar">
+                                {wrapped.aptitudeDNA.membersBySpecialty[selectedSpecialty].map((t) =>
+                                  renderPortraitChip(t)
+                                )}
+                              </div>
+                            ) : (
+                              <p className="text-xs text-slate-400 light:text-slate-500 italic py-3">
+                                No Oshis in your ranked list hold native A or S aptitude for{' '}
+                                {selectedSpecialty}.
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </div>
                     )}
@@ -1120,7 +1146,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                     {activeStep === 1 && (
                       <div
                         data-testid="wrapped-slide-2"
-                        className="h-full rounded-3xl p-4 sm:p-5 border border-white/15 light:border-slate-200 bg-gradient-to-br from-slate-900/75 via-emerald-950/20 to-cyan-950/30 light:from-white light:via-emerald-50/40 light:to-cyan-50/50 flex flex-col justify-between gap-3 shadow-xl overflow-hidden"
+                        className="h-full w-full rounded-3xl p-4 sm:p-5 border border-white/15 light:border-slate-200 bg-gradient-to-br from-slate-900/75 via-emerald-950/20 to-cyan-950/30 light:from-white light:via-emerald-50/40 light:to-cyan-50/50 flex flex-col justify-between gap-4 shadow-xl overflow-hidden"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2.5 shrink-0">
                           <div className="flex items-center gap-2.5">
@@ -1181,10 +1207,10 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                           </div>
                         </div>
 
-                        {/* TAB 1: Dormitories (Uniform Flex-1 Panel Height + 3-Row Grid) */}
+                        {/* TAB 1: Dormitories (Uniform Flex-1 Panel Height + 4-Row Stretched Grid) */}
                         {lockerTab === 'dormitories' && (
                           <div className="flex-1 min-h-0 flex flex-col justify-between p-4 rounded-2xl bg-slate-950/60 light:bg-white border border-white/10 light:border-slate-200 gap-3 overflow-hidden">
-                            <div className="space-y-3 shrink-0">
+                            <div className="space-y-2.5 shrink-0">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                   <span className="text-[10px] font-black uppercase tracking-wider text-emerald-300 light:text-emerald-700 block">
@@ -1201,7 +1227,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                 </span>
                               </div>
 
-                              <div className="h-4 w-full rounded-full overflow-hidden flex bg-slate-900 light:bg-slate-200 border border-white/10 light:border-slate-300">
+                              <div className="h-3.5 w-full rounded-full overflow-hidden flex bg-slate-900 light:bg-slate-200 border border-white/10 light:border-slate-300">
                                 <div
                                   style={{ width: `${wrapped.dormitoryShare.ritto.pct}%` }}
                                   className="bg-emerald-400 h-full transition-all"
@@ -1216,7 +1242,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                 />
                               </div>
 
-                              <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+                              <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-0.5">
                                 {(
                                   [
                                     {
@@ -1256,19 +1282,52 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                               </div>
                             </div>
 
-                            <div className="flex-1 min-h-0 flex items-center">
-                              {wrapped.dormitoryMembers[selectedDorm].length > 0 ? (
-                                <div className="w-full grid grid-rows-3 grid-flow-col auto-cols-max content-center gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
-                                  {wrapped.dormitoryMembers[selectedDorm].map((t) =>
-                                    renderPortraitChip(t)
-                                  )}
-                                </div>
-                              ) : (
-                                <p className="text-xs text-slate-400 light:text-slate-500 italic py-4">
+                            {wrapped.dormitoryMembers[selectedDorm].length > 0 ? (
+                              <div className="flex-1 min-h-0 grid grid-rows-4 grid-flow-col auto-cols-[215px] gap-2.5 overflow-x-auto pr-4 pb-1 items-stretch custom-scrollbar">
+                                {wrapped.dormitoryMembers[selectedDorm].map((t) => {
+                                  const rank = wrapped.ranksByTraineeId[t.id];
+                                  const primary = t.colors?.primary || '#EC4899';
+                                  return (
+                                    <div
+                                      key={t.id}
+                                      className="w-full h-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-2xl bg-slate-900/70 light:bg-slate-50 border border-white/15 light:border-slate-200 shadow-sm min-w-0"
+                                      style={{ borderColor: `${primary}55` }}
+                                    >
+                                      <div
+                                        className="w-8 h-8 rounded-full overflow-hidden shrink-0 border"
+                                        style={{ borderColor: primary }}
+                                      >
+                                        <TraineePortrait
+                                          trainee={t}
+                                          lookMode={portraitLook}
+                                          themeIntensity="subtle"
+                                          alt={getName(t)}
+                                          className="w-full h-full"
+                                          imgClassName="w-full h-full object-cover object-top"
+                                          emojiClassName="text-sm"
+                                        />
+                                      </div>
+                                      <div className="min-w-0 flex items-center gap-1.5">
+                                        {typeof rank === 'number' && (
+                                          <span className="text-[10px] font-mono font-black text-amber-300 light:text-amber-700 shrink-0">
+                                            #{rank}
+                                          </span>
+                                        )}
+                                        <span className="text-xs font-bold text-slate-100 light:text-slate-800 truncate">
+                                          {getName(t)}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <div className="flex-1 flex items-center justify-center">
+                                <p className="text-xs text-slate-400 light:text-slate-500 italic">
                                   No Oshis from your roster live here.
                                 </p>
-                              )}
-                            </div>
+                              </div>
+                            )}
                           </div>
                         )}
 
@@ -1504,7 +1563,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                       );
                                     })}
                                   </div>
-                                  <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
+                                  <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-1 custom-scrollbar">
                                     {wrapped.heightExtremes.brackets[selectedHeightBracket].map(
                                       (t) => renderPortraitChip(t, `${t.bio.heightCm}cm`)
                                     )}
@@ -1759,9 +1818,9 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                   );
                                 })()}
 
-                                {/* Petite / Midfield / Grand Bracket Pills + Horizontal Chips */}
+                                {/* Petite / Midfield / Grand Filter Toolbar + Horizontal Trainee Chips */}
                                 <div className="space-y-1.5 shrink-0">
-                                  <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+                                  <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-0.5">
                                     {(
                                       [
                                         {
@@ -1796,7 +1855,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                       );
                                     })}
                                   </div>
-                                  <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
+                                  <div className="flex items-center gap-2 overflow-x-auto pr-4 pb-1 custom-scrollbar">
                                     {wrapped.threeSizesExtremes.brackets[
                                       selectedThreeSizesBracket
                                     ].map((t) =>
@@ -1816,14 +1875,14 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                           </div>
                         )}
 
-                        {/* TAB 4: Shoe Sizes (Unified cmToY Chart & L ≠ R Unique Fit Spotlight) */}
+                        {/* TAB 4: Shoe Sizes (Zero-Baseline Proportional Scaling & L ≠ R Unique Fit Spotlight) */}
                         {lockerTab === 'shoes' && (
                           <div className="flex-1 min-h-0 flex flex-col justify-between overflow-hidden">
                             {wrapped.shoeCabinet.smallest && wrapped.shoeCabinet.largest ? (
                               <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
-                                {/* Smallest vs Largest on Representative-Only Ruler */}
+                                {/* Smallest vs Largest on Representative-Only Zero-Baseline Ruler */}
                                 <div className="lg:col-span-6 p-3.5 rounded-2xl bg-[#090d1f] light:bg-violet-50/75 border border-violet-500/30 light:border-violet-200 h-full flex flex-col justify-between gap-2 overflow-hidden">
-                                  <div className="flex items-center justify-between gap-2">
+                                  <div className="flex items-center justify-between gap-2 shrink-0">
                                     <span className="text-xs font-black text-violet-200 light:text-violet-900">
                                       Tracen Shoe Size Chart
                                     </span>
@@ -1835,8 +1894,9 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                   {(() => {
                                     const sm = wrapped.shoeCabinet.smallest!;
                                     const lg = wrapped.shoeCabinet.largest!;
-                                    const smY = shoeCmToY(sm.maxCm);
-                                    const lgY = shoeCmToY(lg.maxCm);
+                                    const maxScaleCm = Math.max(lg.maxCm, 28);
+                                    const smY = shoeCmToY(sm.maxCm, maxScaleCm);
+                                    const lgY = shoeCmToY(lg.maxCm, maxScaleCm);
                                     const smScale = (156 - smY) / 100;
                                     const lgScale = (156 - lgY) / 100;
                                     const smStroke = sm.trainee.colors?.primary || '#A78BFA';
@@ -1848,7 +1908,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
 
                                     return (
                                       <>
-                                        <div className="grid grid-cols-2 gap-2">
+                                        <div className="grid grid-cols-2 gap-2 shrink-0">
                                           {[
                                             { tag: 'Smallest', entry: sm },
                                             { tag: 'Largest', entry: lg },
@@ -1990,7 +2050,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
 
                                   {activeAsymEntry ? (
                                     <>
-                                      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar shrink-0">
+                                      <div className="flex items-center gap-1.5 overflow-x-auto pr-4 pb-1 custom-scrollbar shrink-0">
                                         {wrapped.shoeCabinet.asymmetricList.map((entry) => {
                                           const active =
                                             entry.trainee.id === activeAsymEntry.trainee.id;
@@ -2024,10 +2084,16 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           activeAsymEntry.leftCm > activeAsymEntry.rightCm
                                             ? 'Left'
                                             : 'Right';
-                                        const leftScale =
-                                          (156 - shoeCmToY(activeAsymEntry.leftCm)) / 100;
-                                        const rightScale =
-                                          (156 - shoeCmToY(activeAsymEntry.rightCm)) / 100;
+                                        const asymMaxCm = Math.max(
+                                          activeAsymEntry.leftCm,
+                                          activeAsymEntry.rightCm,
+                                          wrapped.shoeCabinet.largest?.maxCm || 28,
+                                          28
+                                        );
+                                        const leftY = shoeCmToY(activeAsymEntry.leftCm, asymMaxCm);
+                                        const rightY = shoeCmToY(activeAsymEntry.rightCm, asymMaxCm);
+                                        const leftScale = (156 - leftY) / 100;
+                                        const rightScale = (156 - rightY) / 100;
                                         return (
                                           <div className="flex-1 min-h-0 flex flex-col justify-between gap-2">
                                             <div className="flex items-center justify-between text-xs bg-white/[0.04] light:bg-white p-2 rounded-xl border border-white/10 light:border-slate-200 shrink-0">
@@ -2055,17 +2121,17 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                               />
                                               <line
                                                 x1="30"
-                                                y1={shoeCmToY(activeAsymEntry.leftCm)}
+                                                y1={leftY}
                                                 x2="244"
-                                                y2={shoeCmToY(activeAsymEntry.leftCm)}
+                                                y2={leftY}
                                                 stroke="#38BDF8"
                                                 strokeDasharray="3 3"
                                               />
                                               <line
                                                 x1="30"
-                                                y1={shoeCmToY(activeAsymEntry.rightCm)}
+                                                y1={rightY}
                                                 x2="244"
-                                                y2={shoeCmToY(activeAsymEntry.rightCm)}
+                                                y2={rightY}
                                                 stroke="#F472B6"
                                                 strokeDasharray="3 3"
                                               />
@@ -2103,7 +2169,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                           </div>
                         )}
 
-                        {/* TAB 5: Top 15 Weight Lore (Uniform Height + Horizontal 3-Row Card Deck) */}
+                        {/* TAB 5: Top 15 Weight Lore (Uniform Height + 3-Row Stretched Card Deck) */}
                         {lockerTab === 'weight' && (
                           <div className="flex-1 min-h-0 flex flex-col justify-between p-3.5 rounded-2xl bg-slate-950/60 light:bg-white border border-white/10 light:border-slate-200 gap-3 overflow-hidden">
                             <div className="flex items-center justify-between gap-2 shrink-0">
@@ -2116,18 +2182,18 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                               </span>
                             </div>
 
-                            <div className="flex-1 min-h-0 flex items-center">
-                              {wrapped.weightLore.length > 0 ? (
-                                <div className="w-full grid grid-rows-3 grid-flow-col auto-cols-[248px] content-center gap-2.5 overflow-x-auto pb-1.5 custom-scrollbar">
-                                  {wrapped.weightLore.map((item) => {
-                                    const pCol = item.trainee.colors?.primary || '#F59E0B';
-                                    return (
-                                      <div
-                                        key={item.trainee.id}
-                                        className="p-2.5 rounded-2xl bg-slate-900/75 light:bg-slate-50 border border-white/10 light:border-slate-200 flex items-start gap-2.5"
-                                      >
+                            {wrapped.weightLore.length > 0 ? (
+                              <div className="flex-1 min-h-0 grid grid-rows-3 grid-flow-col auto-cols-[260px] gap-3 overflow-x-auto pr-4 pb-1 items-stretch custom-scrollbar">
+                                {wrapped.weightLore.map((item) => {
+                                  const pCol = item.trainee.colors?.primary || '#F59E0B';
+                                  return (
+                                    <div
+                                      key={item.trainee.id}
+                                      className="flex flex-col justify-center px-4 py-3 rounded-2xl bg-slate-900/75 light:bg-slate-50 border border-white/10 light:border-slate-200"
+                                    >
+                                      <div className="flex items-center gap-2.5 min-w-0">
                                         <div
-                                          className="w-8 h-8 rounded-full overflow-hidden border-2 shrink-0"
+                                          className="w-9 h-9 rounded-full overflow-hidden border-2 shrink-0"
                                           style={{ borderColor: pCol }}
                                         >
                                           <TraineePortrait
@@ -2152,15 +2218,17 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                           </p>
                                         </div>
                                       </div>
-                                    );
-                                  })}
-                                </div>
-                              ) : (
-                                <p className="text-xs text-slate-400 light:text-slate-600 italic py-4">
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <div className="flex-1 flex items-center justify-center">
+                                <p className="text-xs text-slate-400 light:text-slate-600 italic">
                                   Everyone in your Top 15 reported steady scale readings!
                                 </p>
-                              )}
-                            </div>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
@@ -2170,7 +2238,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                     {activeStep === 2 && (
                       <div
                         data-testid="wrapped-slide-3"
-                        className="h-full rounded-3xl p-4 sm:p-5 border border-white/15 light:border-slate-200 bg-gradient-to-br from-slate-900/75 via-amber-950/25 to-indigo-950/35 light:from-white light:via-amber-50/40 light:to-indigo-50/40 flex flex-col justify-between gap-3 shadow-xl overflow-hidden"
+                        className="h-full w-full rounded-3xl p-4 sm:p-5 border border-white/15 light:border-slate-200 bg-gradient-to-br from-slate-900/75 via-amber-950/25 to-indigo-950/35 light:from-white light:via-amber-50/40 light:to-indigo-50/40 flex flex-col justify-between gap-4 shadow-xl overflow-hidden"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2.5 shrink-0">
                           <div className="flex items-center gap-2.5">
@@ -2486,20 +2554,20 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                     {activeStep === 3 && (
                       <div
                         data-testid="wrapped-slide-4"
-                        className="relative h-full w-full rounded-2xl overflow-hidden border border-white/15 light:border-slate-200 p-4 sm:p-5 flex flex-col justify-between shadow-xl bg-slate-950/85 light:bg-white/95"
+                        className="relative h-full w-full rounded-3xl overflow-hidden border border-white/15 light:border-slate-200 p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-xl bg-slate-950/85 light:bg-white/95"
                       >
-                        {/* Inner Ambient Aura & Frosted Scrim strictly clipped to rounded-2xl */}
+                        {/* Inner Ambient Aura & Frosted Scrim strictly clipped to rounded-3xl */}
                         <div
-                          className="absolute inset-0 rounded-2xl pointer-events-none z-0 opacity-60 light:opacity-25 transition-all"
+                          className="absolute inset-0 rounded-3xl pointer-events-none z-0 opacity-60 light:opacity-25 transition-all"
                           style={{
                             background: activeOrbSwatch
                               ? `radial-gradient(circle at 20% 20%, ${activeOrbSwatch.primary}66, transparent 58%), radial-gradient(circle at 80% 80%, ${activeOrbSwatch.secondary}66, transparent 58%)`
                               : wrapped.auraPalette.gradientCss,
                           }}
                         />
-                        <div className="absolute inset-0 rounded-2xl bg-slate-950/65 light:bg-white/75 backdrop-blur-xl pointer-events-none z-0" />
+                        <div className="absolute inset-0 rounded-3xl bg-slate-950/65 light:bg-white/75 backdrop-blur-xl pointer-events-none z-0" />
 
-                        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-between gap-3">
+                        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-between gap-4">
                           <div className="flex flex-wrap items-center justify-between gap-2.5 shrink-0">
                             <div className="flex items-center gap-2.5">
                               <div className="w-8 h-8 rounded-2xl bg-fuchsia-500/20 light:bg-pink-100 border border-fuchsia-400/35 light:border-pink-200 flex items-center justify-center text-fuchsia-300 light:text-pink-600">
@@ -2518,14 +2586,18 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                             <button
                               type="button"
                               onClick={() => setSelectedOrbId(null)}
-                              className="px-3 py-1.5 rounded-xl bg-white/[0.1] hover:bg-white/[0.18] light:bg-white light:hover:bg-slate-100 border border-white/20 light:border-slate-200 text-xs font-bold text-white light:text-slate-800 cursor-pointer transition-all"
+                              className={`px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition-all ${
+                                !selectedOrbId
+                                  ? 'bg-fuchsia-500/25 light:bg-pink-100 border-fuchsia-300/60 light:border-pink-300 text-white light:text-pink-800 shadow-sm'
+                                  : 'bg-white/[0.1] hover:bg-white/[0.18] light:bg-white light:hover:bg-slate-100 border-white/20 light:border-slate-200 text-white light:text-slate-800'
+                              }`}
                             >
                               Blend Top 5
                             </button>
                           </div>
 
                           {/* Top 5 Dual-Color Interactive Orbs */}
-                          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 flex-1 min-h-0">
                             {wrapped.auraPalette.swatches.map((sw) => {
                               const active = selectedOrbId === sw.traineeId;
                               return (
@@ -2533,28 +2605,30 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                                   key={`${sw.rank}-${sw.traineeId}`}
                                   type="button"
                                   onClick={() => setSelectedOrbId(sw.traineeId)}
-                                  className={`p-3 rounded-2xl border flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                                  className={`h-full p-3.5 rounded-2xl border flex flex-col items-center justify-center gap-2.5 transition-all cursor-pointer ${
                                     active
-                                      ? 'bg-white/15 light:bg-white border-white shadow-lg scale-[1.03]'
-                                      : 'bg-slate-950/60 light:bg-white/80 border-white/15 light:border-slate-200 hover:border-white/40'
+                                      ? 'bg-white/15 light:bg-white border-white light:border-pink-400 ring-2 ring-white/40 light:ring-pink-300/60 shadow-xl scale-[1.02]'
+                                      : 'bg-slate-950/60 light:bg-white/80 border-white/15 light:border-slate-200 hover:border-white/40 light:hover:border-pink-300'
                                   }`}
                                 >
                                   <span
-                                    className="w-10 h-10 rounded-full border-2 border-white/40 shadow-lg"
+                                    className="w-14 h-14 rounded-full border-2 border-white/45 shadow-lg shrink-0"
                                     style={{
                                       background: `linear-gradient(135deg, ${sw.primary} 50%, ${sw.secondary} 50%)`,
-                                      boxShadow: `0 0 20px -4px ${sw.primary}`,
+                                      boxShadow: active
+                                        ? `0 0 28px -2px ${sw.primary}, 0 0 14px -2px ${sw.secondary}`
+                                        : `0 0 20px -4px ${sw.primary}`,
                                     }}
                                   />
-                                  <div className="text-center min-w-0 w-full">
-                                    <span className="text-[9px] font-mono font-black text-amber-300 light:text-amber-700 block">
+                                  <div className="text-center min-w-0 w-full space-y-0.5">
+                                    <span className="text-[10px] font-mono font-black text-amber-300 light:text-amber-700 block">
                                       #{sw.rank}
                                     </span>
-                                    <span className="text-[11px] font-bold text-white light:text-slate-900 truncate block">
+                                    <span className="text-xs font-bold text-white light:text-slate-900 truncate block">
                                       {sw.name}
                                     </span>
-                                    <span className="text-[9px] font-mono text-slate-300 light:text-slate-600 block">
-                                      {sw.primary}
+                                    <span className="text-[9px] font-mono text-slate-300 light:text-slate-600 truncate block">
+                                      {sw.primary} · {sw.secondary}
                                     </span>
                                   </div>
                                 </button>
@@ -2562,9 +2636,9 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                             })}
                           </div>
 
-                          {/* Mystery Teaser Card -> Spring Reveal of #1 Crowned Oshi (Identical Fixed h-[144px] Height) */}
+                          {/* Mystery Teaser Card -> Spring Reveal of #1 Crowned Oshi (Identical Fixed h-[148px] Height) */}
                           {crowned && wrapped.topOshiTeaser && (
-                            <div className="h-[144px] shrink-0 px-4 sm:px-5 rounded-2xl bg-slate-950/80 light:bg-white/95 border border-white/15 light:border-slate-200 shadow-2xl flex items-center overflow-hidden">
+                            <div className="h-[148px] shrink-0 px-4 sm:px-5 rounded-2xl bg-slate-950/80 light:bg-white/95 border border-white/15 light:border-slate-200 shadow-2xl flex items-center overflow-hidden">
                               {!revealedTopOshi ? (
                                 <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4">
                                   <div className="flex items-center gap-4 min-w-0">
@@ -2657,9 +2731,9 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                     {activeStep === 4 && (
                       <div
                         data-testid="wrapped-slide-5"
-                        className="rounded-3xl p-4 sm:p-5 border border-white/15 light:border-slate-200 bg-gradient-to-br from-slate-900/75 via-pink-950/30 to-amber-950/25 light:from-white light:via-pink-50/40 light:to-amber-50/40 space-y-4 shadow-xl"
+                        className="h-full w-full rounded-3xl p-4 sm:p-5 border border-white/15 light:border-slate-200 bg-gradient-to-br from-slate-900/75 via-pink-950/30 to-amber-950/25 light:from-white light:via-pink-50/40 light:to-amber-50/40 flex flex-col justify-between gap-4 shadow-xl overflow-hidden"
                       >
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-2.5 shrink-0">
                           <div className="w-8 h-8 rounded-2xl bg-amber-500/20 light:bg-amber-100 border border-amber-400/35 light:border-amber-200 flex items-center justify-center text-amber-300 light:text-amber-700">
                             <Award className="w-4 h-4" />
                           </div>
@@ -2674,58 +2748,141 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                         </div>
 
                         {/* Rarity Collector Breakdown */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                          <div className="p-4 rounded-2xl bg-slate-950/60 light:bg-white border border-amber-400/30 light:border-amber-200">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 light:text-amber-700">
-                              3★ Headliners
-                            </span>
-                            <p className="text-2xl font-black text-white light:text-slate-900 mt-1">
-                              {wrapped.trainerStamp.rarityBreakdown.star3}
-                            </p>
-                          </div>
-                          <div className="p-4 rounded-2xl bg-slate-950/60 light:bg-white border border-cyan-400/30 light:border-cyan-200">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-cyan-300 light:text-cyan-700">
-                              1★ &amp; 2★ Favorites
-                            </span>
-                            <p className="text-2xl font-black text-white light:text-slate-900 mt-1">
-                              {wrapped.trainerStamp.rarityBreakdown.star1 +
-                                wrapped.trainerStamp.rarityBreakdown.star2}
-                            </p>
-                          </div>
-                          <div className="p-4 rounded-2xl bg-slate-950/60 light:bg-white border border-fuchsia-400/30 light:border-fuchsia-200">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-fuchsia-300 light:text-fuchsia-700">
-                              Upcoming / NPC / Staff
-                            </span>
-                            <p className="text-2xl font-black text-white light:text-slate-900 mt-1">
-                              {wrapped.trainerStamp.rarityBreakdown.special}
-                            </p>
-                          </div>
-                        </div>
+                        {(() => {
+                          const totalRanked = Math.max(wrapped.rankedCount, 1);
+                          const lowStarCount =
+                            wrapped.trainerStamp.rarityBreakdown.star1 +
+                            wrapped.trainerStamp.rarityBreakdown.star2;
+                          const collectorCards = [
+                            {
+                              key: 'star3',
+                              label: '3★ Headliners',
+                              count: wrapped.trainerStamp.rarityBreakdown.star3,
+                              pct: Math.round(
+                                (wrapped.trainerStamp.rarityBreakdown.star3 / totalRanked) * 100
+                              ),
+                              borderCls: 'border-amber-400/30 light:border-amber-200',
+                              labelCls: 'text-amber-300 light:text-amber-700',
+                              badgeCls:
+                                'bg-amber-500/15 light:bg-amber-50 text-amber-200 light:text-amber-800 border-amber-400/30 light:border-amber-200',
+                              trainees: collectorTierPreview.star3,
+                            },
+                            {
+                              key: 'lowStar',
+                              label: '1★ & 2★ Favorites',
+                              count: lowStarCount,
+                              pct: Math.round((lowStarCount / totalRanked) * 100),
+                              borderCls: 'border-cyan-400/30 light:border-cyan-200',
+                              labelCls: 'text-cyan-300 light:text-cyan-700',
+                              badgeCls:
+                                'bg-cyan-500/15 light:bg-cyan-50 text-cyan-200 light:text-cyan-800 border-cyan-400/30 light:border-cyan-200',
+                              trainees: collectorTierPreview.lowStar,
+                            },
+                            {
+                              key: 'special',
+                              label: 'Upcoming / NPC / Staff',
+                              count: wrapped.trainerStamp.rarityBreakdown.special,
+                              pct: Math.round(
+                                (wrapped.trainerStamp.rarityBreakdown.special / totalRanked) * 100
+                              ),
+                              borderCls: 'border-fuchsia-400/30 light:border-fuchsia-200',
+                              labelCls: 'text-fuchsia-300 light:text-fuchsia-700',
+                              badgeCls:
+                                'bg-fuchsia-500/15 light:bg-fuchsia-50 text-fuchsia-200 light:text-fuchsia-800 border-fuchsia-400/30 light:border-fuchsia-200',
+                              trainees: collectorTierPreview.special,
+                            },
+                          ];
+
+                          return (
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1 min-h-0">
+                              {collectorCards.map((card) => (
+                                <div
+                                  key={card.key}
+                                  className={`h-full p-4 rounded-2xl bg-slate-950/60 light:bg-white border ${card.borderCls} flex flex-col justify-between gap-3`}
+                                >
+                                  <div>
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span
+                                        className={`text-[10px] font-black uppercase tracking-wider ${card.labelCls}`}
+                                      >
+                                        {card.label}
+                                      </span>
+                                      <span
+                                        className={`px-2 py-0.5 rounded-full border text-[10px] font-mono font-bold ${card.badgeCls}`}
+                                      >
+                                        {card.pct}%
+                                      </span>
+                                    </div>
+                                    <p className="text-3xl sm:text-4xl font-black text-white light:text-slate-900 mt-1.5 tabular-nums">
+                                      {card.count}
+                                    </p>
+                                    <p className="text-[11px] text-slate-300 light:text-slate-600 mt-0.5">
+                                      {card.pct}% of Top {wrapped.rankedCount}
+                                    </p>
+                                  </div>
+
+                                  <div className="pt-2 border-t border-white/10 light:border-slate-200 flex items-center justify-between gap-2">
+                                    {card.trainees.length > 0 ? (
+                                      <div className="flex items-center gap-1.5">
+                                        {card.trainees.map((t) => (
+                                          <div
+                                            key={t.id}
+                                            title={getName(t)}
+                                            className="w-8 h-8 rounded-full overflow-hidden border border-white/25 light:border-slate-300 shrink-0 shadow-sm"
+                                          >
+                                            <TraineePortrait
+                                              trainee={t}
+                                              lookMode={portraitLook}
+                                              themeIntensity="rich"
+                                              alt={getName(t)}
+                                              className="w-full h-full"
+                                              imgClassName="w-full h-full object-cover object-top"
+                                              emojiClassName="text-sm"
+                                            />
+                                          </div>
+                                        ))}
+                                      </div>
+                                    ) : (
+                                      <span className="text-[10px] text-slate-400 light:text-slate-500 italic">
+                                        None ranked in this tier
+                                      </span>
+                                    )}
+                                    {card.trainees.length > 0 && (
+                                      <span className="text-[10px] font-mono text-slate-400 light:text-slate-500 truncate">
+                                        Top {card.trainees.length}
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        })()}
 
                         {/* Interactive Trainer License Card + Slamming Foil Stamp */}
-                        <div className="relative p-5 sm:p-6 rounded-3xl bg-slate-950/80 light:bg-white border-2 border-pink-400/40 light:border-pink-300 overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-5 shadow-2xl">
-                          <div className="space-y-2 max-w-xl">
+                        <div className="relative h-[148px] shrink-0 px-5 py-4 rounded-3xl bg-slate-950/80 light:bg-white border-2 border-pink-400/40 light:border-pink-300 overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-5 shadow-2xl">
+                          <div className="space-y-1.5 max-w-xl min-w-0">
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-pink-500/20 light:bg-pink-100 border border-pink-400/40 light:border-pink-300 text-pink-200 light:text-pink-700 text-[10px] font-black tracking-wider">
                               <Stamp className="w-3 h-3" />
                               <span>{wrapped.trainerStamp.badge}</span>
                             </span>
-                            <h4 className="text-xl sm:text-2xl font-black text-white light:text-slate-900">
+                            <h4 className="text-lg sm:text-xl font-black text-white light:text-slate-900 truncate">
                               {wrapped.trainerStamp.title}
                             </h4>
-                            <p className="text-xs sm:text-sm text-slate-300 light:text-slate-600 leading-relaxed">
+                            <p className="text-xs text-slate-300 light:text-slate-600 leading-relaxed line-clamp-2">
                               {wrapped.trainerStamp.subtitle}
                             </p>
                           </div>
 
-                          <div className="flex flex-col items-center gap-3 shrink-0">
+                          <div className="flex flex-col items-center justify-center gap-2 shrink-0">
                             {stampPressed && (
                               <motion.div
                                 initial={{ scale: 2.3, opacity: 0, rotate: -18 }}
                                 animate={{ scale: 1, opacity: 1, rotate: -7 }}
                                 transition={{ type: 'spring', stiffness: 460, damping: 22 }}
-                                className="px-4 py-2 rounded-2xl border-4 border-double border-amber-400 bg-gradient-to-br from-rose-600/90 to-amber-500/90 text-white font-black text-xs tracking-widest uppercase shadow-xl"
+                                className="px-3.5 py-1.5 rounded-2xl border-4 border-double border-amber-400 bg-gradient-to-br from-rose-600/90 to-amber-500/90 text-white font-black text-[11px] tracking-widest uppercase shadow-xl"
                               >
-                                ✓ CERTIFIED TRACEN LICENSE
+                                ✓ CERTIFIED TRACEN TRAINER
                               </motion.div>
                             )}
 
@@ -2733,7 +2890,7 @@ export const OshiWrappedModal: React.FC<OshiWrappedModalProps> = ({
                               type="button"
                               onClick={handleStampPress}
                               data-keep-white="true"
-                              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-pink-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white text-xs sm:text-sm font-black shadow-lg shadow-pink-500/30 transition-all active:scale-95 cursor-pointer"
+                              className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-pink-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white text-xs sm:text-sm font-black shadow-lg shadow-pink-500/30 transition-all active:scale-95 cursor-pointer"
                             >
                               🔏 Stamp My Trainer License
                             </button>
